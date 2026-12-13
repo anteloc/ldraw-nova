@@ -181,14 +181,14 @@ def hull():
     s.box('cockpit-floor-aft', '3710', FRAME, -40, 40, -20, 0, DECK)
     s.box('deck-waist', '87079', HULL, -40, 40, 0, 40, DECK)
 
-    s.step()  # Cockpit interior, seen through the canopy; the canopy keeps the four studs at x=+-10
+    s.step()  # Cockpit interior, seen through the canopy. The canopy keeps the four studs at x=+-10,
+    # Z=-130/-110. Its rim covers the outer stud rows: it sits on the deck where it narrows to its point
+    # and passes 4 LDU above the deck further aft. Only the two inner rows behind its studs take tiles.
     t = DECK - 8
-    for side, sx in SIDES:
-        s.box(f'cabin-sill-{side}', '3069b', PANEL, *xs(sx, 20, 40), -140, -100, t)
-        s.box(f'cabin-side-{side}', '3069b', PANEL, *xs(sx, 20, 40), -80, -40, t)
-    s.box('cabin-console', '2431', ACCENT, -40, 40, -100, -80, t)
+    s.box('cabin-console', '3069b', PANEL, -20, 20, -100, -80, t)
     s.box('cabin-seat', '3068b', FRAME, -20, 20, -80, -40, t)
-    s.box('cabin-aft', '87079', FRAME, -40, 40, -40, 0, t)
+    s.box('cabin-aft-a', '3069b', PANEL, -20, 20, -40, -20, t)
+    s.box('cabin-aft-b', '3069b', PANEL, -20, 20, -20, 0, t)
 
     s.step()  # Recessed spine between the pods: grille detail and twin swept tails on the outer columns
     s.box('spine-front', '87079', FRAME, -40, 40, 40, 80, DECK)
@@ -328,9 +328,12 @@ def wing(side):
     s.box('tile-edge', '63864', ACCENT, *xs(sx, 200, 220), 120, 180, t)
     s.box('tile-aft', '87079', HULL, *xs(sx, 120, 200), 180, 220, t)
     s.box('tile-trailing', '2431', ACCENT, *xs(sx, 120, 200), 220, 240, t)
-    s.box('tile-tip', '3068b', HULL, *xs(sx, 200, 240), 200, 240, t)
+    s.box('tile-tip', '3068b', HULL, *xs(sx, 200, 240), 180, 220, t)
     s.step()
-    s.add('tip-fin', '44661', HULL, [220 * sx, t, 190], None, 'Wingtip fin')
+    # 44661 holds on a 1 x 2 base; its blade slopes down to the base's level for 12 LDU behind it, so it
+    # takes the last stud row and the blade overhangs the trailing edge instead of cutting into a tile.
+    s.add('tip-fin', '44661', HULL, [220 * sx, t, 230], None,
+          'Wingtip fin on the last stud row; its blade overhangs the trailing edge')
     return s
 
 

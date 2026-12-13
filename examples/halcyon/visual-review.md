@@ -1,18 +1,19 @@
 # Review of the Halcyon
 
-Reviewed 2026-10-22 with pyldraw3 1.7.0, the configured official library, the supplied LDCad shadows and LeoCAD. [generate.py](generate.py) is the editable source; [halcyon.plan.json](halcyon.plan.json) and [halcyon.mpd](halcyon.mpd) are its reviewed outputs.
+Reviewed 2026-10-22 with pyldraw3 1.7.0, the configured official library, the supplied LDCad shadows and LeoCAD. Corrected and reviewed again on 2026-12-11 (v6 below). [generate.py](generate.py) is the editable source; [halcyon.plan.json](halcyon.plan.json) and [halcyon.mpd](halcyon.mpd) are its reviewed outputs.
 
 ## Checks
 
 | Evidence | Result |
 |---|---|
-| Physical placements | 195 (ship 189, stand 6) |
+| Physical placements | 192 (ship 186, stand 6) |
 | Source/geometry errors | 0 |
 | Geometry resolved | Complete |
-| Python/LeoCAD BOM | Match, 195 = 195 |
-| Automatic optimistic groups | 1, from 1,265 contacts |
+| Python/LeoCAD BOM | Match, 192 = 192 |
+| Automatic optimistic groups | 1, from 1,243 contacts |
 | Module sections checked alone | 16 of 16 form one group each |
-| Warnings | `coverage.collision_review` only |
+| Warnings | `part.alias_or_internal` (library moved the `41769`/`41770` wedges), `appearance.exposed_side_studs` (12 intake and exhaust studs, kept as detail), `coverage.collision_review` |
+| Exact surface interference, every part pair | None (8 clashing pairs before v6) |
 
 Review artifacts are in `output/snot-halcyon-review/`. The MPD here is byte-identical to its `model.mpd`. Step pages are in `output/snot-halcyon-steps/halcyon/` (7 root steps) and `output/snot-halcyon-steps/halcyon-hull/` (9 hull steps).
 
@@ -24,7 +25,7 @@ The overlap candidates that lack a connection were each inspected:
 | `30384` canopy and the bricks under the cockpit floor | The canopy rests on the floor plate; its bounds include the hull studs below |
 | Port `30414` flank mount and the `41769` K4 wedge | The wedge's outer back corner has a receptacle but no stud; the brick is held by the K4 hull plate |
 | Intake `3941` hub and strake tiles | Tangent at Y=-16 only |
-| `44661` tip fin and the `3068b` tip tile | The fin rises from its 1 × 2 base above the tile; the wing close-up shows no intersection |
+| `44661` tip fin and the `3068b` tip tile | Since v6 the fin's base takes the last stud row and its blade overhangs the trailing edge; the tile ends where the base begins. The v5 reading, that the fin rose above the tile, was wrong: see v6 |
 
 ## Images actually inspected
 
@@ -34,6 +35,7 @@ The overlap candidates that lack a connection were each inspected:
 - Close-ups of the starboard wing (`home`, `back`) and the bare hull (`back`, `right`).
 - Every iteration's `home/front/back/right/top/bottom` sheet: `output/snot-halcyon/v0-r` to `v5-r`.
 - Part boards for canopies, nose shapes and wing planforms, and a side render of curved slopes, used to choose parts and learn their orientation.
+- v6: the regenerated previews and root step 4, plus top and home renders with the canopy made transparent, before and after the correction.
 
 ## Iterations
 
@@ -45,19 +47,21 @@ The overlap candidates that lack a connection were each inspected:
 | v3 | Arrowhead plan from above. The flank stripe (low) and pod stripe (high) sat at different heights; dark nose steps looked busy | Moved the stripe to the upper flank row; white nose |
 | v4 | One continuous stripe from nose to pods; stand added | Wing-root cannons, grey pod band |
 | v5 | Final silhouette. The cannons' `4589` cone tip formed its own group: its base is modelled as axle and pin holes, not a stud receptacle | Replaced the tip with a `98138` round tile; checks were not relaxed |
+| v6 | An exact surface interference check (part meshes, not boxes) found 8 clashes that the box checks had passed. The canopy rim sat 2.2–2.3 LDU inside six cabin tiles: the four outer-row 1 × 2 tiles, the 1 × 4 console and the 2 × 4 aft tile. Each `44661` fin's blade sloped up to 8 LDU into the 2 × 2 tip tile behind its base | Cabin on the two inner rows only: three 1 × 2 tiles and the 2 × 2 seat; the 1 × 4 console, the 2 × 4 aft tile and one 1 × 2 tile removed (195 → 192 pieces, none added). Fins moved two studs back to the last row, tip tiles one stud forward |
 
 The tests' mutation case found one more weakness after v5: each flank was two separate plate-and-tile stacks, held together only through the hull. Moving the stripe's 1 × 8 tile across the base-plate seam made each flank one group by itself.
 
 ## Design assessment
 
-The ship reads at thumbnail size: an arrowhead from above and a slim wedge from the side. The canopy and glowing exhausts are its two focal points, and the dark spine and grey nozzles separate frame from armour. All 62 sideways, forward and aft studs carry a skin or module: 60 on the fifteen `30414` bricks and one on each cannon's `87087`. The only exposed studs are the eight outer studs on each intake ring, kept as intake detail, and the stand base. The cannons, intake rings and tails add detail without crowding the broad surfaces.
+The ship reads at thumbnail size: an arrowhead from above and a slim wedge from the side. The canopy and glowing exhausts are its two focal points, and the dark spine and grey nozzles separate frame from armour. All 62 sideways, forward and aft studs carry a skin or module: 60 on the fifteen `30414` bricks and one on each cannon's `87087`. The only exposed studs are the eight outer studs on each intake ring, kept as intake detail, the stand base and, since v6, the cockpit floor's outer studs: under the glass, and two on each side of the canopy's point. The cannons, intake rings and tails add detail without crowding the broad surfaces.
 
 Remaining weaknesses:
 
 - From the side and front, the stepped chin shows the wedge plates' underside tubes. A smooth chin would need inverted curved slopes and another bonding layer.
 - The forward hull is longer than the pods; a shorter nose would make the ship more compact, at some cost to the needle-nose silhouette.
 - The stand base shows its studs, and the single column has not been checked for balance.
-- At 195 pieces the model is below the 250–400 estimate in the plan. The size matches the brief; detail was not added just to reach the estimate.
+- The two bare floor studs on each side of the canopy's point show from the front. A 1 × 1 tile would cover each one beside the rim; the v6 correction added no parts.
+- At 192 pieces the model is below the 250–400 estimate in the plan. The size matches the brief; detail was not added just to reach the estimate.
 
 ## Verification limits
 

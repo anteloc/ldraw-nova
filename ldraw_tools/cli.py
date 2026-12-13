@@ -124,9 +124,11 @@ def parser():
     c.add_argument("file", help="JSON plan or existing MPD/LDR assembly")
     c.add_argument("--outdir", help="Dedicated artifact directory (default: SOURCE-review beside input)")
     c.add_argument("--force", action="store_true", help="Recompute even when the source and options are unchanged (a generated bundle is replaced either way)")
-    c.add_argument("--no-render", action="store_true", help="Run Python checks and BOM only; rendering/comparison stay explicitly skipped")
+    c.add_argument("--no-render", action="store_true", help="Run checks without images; a failed hold saves its xray replay recipe")
+    c.add_argument("--mujoco", action="store_true", help="Run the full MuJoCo interference, support and hold check (ordinary reviews run interference)")
+    c.add_argument("--final", action="store_true", help="Check a finalized whole ai-NAME.mpd with MuJoCo and render all seven delivery views")
     c.add_argument("--draft", action="store_true", help="Also render a model that fails its checks, to see what is wrong")
-    c.add_argument("--views", nargs="+", default=["home", "top", "front"])
+    c.add_argument("--views", nargs="+", help="Views to render (default: home top front; --final: all seven)")
     c.add_argument("--timeout", type=positive, default=90)
     scope_options(c)
     geometry_options(c, detail="summary")
@@ -526,14 +528,18 @@ def run(args):
                     next='knowledge show ID reads one example; --full lists every field'), 0
     if args.command == "doctor":
         from .flex import availability
+        from .mujoco_review import tool_info
         library = library_path(args.library)
         report = dict(python=sys.version.split()[0], packages={n: version(n) for n in ["pyldraw3", "numpy", "jsonschema", "ldraw-xray"]},
                       library=str(library), library_present=(library / "parts").is_dir(),
                       models=str(models_path()), database=str(database_path()), pdf=str(ROOT / "docs/ldraw-specs.pdf"),
                       shadow_sources=jsonable(shadow_paths([] if args.no_shadow else args.shadow)),
-                      tools={t: tool_path(t) for t in ["pdftotext", "leocad", "jev-rerank", "ldraw-xray", "ldraw-annotator", "lsynth", "mpd2glb.sh", "ldraw-render-steps.sh"]})
+                      tools={t: tool_path(t) for t in ["leocad", "jev-rerank", "ldraw-xray", "ldraw-annotator", "lsynth", "mpd2glb.sh", "pdftotext"]},
+                      notes=dict(leocad="user-installed renderer, found through LEOCAD, PATH or /Applications; also opens the generated models",
+                                 pdftotext="optional: the specification text is committed in docs/ldraw-specs.pages.json"))
         report["synthesis"] = {"lsynth-nova": availability()}
-        return report, 0 if report["library_present"] and report["tools"]["pdftotext"] else 2
+        report["mujoco"] = tool_info()
+        return report, 0 if report["library_present"] and report["mujoco"]["path"] else 2
     if args.command == "finalize":
         from .finalize import finalize
         report = finalize(args.model, args.output)
@@ -607,6 +613,7 @@ def run(args):
         return review_model(args.file, parts, library, outdir=args.outdir, force=args.force,
                             section=args.section, colour=args.colour, views=args.views,
                             renders=not args.no_render, timeout=args.timeout, draft=args.draft,
+                            mujoco=args.mujoco, final=args.final, shadows=[] if args.no_shadow else args.shadow,
                             **geometry_settings(args))
     if args.command in {'manual', 'mechanism'}:
         from .manuals import prepare_manual, review_manual, export_manual

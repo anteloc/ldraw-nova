@@ -15,6 +15,10 @@ to use by hand, from scripts, or by AI agents (see [AGENTS.md](AGENTS.md)).
 
 ## Install
 
+> **In ldraw-nova you install nothing but LeoCAD** (your system install): `./setup.sh` provides `bin/ldraw-xray`, the parts
+> library in `data/ldraw` and the shadow library in `data/offLibShadow`. There, run
+> `bin/ldraw-xray ... --library data/ldraw --shadow data/offLibShadow`. The steps below are for using ldraw-xray on its own.
+
 You need three things the tool can't install for you, then the tool itself.
 
 ### 1. LeoCAD
@@ -364,6 +368,8 @@ session.board("out/recipe.json", output="replay")
 [reference](docs/reference.md).
 
 ## Development
+
+These commands are for the ldraw-xray repository itself, not for use inside ldraw-nova.
 
 ```sh
 git clone https://github.com/anteloc/ldraw-xray && cd ldraw-xray

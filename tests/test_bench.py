@@ -92,3 +92,18 @@ def test_unblind_writes_completed_scores_back_to_runs(tmp_path):
         'model-02': dict(identity=None, features=None, construction=None, finish=None, character=None, notes='')}))
     assert score.unblind(blind) == dict(unblinded=1, pending=1)
     assert json.loads((run_a / 'rubric.json').read_text())['mean'] == 3.6 and not (run_b / 'rubric.json').exists()
+
+
+def test_delivery_selection_excludes_review_artifacts_and_unfinalized_copies(tmp_path):
+    final = tmp_path / 'final-review'
+    final.mkdir()
+    (final / 'review.json').write_text('{}')
+    (final / 'ai-old.mpd').touch()
+    board = tmp_path / 'xray' / 'hold-failure-1'
+    board.mkdir(parents=True)
+    (board / 'ai-draft.mpd').touch()
+    (tmp_path / 'ai-new.draft.mpd').touch()
+    assert score.delivered_files(tmp_path)[1] is None
+    delivered = tmp_path / 'ai-new.mpd'
+    delivered.touch()
+    assert score.delivered_files(tmp_path)[1] == delivered

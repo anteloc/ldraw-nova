@@ -8,7 +8,7 @@
 
 | Study | Pieces | Editable source | Ready MPD |
 |---|---:|---|---|
-| Complete ship, stand and 16 modules | 195 | [generate.py](generate.py) → [halcyon.plan.json](halcyon.plan.json) | [halcyon.mpd](halcyon.mpd) |
+| Complete ship, stand and 16 modules | 192 | [generate.py](generate.py) → [halcyon.plan.json](halcyon.plan.json) | [halcyon.mpd](halcyon.mpd) |
 
 ```sh
 .venv/bin/python examples/halcyon/generate.py
@@ -83,14 +83,14 @@ Solid arrows are sideways or upright stud faces carrying a separate module. Thic
 | Nose | Handed `41769`/`41770` pairs on K1–K5, each 80 LDU long and ending one stud further forward than the layer below, under a `47753` triple-curved wedge | Overlap each wedge pair with the next layer's hull plates; the stagger also gives a rising chin |
 | Strakes | Handed `3933`/`3934` 4 × 8 wing plates at K1, inner column under the narrowed hull core | They fill the gap between nose and wings, turning a T-shaped plan into an arrowhead |
 | Pods | `15068` curved slopes back to back along each pod centreline, with a grey band at the rear | Two curved slopes back to back make a rounded nacelle top |
-| Wings | Handed `30355`/`30356` 6 × 12 plates, fully tiled, with `44661` tip fins | Choose tile rectangles that reach every stud row; the diagonal edge stays a clean plate edge |
+| Wings | Handed `30355`/`30356` 6 × 12 plates, fully tiled, with `44661` tip fins on the last stud row | Choose tile rectangles that reach every stud row; the diagonal edge stays a clean plate edge. The fin holds on a 1 × 2 base, and its blade slopes down to that base's level for 12 LDU behind it: give it the last row so the blade overhangs the trailing edge, never a tile or stud behind it |
 | Tails | Two `2340` on the spine edges, capped with tiles | A symmetric pair avoids a one-stud offset on a 4-wide spine |
 
-A real canopy sets the cockpit width: `30384` is four studs wide and mounts on four floor studs. The tiled floor shows through the smoked glass.
+A real canopy sets the cockpit width: `30384` is four studs wide and mounts on the four inner floor studs at x=±10, Z=-130/-110. Its rim covers the two outer stud rows: it sits on the deck where it narrows to its point and passes 4 LDU above the deck further aft. Only the two inner rows behind its studs take cabin tiles (console, seat and two aft tiles). The outer studs stay bare under the glass, and the two outer studs on each side of the canopy's point stay bare beside it: no 1-wide tile fits there beside the rim.
 
 ## 5. Evidence and limits
 
-The final review passes source and geometry checks with no errors. Python and LeoCAD BOMs both count 195 placements. The automatic contact graph is **one optimistic group** from 1,265 contacts, and each of the 16 module sections, checked alone, is also one group. The only warning is `coverage.collision_review`: curved and irregular parts have no rectangular body envelope. [visual-review.md](visual-review.md) lists the images opened, the five design iterations and the remaining limits.
+The final review passes source and geometry checks with no errors. Python and LeoCAD BOMs both count 192 placements. The automatic contact graph is **one optimistic group** from 1,243 contacts, and each of the 16 module sections, checked alone, is also one group. The warnings are `part.alias_or_internal` (the library has moved the `41769`/`41770` nose wedges to `a` variants), `appearance.exposed_side_studs` (the 12 sideways studs on the intake rings, spinners and exhaust cores, kept as detail) and `coverage.collision_review` (curved and irregular parts have no rectangular body envelope). An exact surface interference check of every part pair finds no part passing into another. It corrected the first published version, which had the canopy rim inside six cabin tiles and each tip fin's blade inside the tile behind it (see the [review](visual-review.md#iterations)). [visual-review.md](visual-review.md) lists the images opened, the five design iterations and the remaining limits.
 
 [tests/test_halcyon.py](../../tests/test_halcyon.py) checks five things:
 
@@ -130,13 +130,13 @@ The final review passes source and geometry checks with no errors. Python and Le
     "legacy_groups": [
       "examples"
     ],
-    "lesson": "Upright local panels rotate onto the hull’s sideways stud faces; preserve the actual handed layouts and interleaving wing splices. The cockpit section is a canopy only; its floor belongs to the hull. One core-and-skin lesson, not a default spacecraft shape.",
+    "lesson": "Upright local panels rotate onto the hull’s sideways stud faces; preserve the actual handed layouts and interleaving wing splices. The cockpit section is a canopy only; its floor belongs to the hull, and cabin tiles use only the inner rows its rim leaves free. Tip fins take the last stud row so their blades overhang the edge. One core-and-skin lesson, not a default spacecraft shape.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
     "audit": "docs/plans/knowledge-base-overhaul/snapshot/snot-audit.json",
     "model": "examples/halcyon/halcyon.mpd",
     "plan": "examples/halcyon/halcyon.plan.json",
     "generator": "examples/halcyon/generate.py",
-    "model_sha256": "106c4044da850016d95dee60028faee2b207b7b1e7737a62003f13111e682022",
+    "model_sha256": "49ee294139f52baaa999d33c759b035d326242f19d25eb77656aa146666c0c7d",
     "audit_pointer": "/items/2",
     "findings": "docs/plans/knowledge-base-overhaul/snapshot/snot-findings.md",
     "techniques": [

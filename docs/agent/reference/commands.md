@@ -82,9 +82,11 @@ Build if needed, check geometry, render and compare BOMs in one folder
 - `FILE`: JSON plan or existing MPD/LDR assembly
 - `--outdir`: Dedicated artifact directory (default: SOURCE-review beside input)
 - `--force`: Recompute even when the source and options are unchanged (a generated bundle is replaced either way)
-- `--no-render`: Run Python checks and BOM only; rendering/comparison stay explicitly skipped
+- `--no-render`: Run checks without images; a failed hold saves its xray replay recipe
+- `--mujoco`: Run the full MuJoCo interference, support and hold check (ordinary reviews run interference)
+- `--final`: Check a finalized whole ai-NAME.mpd with MuJoCo and render all seven delivery views
 - `--draft`: Also render a model that fails its checks, to see what is wrong
-- `--views VIEWS` (default ['home', 'top', 'front'])
+- `--views VIEWS`: Views to render (default: home top front; --final: all seven)
 - `--timeout` (default 90)
 - `--section`: Inspect only this FILE block and its dependency closure; indices become section-local
 - `--colour`: Explicit inherited colour for a selected subassembly

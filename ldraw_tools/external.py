@@ -190,13 +190,16 @@ def cad_check(path, library, *, timeout=90):
 
 
 def prepare_glb(path, library, output, parts, *, timeout=180):
+    converter = tool_path("mpd2glb.sh")
+    if not converter:
+        raise ValueError("scripts/mpd2glb.sh is missing from the project checkout.")
     output = Path(output).resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".glb-", dir=output.parent) as temp:
         descriptions = Path(temp) / "descriptions.tsv"
         descriptions.write_text("".join(f"{code}.dat\t{description}\n" for code, description in parts.by_code.items()), encoding="utf-8")
         target = Path(temp) / output.name
-        command = ["mpd2glb.sh", "-l", str(library), "-c", "draco", "--descriptions", str(descriptions),
+        command = [converter, "-l", str(library), "-c", "draco", "--descriptions", str(descriptions),
                    "--map-color", "16,Pearl_Dark_Grey", "-o", str(target), str(Path(path).resolve())]
         result = subprocess.run(command, capture_output=True, text=True, timeout=timeout)
         if result.returncode or not target.exists():

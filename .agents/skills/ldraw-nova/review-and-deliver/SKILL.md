@@ -18,6 +18,10 @@ Look at a built model, inspect anything a warning names with `bin/ldraw-xray`, t
 - **Files you add to the bundle stop the review**: keep notes outside it.
 - `--draft` renders a failing model; `--no-render` runs checks only (skipped stages are not passing evidence); `--section NAME` reviews one module (excluding parent and sibling interactions).
 
+Ordinary reviews run `ldraw-mujoco interference` on the frozen assembly. After moving parts, use `review PLAN --no-render` and inspect the named source lines. A section checks its own geometry; review the parent after installation. Run `review PLAN --mujoco` when support or balance is uncertain. This runs interference, support and, when both pass, a five-second hold.
+
+If the hold reports movement, open each reported `xray/hold-failure-*/mosaic.png` and its full-size close-ups. The board marks the moving occurrences in magenta in their assembled positions. The labels identify the instance, source line and displacement. Preserve these intermediate boards through repair. Headless checks provide a replay command for each board. Edit the plan or generator, use fast interference reviews while adjusting placements, then repeat the full check. Record the checker duration under validation.
+
 ## Look at the model
 
 1. Open the previews and compare silhouette, proportions and colours with the brief, at thumbnail size and full size.
@@ -114,7 +118,7 @@ These are section headers inside the MPD, not comments before its first `0 FILE`
 ```sh
 ./ldraw-agent build output/TASK/model.plan.json --output output/TASK/ai-NAME.mpd
 ./ldraw-agent finalize output/TASK/ai-NAME.mpd
-./ldraw-agent review output/TASK/ai-NAME.mpd --outdir output/TASK/final-review --views home front back left right top bottom
+./ldraw-agent review output/TASK/ai-NAME.mpd --final --outdir output/TASK/final-review
 bin/ldraw-xray board overview output/TASK/ai-NAME.mpd --output output/TASK/xray/final-overview
 ```
 

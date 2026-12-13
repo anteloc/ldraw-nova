@@ -28,8 +28,9 @@ Build LEGO models as LDraw MPD files from JSON plans with `./ldraw-agent`. You c
 
    `build` prints a short summary: errors with the placements they concern, warnings grouped by code, and the next step. `ai-NAME.mpd` is named after the model: `ai-` plus lowercase words joined by hyphens, e.g. `ai-ford-mustang.mpd`. A failing build leaves `ai-NAME.draft.mpd`; `review --draft` renders it so you can see the problem. Fix the first error and rebuild ([fix-build-errors](fix-build-errors/SKILL.md)).
 5. **Review** with the same command once `build` passes; `--draft` only matters while checks fail. Open the previews, compare them with the brief, and look closely at every placement a warning names.
+   Every geometry iteration uses `review PLAN --no-render` for fast MuJoCo interference checks. After mounting a section, check its parent as well. For stability doubts use `review PLAN --mujoco`. On a failed hold, open the reported xray mosaic and close-ups to locate the moving copies, then repair the plan and rerun.
 6. **Soften vehicle silhouettes (mandatory for every vehicle: car, truck, plane, spacecraft, ship…).** Inspect the outline; where the subject is rounded, replace blocky straight-edged bricks with curves mounted by SNOT, then review again. The procedure is in [design-models](design-models/SKILL.md).
-7. **Finalize and deliver** only the three mandatory items below ([review-and-deliver](review-and-deliver/SKILL.md)).
+7. **Finalize and deliver.** Run `finalize`, then `review output/TASK/ai-NAME.mpd --final`. Require a passing whole-model hold, open all seven final views and deliver only the three mandatory items below ([review-and-deliver](review-and-deliver/SKILL.md)).
 
 Keep all edits in one ordinary JSON plan or in a generator that emits it.
 
@@ -106,7 +107,7 @@ Every command and flag: [reference](reference/SKILL.md).
 
 ## Setup
 
-`./setup.sh` installs everything project-locally (no shell profile or global install is changed): uv, `bin/ldraw-xray`, `bin/jev-rerank`, `bin/ldraw-annotator`, `bin/lsynth` and its Python integration, the model selector viewer, the official LDraw library in `data/ldraw/`, and `.venv/`. LeoCAD (rendering) and Poppler (`pdftotext`) are machine prerequisites. It supports macOS and Linux (arm64/x86_64, including WSL) and needs `curl`, `tar`, `unzip` and network access. On headless Linux provide a display such as Xvfb; on WSL use WSLg. A failed prerequisite stops setup: fix it and rerun.
+`./setup.sh` (the one command on every system: it runs `scripts/setup-macos.sh`, `scripts/setup-linux.sh` or `scripts/setup-win-wsl.sh`; `--check` changes nothing, `--yes` answers every question) installs everything project-locally (no shell profile or global install is changed): uv, `bin/ldraw-xray`, `bin/jev-rerank`, `bin/ldraw-annotator`, `bin/lsynth` and its Python integration, `bin/ldraw-mujoco`, `bin/bun` with `bin/mpd2glb.mjs`, the model selector viewer, the official LDraw library in `data/ldraw/`, and `.venv/`. LeoCAD (rendering, and opening the generated models) is the one machine prerequisite you install yourself; `pdftotext` is optional because the specification text is committed. It supports macOS, Linux and Windows through WSL2 (arm64/x86_64) and needs `curl`, `tar`, `unzip` and network access. On headless Linux provide a display such as Xvfb; on WSL use WSLg. A failed prerequisite stops setup: fix it and rerun.
 
 Set these in the shell that launches agents (setup prints them with absolute paths):
 

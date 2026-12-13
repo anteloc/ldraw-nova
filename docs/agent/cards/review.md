@@ -6,6 +6,10 @@
 
 `review` rebuilds the plan and runs every check. It writes the BOM, renders previews (home, top and front; choose others with `--views home front back left right top bottom`) and compares the renderer's BOM with the model's. Rerunning on an unchanged plan reuses the bundle, and a changed plan replaces it; `--force` recomputes anyway. Files you add to the bundle stop the review, so keep notes outside it.
 
+Ordinary reviews run `ldraw-mujoco interference` on the frozen assembly. After moving parts, use `review PLAN --no-render` and inspect the named source lines. A section checks its own geometry; review the parent after installation. Run `review PLAN --mujoco` when support or balance is uncertain. This runs interference, support and, when both pass, a five-second hold.
+
+If the hold reports movement, open each reported `xray/hold-failure-*/mosaic.png` and its full-size close-ups. The board marks the moving occurrences in magenta in their assembled positions. The labels identify the instance, source line and displacement. Preserve these intermediate boards through repair. Headless checks provide a replay command for each board. Edit the plan or generator, use fast interference reviews while adjusting placements, then repeat the full check. Record the checker duration under validation.
+
 ## Look at the model
 
 1. Open the previews and compare silhouette, proportions and colours with the brief, at thumbnail size and full size.
@@ -64,7 +68,7 @@ The plan schema has `author`, `license` and section `description`, but no field 
 Keep the successful plan review for declared structural/flex checks, then review the finalized MPD itself so the final images and reports correspond to the delivered bytes:
 
 ```sh
-./ldraw-agent review output/TASK/ai-NAME.mpd --outdir output/TASK/final-review --views home front back left right top bottom
+./ldraw-agent review output/TASK/ai-NAME.mpd --final --outdir output/TASK/final-review
 bin/ldraw-xray board overview output/TASK/ai-NAME.mpd --output output/TASK/xray/final-overview
 ```
 

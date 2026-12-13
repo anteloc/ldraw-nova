@@ -77,7 +77,7 @@ def test_reproduces_reviewed_model_as_one_connected_group(reviewed):
                for d in diagnostics), diagnostics
     assert text.encode() == (EXAMPLE / 'halcyon.mpd').read_bytes()
     assert report['complete']
-    assert report['occurrence_count'] == 195
+    assert report['occurrence_count'] == 192
     assert report['optimistic_component_count'] == 1
     assert not [d for d in report['diagnostics'] if d['severity'] == 'error']
 

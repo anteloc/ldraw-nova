@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sqlite3
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -10,18 +11,29 @@ from .common import ROOT, CACHE, atomic_write, database_path, models_path
 
 
 def spec_pages(pdf=None):
+    """Specification text per page: committed sidecar, then cache, then pdftotext (only if both are missing)."""
     path = Path(pdf or ROOT / "docs/ldraw-specs.pdf")
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    # The sidecar is committed next to the PDF so a fresh clone needs no Poppler; the hash ties it to these exact bytes.
+    sidecar = path.with_suffix(".pages.json")
+    if sidecar.is_file():
+        committed = json.loads(sidecar.read_text(encoding="utf-8"))
+        if committed.get("sha256") == digest:
+            return committed
     cache = CACHE / f"spec-{digest}.json"
     if cache.exists():
         return json.loads(cache.read_text())
+    if not shutil.which("pdftotext"):
+        raise ValueError(f"No extracted text matches {path.name} and pdftotext is not installed. "
+                         "Install Poppler (macOS: brew install poppler; Debian/Ubuntu: apt install poppler-utils) "
+                         "or restore the committed " + sidecar.name + ".")
     # Poppler raw mode preserves words in this PDF better than layout/pypdf extraction.
     text = subprocess.run(["pdftotext", "-raw", str(path), "-"], check=True,
                           capture_output=True, text=True, timeout=60).stdout
     pages = text.split("\f")
     if not pages[-1].strip():
         pages.pop()
-    result = dict(source=str(path), sha256=digest, extractor="pdftotext -raw", pages=pages)
+    result = dict(source=path.name, sha256=digest, extractor="pdftotext -raw", pages=pages)
     atomic_write(cache, json.dumps(result, ensure_ascii=False))
     return result
 

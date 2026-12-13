@@ -62,7 +62,7 @@ An origin frame is not a promised connector. Export stays blocked for inspiratio
 
 ## The Halcyon: a core-and-skin study
 
-The Halcyon is one original core-and-skin study, not a template. Compare it with the other sources above and adapt only the principles that serve the requested ship's silhouette and scale. 195 pieces, 16 modules, 584 × 480 × 140 LDU (about 29 × 24 × 7 studs) without the stand; Y=0 is the keel underside.
+The Halcyon is one original core-and-skin study, not a template. Compare it with the other sources above and adapt only the principles that serve the requested ship's silhouette and scale. 192 pieces, 16 modules, 584 × 480 × 140 LDU (about 29 × 24 × 7 studs) without the stand; Y=0 is the keel underside.
 
 ```sh
 ./ldraw-agent spaceship export halcyon --outdir output/my-ship
@@ -106,12 +106,12 @@ Origins are `stud - R * socket`. Starboard exhaust: `R = [[1,0,0],[0,0,1],[0,-1,
 | Nose | Handed `41769`/`41770` pairs on K1–K5, each 80 LDU long and one stud further forward than the layer below, under a `47753` wedge | Overlap each wedge pair with the next layer's hull plates; the stagger gives a rising chin |
 | Strakes | Handed `3933`/`3934` 4 × 8 wing plates at K1 | Fill the gap between nose and wings: a T-shaped plan becomes an arrowhead |
 | Pods | `15068` curved slopes back to back along each pod, grey band at the rear | Two curved slopes back to back make a rounded nacelle top |
-| Wings | Handed `30355`/`30356` 6 × 12 plates, fully tiled, `44661` tip fins | Choose tiles that reach every stud row; keep the diagonal edge a clean plate edge |
+| Wings | Handed `30355`/`30356` 6 × 12 plates, fully tiled, `44661` tip fins on the last stud row | Choose tiles that reach every stud row; keep the diagonal edge a clean plate edge. The fin's blade slopes down behind its 1 × 2 base: let it overhang the edge, never a tile or stud |
 | Tails | Two `2340` on the spine edges, tiled | A symmetric pair avoids a one-stud offset on a 4-wide spine |
 
-A real canopy sets the cockpit width: `30384` is four studs wide on four floor studs.
+A real canopy sets the cockpit width: `30384` is four studs wide on the four inner floor studs. Its rim covers the outer stud rows, so cabin tiles go only on the inner rows behind its studs.
 
-**Evidence:** checks pass, BOMs match (195), one optimistic contact group from 1,265 contacts; the only warning is `coverage.collision_review` for curved parts. `physical_validity` stays `not_proven`.
+**Evidence:** checks pass, BOMs match (192), one optimistic contact group from 1,243 contacts, and an exact surface interference check finds no part inside another. Warnings: library aliases for the nose wedges, 12 intake and exhaust side studs kept as detail, and `coverage.collision_review` for curved parts. `physical_validity` stays `not_proven`.
 
 **Reuse:** (1) one side-stud height for the whole hull; (2) build and render the core before skins, with a planned module for every stud face; (3) author each skin upright, seat it with `stud - R * socket`; (4) use real handed parts, letting a port section differ in arrangement rather than mirroring; (5) stagger seams inside a module so it holds by itself.
 

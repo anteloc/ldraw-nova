@@ -9,6 +9,7 @@ from ldraw_tools import common
 from ldraw_tools.catalog import category_path
 from ldraw_tools.discovery import DiscoveryIndex
 from ldraw_tools.external import prepare_glb
+from ldraw_tools import resources
 from ldraw_tools.resources import search_models
 
 
@@ -80,7 +81,7 @@ def test_glb_wrapper_resolves_paths_with_spaces(tmp_path, mode, name, primary):
     assert result.stdout.splitlines() == ['--library', library, 'glb', source, '--output', output]
 
 
-def test_glb_export_uses_global_converter(parts, tmp_path, monkeypatch):
+def test_glb_export_uses_project_converter(parts, tmp_path, monkeypatch):
     source = tmp_path / 'source model.mpd'
     source.write_text('0 Test source\n')
     target = tmp_path / 'output model.glb'
@@ -88,7 +89,7 @@ def test_glb_export_uses_global_converter(parts, tmp_path, monkeypatch):
 
     def convert(command, **kwargs):
         calls.append(command)
-        assert command[0] == 'mpd2glb.sh'
+        assert command[0] == str(common.ROOT / 'scripts/mpd2glb.sh')
         descriptions = Path(command[command.index('--descriptions') + 1])
         assert '3001.dat\t' in descriptions.read_text()
         Path(command[command.index('-o') + 1]).write_bytes(b'test conversion')
@@ -129,7 +130,8 @@ def test_tool_resolution_local_then_path_and_renderer_override(monkeypatch, tmp_
     renderer.parent.mkdir(parents=True)
     renderer.write_text('#!/bin/sh\nexit 0\n')
     renderer.chmod(0o755)
-    assert common.tool_path('leocad') == str(renderer)
+    # LeoCAD is the user's system install: a copy in bin/ is not preferred, PATH is.
+    assert common.tool_path('leocad') == '/system/bin/leocad'
     monkeypatch.setenv('LEOCAD', '/custom path/LeoCAD')
     assert common.tool_path('leocad') == '/custom path/LeoCAD'
 
@@ -150,3 +152,43 @@ def test_glb_wrapper_uses_local_library_without_exports(tmp_path):
     assert result.stdout.splitlines()[:4] == [
         '--library', str(project / 'data/ldraw'), 'glb',
         str(project / 'data/ldraw/parts/3001.dat')]
+
+
+def _spec_fixture(tmp_path, monkeypatch, *, sidecar_text, pdftotext):
+    import hashlib, json
+    pdf = tmp_path / 'spec.pdf'
+    pdf.write_bytes(b'%PDF fixture')
+    if sidecar_text is not None:
+        digest = hashlib.sha256(pdf.read_bytes()).hexdigest()
+        digest = digest if sidecar_text else 'stale'
+        (tmp_path / 'spec.pages.json').write_text(json.dumps(dict(source='spec.pdf', sha256=digest, pages=['committed page'])))
+    monkeypatch.setattr(resources, 'CACHE', tmp_path / 'cache')
+    monkeypatch.setattr(resources.shutil, 'which', lambda name: '/usr/bin/pdftotext' if pdftotext else None)
+
+    def extract(command, **kwargs):
+        assert command[0] == 'pdftotext'
+        return subprocess.CompletedProcess(command, 0, 'extracted page\f', '')
+    monkeypatch.setattr(resources.subprocess, 'run', extract)
+    return pdf
+
+
+def test_spec_text_comes_from_committed_sidecar_without_pdftotext(tmp_path, monkeypatch):
+    pdf = _spec_fixture(tmp_path, monkeypatch, sidecar_text=True, pdftotext=False)
+    assert resources.spec_pages(pdf)['pages'] == ['committed page']
+
+
+def test_stale_sidecar_falls_back_to_pdftotext_and_reports_when_missing(tmp_path, monkeypatch):
+    pdf = _spec_fixture(tmp_path, monkeypatch, sidecar_text=False, pdftotext=True)
+    assert resources.spec_pages(pdf)['pages'] == ['extracted page']
+    (tmp_path / 'none').mkdir()
+    pdf = _spec_fixture(tmp_path / 'none', monkeypatch, sidecar_text=False, pdftotext=False)
+    with pytest.raises(ValueError, match='Install Poppler'):
+        resources.spec_pages(pdf)
+
+
+def test_committed_specification_text_matches_the_pdf():
+    import hashlib, json
+    pdf = common.ROOT / 'docs/ldraw-specs.pdf'
+    committed = json.loads((common.ROOT / 'docs/ldraw-specs.pages.json').read_text(encoding='utf-8'))
+    assert committed['sha256'] == hashlib.sha256(pdf.read_bytes()).hexdigest()
+    assert len(committed['pages']) > 100 and 'source' in committed and '/' not in committed['source']

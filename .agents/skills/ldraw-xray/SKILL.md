@@ -111,7 +111,9 @@ Step numbers are the file's own, empty steps included (`sections` reports `empty
 
 ## Install
 
-ldraw-xray needs three things it can't install for you:
+**In ldraw-nova you install nothing but LeoCAD:** `./setup.sh` provides `bin/ldraw-xray`, the parts library in `data/ldraw` and the shadow library in `data/offLibShadow`. Use the `bin/ldraw-xray ... --library data/ldraw --shadow data/offLibShadow` form there. The steps below are for using ldraw-xray on its own.
+
+Outside ldraw-nova, ldraw-xray needs three things it can't install for you:
 
 1. **LeoCAD** (tested with 25.09) from [leocad.org](https://www.leocad.org). macOS: move `LeoCAD.app` to `/Applications`. Linux/Windows: put `leocad` on `PATH` or `export LEOCAD=/opt/leocad/LeoCAD-Linux-25.09-x86_64.AppImage`.
 2. **The LDraw parts library:**

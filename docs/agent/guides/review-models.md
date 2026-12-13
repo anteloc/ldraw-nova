@@ -9,6 +9,8 @@ Run `./ldraw-agent review MODEL.plan.json` or `review MODEL.mpd`. It combines so
 
 Repair the first failed prerequisite, then recheck the affected interface and final whole assembly. A local section excludes parent and sibling interactions. Unsupported geometry is different from invalid LDraw. Choose contact scope deliberately and record skipped coverage; fixed supports and moving joints require different contracts.
 
+Use `review PLAN --no-render` to check for clashes while editing. For a stability concern, run `review PLAN --mujoco` and inspect any hold-failure board. After finalization, run `review ai-NAME.mpd --final` for the whole-model physical check and seven delivery views.
+
 ## Inspect with ldraw-xray
 
 Use `bin/ldraw-xray` from local setup (PATH fallback only if absent). Before use, read the [xray workflow](xray.md) and [environment setup](../../setup.md). Run `bin/ldraw-xray doctor` and consult its current help. Its library, shadow and renderer environment must be checked explicitly; Nova's defaults do not configure a separately invoked CLI.
@@ -29,7 +31,7 @@ Synthetic axes, highlight colours, ghosting and overlay groups are visualization
 
 `manual prepare FILE --section NAME --outdir DIR` makes attributed source steps and per-step parts. `mechanism prepare` adds operation notes. Use `--overview` for final views and source metadata, and `--no-render` to prepare data with visual/BOM evidence pending. Neither substitutes for opened images.
 
-A final source group without a trailing STEP is still a real step. Empty groups are omitted from pages while source numbers remain. Children are subassembly callouts; embedded DAT parts remain physical leaves. A one-group source has no invented build sequence. The global `ldraw-render-steps.sh` is also available; read its installed help before selecting a section and useful step range.
+A final source group without a trailing STEP is still a real step. Empty groups are omitted from pages while source numbers remain. Children are subassembly callouts; embedded DAT parts remain physical leaves. A one-group source has no invented build sequence. `bin/ldraw-xray render --section NAME --steps N,M-K --view ...` renders a section's step range from any side.
 
 ## Record scoped conclusions
 

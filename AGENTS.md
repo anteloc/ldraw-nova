@@ -2,6 +2,23 @@
 
 Build LEGO models as LDraw MPD files from JSON plans with `./ldraw-agent`. You choose the subject, the parts and what connects to what; the tool computes positions from the parts' real studs and sockets and checks what you built. Run commands from the repository root.
 
+## Golden Rules (MANDATORY)
+
+Always honour these when coding, documenting and, in general, on everything you will be producing here:
+
+- **MAIN RULE: "works" beats everything else!**
+- **KISS:** keep things simple, but not simplistic!
+- **DO NOT reinvent the wheel!**
+    - Follow **best practices**, in all analysis, design, implementation, testing and documenting.
+    - **Ask** for **guidance** if in doubt.
+- Make coding and documentation **intuitive:**
+    - So **familiar** it's easy to **learn**.
+    - So **simple** it's easy to **understand**.
+    - So **idiomatic** it shows **how it's done**.
+    - So **lean** there is **just what's needed**, no more no less.
+- **Annotated for agents to follow:** code should be its own documentation as much as possible, add comments for agents only when required.
+- **Documentation** should be tailored to its audience, be it either **human coders** or **agents**, so **adapt your writing style** accordingly.
+
 ## Build a model
 
 1. **Brief and timing.** Start recording stage timings before planning (see [delivery requirements](docs/agent/cards/review.md#deliver)). Write down the subject, scale, silhouette, required features and palette. Run `./ldraw-agent doctor` once; if it reports missing tools, run `./setup.sh`.
@@ -23,8 +40,9 @@ Build LEGO models as LDraw MPD files from JSON plans with `./ldraw-agent`. You c
 
    `build` prints a short summary: errors with the placements they concern, warnings grouped by code, and the next step. `ai-NAME.mpd` names the model after its subject: `ai-` plus lowercase words joined by hyphens, e.g. `ai-ford-mustang.mpd`. A failing build leaves `ai-NAME.draft.mpd`; `review --draft` renders it so you can see the problem. Read the [checks card](docs/agent/cards/checks.md) to act on a diagnostic. Fix the first error and rebuild.
 5. **Review** with the same command once `build` passes; `--draft` only matters while checks fail. Open the previews and compare them with the brief, and look closely at every placement a warning names. The [review card](docs/agent/cards/review.md) explains how.
+   Every geometry iteration uses `review PLAN --no-render` for fast MuJoCo interference checks. After mounting a section, check its parent as well. For stability doubts use `review PLAN --mujoco`. On a failed hold, open the reported xray mosaic and close-ups to locate the moving copies, then repair the plan and rerun.
 6. **Soften vehicle silhouettes (mandatory for every vehicle: car, truck, plane, spacecraft, ship…).** Inspect the outline; where the subject is rounded, replace blocky straight-edged bricks with curves mounted by SNOT: [silhouette pass](docs/agent/guides/design-models.md#soften-blocky-vehicle-silhouettes).
-7. **Finalize and deliver** only the three mandatory items below for each model. Follow the [review card](docs/agent/cards/review.md#deliver) to finalize metadata, check the exact delivered bytes and link every required artifact.
+7. **Finalize and deliver.** Run `finalize`, then `review output/TASK/ai-NAME.mpd --final`. Require a passing whole-model hold, open all seven final views and deliver only the three mandatory items below for each model. Follow the [review card](docs/agent/cards/review.md#deliver) to finalize metadata, check the exact delivered bytes and link every required artifact.
 
 ## Mandatory model deliverables
 
@@ -73,3 +91,5 @@ Use these only when the brief needs them:
 ## Changing the toolkit or knowledge base
 
 See [docs/maintainers](docs/maintainers/README.md). Changes are judged by the [benchmark](bench/README.md) of what agents build, not by passing tests alone.
+
+Do not edit the root `README.md` unless the user asks you to. It is the user's own entry point for the repository; if a change seems to call for it, ask the user before editing it, and put setup and agent documentation in `docs/` instead.

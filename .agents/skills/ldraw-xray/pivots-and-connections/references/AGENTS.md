@@ -1,5 +1,7 @@
 # AGENTS.md — ldraw-xray
 
+> Developer notes of the ldraw-xray repository. In ldraw-nova, run `bin/ldraw-xray` instead of `uv run`.
+
 Gives you eyes on LDraw models (`.ldr` / `.mpd`): renders a model or one of its sections
 (submodels) with LeoCAD, with highlighting, ghosting, x-ray, build steps, stud maps, poses and
 cutaways, and lays the images out on a labelled board. Then you look at the PNGs.

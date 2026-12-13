@@ -19,7 +19,10 @@ from ldraw import BoundingBox, Vector
 from ldraw.errors import PartError
 
 from .builder import build_plan, load_plan
-from .common import CACHE, atomic_write, dumps, jsonable, normalized
+from .common import CACHE, atomic_write, dumps, jsonable, normalized, shadow_paths
+from . import mujoco_review
+from .hold_board import make_boards
+from .finalize import filename_problems, finalize_text
 from .report import schema_diagnostic, text as compact_text
 from .identity import BuildError, annotate, named_contract
 from .document import dependency_closure, physical_context, selected_source
@@ -213,8 +216,12 @@ def connectivity_change(previous, floating, everyone):
     return sorted(set(floating) & before)
 
 
+FINAL_VIEWS = ('home', 'front', 'back', 'left', 'right', 'top', 'bottom')
+
+
 def review(source, parts, library, *, outdir=None, force=False, section=None, colour=None,
-           views=('home', 'top', 'front'), renders=True, timeout=90, draft=False, **geometry_options):
+           views=None, renders=True, timeout=90, draft=False, mujoco=False, final=False, shadows=None,
+           **geometry_options):
     """Review a JSON plan or MPD/LDR, returning a manifest and CLI exit status.
 
     Exit 0: selected automatic checks passed (images still need inspection).
@@ -224,6 +231,14 @@ def review(source, parts, library, *, outdir=None, force=False, section=None, co
     With ``draft``, a model that fails its checks is still rendered for inspection.
     """
     source = Path(source).expanduser().resolve()
+    if final:
+        if section or not renders or draft or filename_problems(source.name):
+            raise ValueError('--final requires a finalized whole ai-NAME.mpd with rendering enabled')
+        if views is not None and set(views) != set(FINAL_VIEWS):
+            raise ValueError('--final requires all seven views')
+        mujoco = True
+    if views is None:
+        views = FINAL_VIEWS if final else ('home', 'top', 'front')
     if source.suffix.casefold() not in {'.json', '.mpd', '.ldr'}:
         raise ValueError('Review expects a JSON plan or an MPD/LDR assembly')
     if colour is not None and section is None:
@@ -234,7 +249,8 @@ def review(source, parts, library, *, outdir=None, force=False, section=None, co
     if geometry_options.get('offset', 0) < 0:
         raise ValueError('--offset must be nonnegative')
     suffix = '-' + Path(section).stem if section else ''
-    outdir = Path(outdir or source.with_name(model_name(source) + suffix + '-review')).expanduser()
+    default_dir = 'final-review' if final else model_name(source) + suffix + '-review'
+    outdir = Path(outdir or source.with_name(default_dir)).expanduser()
     if outdir.is_symlink():
         raise ValueError('Review output must not be a symlink')
     outdir = outdir.resolve()
@@ -242,16 +258,21 @@ def review(source, parts, library, *, outdir=None, force=False, section=None, co
     source_hash = sha256(source)
     outdir.parent.mkdir(parents=True, exist_ok=True)
     geometry_options.setdefault('detail', 'summary')
+    tool = mujoco_review.tool_info()
     try:
         inputs = review_inputs(source, source_hash, parts, section=section, colour=colour, views=views,
                                renders=renders, draft=draft, geometry_options=geometry_options)
+        if inputs is not None:
+            inputs.update(mujoco='check' if mujoco else 'interference', final=final,
+                          checker=tool, library_path=str(Path(library).resolve()),
+                          shadows=[str(p) for p in shadow_paths(shadows)])
     except (OSError, ValueError, jsonschema.ValidationError):
         inputs = None  # the review itself reports the failure
     previous_connectivity = None
     if (outdir / 'review.json').exists():
         try:
             previous = json.loads((outdir / 'review.json').read_text())
-            if not force and inputs is not None and previous.get('inputs') == inputs:
+            if not (force or mujoco) and previous.get('exit_code') == 0 and inputs is not None and previous.get('inputs') == inputs:
                 return dict(previous, reused=True), previous.get('exit_code', 1)
             if (outdir / 'connectivity.json').exists():
                 previous_connectivity = json.loads((outdir / 'connectivity.json').read_text())
@@ -261,7 +282,7 @@ def review(source, parts, library, *, outdir=None, force=False, section=None, co
                   source=dict(path=str(source), sha256=source_hash, section=section, colour=colour),
                   output=str(outdir), checks_passed=False, physical_validity='not_proven',
                   visual_review='not_rendered', model_sha256=None,
-                  stages=dict(validation='not_run', bom='not_run', render='not_run', bom_comparison='not_run'),
+                  stages=dict(validation='not_run', mujoco='not_run', bom='not_run', render='not_run', bom_comparison='not_run'),
                   artifacts={}, inputs=inputs)
     report['coverage'] = dict(scope='section' if section else 'model', section=section,
                               final_model_review=section is None)
@@ -271,6 +292,7 @@ def review(source, parts, library, *, outdir=None, force=False, section=None, co
         work.mkdir()
         stage = 'validation'
         source_map = None
+        line_map = None
         try:
             if source.suffix.casefold() == '.json':
                 plan = load_plan(source)
@@ -300,10 +322,22 @@ def review(source, parts, library, *, outdir=None, force=False, section=None, co
                 model, diagnostics = validate_file(snapshot, parts, assembly=True, section=section,
                     colour=colour, instance_limit=geometry_options.get('instance_limit', 100000))
                 validation = check_model(model, parts, diagnostics, **geometry_options)
-                model_bytes = (selected_source(snapshot, section, colour)[0].encode('utf-8')
-                               if section and validation['checks_passed'] else snapshot.read_bytes())
+                if section and validation['checks_passed']:
+                    selected, line_map = selected_source(snapshot, section, colour)
+                    model_bytes = selected.encode('utf-8')
+                else:
+                    model_bytes = snapshot.read_bytes()
             validation.update(file=str(source), section=section, profile='assembly')
             validation['model_sha256'] = hashlib.sha256(model_bytes).hexdigest()
+            if final:
+                finalized, problems = finalize_text(model_bytes.decode('utf-8'))
+                if finalized.encode() != model_bytes:
+                    problems.append('Run finalize on the rebuilt model before final review.')
+                if problems:
+                    validation['checks_passed'] = False
+                    validation['failed_stage'] = 'metadata'
+                    validation['diagnostics'].extend(dict(severity='error', code='delivery.metadata', message=p)
+                                                     for p in problems)
             # Freeze the generated dependencies and their evidence with this review.
             # The editable originals and disposable cache can change afterward.
             for i, asset in enumerate(validation.get('flex', []), 1):
@@ -336,7 +370,33 @@ def review(source, parts, library, *, outdir=None, force=False, section=None, co
             if not validation['checks_passed']:
                 report['failed_stage'] = validation.get('failed_stage', 'validation')
             status = 1
-            if draft and not validation['checks_passed'] and model is not None:
+            passed = validation['checks_passed']
+            if passed:
+                stage = 'mujoco'
+                model_path = work / 'model.mpd'
+                model_path.write_bytes(model_bytes)
+                report['model_sha256'] = validation['model_sha256']
+                selected_shadows = shadow_paths(shadows) if mujoco else []
+                result, defects, held = mujoco_review.run_check(
+                    model_path, library, selected_shadows, full=mujoco, timeout=timeout, tool=tool)
+                result['model_sha256'] = report['model_sha256']
+                result['line_source'] = model_path.name
+                if line_map is not None:
+                    result['source_lines'] = 'mujoco/source-lines.json'
+                    atomic_write(work / result['source_lines'], dumps(line_map) + '\n')
+                report['mujoco'] = result
+                passed = result['passed']
+                report['stages'][stage] = 'passed' if passed else 'failed'
+                if not passed:
+                    report['failed_stage'] = 'mujoco.' + result['failed_stage']
+                    report['diagnostics'].extend(defects)
+                if held and not held['holds'] and held['moved_parts']:
+                    try:
+                        result['boards'] = make_boards(model_path, held, library, selected_shadows,
+                                                       outdir.parent / 'xray', renders=renders, timeout=timeout)
+                    except (OSError, ValueError, KeyError, TypeError, IndexError, PartError) as exc:
+                        result['boards'] = [dict(status='failed', error=str(exc))]
+            if draft and renders and not passed and model is not None:
                 # Show the failing state; nothing here counts as passing evidence.
                 stage = 'render'
                 draft_path = work / 'draft.mpd'
@@ -347,10 +407,7 @@ def review(source, parts, library, *, outdir=None, force=False, section=None, co
                 (work / 'previews' / 'leocad-bom.csv').unlink(missing_ok=True)
                 report['stages']['render'] = 'draft'
                 report['visual_review'] = 'draft: these images show a model that failed its checks'
-            if validation['checks_passed']:
-                model_path = work / 'model.mpd'
-                model_path.write_bytes(model_bytes)
-                report['model_sha256'] = sha256(model_path)
+            if passed:
                 stage = 'bom'
                 physical, model_parts = physical_context(model, parts)
                 bom = jsonable(physical.bill_of_materials(parts=model_parts))
@@ -374,9 +431,13 @@ def review(source, parts, library, *, outdir=None, force=False, section=None, co
                 else:
                     report['stages'].update(render='skipped', bom_comparison='skipped')
                     status = 0
+                if final and sha256(source) != sha256(model_path):
+                    stage = 'delivery'
+                    raise ValueError('Delivery MPD changed during final review; rerun on the saved bytes')
         except (OSError, ValueError, PartError, RecursionError, subprocess.SubprocessError, jsonschema.ValidationError) as exc:
             status = 2
             report['stages'][stage] = 'failed'
+            report.setdefault('failed_stage', stage)
             report.update(error=str(exc), error_type=type(exc).__name__)
             if isinstance(exc, BuildError):
                 report.update(failed_stage=exc.stage, diagnostics=exc.diagnostics)
@@ -392,6 +453,7 @@ def review(source, parts, library, *, outdir=None, force=False, section=None, co
             if stage == 'render':
                 shutil.rmtree(work / 'previews', ignore_errors=True)
         report.update(checks_passed=status == 0, exit_code=status)
+        report['final_review_passed'] = final and status == 0
         report['artifacts'] = {str(p.relative_to(work)): sha256(p) for p in sorted(work.rglob('*')) if p.is_file()}
         report = jsonable(report)
         atomic_write(work / 'review.json', compact_text(report) + '\n')

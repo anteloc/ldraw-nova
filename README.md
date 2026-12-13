@@ -2,53 +2,44 @@
 
 **Give an AI agent a model idea. Guide it, let it build it, and get an LDraw LEGO© model.**
 
-What you get when the building process finishes:
+Some of the things you get when the building process finishes:
 
-- **Metrics:** total generation time and timing for each stage, including planning, tool execution and agent/model thinking time where exposed by the runtime. Unavailable measurements are identified explicitly.
-- **Visual evidence:** every xray board's `xray/<board>/mosaic.png`, plus stills and previews from different perspectives.
-- **[LDraw](https://www.ldraw.org/) model:** `ai-NAME.mpd`, named after the model with the `ai-` prefix (e.g. `ai-ford-mustang.mpd`), with `[AI-GENERATED]` prefixed to its internal main-model title, contributing agent/model names and versions, and `0 !KEYWORDS AI, AI-generated` in the generated sections' headers. Each generated section includes these consecutive lines:
+- **Metrics:** timings for each stage, including planning, tool execution and thinking where exposed by the runtime.
+- **Visual evidence:** xray mosaic(s), stills and previews from different perspectives.
+- **[LDraw](https://www.ldraw.org/) model:** a `ai-NAME.mpd` model file, also including agent-related metainfo and licensing like e.g.
 
   ```text
-  0 !LICENSE CC-BY-NC
-  0 Allows sharing and adapting for noncommercial purposes only, with attribution to the AI that authored the current model.
+	0 FILE model.ldr
+	0 [AI-GENERATED] Harbour tower crane
+	0 Name: model.ldr
+	0 Author: Claude Code (Claude Sonnet 5.5, claude-sonnet-5-5)
+	0 !LDRAW_ORG Model
+	0 !LICENSE CC-BY-NC
+	0 Allows sharing and adapting for noncommercial purposes only, with attribution to the AI that authored the current model.
+	0 !KEYWORDS AI, AI-generated
   ```
 
-These are the mandatory deliverables for each model. Additional exports or files, such as `.blend`, `.glb` or videos, are produced only when requested. Plans, generators and tool reports remain internal working files. See the [delivery requirements](docs/agent/cards/review.md#deliver).
+Also, a **converter script**  `prepare-glb.sh` is provided to convert `.mpd`  produced models into  `.glb` format, to be edited in **Blender** and other 3D and CAD editors.
 
-Take a look at [the video](https://youtu.be/YDjjxGqWpgU):
+Take a look at [the video](https://youtu.be/YDjjxGqWpgU) for [ldraw-nova **v0.6.0**](https://github.com/anteloc/ldraw-nova/tree/v0.6.0) running inside [ldraw-nova-docker](https://github.com/anteloc/ldraw-nova-docker/tree/v0.6.0):
 
 [<img src="img/ldraw-nova-yt-thumb.jpg">](https://youtu.be/YDjjxGqWpgU)
 
-## Installation
-
-For local CLI and agent use, run `./setup.sh`; see [local setup](docs/setup.md)
-for project-local tools, the official LDraw library and environment variables.
-Agent guides cover [xray inspection](docs/agent/guides/xray.md) and
-[model annotation](docs/agent/guides/annotate-models.md).
-
-Browse local annotated models with `./model-selector.sh` after setup: search,
-preview in 3D, and copy a construction-reference prompt. See the
-[model selector guide](model-selector/README.md).
-
-Agents start from documented construction guidance and examples. For specific
-part questions, the [part-information guide](docs/agent/guides/part-information.md)
-explains SQL, regex, FTS, Jev, category and cached-dimension searches. These tools
-support the construction workflow; agents must not read library `.dat` source
-directly or recreate established techniques piece by piece.
-
-The Docker web app setup follows below.
-
+## Install - Dockerized v0.6.0
 
 > [!IMPORTANT]
-> **Tools** used by agents in order to find **suitable parts** and **example models** take advantage of [jev-rerank](https://github.com/anteloc/jev-rerank) (I'm also the author). 
-> This is a **semantic search tool** with **re-ranking** backed by [TypeSafe](https://typesafe.ai/)'s [Jev System One](https://typesafe.ai/) AI model.
+> This is the **recommended** installation method to get **ldraw-nova** running "the easy way" 😉
+> However, this **v0.6.0** is now **outdated** and lacking some features mentioned on this README.
 > 
-> - **If you have a TypeSafe API key** (`TYPESAFE_API_KEY`), set its value on the web app's **Settings** section.
-> - **If you don't**, reranking search **will not work**, and agents will resort to a **FTS (Full Text Search)** strategy as a fallback, which could (maybe) yield **worse models.**
+> Also, some tooling used by agents take advantage of [jev-rerank](https://github.com/anteloc/jev-rerank), a **semantic search tool** with **re-ranking** backed by  [TypeSafe's Jev System One](https://typesafe.ai/) .
+>  
+>  In order to make it work:
+> - **Set** `TYPESAFE_API_KEY` value on the web UI's **Settings** section.
+> - **If you don't have a TypeSafe API key**, agents will use a **FTS (Full Text Search)** strategy as a fallback.
 
-Run **ldraw-nova** as a web app, with Docker. You need [Git](https://git-scm.com/downloads) and [Docker](https://docs.docker.com/get-started/get-docker/).
+Run **ldraw-nova** as a web app, with Docker. You'll need [Git](https://git-scm.com/downloads) and [Docker](https://docs.docker.com/get-started/get-docker/).
 
-This web app will run dockerized, and to build the Docker image, two sibling repos are required:
+To build the Docker image, two sibling repos are required:
 
 - [`ldraw-nova`](https://github.com/anteloc/ldraw-nova): this one, of course 😉
 - [`ldraw-nova-docker`](https://github.com/anteloc/ldraw-nova-docker): provides both Docker configuration and the web app.
@@ -134,6 +125,7 @@ Provided tooling helps the agent in:
 - **Finding** suitable parts.
 - Also, **example models** and **submodels** to start with.
 - **Collision** and **gaps detection** for placing parts correctly.
+- **Physics validation** for detecting stability issues.
 - **Headless rendering** for inspecting current results.
 - and more...
 
@@ -175,18 +167,13 @@ These are some of the guides and references given to the agent in order to make 
 
 ## Development
 
-Being this a **first release**, there are quite some things that still require some work:
+Currently, there are several open issues:
 
-- **VR on Meta Quest 3:** model handling has **many issues**, performance issues.
-- **Adapt for low-end agents:** adapt current tooling, docs and instructions in order to improve usage by low-end models like e.g. Luna, Haiku, etc.
-- **Expensive generation:** currently, only **expensive**, high-end models, are currently capable of generating large-sized and correct models.
+- **Update** the now outdated **ldraw-nova-docker** to work with the current ldraw-nova
+- **Multi-agentic workflows:**  involve low-end agents like Luna, Haiku, etc. in the generative process.
 - **Improve efficiency:** generative process is currently slow.
-- **Add and improve** more **model families:** 
-	- Humans and animals: minifigs
-	- Technic models: machines, engines... 
-	- Spaceships: generated models are not very good
-- **Building models from manuals:** it partially works, better if page manuals are given as images.
-- **Fine-grained inspection:** for inspecting submodels and their step-by-step building processes.
+- **Add and improve** more **model families**
+- **Building models from manuals:** still WIP, agents visually recognizing the parts shown in manuals is currently inaccurate.
 
 ## Contributing
 

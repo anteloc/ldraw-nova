@@ -41,6 +41,8 @@ What each part of the `./ldraw-agent` interface writes, what its exit codes mean
 
 A plan is built in memory with the same builder and checks as `build`; an existing MPD/LDR is copied first. Review then writes a Python BOM, renders LeoCAD views and compares reference/colour/quantity counts, all on the same frozen bytes. It never modifies the input or claims to inspect images. Default output: `NAME-review/` beside the input (`PLAN-SECTION-review/` with `--section`).
 
+Ordinary review runs the project's `ldraw-mujoco interference`. `--mujoco` runs a fresh full check and produces occurrence-specific xray evidence on a failed hold. `review ai-NAME.mpd --final` requires all stages on the finalized bytes and renders all seven views. Read `final_review_passed` for the automatic delivery verdict and open the listed images.
+
 | Artifact | Contents |
 |---|---|
 | `review.json` | Stage outcomes, diagnostics, physical count, source/model hashes, artifact hashes and the `inputs` fingerprint used for reuse |

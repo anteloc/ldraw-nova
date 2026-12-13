@@ -223,10 +223,12 @@ def test_invalid_query_schema_and_dimension_gaps(sources):
 
 
 def test_regex_export_and_ignore_rule(sources):
+    import re
     import subprocess
     target = Path(metadata.export_descriptions()['path'])
-    result = subprocess.run(['rg', '-m', '1', '^a\\.dat', str(target)], capture_output=True, text=True)
-    assert result.returncode == 0 and 'Minifig shield' in result.stdout
+    # One part per line, so any line-oriented regex tool (grep, rg, re) can search it.
+    first = next(line for line in target.read_text(encoding='utf-8').splitlines() if re.match(r'a\.dat', line))
+    assert 'Minifig shield' in first
     ignored = subprocess.run(['git', 'check-ignore', 'data/parts-descriptions-full.tsv'],
                              cwd=common.ROOT, capture_output=True, text=True)
     assert ignored.returncode == 0

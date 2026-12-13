@@ -6,6 +6,10 @@ Toolkit changes are accepted or reverted on these numbers. Earlier attempts meas
 
 One fresh headless agent, one frozen brief from [briefs.json](briefs.json), one model tier, a time and cost budget, and an isolated workspace: a git worktree of the toolkit revision under test, so earlier models in `output/` are invisible. The agent receives the harness prompt plus the brief and follows the [model delivery requirements](../docs/agent/cards/review.md#deliver): timing metrics, visual evidence and `ai-NAME.mpd` (named after the model) with the required metadata. Plans/generators and review bundles remain internal benchmark inputs for scoring, not extra user deliverables.
 
+## Prerequisites
+
+Run `./setup.sh` first. Beyond what setup installs, the benchmark needs `git` (each suite is a worktree), the `claude` CLI on `PATH` (`run.py` launches headless agents with `claude -p`) and your system LeoCAD, which `score.py` uses to render the blind sheets. It uses no machine-specific paths: the workspace is created in the system temp directory and links this checkout's `bin/`, `.venv`, library and `.cache`.
+
 ## Protocol
 
 1. **Baseline first.** Run round 1 (four briefs) with two tiers and two repeats on the current revision before changing anything:
@@ -48,6 +52,7 @@ The two repeats of a brief define its noise band. A change that does not move it
 | Authoring | share of absolute `at` placements, hand-written matrices, connector placements | delivered plans |
 | Cost | turns, prompt tokens, largest context, images opened, tool calls, USD, minutes | stream-json transcript |
 | Tools | commands, tool seconds, stdout bytes, failures | `LDRAW_AGENT_TRACE`; revisions before 2026-11-15 (including the `c2068cf2` baseline) do not write it |
+| Delivery | independent MuJoCo passes per attempted brief, deliveries with a matching final review, cumulative review seconds | fresh whole-model check of the named MPD, final-review hashes, command trace |
 | Visual | five rubric dimensions | human, blind |
 
 `bench/reading_cost.py` measures the entry document and the reading it requires before the first part.

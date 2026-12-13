@@ -168,6 +168,10 @@ def test_reviewed_section_resolves_colour_and_preserves_source_lines(source, par
     folder = Path(report['output'])
     validation = json.loads((folder / 'validation.json').read_text())
     assert validation['geometry']['instances'][0]['line_number'] == 13
+    source_lines = json.loads((folder / report['mujoco']['source_lines']).read_text())
+    checked = (folder / report['mujoco']['line_source']).read_text().splitlines()
+    brick_line = next(i for i, line in enumerate(checked, 1) if line.endswith('3001.dat'))
+    assert source_lines[str(brick_line)] == 13
     bom = json.loads((folder / 'bom.json').read_text())['bom']
     assert len(bom) == 1 and bom[0]['colour_code'] == 1
     assert source.read_bytes() != (folder / 'model.mpd').read_bytes()

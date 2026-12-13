@@ -13,14 +13,17 @@ human rubric in bench/RUBRIC.md; scores are recorded in RUN/rubric.json.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import random
 import re
 import statistics
+import shutil
 import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
@@ -36,14 +39,18 @@ def brief_by_id(identity):
 
 
 def delivered_files(folder):
+    from ldraw_tools.finalize import filename_problems
     root = folder / 'delivered' if (folder / 'delivered').is_dir() else folder
-    skip = {'review', 'checks', 'xray', 'previews'}
-    model = root / 'model.mpd'
-    if not model.exists():
-        found = sorted((p for p in root.rglob('*.mpd') if not skip & set(p.relative_to(root).parts[:-1])),
-                       key=lambda p: p.stat().st_mtime)
-        model = found[-1] if found else None
-    plans = [p for p in root.rglob('*.json') if not skip & set(p.relative_to(root).parts[:-1])
+    skip = {'review', 'final-review', 'checks', 'xray', 'previews', 'mujoco'}
+    bundles = {p.parent for p in root.rglob('review.json')}
+    def authored(path):
+        return not (skip.intersection(path.relative_to(root).parts[:-1]) or bundles.intersection(path.parents))
+    models = [p for p in root.rglob('ai-*.mpd') if authored(p) and not filename_problems(p.name)]
+    # Each benchmark run asks for one model. Keep the legacy root model for historical geometry metrics.
+    model = models[0] if len(models) == 1 else None
+    if not models and (root / 'model.mpd').is_file():
+        model = root / 'model.mpd'
+    plans = [p for p in root.rglob('*.json') if authored(p)
              and p.name not in {'trace.json'} and _is_plan(p)]
     return root, model, plans
 
@@ -213,11 +220,48 @@ def trace_metrics(path):
     if not path.exists():
         return dict(available=False)
     rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
-    commands = Counter(r['argv'][0] if r['argv'] else '?' for r in rows)
-    return dict(available=True, commands=len(rows), by_command=dict(commands),
+    def command(argv):
+        args = iter(argv)
+        for token in args:
+            if token in ('--library', '--shadow'):
+                next(args, None)
+            elif not token.startswith('-'):
+                return token
+        return '?'
+    names = [command(r['argv']) for r in rows]
+    return dict(available=True, commands=len(rows), by_command=dict(Counter(names)),
+                review_seconds=round(sum(r['seconds'] for name, r in zip(names, rows) if name == 'review'), 3),
                 tool_seconds=round(sum(r['seconds'] for r in rows), 1),
                 stdout_bytes=sum(r['stdout_bytes'] for r in rows),
                 failures=sum(r['exit'] not in (0, None) for r in rows))
+
+
+def delivery_checks(root, model):
+    from ldraw_tools.common import library_path, shadow_paths
+    from ldraw_tools.finalize import filename_problems
+    from ldraw_tools.mujoco_review import run_check, tool_info
+    result = dict(final_review_passed=False, physics_passed=False)
+    if not model or filename_problems(model.name):
+        return result
+    digest = hashlib.sha256(model.read_bytes()).hexdigest()
+    for path in root.rglob('review.json'):
+        report = json.loads(path.read_text())
+        reviewed_model = path.with_name('model.mpd')
+        if (report.get('final_review_passed') and report.get('checks_passed') and
+                report.get('model_sha256') == digest and (report.get('mujoco') or {}).get('model_sha256') == digest
+                and reviewed_model.is_file() and hashlib.sha256(reviewed_model.read_bytes()).hexdigest() == digest):
+            result['final_review_passed'] = True
+            break
+    with TemporaryDirectory() as temp:
+        snapshot = Path(temp) / model.name
+        shutil.copyfile(model, snapshot)
+        try:
+            physics, _, _ = run_check(snapshot, library_path(), shadow_paths(), full=True, timeout=180, tool=tool_info())
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            result.update(physics_passed=None, physics_error=str(exc))
+        else:
+            result.update(physics_passed=physics['passed'], failed_stage=physics['failed_stage'])
+    return result
 
 
 def score_run(folder, brief):
@@ -235,6 +279,7 @@ def score_run(folder, brief):
                 repeat=run.get('repeat'), model={k: v for k, v in metrics.items() if k != 'bounds'},
                 delivered=dict(model=str(model.relative_to(root)) if model else None,
                                review=bool(reviewed), review_passed=bool(reviewed and reviewed.get('checks_passed')),
+                               **delivery_checks(root, model),
                                readme=(root / 'README.md').exists()),
                 checks=checks, checks_passed=sum(c['passed'] for c in checks), checks_total=len(checks),
                 plan=plan_metrics(plans), cost=transcript, tools=trace,
@@ -245,6 +290,8 @@ def row(score):
     m, c, t, p = score['model'], score['cost'], score['tools'], score['plan']
     rubric = score.get('rubric') or {}
     return dict(run=score['run'], brief=score['brief'], model=score.get('model_name'),
+                physics=score['delivered'].get('physics_passed'), final_review=score['delivered'].get('final_review_passed'),
+                review_s=t.get('review_seconds'),
                 built=m.get('checks_passed'), placements=m.get('placements'),
                 main=m.get('main_group_ratio'), checks=f"{score['checks_passed']}/{score['checks_total']}",
                 deep=m.get('deep_overlaps'), bare=m.get('exposed_side_studs'), glass=m.get('glass_obstructed'),
@@ -271,14 +318,17 @@ def table(folders):
     groups = {}
     for r in rows:
         groups.setdefault((r['suite'], r['brief'], r['model']), []).append(r)
-    lines += ['', '| suite | brief | model | runs | built | checks | deep | bare | turns | context_k | usd |', '|' + '---|' * 11]
+    lines += ['', '| suite | brief | model | runs | built | physics passes/attempts | verified deliveries/attempts | review s | checks | deep | bare | turns | context_k | usd |', '|' + '---|' * 14]
     for (suite, brief, model), items in sorted(groups.items()):
         def mean(key):
             values = [r[key] for r in items if isinstance(r[key], (int, float)) and not isinstance(r[key], bool)]
             return round(statistics.mean(values), 2) if values else ''
         built = sum(bool(r['built']) for r in items)
         checks = statistics.mean(int(r['checks'].split('/')[0]) / max(1, int(r['checks'].split('/')[1])) for r in items)
-        lines.append(f"| {suite} | {brief} | {model} | {len(items)} | {built}/{len(items)} | {checks:.0%} | "
+        physics = sum(r['physics'] is True for r in items)
+        delivered = sum(bool(r['final_review'] and r['physics']) for r in items)
+        lines.append(f"| {suite} | {brief} | {model} | {len(items)} | {built}/{len(items)} | "
+                     f"{physics}/{len(items)} | {delivered}/{len(items)} | {mean('review_s')} | {checks:.0%} | "
                      f"{mean('deep')} | {mean('bare')} | {mean('turns')} | {mean('context_k')} | {mean('usd')} |")
     return '\n'.join(lines)
 

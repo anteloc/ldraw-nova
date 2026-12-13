@@ -76,5 +76,5 @@ Only when the user requests a semantic GLB export:
 ./prepare-glb.sh --file output/my-model.mpd output/my-model.glb
 ```
 
-This invokes the global `mpd2glb.sh` and preserves semantic annotations for downstream viewing. Conversion is not an additional geometry or physical-fit check. Keep all fixes in the source plan/MPD and regenerate derived exports after changes.
+This runs the project-local `scripts/mpd2glb.sh` (`bin/bun` plus `bin/mpd2glb.mjs`, installed by `./setup.sh`) and preserves semantic annotations for downstream viewing. Conversion is not an additional geometry or physical-fit check. Keep all fixes in the source plan/MPD and regenerate derived exports after changes.
 

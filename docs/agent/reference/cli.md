@@ -4,7 +4,7 @@ For the normal modeling loop, follow [AGENTS.md](../../../AGENTS.md). Use `build
 
 ## Setup
 
-Run commands from the repository root. `./setup.sh` installs project-local uv, jev-rerank, ldraw-xray, ldraw-annotator and lsynth-nova, downloads the official `complete.zip` into `data/ldraw`, syncs pinned Python dependencies into `.venv`, builds a parts index and checks PDF extraction. Flex synthesis is always included. `doctor.synthesis` reports LSynth availability and version. Poppler and LeoCAD remain prerequisites. See [local setup](../../setup.md) for versions, environment variables, reruns and tool discovery. `bin/uv sync --locked --extra test` reproduces `uv.lock` after setup.
+Run commands from the repository root. `./setup.sh` installs project-local uv, jev-rerank, ldraw-xray, ldraw-annotator, lsynth-nova, ldraw-mujoco, bun and mpd2glb, downloads the official `complete.zip` into `data/ldraw`, syncs pinned Python dependencies into `.venv`, builds a parts index and checks the committed specification text. Flex synthesis is always included. `doctor.synthesis` reports LSynth availability and version. LeoCAD remains a prerequisite you install yourself; Poppler is needed only if the committed `docs/ldraw-specs.pages.json` no longer matches the PDF. See [local setup](../../setup.md) for versions, environment variables, reruns and tool discovery. `bin/uv sync --locked --extra test` reproduces `uv.lock` after setup.
 
 `./ldraw-agent --help` lists the executable interface. Global `--library` and repeatable `--shadow` options go **before** the command. Parts resolve from `--library`, then `LDRAW_DIR`, then `LDRAWDIR`, then project-local `data/ldraw` when present (empty variables are treated as unset). Reference models and descriptions always reside in `data/models-annotated/` and `data/ldraw-info.db`, resolved relative to this repository even when invoked from elsewhere. The local `.cache` directory can be deleted and rebuilt. Normal CLI commands do not download libraries or mutate the database; no global pyldraw configuration is needed.
 
@@ -39,6 +39,7 @@ The default output is `NAME-review/` beside `NAME.plan.json`, `NAME.json`, `NAME
 |---|---|
 | `review.json` | Stage outcomes, diagnostics, physical count, source/model hashes, artifact hashes and the `inputs` fingerprint used for reuse |
 | `model.mpd` | Exact assembly reviewed; emitted only after source, geometry and declared checks pass |
+| `mujoco/interference.json` or `mujoco/check.json` | Exact-surface clash report or full interference, support and hold report on the frozen model |
 | `draft.mpd` | With `--draft` only: the failing model that the previews show |
 | `connectivity.json` | Placements outside the main connected group, used to report `assembly.became_floating` on the next review |
 | `validation.json` | Assembly/geometry diagnostics; declared flex and structure checks, coverage and truncation flags |
@@ -51,6 +52,8 @@ These are internal tool artifacts, not the user delivery list. For each generate
 
 Open the images and record your visual observations beside the source. The generated directory is replaceable output. A rerun with the same inputs (source and dependency hashes, options, toolkit and parts library) returns the existing manifest with `reused: true`; `--force` recomputes it. A rerun with changed inputs replaces a verified generated bundle without `--force`. Extra files or edited artifacts stop the review in both cases; use another directory or move your work out first. Plans with inline flex routes are always recomputed. A rerun replaces the bundle as a unit, so old images and BOM comparisons cannot masquerade as new evidence. Validation, rendering or comparison failures publish the available reports and return nonzero; failed validation does not publish a model. Input/output preflight failures leave any existing bundle unchanged and report the error on stdout.
 
+Ordinary reviews run the project-local `ldraw-mujoco interference`. `--mujoco` requests a fresh full check and a diagnostic xray board if physics reports movement. `--final` requires finalized whole-model bytes, connector shadows, a fresh full check, and seven rendered views with BOM agreement. Its default output is `final-review/`. Use `final_review_passed` for the automatic delivery verdict. The `coverage` object describes the selected model scope. A reported defect exits 1. Tool or malformed-report errors exit 2. A failed board is recorded separately from the failed hold. The review summary lists persistent boards or headless replay commands.
+
 Useful variations:
 
 ```sh
@@ -60,8 +63,8 @@ Useful variations:
 # An MPD module with inherited colour resolved; source lines still refer to the input.
 ./ldraw-agent review output/my-model.mpd --section my-floor.ldr --colour 19 --outdir output/floor-review
 
-# More views for final review, or full diagnostic rows for investigation.
-./ldraw-agent review output/my-model.mpd --views home front back right top bottom
+# Full delivery evidence after finalize, or full diagnostic rows during construction.
+./ldraw-agent review output/ai-my-model.mpd --final
 ./ldraw-agent review output/my-model.mpd --no-render --detail full --contacts all
 ```
 
@@ -314,9 +317,9 @@ Use these commands for diagnosis, custom automation or legacy workflows. A norma
 
 `render` saves `home.png`, `top.png`, `front.png`, and `leocad-bom.csv`. Override `--views` with any of `home front back left right top bottom`. Supported assemblies use cameras framed from their resolved bounds; other inputs use LeoCAD's preset view framing. Outputs are rendered to unique temporary files first, so stale files cannot count as a successful export. Existing destination images are replaced on successful export. Open the images and inspect them; merely producing a PNG is not visual review. For MPDs with embedded DAT geometry, the adapter writes a temporary dependency library and model view for LeoCAD, then restores original embedded names in the CSV. The originals and installed library remain unchanged. This avoids the supplied LeoCAD omitting embedded parts. Compare the Python BOM with LeoCAD using `compare-bom`. Commands use explicit library paths and per-process timeouts (`--timeout`, default 90 seconds).
 
-`prepare-glb.sh` also retains `--part 3001.dat` and `--model 106-1.mpd`; outputs default to `parts-glb` or `models-glb`. `--model` reads `data/models-annotated/`; `--part` uses `LDRAW_DIR`, then `LDRAWDIR`, then project-local `data/ldraw`. `--file` accepts newly generated local models without copying them into OMR. It invokes the global `mpd2glb.sh` with real part descriptions and an optional default-colour preview mapping. GLB is a derived export; the MPD remains authoritative.
+`prepare-glb.sh` also retains `--part 3001.dat` and `--model 106-1.mpd`; outputs default to `parts-glb` or `models-glb`. `--model` reads `data/models-annotated/`; `--part` uses `LDRAW_DIR`, then `LDRAWDIR`, then project-local `data/ldraw`. `--file` accepts newly generated local models without copying them into OMR. It runs the project-local `scripts/mpd2glb.sh` (`bin/bun` and `bin/mpd2glb.mjs`, installed by `./setup.sh`; no global converter is used) with real part descriptions and an optional default-colour preview mapping. GLB is a derived export; the MPD remains authoritative.
 
-The global `ldraw-render-steps.sh` is also useful during construction. Read its current help with no arguments, select a submodel and step range, then render several viewpoints to expose misplaced parts, concealed gaps or awkward layering. Open the images, fix the source plan/generator and render again. The [build-page guide](../guides/review-models.md#read-source-steps-when-construction-is-unclear) covers this review loop and the richer `manual prepare` workflow for atlas studies. Nova's rendering calls resolve LeoCAD via `LEOCAD`, project-local paths, PATH, then the system macOS app; see [setup](../../setup.md#environment-and-tool-discovery). External helper scripts use their own discovery rules.
+`bin/ldraw-xray render MODEL --section NAME --steps 3,7-9 --view home --view front` is also useful during construction: select a submodel and step range, then render several viewpoints to expose misplaced parts, concealed gaps or awkward layering. Open the images, fix the source plan/generator and render again. The [build-page guide](../guides/review-models.md#read-source-steps-when-construction-is-unclear) covers this review loop and the richer `manual prepare` workflow for atlas studies. Nova's rendering calls resolve LeoCAD via `LEOCAD`, project-local paths, PATH, then the system macOS app; see [setup](../../setup.md#environment-and-tool-discovery). `ldraw-xray` itself finds LeoCAD through `LEOCAD`, PATH or the system macOS app.
 
 ## Automation contract
 

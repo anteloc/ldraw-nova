@@ -141,7 +141,9 @@ def test_promoted_sources_and_relocated_geometry_match_preserved_hashes():
     manifest = json.loads((root/'docs/plans/knowledge-base-overhaul/package-relocations.json').read_text())
     for row in manifest['files']:
         if Path(row['path']).suffix.lower() in {'.mpd', '.ldr', '.dat', '.png', '.jpg'}:
-            assert hashlib.sha256((root/row['path']).read_bytes()).hexdigest() == row['sha256'], row['path']
+            # A later recorded correction may replace geometry or renders; `sha256` stays the relocated original.
+            expected = row['current_sha256'] if 'change' in row else row['sha256']
+            assert hashlib.sha256((root/row['path']).read_bytes()).hexdigest() == expected, row['path']
     row = resolve('boombox',root=root)
     assert row['scope'] == 'construction'
     evidence = json.loads(Path(row['visual_review']).read_text())

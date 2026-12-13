@@ -77,6 +77,10 @@ def geometry_summary(geometry):
 
 
 def next_step(report, errors, warnings):
+    boards = report.get('mujoco', {}).get('boards')
+    if boards:
+        return ('Inspect the hold boards and repair the named placements. Headless recipes and rendering '
+                'errors are listed under mujoco.boards. Rebuild and rerun the full check.')
     if report.get('error') and not errors:
         return 'Fix the input named in error, then rerun.'
     if errors:
@@ -100,7 +104,7 @@ def summarize(report):
     for key in ('output', 'draft', 'file'):
         if key in out:
             out[key] = short(out[key])
-    for key in ('stages', 'coverage'):
+    for key in ('stages', 'coverage', 'mujoco'):
         if isinstance(report.get(key), dict):
             out[key] = report[key]
     if isinstance(report.get('source'), dict):

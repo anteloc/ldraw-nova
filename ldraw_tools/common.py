@@ -31,9 +31,11 @@ def tool_path(name):
     if name == "leocad" and os.environ.get("LEOCAD"):
         return os.environ["LEOCAD"]
     candidates = [ROOT / "bin" / name]
-    if name == "leocad":
-        candidates = [ROOT / "bin/LeoCAD.app/Contents/MacOS/LeoCAD",
-                      ROOT / "bin/leocad/AppRun", *candidates]
+    if name == "mpd2glb.sh":  # project-local wrapper over bin/bun and bin/mpd2glb.mjs; never a PATH copy
+        wrapper = ROOT / "scripts" / name
+        return str(wrapper) if wrapper.is_file() and os.access(wrapper, os.X_OK) else None
+    if name == "leocad":  # the user's own installation: LEOCAD, PATH, then /Applications, as ldraw-xray does
+        candidates = []
     for candidate in candidates:
         if candidate.is_file() and os.access(candidate, os.X_OK):
             return str(candidate)
