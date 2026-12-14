@@ -4,7 +4,16 @@ For the normal modeling loop, follow [AGENTS.md](../../../AGENTS.md). Use `build
 
 ## Optional design lint
 
-Run `./ldraw-agent lint MODEL.plan.json` or `./ldraw-agent lint MODEL.mpd` for JSON suggestions about adjacent plain bricks, plates and tiles. Each candidate has a decision, reason, source locations and a section-local replacement. Inspect `validation`, `counts` and `budget_exhausted`. The command also accepts standalone LDR files and can save the report with `--report NEW_FILE`. [Rule, examples and measured limitations](../../reports/design-lint.md)
+Run `./ldraw-agent lint MODEL.plan.json` or `./ldraw-agent lint MODEL.mpd` for JSON suggestions about adjacent plain bricks, plates and tiles. Standalone LDR files are supported. Each candidate identifies both source placements, their section-local replacement and the installed copies it affects.
+
+| Status | How to use it |
+|---|---|
+| `accepted` | Well-supported suggestion. Inspect the removed seam and decide whether the larger part suits the design. |
+| `conditional` | Suggestion requiring review. Read `caveats`, the report’s `caveat_descriptions` and the per-copy site or collision evidence. |
+| `rejected` | The proposal crosses an observed construction boundary, changes engagements or introduces a measured body collision. Read `reason`. |
+| `unassessed` | The available evidence or assessment budget prevented a decision. |
+
+Both suggestion statuses include an `action`. Occupied sites identify the stationary peer and report the two connector endpoints before and after the edit, in world coordinates. For a collision comparison, `before` lists the original witnesses against that installed neighbour and `after` gives Nova’s replacement witness. Part–colour availability remains unknown. The constructor chooses the design and validates any edited model. Inspect `validation`, `counts` and `budget_exhausted`, or save the JSON with `--report NEW_FILE`. [Policy, examples and measured limitations](../../reports/design-lint-revised.md)
 
 ## Setup
 

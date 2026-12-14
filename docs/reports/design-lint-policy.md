@@ -6,6 +6,8 @@
 
 The study covers all **489** enumerated pairs, including all **429** on Copper Bean. All seven baselines passed Nova validation. The production decisions were 139 accepted, 15 rejected and 335 unassessed. Each alternative extends the 139 existing suggestions. The numbers below count proposals considered independently, including overlapping alternatives that cannot all be applied together. [Candidate evidence and source locations](design-lint-policy-evidence.json.gz) · [Study implementation](../../bench/design_lint_policy.py)
 
+The archived study and its original rule can be reproduced together at commit `1783f21e`. See the [production revision and evaluation](design-lint-revised.md) for the policy adopted afterwards.
+
 ## Why the 276 stopped
 
 The native matcher had already reported contacts and the implicated neighbours had complete connector metadata. Production calls `seats` before constructing the replacement. It checks each matched feature on **both** occurrences against a local stud grid. The first instruction in `grid_site` rejects any part number outside `FAMILY`. Thus a baseplate stud and an off-centre socket would receive the same diagnostic. In this corpus, all 754 failing original site checks were catalogue membership checks on a stationary peer. There were no additional measured failures of member grid, centre coincidence or axis opposition on these contacts. An unlisted peer has no reviewed grid under this policy. [Production rule](../../ldraw_tools/design_lint.py)
