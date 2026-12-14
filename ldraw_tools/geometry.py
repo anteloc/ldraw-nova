@@ -105,7 +105,7 @@ class InspectedConnectivity:
     """Full in-memory evidence for consumers of the same assembly check."""
     inspection: ModelInspection
     library: Parts
-    contacts: tuple[ConnectionContact, ...]
+    contacts: tuple[ConnectionContact, ...] | None  # None when validation skipped matching
     components: list[list[int]]
     frames: ModelInspection | None = None
 
@@ -222,8 +222,9 @@ def analyze_geometry(model, parts, *, pair_limit=200, instance_limit=100000,
                           feature_ids=[contact.first.feature_id, contact.second.feature_id], residual=jsonable(contact.residual)))
     nodes = list(range(inspection.occurrence_count))
     groups = components(nodes, optimistic)
-    if on_connectivity is not None and contact_mode == "all":
-        on_connectivity(InspectedConnectivity(inspection, parts, contact_results, groups, frames))
+    if on_connectivity is not None:
+        on_connectivity(InspectedConnectivity(inspection, parts, contact_results if contact_mode == "all" else None,
+                                              groups, frames))
     confirmed_groups = components(nodes, confirmed)
     main_group = max(groups, key=len) if groups else []
     if contact_mode == "all" and len(groups) > 1:

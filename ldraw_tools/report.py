@@ -8,6 +8,7 @@ indented form.
 """
 from __future__ import annotations
 
+from collections import Counter
 import json
 import os
 
@@ -76,6 +77,30 @@ def geometry_summary(geometry):
     return {name: geometry.get(key) for name, key in keys.items() if geometry.get(key) is not None}
 
 
+def lint_summary(lint, *, quiet=False):
+    out = {'coverage': lint['coverage']}
+    if 'error' in lint:
+        return dict(out, error=lint['error'])
+    out['counts'] = lint['counts']
+    if quiet:
+        return out
+    out['skipped_adjacencies'] = lint['skipped_adjacencies']
+    if lint['counts']['unassessed']:
+        out['unassessed_reasons'] = dict(Counter(c['reason'] for c in lint['candidates'] if c['status'] == 'unassessed'))
+    examples = []
+    for status in ('accepted', 'conditional'):
+        candidate = next((c for c in lint['candidates'] if c['status'] == status), None)
+        if candidate:
+            examples.append(dict(status=status, section=candidate['section'],
+                                 merge=[p['id'] for p in candidate['placements']],
+                                 replacement=candidate['replacement']['ref'], caveats=candidate['caveats']))
+    if examples:
+        out['examples'] = examples
+    if examples or lint['coverage']['status'] != 'complete':
+        out['details'] = 'Use build --report FILE or lint PLAN for all placements, replacements and evidence.'
+    return out
+
+
 def next_step(report, errors, warnings):
     boards = report.get('mujoco', {}).get('boards')
     if boards:
@@ -112,6 +137,8 @@ def summarize(report):
     geometry = geometry_summary(report.get('geometry'))
     if geometry:
         out['geometry'] = geometry
+    if 'lint' in report:
+        out['lint'] = lint_summary(report['lint'])
     diagnostics = report.get('diagnostics') or []
     errors = [compact(d) for d in diagnostics if d.get('severity') == 'error']
     warnings = grouped([d for d in diagnostics if d.get('severity') != 'error'])
@@ -151,6 +178,8 @@ def one_line(report):
             row[key] = report[key]
     if errors:
         row['first_error'] = compact(errors[0])
+    if 'lint' in report:
+        row['lint'] = lint_summary(report['lint'], quiet=True)
     return row
 
 

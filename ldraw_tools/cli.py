@@ -397,13 +397,14 @@ def parser():
     c.add_argument("--output", help="Write the finalized MPD here instead")
     c = commands.add_parser("lint", help="Suggest rectangular part merges with connection and collision evidence")
     c.add_argument("file", help="Nova plan, MPD or LDR to inspect read-only")
-    c.add_argument("--max-candidates", type=positive, default=100, help="Maximum geometric proposals to assess against the assembly")
+    c.add_argument("--max-candidates", type=positive, help="Limit assessed proposals (default: all)")
     c.add_argument("--report", dest="lint_report", help="Also write JSON to a new file (never overwrite)")
     c = commands.add_parser("build", help="Build a validated MPD from a JSON plan")
     c.add_argument("plan")
     c.add_argument("--output", help="MPD path (default: NAME.mpd beside NAME.plan.json or NAME.json)")
     c.add_argument("--report")
     c.add_argument("--force", action="store_true", help="Replace an existing MPD after successful validation")
+    c.add_argument("--no-lint", action="store_true", help="Disable design suggestions after a successful build")
     geometry_options(c, detail="summary")
     output_options(c)
     individual = {"validate": "Check an MPD's source and, with --geometry, its assembly geometry",
@@ -947,10 +948,20 @@ def run(args):
         if target.exists() and not args.force:
             raise ValueError("Output exists; use --force to replace after successful validation")
         plan = load_plan(args.plan)
-        text, _, report = build_checked(plan, parts, **geometry_settings(args))
+        snapshots = []
+        text, model, report = build_checked(plan, parts, on_connectivity=None if args.no_lint else snapshots.append,
+                                            **geometry_settings(args))
         report.update(profile="assembly", output=str(target), written=report['checks_passed'])
         if report['written']:
             atomic_write(target, text)
+            if not args.no_lint:
+                # Advisory failures must never change the validated output or its exit status.
+                try:
+                    from .design_lint import lint_checked
+                    report['lint'] = lint_checked(args.plan, model, parts, plan, report,
+                                                  snapshots[0] if snapshots else None, match_contacts=args.contacts != 'none')
+                except Exception as exc:
+                    report['lint'] = dict(coverage=dict(status='unavailable'), error=f'{type(exc).__name__}: {exc}')
         elif text:
             # Never replace the delivered MPD with a failing build; keep a draft to render and inspect.
             draft = target.with_name(target.stem + '.draft.mpd')
@@ -1039,7 +1050,10 @@ def main():
     if (args.command in SUMMARIZED and isinstance(report, dict) and not getattr(args, "full", False)
             and getattr(args, "detail", "summary") != "full"):
         shown = one_line(report) if getattr(args, "quiet", False) else summarize(report)
-    output = text(shown) + "\n"
+    if args.command == 'build' and args.quiet and shown is not report:
+        output = json.dumps(shown, ensure_ascii=False, allow_nan=False) + "\n"
+    else:
+        output = text(shown) + "\n"
     print(output, end="")
     # Lint accepts multi-file inputs. A user-configured append-only trace could alias one of them.
     if args.command != "lint":

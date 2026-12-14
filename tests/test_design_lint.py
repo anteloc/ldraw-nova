@@ -384,3 +384,94 @@ def test_new_competing_engagement_blocks_suggestion(tmp_path, official, monkeypa
     assert candidate == cap(lint(path, official, reference=True))
     assert candidate['status'] == 'rejected' and candidate['reason'] == 'new_competing_engagement'
     assert 'action' not in candidate
+
+
+def test_build_reports_both_suggestions_without_changing_validation_or_bytes(tmp_path, official):
+    wall = [row('wall-base', '3008', [200,0,0]), row('left', '3010', [160,-24,0]),
+            row('right', '3010', [240,-24,0])]
+    model = deck()
+    model['steps'][0].extend(wall)
+    path = plan_file(tmp_path/'deck.json', model)
+    source = path.read_bytes()
+    target = tmp_path/'deck.mpd'
+    report = tmp_path/'report.json'
+    command = [sys.executable, '-m', 'ldraw_tools.cli', 'build', str(path), '--report', str(report),
+               '--output', str(target), '--force']
+
+    def build(*args):
+        result = subprocess.run([*command, *args], cwd=ROOT, capture_output=True, text=True, check=True)
+        if '--quiet' in args:
+            assert len(result.stdout.splitlines()) == 1
+        return json.loads(result.stdout), json.loads(report.read_bytes()), target.read_bytes()
+
+    _, disabled, expected = build('--no-lint')
+    summary, full, generated = build()
+    evidence = full.pop('lint')
+    assert generated == expected and path.read_bytes() == source
+    assert full == disabled
+    assert evidence == jsonable(lint(path, official))
+    assert {e['status'] for e in summary['lint']['examples']} == {'accepted', 'conditional'}
+    assert summary['lint']['counts'] == evidence['counts']
+    assert 'candidates' not in summary['lint'] and all('evidence' not in e for e in summary['lint']['examples'])
+    quiet, partial, generated = build('--contacts', 'none', '--quiet')
+    assert generated == expected
+    assert quiet['lint']['coverage']['status'] == 'partial'
+    assert quiet['lint']['coverage']['contacts'] == 'disabled'
+    assert partial['lint']['reasons'] == {'contacts_disabled': 2}
+
+
+def test_build_lint_error_is_advisory_and_failed_build_preserves_output(tmp_path, official, monkeypatch):
+    from ldraw_tools import design_lint
+    from ldraw_tools.cli import parser, run
+
+    def fail(*args, **kwargs):
+        raise RuntimeError('test matcher unavailable')
+
+    monkeypatch.setattr(design_lint, 'lint_checked', fail)
+    model = deck()
+    path = plan_file(tmp_path/'deck.json', model)
+    args = parser().parse_args(['build', str(path), '--force'])
+    built, status = run(args)
+    assert status == 0 and built['checks_passed']
+    assert built['lint'] == dict(coverage=dict(status='unavailable'), error='RuntimeError: test matcher unavailable')
+    original = path.with_suffix('.mpd').read_bytes()
+
+    model['steps'][1][1]['at'] = [0,-8,-9]
+    plan_file(path, model)
+    failed, status = run(args)
+    assert status == 1 and not failed['written'] and 'lint' not in failed
+    assert any(d['code'] == 'assembly.body_overlap' for d in failed['diagnostics'])
+    assert path.with_suffix('.mpd').read_bytes() == original and (tmp_path/'deck.draft.mpd').exists()
+
+
+@pytest.mark.parametrize('count,source', [(2, 'validation'), (167, 'lint')])
+def test_build_matches_once_and_assesses_every_pair(count, source, tmp_path, official, monkeypatch):
+    from unittest.mock import Mock
+    from ldraw_tools import design_lint, geometry
+    from ldraw_tools.cli import parser, run
+
+    # 167 disjoint three-part decks exercise both the auto threshold and the former 100-pair cap.
+    entries = []
+    for i in range(count):
+        x = i * 100
+        entries.extend([row(f'base{i}', '3003', [x,0,0]), row(f'front{i}', '3023b', [x,-8,-10]),
+                        row(f'rear{i}', '3023b', [x,-8,10])])
+    path = plan_file(tmp_path/'deck.json', section([entries]))
+    inspect = Mock(wraps=geometry.inspect_model)
+    baseline = Mock(wraps=geometry.connection_contacts)
+    late_match = Mock(wraps=design_lint.connection_contacts)
+    monkeypatch.setattr(geometry, 'inspect_model', inspect)
+    monkeypatch.setattr(geometry, 'connection_contacts', baseline)
+    monkeypatch.setattr(design_lint, 'connection_contacts', late_match)
+    previews = Mock(wraps=design_lint.inspect_connections)
+    monkeypatch.setattr(design_lint, 'inspect_connections', previews)
+    report, status = run(parser().parse_args(['build', str(path)]))
+    assert status == 0
+    assert inspect.call_count == 1
+    assert previews.call_count == count and all(len(call.args[0].pieces) == 1 for call in previews.call_args_list)
+    assert (baseline.call_count, late_match.call_count) == ((1, 0) if source == 'validation' else (0, 1))
+    result = report['lint']
+    assert result['counts'] == dict(accepted=count, conditional=0, rejected=0, unassessed=0)
+    assert result['coverage'] == dict(status='complete', contacts=source, incomplete_connector_occurrences=0)
+    assert result['assessment_budget'] is None and not result['budget_exhausted']
+    assert report['geometry']['contacts_checked'] == (source == 'validation')

@@ -13,7 +13,7 @@ from ldraw.lines import Comment, MetaCommand
 from .builder import load_plan
 from .collision import TOLERANCE, collision_pairs
 from .common import jsonable, normalized
-from .connection_adapter import connection_contacts
+from .connection_adapter import connection_contacts, query_frames
 from .connectivity import inspect_connections, placement_path
 from .document import physical_context, section_table
 from .geometry import InspectedConnectivity, components, geometry_complete, profiles
@@ -394,7 +394,7 @@ def validate_ldraw(path, parts):
     return model, diagnostics
 
 
-def lint(path, parts, *, max_candidates=100, reference=False):
+def lint(path, parts, *, max_candidates=None, reference=False):
     path = Path(path)
     plan = None
     snapshots = []
@@ -407,17 +407,43 @@ def lint(path, parts, *, max_candidates=100, reference=False):
         checked = check_model(model, parts, diagnostics, **options)
     else:
         raise ValueError('lint expects a Nova JSON plan, MPD or LDR')
+    return lint_checked(path, model, parts, plan, checked, snapshots[0] if snapshots else None,
+                        max_candidates=max_candidates, reference=reference)
+
+
+def lint_checked(path, model, parts, plan, checked, baseline, *, max_candidates=None,
+                 match_contacts=True, reference=False):
+    """Assess the already validated model. Build validation owns its verdict and diagnostics."""
     report = dict(rule=RULE, physical_validity='not_proven', part_colour_availability='unknown',
                   caveat_descriptions=CAVEATS.copy(), validation={k: checked[k] for k in ('checks_passed', 'diagnostics')}, candidates=[],
                   counts=dict(accepted=0, conditional=0, rejected=0, unassessed=0), reasons={}, skipped_adjacencies=Counter(),
                   assessment_budget=max_candidates, budget_exhausted=False)
     if not checked['checks_passed']:
         return report
-    return merge_rectangular(path, model, parts, plan, checked.get('source_map'), max_candidates, report,
-                             snapshots[0] if snapshots else None)
+    if baseline is None and not reference:
+        raise ValueError('Validated geometry snapshot unavailable')
+    result = merge_rectangular(path, model, parts, plan, checked.get('source_map'), max_candidates, report,
+                               baseline, match_contacts=match_contacts)
+    geometry = checked['geometry']
+    missing = geometry['occurrence_count'] - geometry['connection_coverage']['complete']
+    incomplete = missing or result['counts']['unassessed'] or not match_contacts
+    result['coverage'].update(status='partial' if incomplete else 'complete', incomplete_connector_occurrences=missing)
+    return result
 
 
-def merge_rectangular(path, model, parts, plan, source_map, max_candidates, report, baseline=None):
+def matched_index(baseline):
+    """Complete an auto-mode snapshot only when the first contact-dependent proposal needs it."""
+    if baseline.contacts is None:
+        scene = baseline.inspection
+        frames = query_frames(scene)
+        contacts = connection_contacts(scene, frames=frames)
+        edges = ((c.first_occurrence.index, c.second_occurrence.index) for c in contacts)
+        baseline = replace(baseline, frames=frames, contacts=contacts,
+                           components=components([o.index for o in scene.occurrences], edges))
+    return LintSceneIndex(baseline)
+
+
+def merge_rectangular(path, model, parts, plan, source_map, max_candidates, report, baseline=None, *, match_contacts=True):
     """Enumerate proposals per definition and assess each against the original whole assembly."""
     regular = profiles()
     reference = baseline is None
@@ -428,8 +454,10 @@ def merge_rectangular(path, model, parts, plan, source_map, max_candidates, repo
         edges = [(c.first_occurrence.index, c.second_occurrence.index) for c in contacts]
         partitions = components([item.index for item in scene.occurrences], edges)
         baseline = InspectedConnectivity(scene, library, contacts, partitions)
-    index = LintSceneIndex(baseline)
-    scene = index.scene
+    scene = baseline.inspection
+    index = None
+    report['coverage'] = dict(contacts='validation' if baseline.contacts is not None else
+                              'not_needed' if match_contacts else 'disabled')
     definitions = section_table(model)
     group_sections, rotation_steps = set(), {}
     for name, section in definitions.items():
@@ -479,10 +507,16 @@ def merge_rectangular(path, model, parts, plan, source_map, max_candidates, repo
                 if reason == 'different_palette_bindings':
                     status = 'rejected'
             if reason is None:
-                if assessed >= max_candidates:
+                if not match_contacts:
+                    reason = 'contacts_disabled'
+                elif max_candidates is not None and assessed >= max_candidates:
                     reason = 'assessment_budget'
                     report['budget_exhausted'] = True
                 else:
+                    if index is None:
+                        index = matched_index(baseline)
+                        if baseline.contacts is None:
+                            report['coverage']['contacts'] = 'lint'
                     assessed += 1
                     status, reason, evidence = assess(index, copies, target, regular, paths, steps,
                                                       reference=reference)
