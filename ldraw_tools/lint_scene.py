@@ -24,14 +24,14 @@ def by_owner(contacts):
 
 
 class LintSceneIndex:
-    def __init__(self, baseline, frames=None):
+    def __init__(self, baseline):
         self.scene = baseline.inspection
         self.library = baseline.library
         self.original_hits = {}
         self.section_groups = {}
         self.contacts = by_owner(baseline.contacts)
         self.groups = {idx: number for number, group in enumerate(baseline.components) for idx in group}
-        self.frames = frames or FrameIndex(baseline.frames)
+        self.frames = baseline.contact_index or FrameIndex(baseline.frames)
         self.original = {o.index: o for o in self.scene.occurrences}
         # In this pinned matcher, winners and conflicts are resolved within each
         # occurrence pair. Keep the public full-scene path for other versions.

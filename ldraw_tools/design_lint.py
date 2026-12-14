@@ -412,9 +412,9 @@ def matched_index(baseline):
             frame_index = FrameIndex(frames)
         contacts = connection_contacts(scene, frames=frames, generic_contacts=frame_index.contacts if frame_index else None)
         edges = ((c.first_occurrence.index, c.second_occurrence.index) for c in contacts)
-        baseline = replace(baseline, frames=frames, contacts=contacts,
+        baseline = replace(baseline, frames=frames, contacts=contacts, contact_index=frame_index,
                            components=components([o.index for o in scene.occurrences], edges))
-    return LintSceneIndex(baseline, frame_index)
+    return LintSceneIndex(baseline)
 
 
 def merge_rectangular(path, model, parts, plan, source_map, max_candidates, report, baseline=None, *, match_contacts=True):
