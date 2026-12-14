@@ -17,6 +17,7 @@ from .connection_adapter import connection_contacts, query_frames
 from .connectivity import inspect_connections, placement_path
 from .document import physical_context, section_table
 from .geometry import InspectedConnectivity, components, geometry_complete, profiles
+from .lint_plan import PlanDependencies
 from .lint_scene import LintSceneIndex, by_owner
 from .placement import clean
 from .validation import validate_file, validate_text
@@ -24,6 +25,8 @@ from .workflow import build_checked, check_model
 
 RULE = 'design.merge-rectangular'
 CAVEATS = {
+    'plan_dependencies': 'Preserve the authored bindings listed in source_review. The replacement pose is a geometric '
+                         'target. Remap dependent sites and verify placement positions and orientations after rebuilding.',
     'existing_overlap_requires_review': 'A previously overlapping neighbour still overlaps the replacement bounds. '
                                         'The available overlap measurements have not increased. Inspect material clearance.',
     'weaker_contact_evidence': 'The occupied interface is geometrically equivalent, but the matcher reports lower '
@@ -168,41 +171,6 @@ def source_location(item, path, source_map, step):
         origin = row['sources'][-1]
         return dict(location, file=origin['file'], pointer=origin['pointer'], id=origin['placement'])
     return dict(location, generated_line=occ.source_line, authored=False)
-
-
-def plan_constraint(plan, items, locations):
-    """A local absolute recipe is safe only when all affected authored interfaces are understood."""
-    sections = {normalized(s['name']): s for s in plan['sections']}
-    affected = {normalized(h.model.name) for item in items for h in item.occurrence.path}
-    if not affected <= sections.keys():
-        return 'generated_or_imported_section'
-    entries = [e for s in sections.values() for step in s['steps'] for e in step]
-    if any('mirror' in e for e in entries):
-        return 'mirrored_plan'
-    for name in affected:
-        section = sections[name]
-        if section.get('structure') or section.get('mechanism'):
-            return 'declared_contract'
-    if not all('id' in loc for loc in locations):
-        return 'generated_placement'
-    owner = sections[normalized(locations[0]['section'])]
-    direct = {e['id']: e for step in owner['steps'] for e in step}
-    pair = [direct.get(loc['id'], {}) for loc in locations]
-    for location, entry in zip(locations, pair):
-        if entry:
-            location['authored_colour'] = entry['colour']
-    if not all('at' in e and 'repeat' not in e for e in pair):
-        return 'derived_placement'
-    if pair[0]['colour'] != pair[1]['colour']:
-        return 'different_palette_bindings'
-    # A nested snap can select by ordinal, and flex/structure can name deeper paths.
-    # Until those are recompiled, withhold recipes in affected dynamic contexts.
-    for name in affected:
-        for step in sections[name]['steps']:
-            for entry in step:
-                if 'at' not in entry:
-                    return 'dependent_placement_context'
-    return None
 
 
 def replacement_inspection(parts, first, target):
@@ -482,6 +450,7 @@ def merge_rectangular(path, model, parts, plan, source_map, max_candidates, repo
             uses[occ.source_model.name][indices[:-1]][indices[-1]] = item
     report['occurrences'] = scene.occurrence_count
     report['eligible_occurrences'] = sum(len(members) for instances in uses.values() for members in instances.values())
+    dependencies = PlanDependencies(plan) if plan else None
     assessed = 0
     for section, instances in sorted(uses.items()):
         members = next(iter(instances.values()))
@@ -503,7 +472,11 @@ def merge_rectangular(path, model, parts, plan, source_map, max_candidates, repo
                                         for first, _ in copies for h in first.occurrence.path):
                 reason = 'authoring_group_metadata'
             elif plan:
-                reason = plan_constraint(plan, [pair[0] for pair in copies], locations)
+                if any(normalized(h.model.name) not in dependencies.entries
+                       for first, _ in copies for h in first.occurrence.path):
+                    reason = 'generated_or_imported_section'
+                else:
+                    reason = dependencies.constraint(normalized(section), locations)
                 if reason == 'different_palette_bindings':
                     status = 'rejected'
             if reason is None:
@@ -530,6 +503,13 @@ def merge_rectangular(path, model, parts, plan, source_map, max_candidates, repo
                 candidate['caveats'] = sorted({c for row in evidence for c in row['caveats']})
                 candidate['action'] = ('Consider replacing the first placement with the proposed placement and removing the '
                                        'second. This removes their shared seam. Review any caveats and validate the edited model.')
+                if dependencies:
+                    requests = dependencies.source_review(locations, copies[0], target, parts)
+                    if requests:
+                        candidate.update(status='conditional', reason='review_required', source_review=requests,
+                                         geometry_status=status, action=CAVEATS['plan_dependencies'])
+                        candidate['caveats'].append('plan_dependencies')
+                        status = 'conditional'
             report['candidates'].append(candidate)
             report['counts'][status] += 1
     report['reasons'] = dict(sorted(Counter(row['reason'] for row in report['candidates']).items()))

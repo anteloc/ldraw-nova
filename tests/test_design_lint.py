@@ -118,7 +118,10 @@ def test_cross_section_step_and_protected_plan_sources(tmp_path, official):
     assert cap(lint(plan_file(path, module), official))['reason'] == 'different_build_steps'
     module = deck()
     module['steps'].append([dict(id='above', ref='3024.dat', colour=4, on='front', offset_studs=[0.5, 0])])
-    assert cap(lint(plan_file(path, module), official))['reason'] == 'dependent_placement_context'
+    candidate = cap(lint(plan_file(path, module), official))
+    assert candidate['status'] == 'conditional' and 'plan_dependencies' in candidate['caveats']
+    dependent, = candidate['source_review']
+    assert dependent['placement'] == 'above' and dependent['proposed_offset_studs'] == [0.5, -0.5]
     module = deck()
     module['steps'][1] = [dict(module['steps'][1][0], repeat=dict(count=2, step=[0,0,20]))]
     assert lint(plan_file(path, module), official)['reasons'] == {'derived_placement': 1}
@@ -475,3 +478,71 @@ def test_build_matches_once_and_assesses_every_pair(count, source, tmp_path, off
     assert result['coverage'] == dict(status='complete', contacts=source, incomplete_connector_occurrences=0)
     assert result['assessment_budget'] is None and not result['budget_exhausted']
     assert report['geometry']['contacts_checked'] == (source == 'validation')
+
+
+def physical_poses(path, parts):
+    from ldraw_tools.builder import load_plan
+    from ldraw_tools.workflow import build_checked
+    _, _, report = build_checked(load_plan(path), parts)
+    assert report['checks_passed'], report['diagnostics']
+    return {r['path']: (r['part'], r['position'], r['matrix']) for r in report['source_map']}
+
+
+@pytest.mark.parametrize('mode', ['on', 'under', 'stack'])
+def test_rebuild_remapped_reader_keeps_original_pose(tmp_path, official, mode):
+    module = deck()
+    # Read a seat on the second member, which disappears. Mount at the chosen site
+    # with a fixed roll so a bigger supporting footprint cannot pick a different roll.
+    if mode == 'under':
+        module['steps'][0][0]['at'] = [0,-32,0]
+        child = dict(id='reader', ref='3024.dat', colour=1, under=dict(to='rear', socket=0, roll=0))
+    elif mode == 'on':
+        child = dict(id='reader', ref='3024.dat', colour=1, on=dict(to='rear', stud=0, roll=0))
+    else:
+        child = dict(id='reader', ref='3024.dat', colour=1, on='rear', offset_studs=[0.5, 0])
+    module['steps'].append([child])
+    path = plan_file(tmp_path/'deck.json', module)
+    before = physical_poses(path, official)
+    proposal = cap(lint(path, official))
+    assert proposal['status'] == 'conditional' and 'plan_dependencies' in proposal['caveats']
+    remap, = proposal['source_review']
+    assert remap['proposed_to'] == 'front' and remap['pointer'] == '/sections/0/steps/2/0'
+    if mode == 'stack':
+        child.update(on=remap['proposed_to'], offset_studs=remap['proposed_offset_studs'])
+    else:
+        assert remap['proposed_selector'] is not None
+        child[mode].update(to=remap['proposed_to'], **remap['proposed_selector'])
+    module['steps'][1] = [proposal['replacement']]
+    after = physical_poses(plan_file(tmp_path/'edited.json', module), official)
+    assert after['reader'] == before['reader'] and after['support'] == before['support']
+
+
+def test_nested_anchor_chain_and_cross_section_selector(tmp_path, official):
+    module = deck()
+    module['anchors'] = dict(base=dict(at=[0,0,0]), next=dict(at=[120,0,0]))
+    root = section([[dict(id='one', ref='deck.ldr', colour=1, at=[0,0,0], yaw=90),
+                     dict(id='two', ref='deck.ldr', colour=4, attach=dict(to='one', anchor='next', using='base',
+                                                                         offset=[20,0,0]))],
+                    [dict(id='reader', ref='3024.dat', colour=14, on=dict(to='two/rear', stud=1, roll=0))]], 'main.ldr')
+    path = plan_file(tmp_path/'root.json', root, module)
+    before = physical_poses(path, official)
+    report = lint(path, official)
+    assert report == lint(path, official, reference=True)
+    candidate = cap(report)
+    assert candidate['affected_copies'] == 2 and candidate['status'] == 'conditional'
+    remap, = candidate['source_review']
+    assert remap['proposed_to'] == 'two/front'
+    root['steps'][1][0]['on'].update(to=remap['proposed_to'], **remap['proposed_selector'])
+    module['steps'][1] = [candidate['replacement']]
+    after = physical_poses(plan_file(tmp_path/'edited.json', root, module), official)
+    assert all(after[k] == before[k] for k in ('one/support', 'two/support', 'reader'))
+
+
+def test_seated_pair_reports_bindings_separately_from_geometry(tmp_path, official):
+    module = deck()
+    for entry, offset in zip(module['steps'][1], (-0.5, 0.5)):
+        del entry['at']
+        entry.update(on='support', offset_studs=[0, offset])
+    proposal = cap(lint(plan_file(tmp_path/'deck.json', module), official))
+    assert proposal['status'] == 'conditional' and proposal['geometry_status'] == 'accepted'
+    assert [r['binding'] for r in proposal['source_review']] == ['support', 'support']
