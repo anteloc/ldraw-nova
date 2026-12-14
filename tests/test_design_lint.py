@@ -546,3 +546,22 @@ def test_seated_pair_reports_bindings_separately_from_geometry(tmp_path, officia
     proposal = cap(lint(plan_file(tmp_path/'deck.json', module), official))
     assert proposal['status'] == 'conditional' and proposal['geometry_status'] == 'accepted'
     assert [r['binding'] for r in proposal['source_review']] == ['support', 'support']
+
+
+def test_remapped_stud_can_change_automatic_roll(tmp_path, official):
+    module = deck()
+    binding = dict(to='front', stud=0, socket=1)
+    module['steps'].append([dict(id='reader', ref='3023b.dat', colour=1, on=binding)])
+    original = plan_file(tmp_path/'original.json', module)
+    before = physical_poses(original, official)
+    suggestion = cap(lint(original, official))
+    reader, = suggestion['source_review']
+    assert suggestion['status'] == 'conditional' and reader['check_roll']
+    module['steps'][1] = [suggestion['replacement']]
+    binding.update(to=reader['proposed_to'], **reader['proposed_selector'])
+    changed = physical_poses(plan_file(tmp_path/'automatic.json', module), official)
+    assert changed['reader'][2] != before['reader'][2]
+    # Keep the original seated orientation explicitly on the larger footprint.
+    binding['roll'] = 180
+    rebuilt = physical_poses(plan_file(tmp_path/'retained.json', module), official)
+    assert rebuilt['reader'] == before['reader'] and rebuilt['support'] == before['support']
