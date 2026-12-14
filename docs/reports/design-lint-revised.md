@@ -90,4 +90,25 @@ python -m bench.design_lint examples/copper-bean/copper-bean.mpd --max-candidate
 cmp /tmp/copper-indexed.json /tmp/copper-reference.json
 ```
 
+To regenerate the candidate ledger, use a fresh report directory and the seven input paths in the archived study order. Run from the repository root with Nova's Python environment active.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+reports=$(mktemp -d)
+python - "$reports" <<'PYTHON'
+import gzip, json, subprocess, sys
+from pathlib import Path
+
+with gzip.open('docs/reports/design-lint-policy-evidence.json.gz', 'rt') as source:
+    models = json.load(source)['models']
+for i, model in enumerate(models):
+    subprocess.run([sys.executable, '-m', 'bench.design_lint', model['input'],
+                    '--max-candidates', '10000', '--report', Path(sys.argv[1]) / f'final-{i}.json'], check=True)
+PYTHON
+python -m bench.design_lint_ledger "$reports" > "$reports/candidates.csv"
+cmp "$reports/candidates.csv" docs/reports/design-lint-revised-candidates.csv
+```
+
+With the same parts library and `ldraw-mujoco` installed, `python -m bench.design_lint_mesh_review` replays the four local clearance measurements for Copper Bean #1 and #166. It reconstructs the measured neighbourhoods from the archived evidence in a temporary directory. [Ledger comparison](../../bench/design_lint_ledger.py) · [Material review replay](../../bench/design_lint_mesh_review.py)
+
 [Lint tests](../../tests/test_design_lint.py) · [Full-scene differential fixtures](../../tests/test_design_lint_differential.py)
