@@ -395,6 +395,10 @@ def parser():
     c = commands.add_parser("finalize", help="Add the licence comment and AI keywords to a built MPD and check its delivery metadata")
     c.add_argument("model", help="Built MPD named after the model, ai-<model-name>.mpd (e.g. ai-ford-mustang.mpd); finalized in place unless --output is given")
     c.add_argument("--output", help="Write the finalized MPD here instead")
+    c = commands.add_parser("lint", help="Suggest rectangular part merges with connection and collision evidence")
+    c.add_argument("file", help="Nova plan, MPD or LDR to inspect read-only")
+    c.add_argument("--max-candidates", type=positive, default=100, help="Maximum geometric proposals to assess against the assembly")
+    c.add_argument("--report", dest="lint_report", help="Also write JSON to a new file (never overwrite)")
     c = commands.add_parser("build", help="Build a validated MPD from a JSON plan")
     c.add_argument("plan")
     c.add_argument("--output", help="MPD path (default: NAME.mpd beside NAME.plan.json or NAME.json)")
@@ -603,6 +607,13 @@ def run(args):
         return export_spaceship(args.name, args.outdir, force=args.force), 0
     library = library_path(args.library)
     parts = get_parts(library, refresh=args.command == "index", shadows=[] if args.no_shadow else args.shadow)
+    if args.command == "lint":
+        from .design_lint import lint
+        report = lint(args.file, parts, max_candidates=args.max_candidates)
+        if args.lint_report:
+            with Path(args.lint_report).open("x", encoding="utf-8") as target:
+                target.write(dumps(report) + "\n")
+        return report, 0 if report["validation"]["checks_passed"] else 1
     if args.command == "flex":
         from .flex_workflow import build
         source = Path(args.file)
@@ -1030,8 +1041,10 @@ def main():
         shown = one_line(report) if getattr(args, "quiet", False) else summarize(report)
     output = text(shown) + "\n"
     print(output, end="")
-    telemetry.record(sys.argv[1:], start, stdout_bytes=len(output.encode()), status=status,
-                     error_type=report.get("error_type") if isinstance(report, dict) else None)
+    # Lint accepts multi-file inputs. A user-configured append-only trace could alias one of them.
+    if args.command != "lint":
+        telemetry.record(sys.argv[1:], start, stdout_bytes=len(output.encode()), status=status,
+                         error_type=report.get("error_type") if isinstance(report, dict) else None)
     return status
 
 

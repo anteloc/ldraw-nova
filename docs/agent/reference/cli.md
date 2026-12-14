@@ -2,6 +2,10 @@
 
 For the normal modeling loop, follow [AGENTS.md](../../../AGENTS.md). Use `build` for fast iteration and `review` for the combined automatic checks and previews. Every existing command remains available.
 
+## Optional design lint
+
+Run `./ldraw-agent lint MODEL.plan.json` or `./ldraw-agent lint MODEL.mpd` for JSON suggestions about adjacent plain bricks, plates and tiles. Each candidate has a decision, reason, source locations and a section-local replacement. Inspect `validation`, `counts` and `budget_exhausted`. The command also accepts standalone LDR files and can save the report with `--report NEW_FILE`. [Rule, examples and measured limitations](../../reports/design-lint.md)
+
 ## Setup
 
 Run commands from the repository root. `./setup.sh` installs project-local uv, jev-rerank, ldraw-xray, ldraw-annotator, lsynth-nova, ldraw-mujoco, bun and mpd2glb, downloads the official `complete.zip` into `data/ldraw`, syncs pinned Python dependencies into `.venv`, builds a parts index and checks the committed specification text. Flex synthesis is always included. `doctor.synthesis` reports LSynth availability and version. LeoCAD remains a prerequisite you install yourself; Poppler is needed only if the committed `docs/ldraw-specs.pages.json` no longer matches the PDF. See [local setup](../../setup.md) for versions, environment variables, reruns and tool discovery. `bin/uv sync --locked --extra test` reproduces `uv.lock` after setup.
