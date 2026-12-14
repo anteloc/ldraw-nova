@@ -12,11 +12,11 @@ If the hold reports movement, open each reported `xray/hold-failure-*/mosaic.png
 
 ## Review lint suggestions
 
-After significant structural changes and before finalizing, run `./ldraw-agent lint output/TASK/model.plan.json` on the whole plan. The rule covers adjacent pairs of plain rectangular bricks, plates and tiles.
+Each successful `build` checks the whole plan for design suggestions. Read its lint summary after structural changes and before finalizing. The rule covers adjacent pairs of plain rectangular bricks, plates and tiles.
 
 - Evaluate both `accepted` and `conditional` suggestions in the installed model. For conditional suggestions, inspect the connector or collision caveats for each affected copy. Apply worthwhile changes to the plan or generator, rebuild, and rerun review on the edited construction.
 - Keep a pair when merging it would harm appearance, strength, assembly sequence or function. In working notes outside the review bundle, identify the placements and give the reason, for example “keep the two roof tiles so the hatch lifts off.” A finished model can retain lint findings.
-- Check `validation.checks_passed`, `skipped_adjacencies` and the reasons for `unassessed` candidates. If `budget_exhausted` is true, rerun with a larger `--max-candidates N` for more coverage or record the limit in your notes.
+- Check `lint.coverage` and `skipped_adjacencies`. Use `build --report FILE` for every candidate, its reason and per-copy evidence. Standalone `lint PLAN` also provides these details. Both assess all eligible candidates by default.
 
 ## Look at the model
 

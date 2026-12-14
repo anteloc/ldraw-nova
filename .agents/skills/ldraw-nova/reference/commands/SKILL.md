@@ -31,8 +31,8 @@ Many commands that read a model accept the same selection and geometry options:
 
 | Command | Purpose | Key arguments and options |
 |---|---|---|
-| `build PLAN` | Build a validated MPD from a JSON plan | `--output` (default `NAME.mpd` beside the plan), `--report`, `--force` (replace an existing MPD after successful validation), shared geometry options, `--quiet` |
-| `lint FILE` | Suggest rectangular merges with per-copy evidence | `--max-candidates N` (default 100), `--report NEW_FILE` |
+| `build PLAN` | Build a validated MPD from a JSON plan | `--output` (default `NAME.mpd` beside the plan), `--report`, `--force` (replace an existing MPD after successful validation), shared geometry options, `--quiet`, `--no-lint` |
+| `lint FILE` | Suggest rectangular merges with per-copy evidence | `--max-candidates N` (default all), `--report NEW_FILE` |
 | `review FILE` | Build if needed, check geometry, render and compare BOMs in one folder | `FILE` is a plan or MPD/LDR; `--outdir` (default `SOURCE-review`), `--mujoco` (full stability check), `--final` (whole finalized MPD, seven views), `--force`, `--no-render`, `--draft`, `--views` (default home top front), `--section`, `--colour`, shared options |
 | `validate FILE` | Check an MPD's source and, with `--geometry`, its assembly geometry | `--profile {assembly,syntax}` (default assembly), `--geometry`, `--strict` (warnings fail), shared options |
 | `render FILE` | Render review views and export a LeoCAD BOM | `--outdir` (required), `--views` (default home top front), `--timeout`, `--section`, `--colour` |

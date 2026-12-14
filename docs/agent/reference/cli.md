@@ -2,7 +2,13 @@
 
 For the normal modeling loop, follow [AGENTS.md](../../../AGENTS.md). Use `build` for fast iteration and `review` for the combined automatic checks and previews. Every existing command remains available.
 
-## Optional design lint
+## Design lint
+
+Every successful `ldraw-agent build` reports advisory design lint alongside its validation results. The summary gives counts and at most one example of each suggestion status. Use `build PLAN --report FILE` for the full `lint.candidates` list, including exact placements, transforms and per-copy evidence. `--quiet` retains counts and coverage. `--no-lint` disables the advisory stage for benchmarking or debugging.
+
+Build lint reuses the validated geometry and matched contacts. Above 500 placements, default validation skips matching. If a candidate needs it, lint matches that same geometry once for its own analysis. Validation's coverage and verdict still describe the original build checks. Explicit `--contacts none` leaves candidates needing that evidence unassessed. Read `lint.coverage` for the contact source, the number of placements with incomplete connector metadata, and whether analysis was partial or unavailable. The build remains successful if the advisory stage encounters an error.
+
+Both commands assess all eligible candidates by default. Standalone `--max-candidates N` sets an explicit limit and reports any remaining candidates as unassessed. A finished design may retain suggestions for intentional seams, strength, assembly order or function.
 
 Run `./ldraw-agent lint MODEL.plan.json` or `./ldraw-agent lint MODEL.mpd` for JSON suggestions about adjacent plain bricks, plates and tiles. Standalone LDR files are supported. Each candidate identifies both source placements, their section-local replacement and the installed copies it affects.
 

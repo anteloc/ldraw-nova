@@ -296,7 +296,7 @@ Add the licence comment and AI keywords to a built MPD and check its delivery me
 Suggest rectangular part merges with connection and collision evidence
 
 - `FILE`: Nova plan, MPD or LDR to inspect read-only
-- `--max-candidates` (default 100): Maximum geometric proposals to assess against the assembly
+- `--max-candidates`: Limit assessed proposals (default: all)
 - `--report`: Also write JSON to a new file (never overwrite)
 
 ### `build`
@@ -307,6 +307,7 @@ Build a validated MPD from a JSON plan
 - `--output`: MPD path (default: NAME.mpd beside NAME.plan.json or NAME.json)
 - `--report`
 - `--force`: Replace an existing MPD after successful validation
+- `--no-lint`: Disable design suggestions after a successful build
 - `--detail {summary,full}` (default summary)
 - `--contacts {auto,all,none}` (default auto): auto computes contacts for at most 500 physical placements; scope larger models to sections
 - `--limit` (default 200): Maximum instance/contact/pair/component rows (does not limit checks)

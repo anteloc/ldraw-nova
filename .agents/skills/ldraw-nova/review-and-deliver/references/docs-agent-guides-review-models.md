@@ -11,7 +11,7 @@ Repair the first failed prerequisite, then recheck the affected interface and fi
 
 Use `review PLAN --no-render` to check for clashes while editing. For a stability concern, run `review PLAN --mujoco` and inspect any hold-failure board. After finalization, run `review ai-NAME.mpd --final` for the whole-model physical check and seven delivery views.
 
-After significant structural changes and before finalizing, run `./ldraw-agent lint MODEL.plan.json`. Use the [review card](../cards/review.md#review-lint-suggestions) to assess suggestions and record intentional choices.
+After structural changes and before finalizing, read the lint summary from the successful build. Use the [review card](../cards/review.md#review-lint-suggestions) to assess suggestions and record intentional choices.
 
 ## Inspect with ldraw-xray
 

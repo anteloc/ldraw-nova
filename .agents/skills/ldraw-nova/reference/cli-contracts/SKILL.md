@@ -28,6 +28,8 @@ What each part of the `./ldraw-agent` interface writes, what its exit codes mean
 - A failed build preserves the previous MPD and writes `NAME.draft.mpd` when the plan produced a model.
 - Stdout is a few-kilobyte summary: `checks_passed`, errors with placement paths (plus `separation`, `gap`, or a schema `pointer` and `example`), warnings grouped by code, geometry counts including appearance checks, and `next`. `--report` adds the per-placement `source_map` and connector `seats`.
 
+Successful builds include advisory lint counts, coverage and examples. Read all candidates and their evidence in `build --report FILE`. `--no-lint` disables the stage.
+
 ## `lint`
 
 The read-only command reports `accepted`, `conditional`, `rejected` and `unassessed` candidates. Review both suggestion statuses, including per-copy caveats. Inspect `validation` and `budget_exhausted` even when the command exits successfully. [Construction review workflow](../../review-and-deliver/SKILL.md#review-lint-suggestions)
