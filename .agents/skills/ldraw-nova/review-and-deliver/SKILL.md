@@ -22,6 +22,14 @@ Ordinary reviews run `ldraw-mujoco interference` on the frozen assembly. After m
 
 If the hold reports movement, open each reported `xray/hold-failure-*/mosaic.png` and its full-size close-ups. The board marks the moving occurrences in magenta in their assembled positions. The labels identify the instance, source line and displacement. Preserve these intermediate boards through repair. Headless checks provide a replay command for each board. Edit the plan or generator, use fast interference reviews while adjusting placements, then repeat the full check. Record the checker duration under validation.
 
+## Review lint suggestions
+
+After significant structural changes and before finalizing, run `./ldraw-agent lint output/TASK/model.plan.json` on the whole plan. The rule covers adjacent pairs of plain rectangular bricks, plates and tiles.
+
+- Evaluate both `accepted` and `conditional` suggestions in the installed model. For conditional suggestions, inspect the connector or collision caveats for each affected copy. Apply worthwhile changes to the plan or generator, rebuild, and rerun review on the edited construction.
+- Keep a pair when merging it would harm appearance, strength, assembly sequence or function. In working notes outside the review bundle, identify the placements and give the reason, for example “keep the two roof tiles so the hatch lifts off.” A finished model can retain lint findings.
+- Check `validation.checks_passed`, `skipped_adjacencies` and the reasons for `unassessed` candidates. If `budget_exhausted` is true, rerun with a larger `--max-candidates N` for more coverage or record the limit in your notes.
+
 ## Look at the model
 
 1. Open the previews and compare silhouette, proportions and colours with the brief, at thumbnail size and full size.

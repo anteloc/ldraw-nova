@@ -11,6 +11,8 @@ Repair the first failed prerequisite, then recheck the affected interface and fi
 
 Use `review PLAN --no-render` to check for clashes while editing. For a stability concern, run `review PLAN --mujoco` and inspect any hold-failure board. After finalization, run `review ai-NAME.mpd --final` for the whole-model physical check and seven delivery views.
 
+After significant structural changes and before finalizing, run `./ldraw-agent lint MODEL.plan.json`. Use the [review card](../cards/review.md#review-lint-suggestions) to assess suggestions and record intentional choices.
+
 ## Inspect with ldraw-xray
 
 Use `bin/ldraw-xray` from local setup (PATH fallback only if absent). Before use, read the [xray workflow](xray.md) and [environment setup](../../setup.md). Run `bin/ldraw-xray doctor` and consult its current help. Its library, shadow and renderer environment must be checked explicitly; Nova's defaults do not configure a separately invoked CLI.

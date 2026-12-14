@@ -291,6 +291,14 @@ Add the licence comment and AI keywords to a built MPD and check its delivery me
 - `MODEL`: Built MPD named after the model, ai-<model-name>.mpd (e.g. ai-ford-mustang.mpd); finalized in place unless --output is given
 - `--output`: Write the finalized MPD here instead
 
+### `lint`
+
+Suggest rectangular part merges with connection and collision evidence
+
+- `FILE`: Nova plan, MPD or LDR to inspect read-only
+- `--max-candidates` (default 100): Maximum geometric proposals to assess against the assembly
+- `--report`: Also write JSON to a new file (never overwrite)
+
 ### `build`
 
 Build a validated MPD from a JSON plan
