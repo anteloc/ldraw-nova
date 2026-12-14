@@ -25,7 +25,7 @@ from .workflow import build_checked, check_model
 RULE = 'design.merge-rectangular'
 CAVEATS = {
     'existing_overlap_requires_review': 'A previously overlapping neighbour still overlaps the replacement bounds. '
-                                        'The measured footprint and penetration have not increased. Inspect material clearance.',
+                                        'The available overlap measurements have not increased. Inspect material clearance.',
     'weaker_contact_evidence': 'The occupied interface is geometrically equivalent, but the matcher reports lower '
                                'confidence or a lower contact grade. Review the before and after sites.',
     'potential_contact': 'At least one occupied site relies on a potential connector match. Check the mating surfaces.',
@@ -252,7 +252,8 @@ def classify_overlap(index, hit, members, trials, regular):
             if old is None or old['status'] == 'oriented_bounds_separated':
                 continue
             originals.append(old)
-            if old['status'] == hit['status'] and (hit[field] is None or old[field] + TOLERANCE >= hit[field]):
+            if old['status'] == hit['status'] and (hit[field] is None or
+                                                  old[field] is not None and old[field] + TOLERANCE >= hit[field]):
                 boxes.append(overlap_box(index.original[i], index.original[j]))
     box = overlap_box(trials.get(a, index.original[a]), trials.get(b, index.original[b]))
     if boxes and envelope_covered(box, boxes):
@@ -268,12 +269,21 @@ def classify_overlap(index, hit, members, trials, regular):
 
 def trial_neighbourhood(index, changed, trials, regular, reference):
     if not reference and index.supports_trial(changed, trials):
-        return by_owner(index.incident_contacts(changed, trials)), index.collisions(changed, trials, regular)
+        return by_owner(index.incident_contacts(changed, trials)), index.collisions(changed, trials, regular), None
     occurrences = tuple(trials.get(o.index, o) for o in index.scene.occurrences
                         if o.index in trials or o.index not in changed)
     trial = replace(index.scene, occurrences=occurrences)
     collisions = collision_pairs(trial, regular, moving=trials if len(trials) == 1 else None)
-    return by_owner(connection_contacts(trial)), collisions
+    after = by_owner(connection_contacts(trial))
+    # A fallback matcher need not be pair-local. Check unchanged-to-unchanged
+    # engagements too. Equal incident sites alone would miss a displaced claim.
+    def stationary_seats(contacts):
+        return Counter((i, own.feature_id, peer.index, other.feature_id)
+                       for i, rows in contacts.items() if i not in changed
+                       for own, peer, other, _ in rows if peer.index not in changed and i < peer.index)
+    old, new = stationary_seats(index.contacts), stationary_seats(after)
+    difference = None if old == new else dict(lost=list((old - new).elements()), gained=list((new - old).elements()))
+    return after, collisions, difference
 
 
 def assess(index, copies, target, regular, paths, steps, *, reference):
@@ -310,7 +320,13 @@ def assess(index, copies, target, regular, paths, steps, *, reference):
             trials[idx] = new
 
     if len(trials) == len(copies):
-        after, collisions = trial_neighbourhood(index, changed, trials, regular, reference)
+        after, collisions, remote_change = trial_neighbourhood(index, changed, trials, regular, reference)
+        if remote_change:
+            # This witness concerns the joint overlay of all copies.
+            next(iter(rows.values()))['stationary_sites_changed'] = {
+                change: [dict(first_path=paths[i], first_feature=f, second_path=paths[j], second_feature=g)
+                         for i, f, j, g in edges] for change, edges in remote_change.items()}
+            decisions.append(('rejected', 'stationary_sites_changed'))
         for idx, new in trials.items():
             row, old = rows[idx], before[idx]
             occupied, issue = seats((new,), after)

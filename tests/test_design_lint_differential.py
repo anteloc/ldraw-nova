@@ -112,3 +112,25 @@ def test_unknown_matcher_uses_full_trial_and_keeps_validated_baseline(official, 
     assert full.call_count == 10
     assert all(any(o.occurrence.source_model.name == 'lint-preview.ldr' for o in call.args[0].occurrences)
                for call in full.call_args_list)
+
+
+def test_full_fallback_detects_displaced_stationary_contact(tmp_path, official, monkeypatch):
+    from test_design_lint import cap, deck, plan_file, row
+    model = deck()
+    model['steps'][0].extend([row('remote-base', '3003', [200,0,0]),
+                              row('remote-cap', '3022', [200,-8,0])])
+    path = plan_file(tmp_path/'deck.json', model)
+    original = design.connection_contacts
+
+    def contacts(scene):
+        found = original(scene)
+        if not any(o.occurrence.source_model.name == 'lint-preview.ldr' for o in scene.occurrences):
+            return found
+        return [c for c in found if {c.first_occurrence.index, c.second_occurrence.index} != {1,2}]
+
+    monkeypatch.setattr(design, 'connection_contacts', contacts)
+    monkeypatch.setattr(LintSceneIndex, 'supports_trial', lambda *_: False)
+    candidate = cap(design.lint(path, official))
+    assert candidate['status'] == 'rejected' and candidate['reason'] == 'stationary_sites_changed'
+    lost = candidate['evidence'][0]['stationary_sites_changed']['lost']
+    assert len(lost) == 4 and lost[0]['first_path'] == (1,)
