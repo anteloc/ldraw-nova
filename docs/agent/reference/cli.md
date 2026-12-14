@@ -19,6 +19,8 @@ Run `./ldraw-agent lint MODEL.plan.json` or `./ldraw-agent lint MODEL.mpd` for J
 | `rejected` | The proposal crosses an observed construction boundary, changes engagements or introduces a measured body collision. Read `reason`. |
 | `unassessed` | The available evidence or assessment budget prevented a decision. |
 
+Keep named module `attach` mounts when editing their contents. Lint checks the resolved geometry in every installed copy. If a member uses `on` or `under`, or another placement seats on either member, read the conditional finding’s `source_review`. Its `geometry_status` describes the physical comparison. The replacement pose is a target for the authored seat. For dependents, inspect the proposed target ID or nested path and face-relative selector or stud offset. A null selector needs manual resolution. Preserve the bindings and compare dependent poses and orientations after rebuilding, especially when roll is automatic. Generated members, mirrors, snaps, flex routes and declared structural or mechanism constraints can limit source coverage.
+
 Both suggestion statuses include an `action`. Occupied sites identify the stationary peer and report the two connector endpoints before and after the edit, in world coordinates. For a collision comparison, `before` lists the original witnesses against that installed neighbour and `after` gives Nova’s replacement witness. Part–colour availability remains unknown. The constructor chooses the design and validates any edited model. Inspect `validation`, `counts` and `budget_exhausted`, or save the JSON with `--report NEW_FILE`. [Policy, examples and measured limitations](../../reports/design-lint-revised.md)
 
 ## Setup
