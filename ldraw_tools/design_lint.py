@@ -15,7 +15,8 @@ from .common import jsonable, normalized
 from .connection_adapter import connection_contacts
 from .connectivity import inspect_connections, placement_path
 from .document import physical_context, section_table
-from .geometry import components, geometry_complete, profiles
+from .geometry import InspectedConnectivity, components, geometry_complete, profiles
+from .lint_scene import LintSceneIndex, by_owner
 from .placement import clean
 from .validation import validate_file, validate_text
 from .workflow import build_checked, check_model
@@ -72,14 +73,6 @@ def adjacent_pairs(members, regular, skipped):
                     else:
                         skipped['no_reviewed_rectangle'] += 1
                 edges[key].append((ordinal, face, normal, sizes[axis]))
-
-
-def by_owner(contacts):
-    result = defaultdict(list)
-    for c in contacts:
-        result[c.first_occurrence.index].append((c.first, c.second_occurrence, c.second, str(c.status)))
-        result[c.second_occurrence.index].append((c.second, c.first_occurrence, c.first, str(c.status)))
-    return result
 
 
 def complete_ports(item):
@@ -204,7 +197,7 @@ def replacement_inspection(parts, first, target):
     return replace(item, attribution=replace(item.attribution, index=first.index))
 
 
-def assess(scene, parts, copies, target, regular, contacts, groups, paths, steps):
+def assess(index, copies, target, regular, paths, steps, *, reference):
     """Compare every use of a definition. All nonmembers keep the original index and world pose."""
     changed = {item.index for pair in copies for item in pair}
     trials, before = {}, {}
@@ -214,13 +207,13 @@ def assess(scene, parts, copies, target, regular, contacts, groups, paths, steps
         evidence.append(row)
         if not all(complete_ports(item) for item in (first, second)):
             return 'unassessed', 'incomplete_member_connectors', evidence
-        old, supports, problem = seats((first, second), contacts, regular)
+        old, supports, problem = seats((first, second), index.contacts, regular)
         if problem:
             return 'unassessed', problem, evidence
         if any(peer in changed for peer, _, _ in old):
             return 'unassessed', 'interacting_members_or_copies', evidence
         row.update(occupied_sites_before=len(old), supports=[[paths[i] for i in sorted(ids)] for ids in supports])
-        if all(supports) and groups[first.index] != groups[second.index]:
+        if all(supports) and index.groups[first.index] != index.groups[second.index]:
             return 'rejected', 'joins_observed_components', evidence
         common = supports[0] & supports[1]
         if not common:
@@ -228,15 +221,21 @@ def assess(scene, parts, copies, target, regular, contacts, groups, paths, steps
         if not any(paths[i][:-1] == paths[first.index][:-1]
                    and steps[i] <= steps[first.index] for i in common):
             return 'unassessed', 'support_outside_section_or_later_step', evidence
-        new = replacement_inspection(parts, first, target)
+        new = replacement_inspection(index.library, first, target)
         if new is None or not complete_ports(new):
             return 'unassessed', 'incomplete_replacement_geometry_or_connectors', evidence
         before[first.index] = old
         trials[first.index] = new
         row['shared_supports'] = [paths[i] for i in sorted(common)]
-    trial = replace(scene, occurrences=tuple(trials.get(i.index, i) for i in scene.occurrences
-                                            if i.index in trials or i.index not in changed))
-    after = by_owner(connection_contacts(trial))
+    if not reference and index.supports_trial(changed, trials):
+        after = by_owner(index.incident_contacts(changed, trials))
+        collisions = index.collisions(changed, trials, regular)
+    else:
+        occurrences = (trials.get(o.index, o) for o in index.scene.occurrences
+                       if o.index in trials or o.index not in changed)
+        trial = replace(index.scene, occurrences=tuple(occurrences))
+        after = by_owner(connection_contacts(trial))
+        collisions = collision_pairs(trial, regular, moving=trials if len(trials) == 1 else None)
     for row, (idx, new) in zip(evidence, trials.items()):
         occupied, _, problem = seats((new,), after, regular)
         if problem:
@@ -255,7 +254,7 @@ def assess(scene, parts, copies, target, regular, contacts, groups, paths, steps
             return 'unassessed', 'weaker_contact_evidence', evidence
         row.update(potential_before=sum(s == 'potential' for s in old.values()),
                    potential_after=sum(s == 'potential' for s in occupied.values()))
-    for hit in collision_pairs(trial, regular, moving=trials if len(trials) == 1 else None):
+    for hit in collisions:
         a, b = hit['instances']
         if a not in trials and b not in trials:
             continue
@@ -268,6 +267,9 @@ def assess(scene, parts, copies, target, regular, contacts, groups, paths, steps
         if hit['status'] != 'stud_zone_overlap_review_connections' or not any(k[0] == peer for k in before[idx]):
             evidence.append(dict(collision=hit, peer_path=paths[peer]))
             return 'unassessed', 'unexplained_collision_envelope', evidence
+    # Each old pair already shares an unchanged support. Equal incident sites in
+    # every copy preserve the neighbours of its contraction. Unchanged pairs keep
+    # their edges, so no unchanged component can split or join another here.
     return 'accepted', 'occupied_sites_preserved', evidence
 
 
@@ -289,15 +291,17 @@ def validate_ldraw(path, parts):
     return model, diagnostics
 
 
-def lint(path, parts, *, max_candidates=100):
+def lint(path, parts, *, max_candidates=100, reference=False):
     path = Path(path)
     plan = None
+    snapshots = []
+    options = dict(detail="summary", contacts="all", on_connectivity=None if reference else snapshots.append)
     if path.suffix.casefold() == '.json':
         plan = load_plan(path)
-        _, model, checked = build_checked(plan, parts, detail='summary', contacts='all')
+        _, model, checked = build_checked(plan, parts, **options)
     elif path.suffix.casefold() in {'.mpd', '.ldr'}:
         model, diagnostics = validate_ldraw(path, parts)
-        checked = check_model(model, parts, diagnostics, detail='summary', contacts='all')
+        checked = check_model(model, parts, diagnostics, **options)
     else:
         raise ValueError('lint expects a Nova JSON plan, MPD or LDR')
     report = dict(rule=RULE, physical_validity='not_proven', part_colour_availability='unknown',
@@ -306,14 +310,23 @@ def lint(path, parts, *, max_candidates=100):
                   assessment_budget=max_candidates, budget_exhausted=False)
     if not checked['checks_passed']:
         return report
-    return merge_rectangular(path, model, parts, plan, checked.get('source_map'), max_candidates, report)
+    return merge_rectangular(path, model, parts, plan, checked.get('source_map'), max_candidates, report,
+                             snapshots[0] if snapshots else None)
 
 
-def merge_rectangular(path, model, parts, plan, source_map, max_candidates, report):
+def merge_rectangular(path, model, parts, plan, source_map, max_candidates, report, baseline=None):
     """Enumerate proposals per definition and assess each against the original whole assembly."""
     regular = profiles()
-    scene = inspect_connections(model, parts)
-    _, library = physical_context(model, parts)
+    reference = baseline is None
+    if reference:
+        scene = inspect_connections(model, parts)
+        _, library = physical_context(model, parts)
+        contacts = connection_contacts(scene)
+        edges = [(c.first_occurrence.index, c.second_occurrence.index) for c in contacts]
+        partitions = components([item.index for item in scene.occurrences], edges)
+        baseline = InspectedConnectivity(scene, library, contacts, partitions)
+    index = LintSceneIndex(baseline)
+    scene = index.scene
     definitions = section_table(model)
     group_sections, rotation_steps = set(), {}
     for name, section in definitions.items():
@@ -327,11 +340,6 @@ def merge_rectangular(path, model, parts, plan, source_map, max_candidates, repo
                                     or words[:2] == ['MLCAD', 'BTG'] or words[0] == '!LPUB'):
                 group_sections.add(name)
                 break
-    contacts = connection_contacts(scene)
-    edges = [(c.first_occurrence.index, c.second_occurrence.index) for c in contacts]
-    partitions = components([item.index for item in scene.occurrences], edges)
-    groups = {index: number for number, group in enumerate(partitions) for index in group}
-    contacts = by_owner(contacts)
     uses = defaultdict(lambda: defaultdict(dict))
     paths, steps, cache = {}, {}, {}
     for item in scene.occurrences:
@@ -373,8 +381,8 @@ def merge_rectangular(path, model, parts, plan, source_map, max_candidates, repo
                     report['budget_exhausted'] = True
                 else:
                     assessed += 1
-                    status, reason, evidence = assess(scene, library, copies, target, regular,
-                                                      contacts, groups, paths, steps)
+                    status, reason, evidence = assess(index, copies, target, regular, paths, steps,
+                                                      reference=reference)
             placement = dict(target, colour=locations[0].get('authored_colour', colour))
             if plan and 'id' in locations[0]:
                 placement['id'] = locations[0]['id']

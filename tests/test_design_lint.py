@@ -98,7 +98,9 @@ def test_include_shared_instances_and_inherited_colour(tmp_path, official):
                    matrix=rotation('z', 90).rows)]
     main = section([mounts], name='main.ldr')
     path = plan_file(tmp_path / 'main.json', main, includes=['child.json'])
-    candidate = cap(lint(path, official))
+    report = lint(path, official)
+    assert report == lint(path, official, reference=True)
+    candidate = cap(report)
     assert candidate['status'] == 'accepted' and candidate['affected_copies'] == 2
     assert candidate['effective_colours'] == [1,4] and candidate['replacement']['colour'] == 16
     assert all(r['file'] == str(child) for r in candidate['placements'])
@@ -168,12 +170,16 @@ def test_mpd_lines_report_and_cli_read_only(tmp_path, official, monkeypatch):
 
 def test_second_copy_has_unexplained_material_overlap(tmp_path, official):
     module = deck('3069b')
+    carrier = section([[dict(id='inner', ref='deck.ldr', colour=16, at=[0,0,0])]], 'carrier.ldr')
     main = section([[
-        dict(id='one', ref='deck.ldr', colour=4, at=[0,0,0]),
-        dict(id='two', ref='deck.ldr', colour=4, at=[100,0,0]),
+        dict(id='one', ref='carrier.ldr', colour=4, at=[0,0,0]),
+        dict(id='two', ref='carrier.ldr', colour=4, at=[100,0,0]),
         row('round-plate', '4073', [100,-15,0]),
     ]], 'main.ldr')
-    candidate = cap(lint(plan_file(tmp_path/'main.json', main, module), official))
+    path = plan_file(tmp_path/'main.json', main, carrier, module)
+    report = lint(path, official)
+    assert report == lint(path, official, reference=True)
+    candidate = cap(report)
     assert candidate['affected_copies'] == 2 and candidate['status'] == 'unassessed'
     assert candidate['reason'] == 'unexplained_collision_envelope'
     assert candidate['evidence'][-1]['peer_path'] == (2,)
@@ -188,17 +194,18 @@ def test_budget_does_not_hide_unassessed_candidates(tmp_path, official):
     assert report['reasons']['assessment_budget'] == 1
 
 
-def test_changed_contact_on_same_peer_is_rejected(tmp_path, official, monkeypatch):
-    # Simulate incomplete matching for the trial only. The peer and component still match.
-    import ldraw_tools.design_lint as design
-    original = design.connection_contacts
-    def contacts(scene):
-        found = original(scene)
-        if any(o.occurrence.source_model.name == 'lint-preview.ldr' for o in scene.occurrences):
-            return found[1:]
-        return found
-    monkeypatch.setattr(design, 'connection_contacts', contacts)
-    candidate = cap(lint(plan_file(tmp_path/'deck.json', deck()), official))
+@pytest.mark.parametrize("reference", [False, True])
+def test_changed_contact_on_same_peer_is_rejected(tmp_path, official, monkeypatch, reference):
+    # Drop one matched site in the trial, downstream of both spatial queries.
+    from ldraw import inspection
+    match = inspection._paired_contacts
+    def contacts(first, second, **options):
+        found = match(first, second, **options)
+        if any(o.occurrence.source_model.name == 'lint-preview.ldr' for o in (first, second)):
+            next(found, None)
+        yield from found
+    monkeypatch.setattr(inspection, '_paired_contacts', contacts)
+    candidate = cap(lint(plan_file(tmp_path/'deck.json', deck()), official, reference=reference))
     assert candidate['status'] == 'rejected' and candidate['reason'] == 'occupied_sites_changed'
     assert candidate['evidence'][0]['lost_sites'] == 1
 
