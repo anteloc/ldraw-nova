@@ -9,7 +9,7 @@ Run the optional command on an authored plan to get edit locations in the declar
 ./ldraw-agent lint examples/copper-bean/copper-bean.mpd --max-candidates 25 --report copper-bean.lint.json
 ```
 
-The command prints JSON. An optional report destination must be a **new file**. Ordinary compilation, validation and review never invoke lint. Lint uses Nova's existing library and build caches, withholds file-backed CLI telemetry, and never saves a hypothetical assembly. Exit 0 means the baseline passed the selected assembly checks, including when there are findings or coverage limits. Exit 1 indicates baseline validation errors. Nova's ordinary input, authoring, dependency and I/O errors return 2. A source error remains visible in the report. Lint makes no network or AI calls.
+The command prints JSON. An optional report destination must be a **new file**. This initial evaluation predates [automatic lint after successful builds](design-lint-build.md). Lint uses Nova's existing library and build caches, withholds file-backed CLI telemetry, and never saves a hypothetical assembly. Exit 0 means the baseline passed the selected assembly checks, including when there are findings or coverage limits. Exit 1 indicates baseline validation errors. Nova's ordinary input, authoring, dependency and I/O errors return 2. A source error remains visible in the report. Lint makes no network or AI calls.
 
 ## Reading the result
 
@@ -18,7 +18,7 @@ The command prints JSON. An optional report destination must be a **new file**. 
 - `candidates` lists individual decisions. `counts` and `reasons` cover all enumerated proposals. `skipped_adjacencies.no_reviewed_rectangle` counts same-family full-edge matches whose union has no admitted target shape. `eligible_occurrences` counts occurrences of admitted plain parts. Other families and boundaries that are never enumerated cannot appear as zero-risk decisions.
 - `evidence` uses zero-based placement paths through the root's type-1 records to distinguish installed copies. Steps and MPD source lines are one-based. Matrices and translations in `replacement` are section-local, while contact positions in `sites` are world LDU. Each site identifies its unchanged peer and feature. `potential` and `confirmed` are the matcher's evidence grades. A reported collision witness includes the broad-phase status and peer path.
 - The report declares `part_colour_availability: unknown` and `physical_validity: not_proven`. Availability applies to every proposal. An installed geometry file and an installed palette code establish neither manufacture in that colour nor stock. Each suggestion is evaluated independently against the original. Two rows sharing a source placement are alternatives.
-- `--max-candidates` defaults to 100. Cheap step, colour and authoring exclusions precede the budget. Each remaining pair consumes one slot, including pairs that fail the first support check. Over-budget pairs remain in the report under `assessment_budget`. Read `budget_exhausted` before interpreting a model-wide count.
+- This evaluation used the original default of 100. Current builds and standalone lint assess all candidates by default. Cheap step, colour and authoring exclusions precede the budget. Each remaining pair consumes one slot, including pairs that fail the first support check. Over-budget pairs remain in the report under `assessment_budget`. Read `budget_exhausted` before interpreting a model-wide count.
 
 ## How the rule decides
 

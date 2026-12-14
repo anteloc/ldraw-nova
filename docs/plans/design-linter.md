@@ -1,8 +1,8 @@
-# An optional design linter for LDraw Nova
+# Design lint for LDraw Nova
 
 ## Development checkpoint
 
-`ldraw-agent lint` is an optional, read-only command for plans, MPDs and LDRs. Its single rule compares pairs of plain rectangular bricks, plates or tiles in the same section and step. On the seven-model corpus it offered 113 well-supported and 339 conditional suggestions and rejected 37 pairs. The current CLI contract defines the four outcomes, including `unassessed` when evidence or budget runs out. The original proposal below predates the implemented connector and support policies. [CLI contract](../agent/reference/cli.md#optional-design-lint) · [Evaluation and reproduction](../reports/design-lint-revised.md)
+Successful builds run read-only design lint automatically. The standalone command accepts plans, MPDs and LDRs. Its single rule compares pairs of plain rectangular bricks, plates or tiles in the same section and step. On the seven-model corpus it offered 113 well-supported and 339 conditional suggestions and rejected 37 pairs. The current CLI contract defines the four outcomes, including `unassessed` when evidence or budget runs out. The original proposal below predates the implemented connector and support policies. [CLI contract](../agent/reference/cli.md#design-lint) · [Evaluation and reproduction](../reports/design-lint-revised.md)
 
 | Remaining development question | Known limitation and next step |
 |---|---|
@@ -10,8 +10,8 @@
 | When can a conditional suggestion be resolved? | Connector metadata describes occupied sites. Bounding boxes give limited evidence about hollow parts, clearance and motion. Compare additional before/after neighbourhoods with the existing surface interference tool and record disagreements by part and connector. Strength and insertion order still require construction review. |
 | Can the replacement be sourced? | The catalogue resolves a part and a colour independently. Manufactured part–colour availability remains unknown. Evaluate a versioned offline inventory before offering an availability claim. |
 | How should an intentional seam survive future lint runs? | Justified suppressions and portable annotations remain design proposals. Test narrow per-finding scope, stale fingerprints, MPD round trips and independent validation errors before adding persistence. See [justified suppressions](#justified-suppressions). |
-| What would justify routine build use? | The indexed path relies on the pinned matcher's pair-local behaviour. Copper Bean took 22.44 s with all 429 candidates and no fallbacks. On dependency changes, repeat the full-scene differential and measure baseline inspection, fallback cost and memory before deciding on build integration or CI policy. |
-| What verification remains open? | The full-suite comparison had the same 79 failures and one skip as its baseline. The final stationary-contact fallback change was checked with focused tests and repository differentials. Repeat the full suite on the exact revision considered for release and track the baseline failures separately. |
+| What should be rechecked on dependency changes? | The indexed path relies on the pinned matcher's pair-local behaviour. Copper Bean took 22.44 s with all 429 candidates and no fallbacks. On dependency changes, repeat the full-scene differential and measure baseline inspection, fallback cost and memory against this baseline. See the [build integration measurements](../reports/design-lint-build.md). |
+| What verification remains open? | At build integration the full suite had 850 passes, 78 previously recorded failures and one previously recorded skip. All seven reference comparisons passed. Track the outstanding failures separately and repeat the suite on the revision considered for release. |
 
 ## Original assessment
 
