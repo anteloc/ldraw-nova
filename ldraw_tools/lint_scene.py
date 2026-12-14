@@ -3,15 +3,14 @@ from collections import defaultdict
 from dataclasses import replace
 from functools import cached_property
 from importlib.metadata import version
-from itertools import chain, product
-from math import floor
+from itertools import chain
 
 import numpy as np
-from ldraw import inspection
 
 from .collision import collision_pairs
 from .common import jsonable
 from .connection_adapter import query_frames
+from .contact_index import FrameIndex, StudEntryFilter, contact_order, feature_cells, paired_contacts
 from .technic import managed
 from .geometry import components
 
@@ -24,26 +23,15 @@ def by_owner(contacts):
     return result
 
 
-def feature_cells(item):
-    """Same feature reaches, cell width and inclusive endpoints as _candidate_occurrence_pairs."""
-    cells = set()
-    for feature in item.connections:
-        box = inspection._feature_reach(item, feature, tolerance=0.25)
-        spans = [range(floor(low / 20), floor(high / 20) + 1)
-                 for low, high in zip(jsonable(box.min), jsonable(box.max))]
-        cells.update(product(*spans))
-    return cells
-
-
 class LintSceneIndex:
-    def __init__(self, baseline):
+    def __init__(self, baseline, frames=None):
         self.scene = baseline.inspection
         self.library = baseline.library
         self.original_hits = {}
         self.section_groups = {}
         self.contacts = by_owner(baseline.contacts)
         self.groups = {idx: number for number, group in enumerate(baseline.components) for idx in group}
-        self.frames = {o.index: o for o in baseline.frames.occurrences} if baseline.frames is not None else {}
+        self.frames = frames or FrameIndex(baseline.frames)
         self.original = {o.index: o for o in self.scene.occurrences}
         # In this pinned matcher, winners and conflicts are resolved within each
         # occurrence pair. Keep the public full-scene path for other versions.
@@ -66,14 +54,6 @@ class LintSceneIndex:
         affected = chain(replacements.values(), (self.original[i] for i in changed))
         return not any(managed(f) for item in affected for f in item.connections)
 
-    @cached_property
-    def cells(self):
-        result = defaultdict(list)
-        for idx, item in self.frames.items():
-            for cell in feature_cells(item):
-                result[cell].append(idx)
-        return result
-
     def incident_contacts(self, changed, replacements):
         """Overlay all copies together. Return all and only contacts incident on new parts."""
         local = replace(self.scene, occurrences=tuple(replacements.values()))
@@ -82,20 +62,18 @@ class LintSceneIndex:
         pairs = set()
         for idx, item in new.items():
             for cell in feature_cells(item):
-                for peer in self.cells.get(cell, ()):
+                for peer in self.frames.cells.get(cell, ()):
                     if peer not in changed:
                         pairs.add(tuple(sorted((idx, peer))))
                 for peer in new_cells[cell]:
                     pairs.add(tuple(sorted((idx, peer))))
                 new_cells[cell].append(idx)
 
-        contacts = []
-        for a, b in sorted(pairs):
-            contacts.extend(inspection._paired_contacts(
-                new.get(a, self.frames[a]), new.get(b, self.frames[b]),
-                tolerance=0.25, angular_tolerance=2.0))
-        return sorted(contacts, key=lambda c: (c.first_occurrence.index, c.second_occurrence.index,
-                                               c.first.feature_id or '', c.second.feature_id or ''))
+        filters = {i: StudEntryFilter(item) for i, item in new.items()}
+        original = self.frames.filters
+        return sorted((c for a, b in sorted(pairs)
+                       for c in paired_contacts(filters.get(a, original[a]), filters.get(b, original[b]))),
+                      key=contact_order)
 
     @cached_property
     def bounds(self):

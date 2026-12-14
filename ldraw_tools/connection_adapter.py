@@ -76,7 +76,7 @@ def query_frames(inspection, *, snapping=False):
         for item in inspection.occurrences))
 
 
-def connection_contacts(inspection, *, frames=None):
+def connection_contacts(inspection, *, frames=None, generic_contacts=None):
     """Port pairs by the Technic fit rules; every other pair by pyldraw's generic matcher.
 
     A Technic port can still mate with a part that has no ports (a System part
@@ -86,9 +86,10 @@ def connection_contacts(inspection, *, frames=None):
     from .technic import managed, contacts
     if frames is None:
         frames = query_frames(inspection)
+    generic = frames.connection_contacts() if generic_contacts is None else generic_contacts()
     if not any(managed(f) for o in inspection.occurrences for f in o.connections):
-        return (*frames.connection_contacts(), *contacts(inspection))
-    mixed = [c for c in frames.connection_contacts()
+        return (*generic, *contacts(inspection))
+    mixed = [c for c in generic
              if not (managed(c.first) and managed(c.second))]
     return (*mixed, *contacts(inspection))
 

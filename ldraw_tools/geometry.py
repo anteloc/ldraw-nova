@@ -11,6 +11,7 @@ from ldraw.inspection import ConnectionContact, ModelInspection
 
 from .common import DATA, issue, jsonable
 from .appearance import DEEP
+from .contact_index import FrameIndex
 from .collision import collision_pairs, oriented_box
 from .connectivity import metadata_summary, placement_path
 from .connection_adapter import connection_contacts, query_frames
@@ -108,10 +109,11 @@ class InspectedConnectivity:
     contacts: tuple[ConnectionContact, ...] | None  # None when validation skipped matching
     components: list[list[int]]
     frames: ModelInspection | None = None
+    contact_index: FrameIndex | None = None
 
 
 def analyze_geometry(model, parts, *, pair_limit=200, instance_limit=100000,
-                     detail="full", contacts="auto", output_limit=200, offset=0, on_connectivity=None):
+                     detail="full", contacts="auto", output_limit=200, offset=0, on_connectivity=None, indexed_contacts=False):
     from .document import physical_context
     model, parts = physical_context(model, parts)
     occurrences = []
@@ -192,7 +194,11 @@ def analyze_geometry(model, parts, *, pair_limit=200, instance_limit=100000,
             overlaps.append(overlap)
     contact_mode = "all" if contacts == "auto" and len(occurrences) <= 500 else "none" if contacts == "auto" else contacts
     frames = query_frames(inspection) if contact_mode == "all" and on_connectivity is not None else None
-    contact_results = connection_contacts(inspection, frames=frames) if contact_mode == "all" else []
+    contact_index = FrameIndex(frames) if indexed_contacts and frames is not None else None
+    contact_results = []
+    if contact_mode == "all":
+        contact_results = connection_contacts(inspection, frames=frames,
+                                              generic_contacts=contact_index.contacts if contact_index else None)
     from .technic import managed
     technic_summary = None
     if contact_mode == 'all' and any(managed(f) for o in inspection.occurrences for f in o.connections):
@@ -224,7 +230,7 @@ def analyze_geometry(model, parts, *, pair_limit=200, instance_limit=100000,
     groups = components(nodes, optimistic)
     if on_connectivity is not None:
         on_connectivity(InspectedConnectivity(inspection, parts, contact_results if contact_mode == "all" else None,
-                                              groups, frames))
+                                              groups, frames, contact_index))
     confirmed_groups = components(nodes, confirmed)
     main_group = max(groups, key=len) if groups else []
     if contact_mode == "all" and len(groups) > 1:

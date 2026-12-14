@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 from dataclasses import replace
+from importlib.metadata import version
 from itertools import product
 from pathlib import Path
 
@@ -18,6 +19,7 @@ from .connectivity import inspect_connections, placement_path
 from .document import physical_context, section_table
 from .geometry import InspectedConnectivity, components, geometry_complete, profiles
 from .lint_plan import PlanDependencies
+from .contact_index import FrameIndex
 from .lint_scene import LintSceneIndex, by_owner
 from .placement import clean
 from .validation import validate_file, validate_text
@@ -366,7 +368,8 @@ def lint(path, parts, *, max_candidates=None, reference=False):
     path = Path(path)
     plan = None
     snapshots = []
-    options = dict(detail="summary", contacts="all", on_connectivity=None if reference else snapshots.append)
+    options = dict(detail="summary", contacts="all", on_connectivity=None if reference else snapshots.append,
+                   indexed_contacts=not reference and version('pyldraw3') == '1.7.0')
     if path.suffix.casefold() == '.json':
         plan = load_plan(path)
         _, model, checked = build_checked(plan, parts, **options)
@@ -401,14 +404,17 @@ def lint_checked(path, model, parts, plan, checked, baseline, *, max_candidates=
 
 def matched_index(baseline):
     """Complete an auto-mode snapshot only when the first contact-dependent proposal needs it."""
+    frame_index = baseline.contact_index
     if baseline.contacts is None:
         scene = baseline.inspection
         frames = query_frames(scene)
-        contacts = connection_contacts(scene, frames=frames)
+        if version('pyldraw3') == '1.7.0':
+            frame_index = FrameIndex(frames)
+        contacts = connection_contacts(scene, frames=frames, generic_contacts=frame_index.contacts if frame_index else None)
         edges = ((c.first_occurrence.index, c.second_occurrence.index) for c in contacts)
         baseline = replace(baseline, frames=frames, contacts=contacts,
                            components=components([o.index for o in scene.occurrences], edges))
-    return LintSceneIndex(baseline)
+    return LintSceneIndex(baseline, frame_index)
 
 
 def merge_rectangular(path, model, parts, plan, source_map, max_candidates, report, baseline=None, *, match_contacts=True):

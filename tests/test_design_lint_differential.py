@@ -134,3 +134,22 @@ def test_full_fallback_detects_displaced_stationary_contact(tmp_path, official, 
     assert candidate['status'] == 'rejected' and candidate['reason'] == 'stationary_sites_changed'
     lost = candidate['evidence'][0]['stationary_sites_changed']['lost']
     assert len(lost) == 4 and lost[0]['first_path'] == (1,)
+
+
+@pytest.mark.parametrize('angle', [0, 90, 37])
+def test_large_stud_field_pruning_matches_native_contacts_at_tolerance(official, angle):
+    from ldraw_tools.builder import rotation
+    from ldraw_tools.contact_index import FrameIndex, StudEntryFilter
+    rot = rotation('z', angle)
+    pieces = [Piece.place('3811.dat', colour=4, position=Vector(0,0,0), matrix=rot)]
+    for x, gap in [(-80, 0), (0, 0.25), (80, 0.25000001)]:
+        pieces.append(Piece.place('3022.dat', colour=4, position=rot * Vector(x,-8-gap,0), matrix=rot))
+    scene = inspect_connections(Model.from_pieces(pieces, name='entry.ldr'), official)
+    frames = query_frames(scene)
+    native = frames.connection_contacts()
+    assert native and tuple(FrameIndex(frames).contacts()) == native
+    base, tile = (StudEntryFilter(item) for item in frames.occurrences[:2])
+    if angle == 37:
+        assert base.facing(tile) is base.item
+    else:
+        assert len(base.facing(tile).connections) < len(base.item.connections)
