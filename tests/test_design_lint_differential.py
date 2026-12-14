@@ -109,6 +109,6 @@ def test_unknown_matcher_uses_full_trial_and_keeps_validated_baseline(official, 
     monkeypatch.setattr('ldraw_tools.lint_scene.version', lambda name: 'future')
     with patch.object(design, 'connection_contacts', wraps=connection_contacts) as full:
         assert design.lint(path, official) == reference
-    assert full.call_count == 6
+    assert full.call_count == 10
     assert all(any(o.occurrence.source_model.name == 'lint-preview.ldr' for o in call.args[0].occurrences)
                for call in full.call_args_list)

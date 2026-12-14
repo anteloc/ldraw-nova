@@ -13,6 +13,7 @@ from .collision import collision_pairs
 from .common import jsonable
 from .connection_adapter import query_frames
 from .technic import managed
+from .geometry import components
 
 
 def by_owner(contacts):
@@ -38,6 +39,8 @@ class LintSceneIndex:
     def __init__(self, baseline):
         self.scene = baseline.inspection
         self.library = baseline.library
+        self.original_hits = {}
+        self.section_groups = {}
         self.contacts = by_owner(baseline.contacts)
         self.groups = {idx: number for number, group in enumerate(baseline.components) for idx in group}
         self.frames = {o.index: o for o in baseline.frames.occurrences} if baseline.frames is not None else {}
@@ -46,6 +49,14 @@ class LintSceneIndex:
         # occurrence pair. Keep the public full-scene path for other versions.
         self.pair_local = (baseline.frames is not None and version('pyldraw3') == '1.7.0'
                            and list(self.original) == sorted(self.original))
+
+    @cached_property
+    def claimants(self):
+        claims = defaultdict(set)
+        for i, rows in self.contacts.items():
+            for own, peer, _, _ in rows:
+                claims[i, own.feature_id].add(peer.index)
+        return claims
 
     def supports_trial(self, changed, replacements):
         # Managed-to-managed fits have their own reach and ordering. Edges between
@@ -103,3 +114,23 @@ class LintSceneIndex:
         indices = sorted((nearby - changed) | replacements.keys())
         trial = replace(self.scene, occurrences=tuple(replacements.get(i, self.original[i]) for i in indices))
         yield from collision_pairs(trial, regular, moving=replacements if len(replacements) == 1 else None)
+
+    def section_components(self, owner, step, paths, steps):
+        """Components available inside this installed section by the candidate step."""
+        key = owner, step
+        if key not in self.section_groups:
+            nodes = {i for i in self.original if paths[i][:-1] == owner and steps[i] <= step}
+            # A hinge or another moving interface cannot establish that two pieces
+            # belong to the same fixed assembly. One ordinary stud contact suffices.
+            edges = ((i, peer.index) for i in nodes for own, peer, other, _ in self.contacts[i]
+                     if peer.index in nodes and i < peer.index
+                     and {str(own.kind), str(other.kind)} == {'stud', 'stud_receptacle'})
+            self.section_groups[key] = {i: n for n, group in enumerate(components(nodes, edges)) for i in group}
+        return self.section_groups[key]
+
+    def original_hit(self, a, b, regular):
+        key = tuple(sorted((a, b)))
+        if key not in self.original_hits:
+            pair = replace(self.scene, occurrences=tuple(self.original[i] for i in key))
+            self.original_hits[key] = next(collision_pairs(pair, regular), None)
+        return self.original_hits[key]

@@ -119,16 +119,34 @@ class StudyIndex(LintSceneIndex):
         return []
 
 
+def grid_site(item, feature, regular):
+    """Check an actual matched endpoint against the plain part's own stud lattice."""
+    code = item.occurrence.part_code.casefold()
+    if code not in rule.FAMILY:
+        return False
+    p = regular[code]
+    socket = feature.kind.value == 'stud_receptacle'
+    if not socket and (feature.kind.value != 'stud' or not p['studs']):
+        return False
+    matrix = np.asarray(item.occurrence.matrix.rows)
+    pos = matrix.T @ (np.array(jsonable(feature.position)) - jsonable(item.occurrence.position))
+    indices = pos[[0, 2]] / 20 + (np.array([p['x_studs'], p['z_studs']]) - 1) / 2
+    return (abs(pos[1] - (p['height'] if socket else 0)) <= EPS
+            and np.allclose(indices, indices.round(), atol=EPS / 20, rtol=0)
+            and all(0 <= i < n for i, n in zip(indices.round(), (p['x_studs'], p['z_studs'])))
+            and np.allclose(jsonable(feature.axis), matrix[:, 1] * (1 if socket else -1), atol=EPS, rtol=0))
+
+
 def inspect_sites(items, records, regular, changed):
     rows = []
     for item in items:
         for own, peer, other, c in records[item.index]:
             checks = []
-            if not rule.grid_site(item, own, regular):
+            if not grid_site(item, own, regular):
                 checks.append('member_grid')
             if peer.occurrence.part_code.casefold() not in rule.FAMILY:
                 checks.append('unlisted_peer')
-            elif not rule.grid_site(peer, other, regular):
+            elif not grid_site(peer, other, regular):
                 checks.append('peer_grid')
             if own.kind == other.kind:
                 checks.append('same_kind')

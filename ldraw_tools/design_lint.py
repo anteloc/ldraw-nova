@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 from dataclasses import replace
+from itertools import product
 from pathlib import Path
 
 import numpy as np
@@ -10,7 +11,7 @@ from ldraw import Matrix, Model, Piece, Vector
 from ldraw.lines import Comment, MetaCommand
 
 from .builder import load_plan
-from .collision import collision_pairs
+from .collision import TOLERANCE, collision_pairs
 from .common import jsonable, normalized
 from .connection_adapter import connection_contacts
 from .connectivity import inspect_connections, placement_path
@@ -22,6 +23,14 @@ from .validation import validate_file, validate_text
 from .workflow import build_checked, check_model
 
 RULE = 'design.merge-rectangular'
+CAVEATS = {
+    'existing_overlap_requires_review': 'A previously overlapping neighbour still overlaps the replacement bounds. '
+                                        'The measured footprint and penetration have not increased. Inspect material clearance.',
+    'weaker_contact_evidence': 'The occupied interface is geometrically equivalent, but the matcher reports lower '
+                               'confidence or a lower contact grade. Review the before and after sites.',
+    'potential_contact': 'At least one occupied site relies on a potential connector match. Check the mating surfaces.',
+    'competing_connector_claims': 'Another original part also claims an occupied peer feature. Check exclusive occupancy.',
+}
 # Explicit admission: rectangular-parts.json also describes masonry and ribbed parts.
 PLAIN = {
     'brick': '3001 3002 3003 3004 3005 3007 3008 3009 3010 3622',
@@ -80,49 +89,66 @@ def complete_ports(item):
     return meta is not None and str(meta.coverage) == 'complete'
 
 
-def grid_site(item, feature, regular):
-    """Check an actual matched endpoint against the plain part's own stud lattice."""
-    code = item.occurrence.part_code.casefold()
-    if code not in FAMILY:
-        return False
-    p = regular[code]
-    socket = feature.kind.value == 'stud_receptacle'
-    if not socket and (feature.kind.value != 'stud' or not p['studs']):
-        return False
-    matrix = np.asarray(item.occurrence.matrix.rows)
-    pos = matrix.T @ (np.array(jsonable(feature.position)) - jsonable(item.occurrence.position))
-    indices = pos[[0, 2]] / 20 + (np.array([p['x_studs'], p['z_studs']]) - 1) / 2
-    return (abs(pos[1] - (p['height'] if socket else 0)) <= EPS
-            and np.allclose(indices, indices.round(), atol=EPS / 20, rtol=0)
-            and all(0 <= i < n for i, n in zip(indices.round(), (p['x_studs'], p['z_studs'])))
-            and np.allclose(jsonable(feature.axis), matrix[:, 1] * (1 if socket else -1), atol=EPS, rtol=0))
+def endpoint(feature):
+    return dict(feature=feature.feature_id, kind=str(feature.kind), role=str(feature.role),
+                position=jsonable(feature.position), axis=jsonable(feature.axis),
+                confidence=feature.confidence, source=str(feature.source))
 
 
-def seats(items, contacts, regular):
-    """Key occupied seats by the unchanged peer, feature and position, across differing moulds."""
-    occupied, supports = {}, []
+def seats(items, contacts):
+    """Match by the stationary occurrence and feature. Member IDs can differ between moulds."""
+    occupied = {}
+    claimed = set()
     for item in items:
-        support = set()
         for own, peer, other, status in contacts[item.index]:
             if not complete_ports(peer):
-                return {}, [], 'incomplete_peer_connectors'
-            if not (grid_site(item, own, regular) and grid_site(peer, other, regular)
-                    and own.kind != other.kind
-                    and np.allclose(jsonable(own.position), jsonable(other.position), atol=EPS, rtol=0)
-                    and np.allclose(jsonable(own.axis), -np.array(jsonable(other.axis)), atol=EPS, rtol=0)):
-                return {}, [], 'unverified_mating_site'
-            # Only the reviewed square underside adaptation may supply a potential seat.
-            if status != 'confirmed' and not any('nova:inscribed-stud-in-square-socket' in f.provenance
-                                                 for f in (own, other)):
-                return {}, [], 'unverified_potential_contact'
-            key = (peer.index, other.feature_id, tuple(clean(jsonable(other.position), 5)))
-            if key in occupied:
-                return {}, [], 'ambiguous_occupation'
-            occupied[key] = status
-            if own.kind.value == 'stud_receptacle':
-                support.add(peer.index)
-        supports.append(support)
-    return occupied, supports, None
+                return occupied, 'incomplete_peer_connectors'
+            if ({str(own.kind), str(other.kind)} != {'stud', 'stud_receptacle'} or
+                    not own.feature_id or not other.feature_id):
+                return occupied, 'unverified_mating_site'
+            key = peer.index, other.feature_id
+            member_site = item.index, own.feature_id
+            if key in occupied or member_site in claimed:
+                return occupied, 'ambiguous_occupation'
+            claimed.add(member_site)
+            occupied[key] = dict(grade=status, member=endpoint(own), peer=endpoint(other))
+    return occupied, None
+
+
+def compare_sites(old, new, paths, row):
+    row.update(occupied_sites_before=len(old), occupied_sites_after=len(new),
+               lost_sites=len(old.keys() - new.keys()), gained_sites=len(new.keys() - old.keys()),
+               potential_before=sum(v['grade'] == 'potential' for v in old.values()),
+               potential_after=sum(v['grade'] == 'potential' for v in new.values()), sites=[])
+    changed_pose = False
+    weaker = False
+    for key in sorted(old.keys() | new.keys()):
+        previous, current = old.get(key), new.get(key)
+        row['sites'].append(dict(peer_path=paths[key[0]], feature=key[1],
+                                 world_ldu=(previous or current)['peer']['position'],
+                                 before=previous['grade'] if previous else None,
+                                 after=current['grade'] if current else None,
+                                 before_endpoints=previous and {k: previous[k] for k in ('member', 'peer')},
+                                 after_endpoints=current and {k: current[k] for k in ('member', 'peer')}))
+        if previous is None or current is None:
+            continue
+        weaker |= previous['grade'] == 'confirmed' and current['grade'] != 'confirmed'
+        for side in ('member', 'peer'):
+            a, b = previous[side], current[side]
+            # Roll about an ordinary circular stud axis is immaterial.
+            changed_pose |= (a['kind'] != b['kind'] or a['role'] != b['role'] or
+                             not np.allclose(a['position'], b['position'], atol=EPS, rtol=0) or
+                             not np.allclose(a['axis'], b['axis'], atol=EPS, rtol=0))
+            weaker |= b['confidence'] < a['confidence']
+    if old.keys() != new.keys():
+        return 'occupied_sites_changed'
+    if changed_pose:
+        return 'occupied_pose_changed'
+    if weaker:
+        row['caveats'].append('weaker_contact_evidence')
+    if row['potential_after']:
+        row['caveats'].append('potential_contact')
+    return None
 
 
 def colour_token(colour):
@@ -197,79 +223,140 @@ def replacement_inspection(parts, first, target):
     return replace(item, attribution=replace(item.attribution, index=first.index))
 
 
+def overlap_box(a, b):
+    return (np.maximum(jsonable(a.bounds.min), jsonable(b.bounds.min)),
+            np.minimum(jsonable(a.bounds.max), jsonable(b.bounds.max)))
+
+
+def envelope_covered(box, originals):
+    """Check that the measured AABB footprint stays within the old pairwise overlaps."""
+    low, high = box
+    intervals = []
+    for axis in range(3):
+        cuts = sorted({low[axis], high[axis]} | {p[axis] for bounds in originals for p in bounds
+                                                 if low[axis] < p[axis] < high[axis]})
+        intervals.append([(a + b) / 2 for a, b in zip(cuts, cuts[1:]) if b - a > TOLERANCE])
+    return all(any(np.all(a - TOLERANCE <= point) and np.all(point <= b + TOLERANCE) for a, b in originals)
+               for point in product(*intervals))
+
+
+def classify_overlap(index, hit, members, trials, regular):
+    """Compare the same installed neighbours, including pairs of edited copies."""
+    a, b = hit['instances']
+    originals = []
+    boxes = []
+    field = 'body_penetration' if hit['status'] == 'rectangular_body_overlap' else 'oriented_penetration'
+    for i in members.get(a, (a,)):
+        for j in members.get(b, (b,)):
+            old = index.original_hit(i, j, regular)
+            if old is None or old['status'] == 'oriented_bounds_separated':
+                continue
+            originals.append(old)
+            if old['status'] == hit['status'] and (hit[field] is None or old[field] + TOLERANCE >= hit[field]):
+                boxes.append(overlap_box(index.original[i], index.original[j]))
+    box = overlap_box(trials.get(a, index.original[a]), trials.get(b, index.original[b]))
+    if boxes and envelope_covered(box, boxes):
+        return 'existing_overlap_requires_review', originals
+    if hit['status'] == 'rectangular_body_overlap':
+        if any(old['status'] == hit['status'] for old in originals):
+            # A larger minimum separating translation or stud-inclusive AABB
+            # alone cannot localize new material inside a pre-existing clash.
+            return 'changed_body_overlap_requires_review', originals
+        return 'replacement_body_overlap', originals
+    return 'new_or_increased_collision_envelope', originals
+
+
+def trial_neighbourhood(index, changed, trials, regular, reference):
+    if not reference and index.supports_trial(changed, trials):
+        return by_owner(index.incident_contacts(changed, trials)), index.collisions(changed, trials, regular)
+    occurrences = tuple(trials.get(o.index, o) for o in index.scene.occurrences
+                        if o.index in trials or o.index not in changed)
+    trial = replace(index.scene, occurrences=occurrences)
+    collisions = collision_pairs(trial, regular, moving=trials if len(trials) == 1 else None)
+    return by_owner(connection_contacts(trial)), collisions
+
+
 def assess(index, copies, target, regular, paths, steps, *, reference):
-    """Compare every use of a definition. All nonmembers keep the original index and world pose."""
-    changed = {item.index for pair in copies for item in pair}
-    trials, before = {}, {}
-    evidence = []
+    """Overlay every installed copy together, then report evidence per copy."""
+    members = {a.index: (a.index, b.index) for a, b in copies}
+    changed = {i for pair in members.values() for i in pair}
+    trials, before, rows = {}, {}, {}
+    decisions = []
     for first, second in copies:
-        row = dict(placement_paths=[paths[first.index], paths[second.index]])
-        evidence.append(row)
-        if not all(complete_ports(item) for item in (first, second)):
-            return 'unassessed', 'incomplete_member_connectors', evidence
-        old, supports, problem = seats((first, second), index.contacts, regular)
-        if problem:
-            return 'unassessed', problem, evidence
-        if any(peer in changed for peer, _, _ in old):
-            return 'unassessed', 'interacting_members_or_copies', evidence
-        row.update(occupied_sites_before=len(old), supports=[[paths[i] for i in sorted(ids)] for ids in supports])
-        if all(supports) and index.groups[first.index] != index.groups[second.index]:
-            return 'rejected', 'joins_observed_components', evidence
-        common = supports[0] & supports[1]
-        if not common:
-            return 'unassessed', 'no_shared_stud_support', evidence
-        if not any(paths[i][:-1] == paths[first.index][:-1]
-                   and steps[i] <= steps[first.index] for i in common):
-            return 'unassessed', 'support_outside_section_or_later_step', evidence
+        idx = first.index
+        row = rows[idx] = dict(placement_paths=[paths[idx], paths[second.index]], caveats=[])
+        old, issue = seats((first, second), index.contacts)
+        before[idx] = old
+        if not all(complete_ports(o) for o in (first, second)):
+            issue = 'incomplete_member_connectors'
+        if any(peer in changed for peer, _ in old):
+            issue = 'interacting_members_or_copies'
+        if issue:
+            row['original_issue'] = issue
+            decisions.append(('unassessed', issue))
+        elif index.groups[idx] != index.groups[second.index]:
+            row['boundary'] = 'joins_observed_components'
+            decisions.append(('rejected', row['boundary']))
+        else:
+            local = index.section_components(paths[idx][:-1], steps[idx], paths, steps)
+            if local[idx] != local[second.index]:
+                row['boundary'] = 'separate_assemblies_at_build_step'
+                decisions.append(('rejected', row['boundary']))
         new = replacement_inspection(index.library, first, target)
         if new is None or not complete_ports(new):
-            return 'unassessed', 'incomplete_replacement_geometry_or_connectors', evidence
-        before[first.index] = old
-        trials[first.index] = new
-        row['shared_supports'] = [paths[i] for i in sorted(common)]
-    if not reference and index.supports_trial(changed, trials):
-        after = by_owner(index.incident_contacts(changed, trials))
-        collisions = index.collisions(changed, trials, regular)
-    else:
-        occurrences = (trials.get(o.index, o) for o in index.scene.occurrences
-                       if o.index in trials or o.index not in changed)
-        trial = replace(index.scene, occurrences=tuple(occurrences))
-        after = by_owner(connection_contacts(trial))
-        collisions = collision_pairs(trial, regular, moving=trials if len(trials) == 1 else None)
-    for row, (idx, new) in zip(evidence, trials.items()):
-        occupied, _, problem = seats((new,), after, regular)
-        if problem:
-            return 'unassessed', problem, evidence
-        old = before[idx]
-        row.update(occupied_sites_after=len(occupied), lost_sites=len(old.keys() - occupied.keys()),
-                   gained_sites=len(occupied.keys() - old.keys()))
-        row['sites'] = []
-        for key in sorted(old.keys() | occupied.keys()):
-            peer, feature, position = key
-            row['sites'].append(dict(peer_path=paths[peer], feature=feature, world_ldu=position,
-                                     before=old.get(key), after=occupied.get(key)))
-        if old.keys() != occupied.keys():
-            return 'rejected', 'occupied_sites_changed', evidence
-        if any(old[k] == 'confirmed' and occupied[k] != 'confirmed' for k in old):
-            return 'unassessed', 'weaker_contact_evidence', evidence
-        row.update(potential_before=sum(s == 'potential' for s in old.values()),
-                   potential_after=sum(s == 'potential' for s in occupied.values()))
-    for hit in collisions:
-        a, b = hit['instances']
-        if a not in trials and b not in trials:
-            continue
-        if hit['status'] == 'oriented_bounds_separated':
-            continue
-        idx, peer = (a, b) if a in trials else (b, a)
-        if hit['status'] == 'rectangular_body_overlap':
-            evidence.append(dict(collision=hit, peer_path=paths[peer]))
-            return 'rejected', 'replacement_body_overlap', evidence
-        if hit['status'] != 'stud_zone_overlap_review_connections' or not any(k[0] == peer for k in before[idx]):
-            evidence.append(dict(collision=hit, peer_path=paths[peer]))
-            return 'unassessed', 'unexplained_collision_envelope', evidence
-    # Each old pair already shares an unchanged support. Equal incident sites in
-    # every copy preserve the neighbours of its contraction. Unchanged pairs keep
-    # their edges, so no unchanged component can split or join another here.
+            row['replacement_issue'] = 'incomplete_replacement_geometry_or_connectors'
+            decisions.append(('unassessed', row['replacement_issue']))
+        if new is not None:
+            trials[idx] = new
+
+    if len(trials) == len(copies):
+        after, collisions = trial_neighbourhood(index, changed, trials, regular, reference)
+        for idx, new in trials.items():
+            row, old = rows[idx], before[idx]
+            occupied, issue = seats((new,), after)
+            if issue:
+                if issue == 'ambiguous_occupation' and 'original_issue' not in row:
+                    issue = 'new_competing_engagement'
+                    decisions.append(('rejected', issue))
+                else:
+                    decisions.append(('unassessed', issue))
+                row['replacement_issue'] = issue
+            if 'original_issue' in row or 'replacement_issue' in row:
+                continue
+            difference = compare_sites(old, occupied, paths, row)
+            if difference:
+                row['site_difference'] = difference
+                decisions.append(('rejected', difference))
+            # The native matcher resolves competition within a pair. A preserved
+            # peer feature may also have a claimant outside this proposed edit.
+            if any(len(index.claimants[key]) > 1 for key in old):
+                row['caveats'].append('competing_connector_claims')
+
+        for hit in collisions:
+            a, b = hit['instances']
+            if not (a in trials or b in trials) or hit['status'] == 'oriented_bounds_separated':
+                continue
+            idx, peer = (a, b) if a in trials else (b, a)
+            if hit['status'] == 'stud_zone_overlap_review_connections' and any(i == peer for i, _ in before[idx]):
+                continue
+            reason, originals = classify_overlap(index, hit, members, trials, regular)
+            row = rows[idx]
+            row.setdefault('collisions', []).append(dict(peer_path=paths[peer], comparison=reason,
+                                                         before=originals, after=hit))
+            if reason == 'existing_overlap_requires_review':
+                if reason not in row['caveats']:
+                    row['caveats'].append(reason)
+            else:
+                status = 'rejected' if reason == 'replacement_body_overlap' else 'unassessed'
+                decisions.append((status, reason))
+
+    evidence = list(rows.values())
+    for severity in ('rejected', 'unassessed'):
+        for status, reason in decisions:
+            if status == severity:
+                return status, reason, evidence
+    if any(row['caveats'] for row in evidence):
+        return 'conditional', 'review_required', evidence
     return 'accepted', 'occupied_sites_preserved', evidence
 
 
@@ -305,8 +392,8 @@ def lint(path, parts, *, max_candidates=100, reference=False):
     else:
         raise ValueError('lint expects a Nova JSON plan, MPD or LDR')
     report = dict(rule=RULE, physical_validity='not_proven', part_colour_availability='unknown',
-                  validation={k: checked[k] for k in ('checks_passed', 'diagnostics')}, candidates=[],
-                  counts=dict(accepted=0, rejected=0, unassessed=0), reasons={}, skipped_adjacencies=Counter(),
+                  caveat_descriptions=CAVEATS.copy(), validation={k: checked[k] for k in ('checks_passed', 'diagnostics')}, candidates=[],
+                  counts=dict(accepted=0, conditional=0, rejected=0, unassessed=0), reasons={}, skipped_adjacencies=Counter(),
                   assessment_budget=max_candidates, budget_exhausted=False)
     if not checked['checks_passed']:
         return report
@@ -389,9 +476,10 @@ def merge_rectangular(path, model, parts, plan, source_map, max_candidates, repo
             candidate = dict(status=status, reason=reason, section=section, placements=locations,
                              replacement=placement, effective_colours=effective,
                              affected_copies=len(copies), evidence=evidence)
-            if status == 'accepted':
-                candidate['action'] = ('Replace the first placement in its section with the proposed placement '
-                                       'and remove the second. This removes their shared seam.')
+            if status in ('accepted', 'conditional'):
+                candidate['caveats'] = sorted({c for row in evidence for c in row['caveats']})
+                candidate['action'] = ('Consider replacing the first placement with the proposed placement and removing the '
+                                       'second. This removes their shared seam. Review any caveats and validate the edited model.')
             report['candidates'].append(candidate)
             report['counts'][status] += 1
     report['reasons'] = dict(sorted(Counter(row['reason'] for row in report['candidates']).items()))

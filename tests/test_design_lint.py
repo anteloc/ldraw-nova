@@ -83,7 +83,8 @@ def test_separate_supports_and_validation_errors(tmp_path, official):
     path = plan_file(tmp_path / 'deck.json', original)
     candidate = cap(lint(path, official))
     assert (candidate['status'], candidate['reason']) == ('rejected', 'joins_observed_components')
-    assert len(candidate['evidence'][0]['supports']) == 2
+    assert candidate['evidence'][0]['boundary'] == 'joins_observed_components'
+    assert candidate['evidence'][0]['occupied_sites_after'] == 4
     original['steps'][1][1]['at'] = [0,-8,-9]
     report = lint(plan_file(path, original), official)
     assert not report['candidates'] and not report['validation']['checks_passed']
@@ -180,9 +181,12 @@ def test_second_copy_has_unexplained_material_overlap(tmp_path, official):
     report = lint(path, official)
     assert report == lint(path, official, reference=True)
     candidate = cap(report)
-    assert candidate['affected_copies'] == 2 and candidate['status'] == 'unassessed'
-    assert candidate['reason'] == 'unexplained_collision_envelope'
-    assert candidate['evidence'][-1]['peer_path'] == (2,)
+    assert candidate['affected_copies'] == 2 and candidate['status'] == 'conditional'
+    assert candidate['caveats'] == ['existing_overlap_requires_review']
+    first, second = candidate['evidence']
+    assert 'collisions' not in first
+    hit, = second['collisions']
+    assert hit['peer_path'] == (2,) and hit['before'] and hit['after']['status'] == 'review_oriented_bounds'
 
 
 def test_budget_does_not_hide_unassessed_candidates(tmp_path, official):
@@ -190,7 +194,7 @@ def test_budget_does_not_hide_unassessed_candidates(tmp_path, official):
     module['steps'][0].append(row('another-base', '3003', [100,0,0]))
     module['steps'][1].extend([row('a','3023b',[100,-8,-10]), row('b','3023b',[100,-8,10])])
     report = lint(plan_file(tmp_path/'deck.json', module), official, max_candidates=1)
-    assert report['budget_exhausted'] and report['counts'] == dict(accepted=1, rejected=0, unassessed=1)
+    assert report['budget_exhausted'] and report['counts'] == dict(accepted=1, conditional=0, rejected=0, unassessed=1)
     assert report['reasons']['assessment_budget'] == 1
 
 
@@ -280,3 +284,103 @@ def test_ldraw_step_and_group_boundaries(tmp_path, official, boundary, reason):
     candidate, = report['candidates']
     assert [loc['line'] for loc in candidate['placements']] == [5, 7]
     assert candidate['reason'] == reason and candidate['status'] != 'accepted'
+
+
+@pytest.mark.parametrize('angle,later,reason', [
+    (0, False, 'occupied_sites_preserved'), (90, False, 'occupied_sites_preserved'),
+    (90, True, 'separate_assemblies_at_build_step')])
+def test_bridge_above_and_step_boundary(tmp_path, official, angle, later, reason):
+    members = [row('front', '3023b', [0,0,-10]), row('back', '3023b', [0,0,10])]
+    upper = [row('bridge', '3003', [0,-24,0])]
+    child = section([members, upper] if later else [members + upper])
+    root = section([[dict(id='module', ref='deck.ldr', colour=4, at=[40,80,40],
+                          matrix=rotation('z', angle).rows)]], 'root.ldr')
+    path = plan_file(tmp_path/'deck.json', root, child)
+    report = lint(path, official)
+    assert report == lint(path, official, reference=True)
+    candidate = cap(report)
+    assert candidate['reason'] == reason
+    assert candidate['status'] == ('rejected' if later else 'accepted')
+    assert len(candidate['evidence'][0]['sites']) == 4
+
+
+def test_long_brick_confidence_downgrade_is_a_suggestion(tmp_path, official):
+    base = [row('base', '3008', [0,0,0])]
+    members = [row('front', '3010', [-40,-24,0]), row('back', '3010', [40,-24,0])]
+    path = plan_file(tmp_path/'wall.json', section([base, members]))
+    report = lint(path, official)
+    assert report == lint(path, official, reference=True)
+    candidate = cap(report)
+    assert candidate['status'] == 'conditional' and 'weaker_contact_evidence' in candidate['caveats']
+    sites = candidate['evidence'][0]['sites']
+    assert len(sites) == 8
+    for site in sites:
+        a, b = site['before_endpoints'], site['after_endpoints']
+        assert a['peer'] == b['peer']
+        assert a['member']['position'] == b['member']['position']
+        assert a['member']['axis'] == b['member']['axis']
+        assert site['before'] == 'confirmed' and site['after'] == 'potential'
+        assert a['member']['confidence'] > b['member']['confidence']
+
+
+def test_unlisted_baseplate_stud_and_existing_envelope(tmp_path, official):
+    members = [row('front', '3070b', [-10,-8,-10]), row('back', '3070b', [10,-8,-10])]
+    path = plan_file(tmp_path/'paving.json', section([[row('base', '3811', [0,0,0])], members]))
+    report = lint(path, official)
+    assert report == lint(path, official, reference=True)
+    candidate = cap(report)
+    assert candidate['status'] == 'conditional'
+    assert 'existing_overlap_requires_review' in candidate['caveats']
+    assert len(candidate['evidence'][0]['sites']) == 2
+    assert all(site['peer_path'] == (0,) for site in candidate['evidence'][0]['sites'])
+
+
+def test_same_peer_different_pose_and_gained_site():
+    from ldraw_tools.design_lint import compare_sites
+    endpoint = dict(kind='stud', role='male', position=[0, 0, 0], axis=[0, -1, 0], confidence=1.0)
+    seat = dict(grade='confirmed', peer=endpoint, member=dict(endpoint, role='female', kind='stud_receptacle'))
+    before = {(3, 'A'): seat}
+    for change in (dict(position=[0.1, 0, 0]), dict(axis=[0, 1, 0])):
+        after = {(3, 'A'): dict(seat, member=dict(seat['member'], **change))}
+        assert compare_sites(before, after, {3:(3,)}, dict(caveats=[])) == 'occupied_pose_changed'
+    assert compare_sites(before, {**before, (3, 'B'): seat}, {3:(3,)}, dict(caveats=[])) == 'occupied_sites_changed'
+
+
+@pytest.mark.parametrize('status,old_depth,new_depth,end,expected', [
+    ('review_oriented_bounds', 1, 1, 2, 'existing_overlap_requires_review'),
+    ('review_oriented_bounds', 1, 1, 3, 'new_or_increased_collision_envelope'),
+    ('review_oriented_bounds', 1, 2, 2, 'new_or_increased_collision_envelope'),
+    ('rectangular_body_overlap', None, 1, 2, 'replacement_body_overlap'),
+    ('rectangular_body_overlap', 1, 2, 2, 'changed_body_overlap_requires_review'),
+    ('rectangular_body_overlap', 1, 1, 2, 'existing_overlap_requires_review'),
+    ('rectangular_body_overlap', 1, 1, 3, 'changed_body_overlap_requires_review'),
+])
+def test_compare_overlap_depth_and_combined_footprint(status, old_depth, new_depth, end, expected):
+    from ldraw_tools.design_lint import classify_overlap
+    def box(lo, hi):
+        return SimpleNamespace(bounds=SimpleNamespace(min=Vector(lo,0,0), max=Vector(hi,1,1)))
+    def hit(depth):
+        return dict(status=status, instances=[0,2], oriented_penetration=depth, body_penetration=depth)
+    index = SimpleNamespace(original={0:box(0,1), 1:box(1,2), 2:box(0,3)},
+                            original_hit=lambda *_: hit(old_depth) if old_depth is not None else None)
+    comparison, originals = classify_overlap(index, hit(new_depth), {0:(0,1)}, {0:box(0,end)}, {})
+    assert comparison == expected
+    assert len(originals) == (0 if old_depth is None else 2)
+
+
+def test_new_competing_engagement_blocks_suggestion(tmp_path, official, monkeypatch):
+    from ldraw import inspection
+    match = inspection._paired_contacts
+
+    def contacts(first, second, **options):
+        for contact in match(first, second, **options):
+            yield contact
+            if any(o.occurrence.source_model.name == 'lint-preview.ldr' for o in (first, second)):
+                yield contact
+
+    monkeypatch.setattr(inspection, '_paired_contacts', contacts)
+    path = plan_file(tmp_path/'deck.json', deck())
+    candidate = cap(lint(path, official))
+    assert candidate == cap(lint(path, official, reference=True))
+    assert candidate['status'] == 'rejected' and candidate['reason'] == 'new_competing_engagement'
+    assert 'action' not in candidate
