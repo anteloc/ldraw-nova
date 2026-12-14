@@ -9,6 +9,8 @@ A successful `ldraw-agent build` writes the validated MPD and evaluates `design.
 - Above 500 occurrences, default validation skips contact matching. Lint enumerates candidates on that same geometry and computes its own contact baseline **once**, only if a candidate reaches the interface checks. The build's `geometry.contacts_checked` and validation diagnostics still describe the validation that ran. Explicit `--contacts none` preserves geometric enumeration and marks contact-dependent candidates `unassessed` with reason `contacts_disabled`.
 - Coverage reports incomplete connector metadata even when every enumerated candidate received a decision. A lint exception after publication produces `lint.coverage.status = unavailable` and an error message. Failed validation retains its normal diagnostics, draft handling and exit code. `build --no-lint` omits this stage. The standalone command remains useful for MPDs, LDRs and detailed investigation of plans.
 
+The measurements below describe the first build integration. The subsequent investigation covers source dependencies, rebuilt mounts and the revised matcher timings. [Attachment and performance evaluation](design-lint-attachments.md)
+
 ## End-to-end overhead
 
 Median wall seconds from three fresh CLI processes per configuration, including startup, validation, MPD publication and summary output. Runs used CPython 3.12.12, pyldraw3 1.7.0, installed official parts, repository shadows, one OpenBLAS thread and default validation contacts. The six-run order was off, on, on, off, off, on. Differences below are differences of medians on a shared host.
