@@ -135,37 +135,6 @@ Then open a new terminal, so that it picks up the new variables.
 
 For details, options and troubleshooting, see [Local setup](docs/setup.md). To browse the reference models agents learn from, run `./model-selector.sh` and open http://127.0.0.1:8770/.
 
-## Physics validation
-
-Generated models **physics** are now **validated for stability** via [MuJoCo](https://github.com/google-deepmind/mujoco), wrapped on a **new agentic tool** named [ldraw-mujoco](https://github.com/anteloc/ldraw-mujoco#check-a-model-stage-by-stage) to build a **physics debugging tool** 🤓
-
-Validation process is **iterative**, with this new tool reporting **geometry** and **stability errors** to the agent like a debugger would do.
-
-Error reports include **references** to the LDraw **source code lines** causing the errors and **fix hints**, so the agent can fix exactly those lines and validate again:
-
-```mermaid
-flowchart LR
-    M(["model.mpd"]) --> I
-    I["<b>1 · interference</b><br/>Do parts clip into each other?<br/><br/><i>pyldraw3: reads the model<br/>libigl: measures overlaps</i>"]
-    S["<b>2 · support</b><br/>Is every part held by its connectors?<br/><br/><i>pyldraw3: finds connections<br/>MuJoCo: builds the bodies<br/>libigl: checks what touches</i>"]
-    H["<b>3 · hold</b><br/>Does it stay put for 5 s?<br/><br/><i>MuJoCo: simulates gravity</i>"]
-    P(["passed"])
-    F["<b>agent applies the fixes</b><br/>edits the lines the report names"]
-
-    I --> S
-    S -->|both pass| H
-    H -->|holds| P
-    S -->|clash, misaligned<br/>or floating| F
-    H -->|a part moved| F
-    F --> I
-
-    classDef ok fill:#e6f4e6,stroke:#3b8f3b,color:#143314
-    classDef fix fill:#fff1dc,stroke:#c77a00,color:#4a2c00
-    class P ok
-    class F fix
-```
-
-
 ## Why all of this?
 
 Well, to summarize: I did this in order to get **agentic LLMs capable of designing buildable, physical things!**
@@ -233,6 +202,36 @@ flowchart TD
     build --> model[LDraw model]
     model --> review[Inspect and repair]
     review --> plan
+```
+
+## Physics validation
+
+Generated models **physics** are now **validated for stability** via [MuJoCo](https://github.com/google-deepmind/mujoco), wrapped on a **new agentic tool** named [ldraw-mujoco](https://github.com/anteloc/ldraw-mujoco#check-a-model-stage-by-stage) to build a **physics debugging tool** 🤓
+
+Validation process is **iterative**, with this new tool reporting **geometry** and **stability errors** to the agent like a debugger would do.
+
+Error reports include **references** to the LDraw **source code lines** causing the errors and **fix hints**, so the agent can fix exactly those lines and validate again:
+
+```mermaid
+flowchart LR
+    M(["model.mpd"]) --> I
+    I["<b>1 · interference</b><br/>Do parts clip into each other?<br/><br/><i>pyldraw3: reads the model<br/>libigl: measures overlaps</i>"]
+    S["<b>2 · support</b><br/>Is every part held by its connectors?<br/><br/><i>pyldraw3: finds connections<br/>MuJoCo: builds the bodies<br/>libigl: checks what touches</i>"]
+    H["<b>3 · hold</b><br/>Does it stay put for 5 s?<br/><br/><i>MuJoCo: simulates gravity</i>"]
+    P(["passed"])
+    F["<b>agent applies the fixes</b><br/>edits the lines the report names"]
+
+    I --> S
+    S -->|both pass| H
+    H -->|holds| P
+    S -->|clash, misaligned<br/>or floating| F
+    H -->|a part moved| F
+    F --> I
+
+    classDef ok fill:#e6f4e6,stroke:#3b8f3b,color:#143314
+    classDef fix fill:#fff1dc,stroke:#c77a00,color:#4a2c00
+    class P ok
+    class F fix
 ```
 
 ## Agent's informational sources
