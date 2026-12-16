@@ -2,16 +2,19 @@
 from __future__ import annotations
 
 import json
+from dataclasses import dataclass
 from itertools import product
 
 import numpy as np
-from ldraw import inspect_model
+from ldraw import Parts, inspect_model
+from ldraw.inspection import ConnectionContact, ModelInspection
 
 from .common import DATA, issue, jsonable
 from .appearance import DEEP
+from .contact_index import FrameIndex
 from .collision import collision_pairs, oriented_box
 from .connectivity import metadata_summary, placement_path
-from .connection_adapter import connection_contacts
+from .connection_adapter import connection_contacts, query_frames
 
 
 def geometry_complete(inspection):
@@ -98,8 +101,19 @@ def floating_groups(inspection, groups, main_group, *, limit=10):
     return problems
 
 
+@dataclass(frozen=True)
+class InspectedConnectivity:
+    """Full in-memory evidence for consumers of the same assembly check."""
+    inspection: ModelInspection
+    library: Parts
+    contacts: tuple[ConnectionContact, ...] | None  # None when validation skipped matching
+    components: list[list[int]]
+    frames: ModelInspection | None = None
+    contact_index: FrameIndex | None = None
+
+
 def analyze_geometry(model, parts, *, pair_limit=200, instance_limit=100000,
-                     detail="full", contacts="auto", output_limit=200, offset=0):
+                     detail="full", contacts="auto", output_limit=200, offset=0, on_connectivity=None, indexed_contacts=False):
     from .document import physical_context
     model, parts = physical_context(model, parts)
     occurrences = []
@@ -179,7 +193,12 @@ def analyze_geometry(model, parts, *, pair_limit=200, instance_limit=100000,
         if len(overlaps) < pair_limit:
             overlaps.append(overlap)
     contact_mode = "all" if contacts == "auto" and len(occurrences) <= 500 else "none" if contacts == "auto" else contacts
-    contact_results = connection_contacts(inspection) if contact_mode == "all" else []
+    frames = query_frames(inspection) if contact_mode == "all" and on_connectivity is not None else None
+    contact_index = FrameIndex(frames) if indexed_contacts and frames is not None else None
+    contact_results = []
+    if contact_mode == "all":
+        contact_results = connection_contacts(inspection, frames=frames,
+                                              generic_contacts=contact_index.contacts if contact_index else None)
     from .technic import managed
     technic_summary = None
     if contact_mode == 'all' and any(managed(f) for o in inspection.occurrences for f in o.connections):
@@ -209,6 +228,9 @@ def analyze_geometry(model, parts, *, pair_limit=200, instance_limit=100000,
                           feature_ids=[contact.first.feature_id, contact.second.feature_id], residual=jsonable(contact.residual)))
     nodes = list(range(inspection.occurrence_count))
     groups = components(nodes, optimistic)
+    if on_connectivity is not None:
+        on_connectivity(InspectedConnectivity(inspection, parts, contact_results if contact_mode == "all" else None,
+                                              groups, frames, contact_index))
     confirmed_groups = components(nodes, confirmed)
     main_group = max(groups, key=len) if groups else []
     if contact_mode == "all" and len(groups) > 1:

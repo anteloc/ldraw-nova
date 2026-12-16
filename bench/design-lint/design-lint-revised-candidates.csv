@@ -1,0 +1,490 @@
+model,number,section,first,second,replacement,colour,copies,old_status,old_reason,status,reason,caveats
+examples/building-fittings/porch/scene.plan.json,1,porch-15-72-8-4-144.ldr,/sections/0/steps/1/2,/sections/0/steps/1/3,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/building-fittings/porch/scene.plan.json,2,porch-15-72-8-4-144.ldr,/sections/0/steps/1/3,/sections/0/steps/1/4,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/building-fittings/porch/scene.plan.json,3,porch-15-72-8-4-144.ldr,/sections/0/steps/1/4,/sections/0/steps/1/5,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/building-fittings/porch/scene.plan.json,4,porch-15-72-8-4-144.ldr,/sections/0/steps/1/2,/sections/0/steps/1/6,87079.dat,72,1,rejected,joins_observed_components,rejected,joins_observed_components,
+examples/building-fittings/porch/scene.plan.json,5,porch-15-72-8-4-144.ldr,/sections/0/steps/1/6,/sections/0/steps/1/7,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/building-fittings/porch/scene.plan.json,6,porch-15-72-8-4-144.ldr,/sections/0/steps/1/3,/sections/0/steps/1/7,87079.dat,72,1,rejected,joins_observed_components,rejected,joins_observed_components,
+examples/building-fittings/porch/scene.plan.json,7,porch-15-72-8-4-144.ldr,/sections/0/steps/1/7,/sections/0/steps/1/8,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/building-fittings/porch/scene.plan.json,8,porch-15-72-8-4-144.ldr,/sections/0/steps/1/4,/sections/0/steps/1/8,87079.dat,72,1,rejected,joins_observed_components,rejected,joins_observed_components,
+examples/building-fittings/porch/scene.plan.json,9,porch-15-72-8-4-144.ldr,/sections/0/steps/1/8,/sections/0/steps/1/9,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/building-fittings/porch/scene.plan.json,10,porch-15-72-8-4-144.ldr,/sections/0/steps/1/5,/sections/0/steps/1/9,87079.dat,72,1,rejected,joins_observed_components,rejected,joins_observed_components,
+examples/building-fittings/battlement/scene.plan.json,1,teaching-battlement.ldr,/sections/0/steps/0/10,/sections/0/steps/0/23,3004.dat,71,1,unassessed,no_shared_stud_support,conditional,review_required,potential_contact
+examples/archive/building-atlas/details/market-stall/scene.plan.json,1,teaching-stall.ldr,/sections/0/steps/0/0,/sections/0/steps/0/1,3032.dat,70,1,unassessed,no_shared_stud_support,conditional,review_required,potential_contact
+examples/archive/building-atlas/details/market-stall/scene.plan.json,2,teaching-stall.ldr,/sections/0/steps/0/18,/sections/0/steps/0/19,3032.dat,15,1,unassessed,no_shared_stud_support,conditional,review_required,potential_contact
+examples/archive/building-atlas/details/market-stall/scene.plan.json,3,teaching-stall.ldr,/sections/0/steps/0/20,/sections/0/steps/0/21,3020.dat,15,1,rejected,different_colour_bindings,rejected,different_colour_bindings,
+examples/archive/building-atlas/details/market-stall/scene.plan.json,4,teaching-stall.ldr,/sections/0/steps/0/21,/sections/0/steps/0/22,3020.dat,25,1,rejected,different_colour_bindings,rejected,different_colour_bindings,
+examples/archive/building-atlas/details/market-stall/scene.plan.json,5,teaching-stall.ldr,/sections/0/steps/0/22,/sections/0/steps/0/23,3020.dat,15,1,rejected,different_colour_bindings,rejected,different_colour_bindings,
+examples/archive/building-atlas/details/market-stall/scene.plan.json,6,teaching-stall.ldr,/sections/0/steps/0/23,/sections/0/steps/0/24,3020.dat,25,1,rejected,different_colour_bindings,rejected,different_colour_bindings,
+examples/archive/building-atlas/details/market-stall/scene.plan.json,7,teaching-stall.ldr,/sections/0/steps/0/24,/sections/0/steps/0/25,3020.dat,15,1,rejected,different_colour_bindings,rejected,different_colour_bindings,
+examples/archive/building-atlas/details/market-stall/scene.plan.json,8,teaching-stall.ldr,/sections/0/steps/0/26,/sections/0/steps/0/27,3001.dat,70,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/archive/vehicle-atlas/pickup/scene.plan.json,1,pickup-body.ldr,/sections/3/steps/0/6,/sections/3/steps/0/7,3032.dat,@colours.Dark_Orange,1,unassessed,no_shared_stud_support,rejected,separate_assemblies_at_build_step,
+examples/archive/vehicle-atlas/pickup/scene.plan.json,2,pickup-body.ldr,/sections/3/steps/0/7,/sections/3/steps/0/8,3032.dat,@colours.Dark_Orange,1,unassessed,no_shared_stud_support,accepted,occupied_sites_preserved,
+examples/archive/vehicle-atlas/pickup/scene.plan.json,3,pickup-body.ldr,/sections/3/steps/0/8,/sections/3/steps/0/9,3032.dat,@colours.Dark_Orange,1,unassessed,no_shared_stud_support,accepted,occupied_sites_preserved,
+examples/archive/vehicle-atlas/pickup/scene.plan.json,4,pickup-body.ldr,/sections/3/steps/0/10,/sections/3/steps/0/11,3032.dat,@colours.Dark_Orange,1,unassessed,no_shared_stud_support,rejected,separate_assemblies_at_build_step,
+examples/archive/vehicle-atlas/pickup/scene.plan.json,5,pickup-body.ldr,/sections/3/steps/0/11,/sections/3/steps/0/12,3032.dat,@colours.Dark_Orange,1,unassessed,no_shared_stud_support,conditional,review_required,potential_contact
+examples/archive/vehicle-atlas/pickup/scene.plan.json,6,pickup-body.ldr,/sections/3/steps/0/12,/sections/3/steps/0/13,3032.dat,@colours.Dark_Orange,1,unassessed,no_shared_stud_support,conditional,review_required,potential_contact
+examples/archive/vehicle-atlas/pickup/scene.plan.json,7,pickup-body.ldr,/sections/3/steps/0/16,/sections/3/steps/0/17,3031.dat,@colours.Dark_Orange,1,unassessed,unverified_mating_site,rejected,separate_assemblies_at_build_step,
+examples/archive/vehicle-atlas/pickup/scene.plan.json,8,pickup-body.ldr,/sections/3/steps/0/17,/sections/3/steps/0/18,3031.dat,@colours.Dark_Orange,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/archive/vehicle-atlas/pickup/scene.plan.json,9,pickup-body.ldr,/sections/3/steps/0/18,/sections/3/steps/0/19,3031.dat,@colours.Dark_Orange,1,unassessed,unverified_mating_site,rejected,separate_assemblies_at_build_step,
+examples/archive/vehicle-atlas/pickup/scene.plan.json,10,pickup-body.ldr,/sections/3/steps/0/19,/sections/3/steps/0/20,3031.dat,@colours.Dark_Orange,1,unassessed,unverified_mating_site,rejected,separate_assemblies_at_build_step,
+examples/archive/vehicle-atlas/pickup/scene.plan.json,11,pickup-body.ldr,/sections/3/steps/0/20,/sections/3/steps/0/21,3031.dat,@colours.Dark_Orange,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/archive/vehicle-atlas/pickup/scene.plan.json,12,pickup-body.ldr,/sections/3/steps/0/21,/sections/3/steps/0/22,3031.dat,@colours.Dark_Orange,1,unassessed,no_shared_stud_support,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/archive/vehicle-atlas/pickup/scene.plan.json,13,pickup-body.ldr,/sections/3/steps/0/22,/sections/3/steps/0/23,3031.dat,@colours.Dark_Orange,1,unassessed,unverified_mating_site,rejected,separate_assemblies_at_build_step,
+examples/archive/vehicle-atlas/pickup/scene.plan.json,14,pickup-body.ldr,/sections/3/steps/0/23,/sections/3/steps/0/24,3031.dat,@colours.Dark_Orange,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/archive/vehicle-atlas/pickup/scene.plan.json,15,pickup-body.ldr,/sections/3/steps/0/24,/sections/3/steps/0/25,3031.dat,@colours.Dark_Orange,1,unassessed,unverified_mating_site,rejected,separate_assemblies_at_build_step,
+examples/archive/vehicle-atlas/pickup/scene.plan.json,16,pickup-body.ldr,/sections/3/steps/0/27,/sections/3/steps/0/28,60479.dat,@colours.Dark_Orange,1,unassessed,no_shared_stud_support,rejected,separate_assemblies_at_build_step,
+examples/archive/vehicle-atlas/pickup/scene.plan.json,17,pickup-body.ldr,/sections/3/steps/0/30,/sections/3/steps/0/31,60479.dat,@colours.Dark_Orange,1,unassessed,no_shared_stud_support,rejected,separate_assemblies_at_build_step,
+examples/archive/vehicle-atlas/pickup/scene.plan.json,18,pickup-cabin.ldr,/sections/6/steps/0/11,/sections/6/steps/0/12,3031.dat,@colours.Tan,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review
+examples/archive/vehicle-atlas/pickup/scene.plan.json,19,pickup-cabin.ldr,/sections/6/steps/0/12,/sections/6/steps/0/13,3031.dat,@colours.Tan,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review
+examples/archive/vehicle-atlas/pickup/scene.plan.json,20,pickup-cabin.ldr,/sections/6/steps/0/39,/sections/6/steps/0/40,3069b.dat,@colours.Reddish_Brown,1,unassessed,no_shared_stud_support,rejected,separate_assemblies_at_build_step,
+examples/archive/vehicle-atlas/pickup/scene.plan.json,21,pickup-cabin.ldr,/sections/6/steps/0/40,/sections/6/steps/0/41,3069b.dat,@colours.Reddish_Brown,1,unassessed,support_outside_section_or_later_step,rejected,separate_assemblies_at_build_step,
+examples/archive/vehicle-atlas/pickup/scene.plan.json,22,pickup-cabin.ldr,/sections/6/steps/0/41,/sections/6/steps/0/42,3069b.dat,@colours.Reddish_Brown,1,unassessed,no_shared_stud_support,rejected,separate_assemblies_at_build_step,
+examples/archive/vehicle-atlas/pickup/scene.plan.json,23,pickup-chassis.ldr,/sections/2/steps/0/8,/sections/2/steps/0/9,3032.dat,@colours.Black,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/archive/vehicle-atlas/pickup/scene.plan.json,24,pickup-chassis.ldr,/sections/2/steps/0/9,/sections/2/steps/0/10,3032.dat,@colours.Black,1,unassessed,no_shared_stud_support,accepted,occupied_sites_preserved,
+examples/archive/vehicle-atlas/pickup/scene.plan.json,25,pickup-chassis.ldr,/sections/2/steps/0/10,/sections/2/steps/0/11,3032.dat,@colours.Black,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/archive/vehicle-atlas/pickup/scene.plan.json,26,pickup-rear.ldr,/sections/5/steps/0/8,/sections/5/steps/0/9,2431.dat,@colours.Dark_Orange,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/boombox/boombox.plan.json,1,boombox-fascia.ldr,/sections/1/steps/4/2,/sections/1/steps/4/3,3001.dat,0,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review
+examples/boombox/boombox.plan.json,2,boombox-fascia.ldr,/sections/1/steps/5/15,/sections/1/steps/5/17,87079.dat,57,1,unassessed,unexplained_collision_envelope,conditional,review_required,existing_overlap_requires_review
+examples/boombox/boombox.plan.json,3,boombox-fascia.ldr,/sections/1/steps/5/5,/sections/1/steps/6/4,3004.dat,0,1,rejected,different_build_steps,rejected,different_build_steps,
+examples/boombox/boombox.plan.json,4,boombox-fascia.ldr,/sections/1/steps/5/8,/sections/1/steps/6/5,3004.dat,0,1,rejected,different_build_steps,rejected,different_build_steps,
+examples/boombox/boombox.plan.json,5,boombox-fascia.ldr,/sections/1/steps/6/3,/sections/1/steps/6/7,3002.dat,0,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/boombox/boombox.plan.json,6,boombox-fascia.ldr,/sections/1/steps/5/2,/sections/1/steps/6/8,3004.dat,0,1,rejected,different_build_steps,rejected,different_build_steps,
+examples/boombox/boombox.plan.json,7,boombox-fascia.ldr,/sections/1/steps/6/4,/sections/1/steps/6/8,3004.dat,0,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/boombox/boombox.plan.json,8,boombox-fascia.ldr,/sections/1/steps/5/11,/sections/1/steps/6/9,3004.dat,0,1,rejected,different_build_steps,rejected,different_build_steps,
+examples/boombox/boombox.plan.json,9,boombox-fascia.ldr,/sections/1/steps/6/5,/sections/1/steps/6/9,3004.dat,0,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/boombox/boombox.plan.json,10,boombox-fascia.ldr,/sections/1/steps/6/6,/sections/1/steps/6/10,3002.dat,0,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/boombox/boombox.plan.json,11,boombox-fascia.ldr,/sections/1/steps/5/20,/sections/1/steps/6/12,3009.dat,0,1,rejected,different_build_steps,rejected,different_build_steps,
+examples/boombox/boombox.plan.json,12,boombox-fascia.ldr,/sections/1/steps/7/4,/sections/1/steps/7/8,3069b.dat,179,1,unassessed,no_shared_stud_support,conditional,review_required,potential_contact
+examples/boombox/boombox.plan.json,13,boombox-fascia.ldr,/sections/1/steps/7/5,/sections/1/steps/7/9,3069b.dat,179,1,unassessed,no_shared_stud_support,conditional,review_required,potential_contact
+examples/boombox/boombox.plan.json,14,boombox-fascia.ldr,/sections/1/steps/5/21,/sections/1/steps/7/12,6636.dat,383,1,rejected,different_build_steps,rejected,different_build_steps,
+examples/boombox/boombox.plan.json,15,boombox-rear.ldr,/sections/2/steps/1/8,/sections/2/steps/1/9,69729.dat,72,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review
+examples/copper-bean/copper-bean.mpd,1,bean-flat-one.ldr,1010,1012,3008.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,2,bean-flat-one.ldr,1012,1014,3008.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,3,bean-flat-one.ldr,1020,1022,3008.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,4,bean-flat-one.ldr,1022,1024,3008.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,5,bean-flat-one.ldr,1008,1028,3004.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,6,bean-flat-one.ldr,1030,1032,3008.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,7,bean-flat-one.ldr,1018,1034,3004.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,8,bean-flat-one.ldr,1038,1040,3008.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,9,bean-flat-one.ldr,1072,1074,3004.dat,19,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,10,bean-flat-one.ldr,1076,1078,3010.dat,19,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,11,bean-flat-one.ldr,1080,1082,3004.dat,19,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,12,bean-flat-one.ldr,1084,1086,3004.dat,19,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,13,bean-flat-one.ldr,1088,1090,3004.dat,19,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,14,bean-flat-one.ldr,1114,1116,3008.dat,19,1,unassessed,unverified_mating_site,rejected,separate_assemblies_at_build_step,
+examples/copper-bean/copper-bean.mpd,15,bean-flat-one.ldr,1116,1118,3008.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,16,bean-flat-one.ldr,1124,1126,3008.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,17,bean-flat-one.ldr,1126,1128,3008.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,18,bean-flat-one.ldr,1112,1132,3004.dat,19,1,unassessed,unverified_mating_site,rejected,separate_assemblies_at_build_step,
+examples/copper-bean/copper-bean.mpd,19,bean-flat-one.ldr,1134,1136,3008.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,20,bean-flat-one.ldr,1122,1138,3004.dat,19,1,unassessed,unverified_mating_site,rejected,separate_assemblies_at_build_step,
+examples/copper-bean/copper-bean.mpd,21,bean-flat-one.ldr,1142,1144,3008.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,22,bean-flat-one.ldr,1170,1174,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,23,bean-flat-one.ldr,1174,1178,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,24,bean-flat-one.ldr,1178,1182,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,25,bean-flat-one.ldr,1182,1186,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,26,bean-flat-one.ldr,1186,1190,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,27,bean-flat-one.ldr,1190,1194,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,28,bean-flat-one.ldr,1194,1198,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,29,bean-flat-one.ldr,1200,1202,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,30,bean-flat-one.ldr,1202,1204,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,31,bean-flat-one.ldr,1204,1206,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,32,bean-flat-one.ldr,1206,1208,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,33,bean-flat-one.ldr,1210,1212,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,34,bean-flat-one.ldr,1212,1214,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,35,bean-flat-one.ldr,1214,1216,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,36,bean-flat-one.ldr,1216,1218,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,37,bean-flat-two.ldr,1299,1301,3008.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,38,bean-flat-two.ldr,1301,1303,3008.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,39,bean-flat-two.ldr,1285,1307,3004.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,40,bean-flat-two.ldr,1309,1311,3008.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,41,bean-flat-two.ldr,1297,1313,3004.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,42,bean-flat-two.ldr,1295,1315,3004.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,43,bean-flat-two.ldr,1317,1319,3008.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,44,bean-flat-two.ldr,1339,1341,3004.dat,19,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,45,bean-flat-two.ldr,1343,1345,3004.dat,19,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,46,bean-flat-two.ldr,1347,1349,3004.dat,19,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,47,bean-flat-two.ldr,1351,1353,3010.dat,19,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,48,bean-flat-two.ldr,1355,1357,3004.dat,19,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,49,bean-flat-two.ldr,1359,1361,3004.dat,19,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,50,bean-flat-two.ldr,1363,1365,3004.dat,19,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,51,bean-flat-two.ldr,1397,1399,3008.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,52,bean-flat-two.ldr,1399,1401,3008.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,53,bean-flat-two.ldr,1383,1405,3004.dat,19,1,unassessed,unverified_mating_site,rejected,separate_assemblies_at_build_step,
+examples/copper-bean/copper-bean.mpd,54,bean-flat-two.ldr,1407,1409,3008.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,55,bean-flat-two.ldr,1395,1411,3004.dat,19,1,unassessed,unverified_mating_site,rejected,separate_assemblies_at_build_step,
+examples/copper-bean/copper-bean.mpd,56,bean-flat-two.ldr,1393,1413,3004.dat,19,1,unassessed,unverified_mating_site,rejected,separate_assemblies_at_build_step,
+examples/copper-bean/copper-bean.mpd,57,bean-flat-two.ldr,1415,1417,3008.dat,19,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,58,bean-flat-two.ldr,1443,1447,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,59,bean-flat-two.ldr,1447,1451,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,60,bean-flat-two.ldr,1451,1455,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,61,bean-flat-two.ldr,1455,1459,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,62,bean-flat-two.ldr,1459,1463,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,63,bean-flat-two.ldr,1463,1467,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,64,bean-flat-two.ldr,1467,1471,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,65,bean-flat-two.ldr,1473,1475,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,66,bean-flat-two.ldr,1475,1477,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,67,bean-flat-two.ldr,1477,1479,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,68,bean-flat-two.ldr,1479,1481,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,69,bean-flat-two.ldr,1483,1485,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,70,bean-flat-two.ldr,1485,1487,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,71,bean-flat-two.ldr,1487,1489,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,72,bean-flat-two.ldr,1489,1491,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,73,bean-roof.ldr,1555,1557,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,74,bean-roof.ldr,1557,1559,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,75,bean-roof.ldr,1559,1561,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,76,bean-roof.ldr,1561,1563,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,77,bean-roof.ldr,1555,1565,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,78,bean-roof.ldr,1565,1567,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,79,bean-roof.ldr,1557,1567,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,80,bean-roof.ldr,1567,1569,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,81,bean-roof.ldr,1559,1569,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,82,bean-roof.ldr,1569,1571,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,83,bean-roof.ldr,1561,1571,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,84,bean-roof.ldr,1571,1573,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,85,bean-roof.ldr,1563,1573,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,86,bean-roof.ldr,1565,1575,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,87,bean-roof.ldr,1575,1577,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,88,bean-roof.ldr,1567,1577,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,89,bean-roof.ldr,1577,1579,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,90,bean-roof.ldr,1569,1579,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,91,bean-roof.ldr,1579,1581,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,92,bean-roof.ldr,1571,1581,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,93,bean-roof.ldr,1581,1583,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,94,bean-roof.ldr,1573,1583,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,95,bean-roof.ldr,1575,1585,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,96,bean-roof.ldr,1585,1587,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,97,bean-roof.ldr,1577,1587,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,98,bean-roof.ldr,1587,1589,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,99,bean-roof.ldr,1579,1589,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,100,bean-roof.ldr,1589,1591,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,101,bean-roof.ldr,1581,1591,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,102,bean-roof.ldr,1591,1593,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,103,bean-roof.ldr,1583,1593,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,104,bean-roof.ldr,1585,1595,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,105,bean-roof.ldr,1595,1597,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,106,bean-roof.ldr,1587,1597,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,107,bean-roof.ldr,1597,1599,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,108,bean-roof.ldr,1589,1599,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,109,bean-roof.ldr,1599,1601,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,110,bean-roof.ldr,1591,1601,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,111,bean-roof.ldr,1601,1603,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,112,bean-roof.ldr,1593,1603,87079.dat,72,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,113,bean-roof.ldr,1632,1634,3069b.dat,15,1,unassessed,no_shared_stud_support,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,114,bean-roof.ldr,1636,1638,3069b.dat,15,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,115,bean-roof.ldr,1638,1640,3069b.dat,15,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,116,bean-roof.ldr,1634,1640,3069b.dat,15,1,unassessed,no_shared_stud_support,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,117,bean-shop.ldr,583,585,3004.dat,288,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,118,bean-shop.ldr,589,591,3008.dat,288,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,119,bean-shop.ldr,575,595,3004.dat,288,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,120,bean-shop.ldr,597,599,3008.dat,288,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,121,bean-shop.ldr,583,601,3004.dat,288,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,122,bean-shop.ldr,581,603,3004.dat,288,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,123,bean-shop.ldr,605,607,3008.dat,288,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,124,bean-shop.ldr,593,609,3004.dat,288,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,125,bean-shop.ldr,639,641,3004.dat,288,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,126,bean-shop.ldr,643,645,3010.dat,288,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,127,bean-shop.ldr,647,649,3004.dat,288,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,128,bean-shop.ldr,651,653,3004.dat,288,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,129,bean-shop.ldr,655,657,3004.dat,288,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,130,bean-shop.ldr,687,689,3004.dat,288,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,131,bean-shop.ldr,693,695,3008.dat,288,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,132,bean-shop.ldr,679,699,3004.dat,288,1,unassessed,unverified_mating_site,rejected,separate_assemblies_at_build_step,
+examples/copper-bean/copper-bean.mpd,133,bean-shop.ldr,701,703,3008.dat,288,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,134,bean-shop.ldr,687,705,3004.dat,288,1,unassessed,unverified_mating_site,rejected,separate_assemblies_at_build_step,
+examples/copper-bean/copper-bean.mpd,135,bean-shop.ldr,685,707,3004.dat,288,1,unassessed,unverified_mating_site,rejected,separate_assemblies_at_build_step,
+examples/copper-bean/copper-bean.mpd,136,bean-shop.ldr,709,711,3008.dat,288,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,137,bean-shop.ldr,697,713,3004.dat,288,1,unassessed,unverified_mating_site,rejected,separate_assemblies_at_build_step,
+examples/copper-bean/copper-bean.mpd,138,bean-shop.ldr,743,745,3008.dat,288,1,unassessed,weaker_contact_evidence,conditional,review_required,potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,139,bean-shop.ldr,745,747,3008.dat,288,1,unassessed,weaker_contact_evidence,conditional,review_required,potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,140,bean-shop.ldr,733,751,3004.dat,288,1,unassessed,no_shared_stud_support,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,141,bean-shop.ldr,753,755,3008.dat,288,1,unassessed,weaker_contact_evidence,conditional,review_required,potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,142,bean-shop.ldr,741,757,3004.dat,288,1,unassessed,no_shared_stud_support,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,143,bean-shop.ldr,761,763,3008.dat,288,1,unassessed,weaker_contact_evidence,conditional,review_required,potential_contact weaker_contact_evidence
+examples/copper-bean/copper-bean.mpd,144,bean-shop.ldr,789,791,3069b.dat,15,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,145,bean-shop.ldr,791,793,3069b.dat,15,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,146,bean-shop.ldr,793,795,3069b.dat,15,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,147,bean-shop.ldr,801,805,3023b.dat,15,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,148,bean-shop.ldr,851,855,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,149,bean-shop.ldr,855,859,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,150,bean-shop.ldr,859,863,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,151,bean-shop.ldr,863,867,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,152,bean-shop.ldr,867,871,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,153,bean-shop.ldr,871,875,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,154,bean-shop.ldr,875,879,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,155,bean-shop.ldr,881,883,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,156,bean-shop.ldr,883,885,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,157,bean-shop.ldr,885,887,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,158,bean-shop.ldr,887,889,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,159,bean-shop.ldr,891,893,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,160,bean-shop.ldr,893,895,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,161,bean-shop.ldr,895,897,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,162,bean-shop.ldr,897,899,3020.dat,15,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,163,bench-70.ldr,1940,1942,3004.dat,0,3,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,164,bench-70.ldr,1944,1946,3004.dat,0,3,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,165,cafe-chair.ldr,1768,1772,3002.dat,15,3,unassessed,unexplained_collision_envelope,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,166,copper-bean.ldr,18,20,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,167,copper-bean.ldr,20,22,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,168,copper-bean.ldr,22,24,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,169,copper-bean.ldr,24,26,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,170,copper-bean.ldr,26,28,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,171,copper-bean.ldr,28,30,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,172,copper-bean.ldr,30,32,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,173,copper-bean.ldr,32,34,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,174,copper-bean.ldr,34,36,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,175,copper-bean.ldr,36,38,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,176,copper-bean.ldr,38,40,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,177,copper-bean.ldr,18,42,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,178,copper-bean.ldr,20,44,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,179,copper-bean.ldr,42,44,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,180,copper-bean.ldr,22,46,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,181,copper-bean.ldr,44,46,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,182,copper-bean.ldr,24,48,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,183,copper-bean.ldr,46,48,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,184,copper-bean.ldr,26,50,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,185,copper-bean.ldr,48,50,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,186,copper-bean.ldr,36,52,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,187,copper-bean.ldr,38,54,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,188,copper-bean.ldr,52,54,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,189,copper-bean.ldr,40,56,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,190,copper-bean.ldr,54,56,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,191,copper-bean.ldr,42,58,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,192,copper-bean.ldr,44,60,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,193,copper-bean.ldr,58,60,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,194,copper-bean.ldr,46,62,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,195,copper-bean.ldr,60,62,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,196,copper-bean.ldr,48,64,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,197,copper-bean.ldr,62,64,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,198,copper-bean.ldr,50,66,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,199,copper-bean.ldr,64,66,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,200,copper-bean.ldr,56,68,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,201,copper-bean.ldr,62,70,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,202,copper-bean.ldr,64,72,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,203,copper-bean.ldr,70,72,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,204,copper-bean.ldr,66,74,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,205,copper-bean.ldr,72,74,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,206,copper-bean.ldr,68,76,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,207,copper-bean.ldr,70,78,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,208,copper-bean.ldr,72,80,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,209,copper-bean.ldr,78,80,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,210,copper-bean.ldr,74,82,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,211,copper-bean.ldr,80,82,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,212,copper-bean.ldr,76,84,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,213,copper-bean.ldr,86,88,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,214,copper-bean.ldr,78,90,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,215,copper-bean.ldr,88,90,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,216,copper-bean.ldr,80,92,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,217,copper-bean.ldr,90,92,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,218,copper-bean.ldr,82,94,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,219,copper-bean.ldr,92,94,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,220,copper-bean.ldr,94,96,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,221,copper-bean.ldr,96,98,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,222,copper-bean.ldr,98,100,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,223,copper-bean.ldr,100,102,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,224,copper-bean.ldr,84,104,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,225,copper-bean.ldr,106,108,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,226,copper-bean.ldr,108,110,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,227,copper-bean.ldr,110,112,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,228,copper-bean.ldr,112,114,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,229,copper-bean.ldr,114,116,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,230,copper-bean.ldr,118,120,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,231,copper-bean.ldr,106,122,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,232,copper-bean.ldr,108,124,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,233,copper-bean.ldr,122,124,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,234,copper-bean.ldr,110,126,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,235,copper-bean.ldr,124,126,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,236,copper-bean.ldr,112,128,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,237,copper-bean.ldr,126,128,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,238,copper-bean.ldr,114,130,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,239,copper-bean.ldr,128,130,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,240,copper-bean.ldr,116,132,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,241,copper-bean.ldr,130,132,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,242,copper-bean.ldr,118,134,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,243,copper-bean.ldr,120,136,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,244,copper-bean.ldr,134,136,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,245,copper-bean.ldr,138,140,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,246,copper-bean.ldr,122,142,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,247,copper-bean.ldr,140,142,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,248,copper-bean.ldr,124,144,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,249,copper-bean.ldr,142,144,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,250,copper-bean.ldr,126,146,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,251,copper-bean.ldr,144,146,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,252,copper-bean.ldr,128,148,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,253,copper-bean.ldr,146,148,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,254,copper-bean.ldr,130,150,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,255,copper-bean.ldr,148,150,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,256,copper-bean.ldr,132,152,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,257,copper-bean.ldr,150,152,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,258,copper-bean.ldr,134,154,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,259,copper-bean.ldr,136,156,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,260,copper-bean.ldr,154,156,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,261,copper-bean.ldr,138,158,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,262,copper-bean.ldr,140,160,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,263,copper-bean.ldr,158,160,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,264,copper-bean.ldr,142,162,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,265,copper-bean.ldr,160,162,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,266,copper-bean.ldr,144,164,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,267,copper-bean.ldr,162,164,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,268,copper-bean.ldr,146,166,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,269,copper-bean.ldr,164,166,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,270,copper-bean.ldr,148,168,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,271,copper-bean.ldr,166,168,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,272,copper-bean.ldr,150,170,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,273,copper-bean.ldr,168,170,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,274,copper-bean.ldr,152,172,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,275,copper-bean.ldr,170,172,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,276,copper-bean.ldr,154,174,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,277,copper-bean.ldr,156,176,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,278,copper-bean.ldr,174,176,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,279,copper-bean.ldr,158,178,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,280,copper-bean.ldr,160,180,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,281,copper-bean.ldr,178,180,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,282,copper-bean.ldr,162,182,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,283,copper-bean.ldr,180,182,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,284,copper-bean.ldr,164,184,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,285,copper-bean.ldr,182,184,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,286,copper-bean.ldr,166,186,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,287,copper-bean.ldr,184,186,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,288,copper-bean.ldr,174,190,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,289,copper-bean.ldr,188,190,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,290,copper-bean.ldr,176,192,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,291,copper-bean.ldr,190,192,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,292,copper-bean.ldr,178,194,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,293,copper-bean.ldr,180,196,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,294,copper-bean.ldr,194,196,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,295,copper-bean.ldr,182,198,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,296,copper-bean.ldr,196,198,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,297,copper-bean.ldr,184,200,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,298,copper-bean.ldr,198,200,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,299,copper-bean.ldr,186,202,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,300,copper-bean.ldr,200,202,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,301,copper-bean.ldr,188,204,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,302,copper-bean.ldr,190,206,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,303,copper-bean.ldr,204,206,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,304,copper-bean.ldr,192,208,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,305,copper-bean.ldr,206,208,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,306,copper-bean.ldr,194,210,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,307,copper-bean.ldr,196,212,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,308,copper-bean.ldr,210,212,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,309,copper-bean.ldr,198,214,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,310,copper-bean.ldr,212,214,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,311,copper-bean.ldr,200,216,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,312,copper-bean.ldr,214,216,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,313,copper-bean.ldr,202,218,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,314,copper-bean.ldr,216,218,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,315,copper-bean.ldr,204,220,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,316,copper-bean.ldr,206,222,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,317,copper-bean.ldr,220,222,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,318,copper-bean.ldr,208,224,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,319,copper-bean.ldr,222,224,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,320,copper-bean.ldr,210,226,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,321,copper-bean.ldr,212,228,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,322,copper-bean.ldr,226,228,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,323,copper-bean.ldr,214,230,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,324,copper-bean.ldr,228,230,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,325,copper-bean.ldr,216,232,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,326,copper-bean.ldr,230,232,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,327,copper-bean.ldr,218,234,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,328,copper-bean.ldr,232,234,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,329,copper-bean.ldr,220,236,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,330,copper-bean.ldr,222,238,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,331,copper-bean.ldr,236,238,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,332,copper-bean.ldr,224,240,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,333,copper-bean.ldr,238,240,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,334,copper-bean.ldr,226,242,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,335,copper-bean.ldr,228,244,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,336,copper-bean.ldr,242,244,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,337,copper-bean.ldr,230,246,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,338,copper-bean.ldr,244,246,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,339,copper-bean.ldr,232,248,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,340,copper-bean.ldr,246,248,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,341,copper-bean.ldr,234,250,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,342,copper-bean.ldr,248,250,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,343,copper-bean.ldr,250,252,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,344,copper-bean.ldr,252,254,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,345,copper-bean.ldr,254,256,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,346,copper-bean.ldr,256,258,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,347,copper-bean.ldr,236,260,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,348,copper-bean.ldr,258,260,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,349,copper-bean.ldr,238,262,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,350,copper-bean.ldr,260,262,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,351,copper-bean.ldr,240,264,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,352,copper-bean.ldr,262,264,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,353,copper-bean.ldr,242,266,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,354,copper-bean.ldr,244,268,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,355,copper-bean.ldr,266,268,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,356,copper-bean.ldr,246,270,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,357,copper-bean.ldr,268,270,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,358,copper-bean.ldr,248,272,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,359,copper-bean.ldr,270,272,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,360,copper-bean.ldr,250,274,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,361,copper-bean.ldr,272,274,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,362,copper-bean.ldr,252,276,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,363,copper-bean.ldr,274,276,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,364,copper-bean.ldr,254,278,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,365,copper-bean.ldr,276,278,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,366,copper-bean.ldr,256,280,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,367,copper-bean.ldr,278,280,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,368,copper-bean.ldr,258,282,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,369,copper-bean.ldr,280,282,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,370,copper-bean.ldr,260,284,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,371,copper-bean.ldr,282,284,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,372,copper-bean.ldr,262,286,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,373,copper-bean.ldr,284,286,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,374,copper-bean.ldr,264,288,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,375,copper-bean.ldr,286,288,3069b.dat,71,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review potential_contact
+examples/copper-bean/copper-bean.mpd,376,copper-bean.ldr,290,292,87079.dat,72,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review
+examples/copper-bean/copper-bean.mpd,377,copper-bean.ldr,292,294,87079.dat,72,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review
+examples/copper-bean/copper-bean.mpd,378,copper-bean.ldr,294,296,87079.dat,72,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review
+examples/copper-bean/copper-bean.mpd,379,copper-bean.ldr,296,298,87079.dat,72,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review
+examples/copper-bean/copper-bean.mpd,380,copper-bean.ldr,298,300,87079.dat,72,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review
+examples/copper-bean/copper-bean.mpd,381,copper-bean.ldr,300,302,87079.dat,72,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review
+examples/copper-bean/copper-bean.mpd,382,copper-bean.ldr,302,304,87079.dat,72,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review
+examples/copper-bean/copper-bean.mpd,383,copper-bean.ldr,304,306,87079.dat,72,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review
+examples/copper-bean/copper-bean.mpd,384,copper-bean.ldr,306,308,87079.dat,72,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review
+examples/copper-bean/copper-bean.mpd,385,copper-bean.ldr,308,310,87079.dat,72,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review
+examples/copper-bean/copper-bean.mpd,386,copper-bean.ldr,310,312,87079.dat,72,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review
+examples/copper-bean/copper-bean.mpd,387,copper-bean.ldr,312,314,87079.dat,72,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review
+examples/copper-bean/copper-bean.mpd,388,copper-bean.ldr,314,316,87079.dat,72,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review
+examples/copper-bean/copper-bean.mpd,389,copper-bean.ldr,316,318,87079.dat,72,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review
+examples/copper-bean/copper-bean.mpd,390,copper-bean.ldr,318,320,87079.dat,72,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review
+examples/copper-bean/copper-bean.mpd,391,copper-bean.ldr,425,427,3069b.dat,71,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,392,copper-bean.ldr,423,429,87079.dat,71,1,unassessed,no_shared_stud_support,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,393,copper-bean.ldr,427,431,3069b.dat,71,1,unassessed,no_shared_stud_support,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,394,copper-bean.ldr,431,433,3069b.dat,71,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,395,copper-bean.ldr,429,435,87079.dat,71,1,unassessed,no_shared_stud_support,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,396,copper-bean.ldr,433,437,3069b.dat,71,1,unassessed,no_shared_stud_support,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,397,copper-bean.ldr,437,439,3069b.dat,71,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,398,copper-bean.ldr,435,441,87079.dat,71,1,unassessed,no_shared_stud_support,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,399,copper-bean.ldr,439,443,3069b.dat,71,1,unassessed,no_shared_stud_support,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,400,copper-bean.ldr,443,445,3069b.dat,71,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,401,copper-bean.ldr,441,447,87079.dat,71,1,unassessed,no_shared_stud_support,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,402,copper-bean.ldr,445,449,3069b.dat,71,1,unassessed,no_shared_stud_support,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,403,copper-bean.ldr,449,451,3069b.dat,71,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,404,copper-bean.ldr,447,453,87079.dat,71,1,unassessed,no_shared_stud_support,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,405,copper-bean.ldr,451,455,3069b.dat,71,1,unassessed,no_shared_stud_support,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,406,copper-bean.ldr,455,457,3069b.dat,71,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,407,copper-bean.ldr,453,459,87079.dat,71,1,unassessed,no_shared_stud_support,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,408,copper-bean.ldr,457,461,3069b.dat,71,1,unassessed,no_shared_stud_support,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,409,copper-bean.ldr,461,463,3069b.dat,71,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,410,copper-bean.ldr,465,467,87079.dat,71,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,411,copper-bean.ldr,467,469,87079.dat,71,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,412,copper-bean.ldr,469,471,87079.dat,71,1,unassessed,no_shared_stud_support,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,413,copper-bean.ldr,471,473,87079.dat,71,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,414,copper-bean.ldr,473,475,87079.dat,71,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,415,copper-bean.ldr,475,477,87079.dat,71,1,accepted,occupied_sites_preserved,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,416,copper-bean.ldr,459,477,87079.dat,71,1,unassessed,no_shared_stud_support,accepted,occupied_sites_preserved,
+examples/copper-bean/copper-bean.mpd,417,flower-box-14.ldr,1964,1970,3004.dat,19,2,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,418,flower-box-14.ldr,1970,1976,3004.dat,19,2,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,419,flower-box-14.ldr,1976,1982,3004.dat,19,2,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,420,flower-box-4.ldr,1667,1673,3004.dat,19,2,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,421,flower-box-4.ldr,1673,1679,3004.dat,19,2,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,422,flower-box-4.ldr,1679,1685,3004.dat,19,2,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,423,flower-box-5.ldr,2068,2074,3004.dat,19,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,424,flower-box-5.ldr,2074,2080,3004.dat,19,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,425,flower-box-5.ldr,2080,2086,3004.dat,19,1,accepted,occupied_sites_preserved,conditional,review_required,potential_contact
+examples/copper-bean/copper-bean.mpd,426,street-tree-2-14.ldr,1886,1888,3031.dat,2,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review
+examples/copper-bean/copper-bean.mpd,427,street-tree-2-4.ldr,1990,1992,3031.dat,2,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review
+examples/copper-bean/copper-bean.mpd,428,street-tree-288-14.ldr,2026,2028,3031.dat,2,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review
+examples/copper-bean/copper-bean.mpd,429,street-tree-288-5.ldr,1850,1852,3031.dat,2,1,unassessed,unverified_mating_site,conditional,review_required,existing_overlap_requires_review

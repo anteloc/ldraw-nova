@@ -1,6 +1,6 @@
 ---
 name: commands
-description: 'Every ./ldraw-agent command with its options, generated from the argument parser: core commands (flex, review, examples, knowledge, technic, vehicle, doctor, search, dimensions, part, colours, finalize, build, validate, render) and specialist commands (discover, spaceship, manual, mechanism, catalog, design, part-board, index, spec, sections, study, extract, matrix, profiles, inspect, bom, compare-bom, snap, connectors, cad-check, glb). Use when looking up a command''s flags and defaults.'
+description: 'Every ./ldraw-agent command with its options, generated from the argument parser: core commands (flex, review, examples, knowledge, technic, vehicle, doctor, search, dimensions, part, colours, finalize, build, lint, validate, render) and specialist commands (discover, spaceship, manual, mechanism, catalog, design, part-board, index, spec, sections, study, extract, matrix, profiles, inspect, bom, compare-bom, snap, connectors, cad-check, glb). Use when looking up a command''s flags and defaults.'
 ---
 
 # ./ldraw-agent commands
@@ -29,7 +29,8 @@ Many checking commands share these:
 
 | Command | Use | Key options |
 |---|---|---|
-| `build PLAN` | build a validated MPD from a JSON plan | `--output` (default NAME.mpd beside the plan), `--report`, `--force`, shared options |
+| `build PLAN` | build a validated MPD from a JSON plan, then advisory design lint | `--output` (default NAME.mpd beside the plan), `--report`, `--force`, `--no-lint`, shared options |
+| `lint FILE` | read-only rectangular-merge suggestions for a plan, MPD or LDR, with per-copy evidence | `--max-candidates N` (default all), `--report NEW_FILE` |
 | `review FILE` | build if needed, check, render and compare BOMs in one folder | `--outdir` (default SOURCE-review), `--no-render`, `--mujoco`, `--final`, `--draft`, `--views` (default home top front; `--final`: all seven), `--timeout` 90, `--force`, shared options |
 | `finalize MODEL` | add the licence comment and AI keywords to `ai-NAME.mpd`, check delivery metadata | `--output` (default: in place) |
 | `validate FILE` | check an MPD's source; `--geometry` adds assembly geometry | `--profile {assembly,syntax}`, `--geometry`, `--strict` (warnings fail), shared options |

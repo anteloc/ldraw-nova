@@ -51,6 +51,10 @@ Before you add a Technic check or change a threshold, measure it on the official
 
 An error must fire less than once per 1,000 official placements; anything noisier ships as a warning. The command writes its rates and examples to `bench/technic-corpus.json`; [the November 2026 record](../../bench/2026-11-technic.md) explains those rates and the causes fixed so far. The mutation test in `tests/test_technic_checks.py` and the Walker1 cross-check in `tests/test_mechanism_crosscheck.py` must keep passing. The cross-check reads `../LegoTechnicSimulation` and skips when that checkout is absent.
 
+### Design lint
+
+`ldraw_tools/design_lint.py` uses a fast contact path only for the pinned pyldraw3; after a dependency change, `tests/test_design_lint_differential.py` must still match the full-scene reference on its seven repository models. The [design plan](../../bench/design-lint/design-linter.md), evaluation reports and the evidence read by `bench/design_lint*.py` live in `bench/design-lint/`.
+
 ## Change the knowledge base
 
 Package READMEs own `ldraw-knowledge` registrations. Edit those owners and regenerate compatibility catalogs with each atlas README's command. Keep scopes, aliases, source attribution and source, BOM and visual freshness gates. `data/` and `lsynth-examples/` hold source research, not admitted construction lessons. The 2026 plans and reports were removed on 2026-12-13; read them from git history: `git log --diff-filter=D --name-only -- docs/plans docs/reports`.

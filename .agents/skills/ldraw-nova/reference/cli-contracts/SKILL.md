@@ -1,6 +1,6 @@
 ---
 name: cli-contracts
-description: 'CLI and output contracts: setup, review artifacts and failure behaviour, construction manuals (manual prepare and export), reviewed real-set submodels, mechanism studies, discovery and inspection (Technic structures, System vehicles), Jev part discovery, studying and extracting complex references, generating from a plan, individual checks and exports, the automation contract (JSON output, exit codes), category discovery and visual design, and retrieving or registering construction knowledge. Use when a command''s output files, exit codes or side effects matter.'
+description: 'CLI and output contracts: setup, review artifacts and failure behaviour, construction manuals (manual prepare and export), reviewed real-set submodels, mechanism studies, discovery and inspection (Technic structures, System vehicles), Jev part discovery, studying and extracting complex references, generating from a plan, design lint suggestions, individual checks and exports, the automation contract (JSON output, exit codes), category discovery and visual design, and retrieving or registering construction knowledge. Use when a command''s output files, exit codes or side effects matter.'
 ---
 
 # CLI and output contracts
@@ -29,6 +29,17 @@ What each `./ldraw-agent` workflow writes, how it reuses or replaces output, and
 - Without `--output`, `NAME.plan.json` or `NAME.json` builds to `NAME.mpd` beside the plan. It writes atomically and only with no errors; `--force` replaces an existing output after successful checks.
 - A failed build keeps the previous MPD and writes `NAME.draft.mpd` when the plan produced a model.
 - Stdout is a few kilobytes: `checks_passed`, errors with placement paths (and `separation`, `gap` or schema `pointer` + `example`), warnings grouped by code, geometry counts including appearance checks, and `next`. `--report` saves the full report including the per-placement `source_map` and connector `seats`.
+- Successful builds add advisory design lint: counts, coverage and at most one example per suggestion status (`--quiet` keeps counts and coverage). `build --report FILE` holds every candidate and its evidence; `--no-lint` disables the stage. Lint never changes the written MPD or the exit code.
+
+## Lint a model
+
+```sh
+./ldraw-agent lint output/my-model.plan.json
+./ldraw-agent lint output/my-model.mpd --max-candidates 25 --report output/my-model.lint.json
+```
+
+- Read-only: accepts a plan, MPD or LDR and suggests merging adjacent plain rectangular bricks, plates and tiles. Candidates are `accepted`, `conditional`, `rejected` or `unassessed`; review both suggestion statuses, including per-copy caveats ([review-and-deliver](../../review-and-deliver/SKILL.md#review-lint-suggestions)).
+- Exit 0 when the baseline passes its checks, findings or not; 1 on baseline validation errors; 2 on input errors. `--report` must name a new file. Inspect `validation` and `budget_exhausted` even on exit 0. Part–colour availability is unknown and physical validity not proven.
 
 ## Review a model
 

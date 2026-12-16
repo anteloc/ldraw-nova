@@ -28,6 +28,15 @@ Look at the model, check it physically with MuJoCo, then finalize and hand over 
 - A section checks its own geometry: after mounting a section, review its parent too.
 - **On a failed hold**, open each reported `xray/hold-failure-*/mosaic.png` and its full-size close-ups. Moving occurrences are magenta in their assembled positions; labels give the instance, source line and displacement. Keep these boards through the repair (headless runs print a replay command per board). Edit the plan or generator, use fast interference reviews while adjusting, then repeat the full check. Record the checker duration under validation.
 
+## Review lint suggestions
+
+Each successful `build` checks the whole plan for design suggestions. Read its lint summary after structural changes and before finalizing. The rule covers adjacent pairs of plain rectangular bricks, plates and tiles.
+
+- Evaluate both `accepted` and `conditional` suggestions in the installed model. For conditional suggestions, inspect the connector or collision caveats for each affected copy. Apply worthwhile changes to the plan or generator, rebuild, and rerun review on the edited construction.
+- Keep module anchors. When a finding includes `source_review`, preserve the named seats, review the suggested target paths and selectors, and compare the affected placements after rebuilding.
+- Keep a pair when merging it would harm appearance, strength, assembly sequence or function. In working notes outside the review bundle, identify the placements and give the reason, for example “keep the two roof tiles so the hatch lifts off.” A finished model can retain lint findings.
+- Check `lint.coverage` and `skipped_adjacencies`. Use `build --report FILE` for every candidate, its reason and per-copy evidence. Standalone `lint PLAN` also provides these details. Both assess all eligible candidates by default.
+
 ## Look at the model
 
 1. Open the previews; compare silhouette, proportions and colours with the brief at thumbnail and full size.

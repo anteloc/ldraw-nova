@@ -38,9 +38,10 @@ Always honour these when coding, documenting and, in general, on everything you 
    ./ldraw-agent review output/TASK/model.plan.json --outdir output/TASK/review --draft
    ```
 
-   `build` prints a short summary: errors with the placements they concern, warnings grouped by code, and the next step. `ai-NAME.mpd` names the model after its subject: `ai-` plus lowercase words joined by hyphens, e.g. `ai-ford-mustang.mpd`. A failing build leaves `ai-NAME.draft.mpd`; `review --draft` renders it so you can see the problem. Read the [checks card](docs/agent/cards/checks.md) to act on a diagnostic. Fix the first error and rebuild.
+   `build` prints a short summary: errors with the placements they concern, warnings grouped by code, and the next step. `ai-NAME.mpd` names the model after its subject: `ai-` plus lowercase words joined by hyphens, e.g. `ai-ford-mustang.mpd`. A failing build leaves `ai-NAME.draft.mpd`; `review --draft` renders it so you can see the problem. For a failed build, fix the first error using the [checks card](docs/agent/cards/checks.md) and rebuild.
 5. **Review** with the same command once `build` passes; `--draft` only matters while checks fail. Open the previews and compare them with the brief, and look closely at every placement a warning names. The [review card](docs/agent/cards/review.md) explains how.
    Every geometry iteration uses `review PLAN --no-render` for fast MuJoCo interference checks. After mounting a section, check its parent as well. For stability doubts use `review PLAN --mujoco`. On a failed hold, open the reported xray mosaic and close-ups to locate the moving copies, then repair the plan and rerun.
+   Each successful build reports design lint. Review its findings after structural changes and before finalizing. Evaluate well-supported and conditional suggestions in context. Apply worthwhile edits to the plan or generator, then rebuild and review. Keep pairs that preserve a visible seam, strength, assembly order or motion, and note the placements and reason. Check lint coverage. Use `build --report FILE` for every candidate and its evidence. A finished model can retain findings.
 6. **Soften vehicle silhouettes (mandatory for every vehicle: car, truck, plane, spacecraft, ship…).** Inspect the outline; where the subject is rounded, replace blocky straight-edged bricks with curves mounted by SNOT: [silhouette pass](docs/agent/guides/design-models.md#soften-blocky-vehicle-silhouettes).
 7. **Finalize and deliver.** Run `finalize`, then `review output/TASK/ai-NAME.mpd --final`. Require a passing whole-model hold, open all seven final views and deliver only the three mandatory items below for each model. Follow the [review card](docs/agent/cards/review.md#deliver) to finalize metadata, check the exact delivered bytes and link every required artifact.
 
@@ -68,6 +69,7 @@ Plans, generators, logs, manifests, BOMs, check reports and review bundles are i
 | `search parts 'slope 45 2 x 2'` | find part numbers by description |
 | `part CODE` | origin, body size, studs and sockets by face |
 | `build PLAN` | build and check; `--quiet` prints one line, `--report FILE` saves the complete report |
+| `lint PLAN` | investigate rectangular merges and per-copy evidence |
 | `review PLAN --outdir DIR` | build, check, render previews and compare BOMs; `--draft` renders a failing model |
 | `colours QUERY` | colour codes by name |
 
