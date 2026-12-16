@@ -160,10 +160,10 @@ The modeling is deliberately simple:
 - A stud seats in the whole square cavity of a 1 × 1 brick or arch (87087,
   88292) at any turn about the stud, as in any other socket. pyldraw3 1.7.0
   types those cavities as pin holes; the importer adds the stud receptacle they
-  lack ([workaround 4](docs/architecture.md#pyldraw3-170-workarounds)).
+  lack ([workaround 4](https://github.com/anteloc/ldraw-mujoco/blob/v0.5.0/docs/architecture.md#pyldraw3-170-workarounds)).
 - An axle turns in a round Technic hole (3700, 3702) as a hinge and locks in an
   axle hole. pyldraw3 1.7.0 pairs axles only with axle holes; the importer gives
-  every axle a round pin of its radius too ([workaround 5](docs/architecture.md#pyldraw3-170-workarounds)).
+  every axle a round pin of its radius too ([workaround 5](https://github.com/anteloc/ldraw-mujoco/blob/v0.5.0/docs/architecture.md#pyldraw3-170-workarounds)).
 
 For 106-1, 59 of 65 parts attach. The minifigure's hair, arms and hands, and
 one ladder plate, have no confirmed mate. The source scales the arms and hands.
@@ -231,7 +231,7 @@ For 106-1, one part moves instead of 18 before attachment: the scaled left arm
 Measured on the 2,175-part Sakura Garden with `--solver cg`: the import takes
 49 s, mostly connector matching and meshes. Attachment leaves 15 free roots and
 96 degrees of freedom, so the hold check answers in 0.1 s. See
-[architecture notes](docs/architecture.md#hold-check-and-performance).
+[architecture notes](https://github.com/anteloc/ldraw-mujoco/blob/v0.5.0/docs/architecture.md#hold-check-and-performance).
 
 ## Check a model stage by stage
 
@@ -399,7 +399,7 @@ uv run ruff check .
 
 The example exports the full model, the car, the minifigure and a selected
 wheel with the minifigure. It writes inventories, reports and hold checks
-under `output/106-1/`. See [architecture notes](docs/architecture.md) for the
+under `output/106-1/`. See [architecture notes](https://github.com/anteloc/ldraw-mujoco/blob/v0.5.0/docs/architecture.md) for the
 conventions, tests and continuation guidance.
 
 To reproduce the 10,000-body acceptance run on macOS or Linux, run

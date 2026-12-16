@@ -2,7 +2,7 @@
 
 # Cathedral
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 

@@ -1,6 +1,6 @@
 # S19 31031 chameleon
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Full animal with sideways flank stripes, hinged limbs and bulged eyes matches current corrected lesson. Root board does not individually expose all ten children.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/submodel-audit.json",
     "subjects": [
       "Animal"
     ],
@@ -37,9 +36,7 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/31031-chameleon/study-notes.json",
     "board": "examples/31031-chameleon/board/mosaic.png",
     "visual_review": "examples/31031-chameleon/visual-review.json",
-    "model_sha256": "bae6b3aaee0af90c379435941a974102c784a4ab3e0f2c31ae8965d2c31fdd99",
-    "audit_pointer": "/items/27",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/submodel-findings.md"
+    "model_sha256": "bae6b3aaee0af90c379435941a974102c784a4ab3e0f2c31ae8965d2c31fdd99"
   }
 ]
 ```

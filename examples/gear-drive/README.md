@@ -2,8 +2,8 @@
 
 ![Supported 8:24 gear drive](home.png)
 
-This original 23-part starter connects construction to checked animation in
-the independent `ldraw-mecha` project. It includes a fixed base and bonded
+This original 23-part starter is a supported construction whose motion was
+also checked with animation (see [motion evidence](#motion-evidence)). It includes a fixed base and bonded
 bearing rails, two 8L axles, four round bearings, an 8:24 spur pair, gear stops
 and outer shaft-retaining bushes. One input drives the output at `-input/3`.
 
@@ -27,19 +27,14 @@ rigid shafts. That correspondence is specific to this design; do not infer
 rigidity from the hierarchy of an arbitrary imported model. Descriptions and
 placement comments explain each group's function.
 
-In `ldraw-mecha`, the same original MPD and `scripts/gear_drive.py` prepare the
-motion plan and bound GLB without depending on this checkout:
+## Motion evidence
 
-```sh
-.venv/bin/python scripts/gear_drive.py --output output/gear-drive
-./ldraw-mecha check output/gear-drive --require-reviewed --require-constrained --set drive=0.731
-./ldraw-mecha rig output/gear-drive --require-constrained --animate --reopen
-```
-
-Set `LDRAW_DIR` and, if needed, `BLENDER_BIN`. Use a new directory when
-rebuilding. The shaft/mesh helpers check keyed-group ownership, bearing axes,
-finite insertion, axial displacement, pitch spacing and the signed gear relation.
-They emit the existing plan format; unsupported contact types remain explicit.
+The motion was checked with the separate [ldraw-mecha](https://github.com/anteloc/ldraw-mecha/tree/v0.5.0) project: its
+[`scripts/gear_drive.py`](https://github.com/anteloc/ldraw-mecha/blob/v0.5.0/scripts/gear_drive.py)
+prepares the motion plan from this same MPD, and Blender animates it. The checks
+cover keyed-group ownership, bearing axes, finite insertion, axial displacement,
+pitch spacing and the signed gear relation. That run's reports and two posed
+views are kept in [motion/](motion/); the Nova review records are in [review/](review/).
 
 Read the [mechanism workflow](../../docs/agent/guides/mechanisms.md) for
 differentials, carriers, mixed pin/axle sections, Cardan joints and parts with
@@ -69,12 +64,9 @@ skipped; it does not declare the model collision-free.
     ],
     "lesson": "Supported two-shaft spur pair within bonded blue bearing frame; retain as scoped 8:24 mechanical starter with existing hash-bound motion evidence and its limits. Grey base with paired blue bearing rails and caps; four round bearing holes visible, frame surrounds both shafts.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/standalone-audit.json",
     "model": "examples/gear-drive/gear-drive.mpd",
     "plan": "examples/gear-drive/construction.plan.json",
     "model_sha256": "7dc910cff77cb212741f9dee7bacb6d61afa0c56c35e566108c11b7797885399",
-    "audit_pointer": "/items/5",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/standalone-findings.md",
     "techniques": [
       "technic"
     ],

@@ -1,6 +1,6 @@
 # Front fins
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -24,11 +24,8 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "A nine-piece visibility selection shows two 52107 side-stud bricks, a tiled face and four fins. Branching attachment faces turn a small stack into a multi-sided detail.",
     "limits": "Source and image construction study; geometry, collision, connectivity, rubber-band and motion verification deferred. Cutaways are visibility selections, not independently validated assemblies.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/bwing6208-audit.json",
     "model": "examples/b-wing-6208/studies/front-fins/source.mpd",
     "model_sha256": "97cd7b7bad3e66e8e444191f85983ee0c895ff2972c90d8d77fde34edc47002b",
-    "audit_pointer": "/items/7",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/bwing6208-findings.md",
     "techniques": [
       "snot",
       "side-stud-bricks",

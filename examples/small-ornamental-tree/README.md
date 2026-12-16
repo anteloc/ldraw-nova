@@ -33,7 +33,6 @@ Run `./ldraw-agent build PATH/scene.plan.json --output output/example.mpd`, then
     ],
     "lesson": "Cone/round trunk and large leaf blades as a distinct small tree construction. Origin hash differs from current corpus; preserve frozen artifacts and reconcile provenance before reusable export.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/reference-audit.json",
     "scale": "unknown",
     "subjects": [
       "foliage"
@@ -44,8 +43,6 @@ Run `./ldraw-agent build PATH/scene.plan.json --output output/example.mpd`, then
     "preview": "examples/small-ornamental-tree/renders/home.png",
     "visual_review": "examples/small-ornamental-tree/card.json",
     "model_sha256": "2d6dcd2dcf40d7417af74ad19d82211865a848f44ebc167363a3b76ba50e6f27",
-    "audit_pointer": "/items/19",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/reference-findings.md",
     "techniques": []
   }
 ]

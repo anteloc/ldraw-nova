@@ -1,0 +1,41 @@
+{
+  "format": "ldraw-nova-review",
+  "version": 1,
+  "source": {
+    "path": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/snot/cat/leg.plan.json",
+    "sha256": "3ac169035fa811f179ac2e2967536eecd3815a6e1cff50f573c5bf2f998f7ba5",
+    "section": null,
+    "colour": null
+  },
+  "output": "/Users/captain/workspaces/workspace-ai/ldraw-nova/output/snot-cat-leg",
+  "checks_passed": true,
+  "physical_validity": "not_proven",
+  "visual_review": "required: open and inspect the images",
+  "model_sha256": "378d27b24157a21abaca5f5711da1d4b89c53abc65e803f0af32bdc891992b51",
+  "stages": {
+    "validation": "passed",
+    "bom": "passed",
+    "render": "passed",
+    "bom_comparison": "passed"
+  },
+  "artifacts": {
+    "bom-comparison.json": "b39d9de62415a916478b2409ffeb1dbcc2584c0d4ac9edbe3902138c00aa0bd5",
+    "bom.json": "5e33a908205ebcea6f5a5421e644b56e3811cd4f9ce3b2667dd56ee4dd0c88b0",
+    "model.mpd": "378d27b24157a21abaca5f5711da1d4b89c53abc65e803f0af32bdc891992b51",
+    "previews/bottom.png": "de592d18d74e0ebddc70e596bdeb50e67f7e84d86b8e8f21fe68cebe7c52f889",
+    "previews/home.png": "1e2554119e1a398ddd8e2683315ab62aa5baab530068718c34a513de9dd5a7f8",
+    "previews/leocad-bom.csv": "93648ae2714b6c247c11e4ade390971b754aab6ffceeb8168552d2af40c7120d",
+    "validation.json": "893635ceafb2debe0f72e39ce52176e0279f63fb9569ca0f0ba78445fc529330"
+  },
+  "diagnostics": [
+    {
+      "code": "coverage.collision_review",
+      "severity": "warning",
+      "message": "Some parts lack rectangular body checks; oriented bounds refine candidates, while remaining overlaps require material review.",
+      "line_number": null,
+      "section": null
+    }
+  ],
+  "physical_placements": 3,
+  "exit_code": 0
+}

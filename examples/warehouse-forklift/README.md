@@ -52,7 +52,6 @@ Recreate the board with `./ldraw-xray board run examples/warehouse-forklift/boar
     ],
     "lesson": "Complete minifigure forklift: mast, forks, seat, levers, wheels. Isolated inherited colour may differ from source parent. No validated working-lift claim.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/reference-audit.json",
     "scale": "minifigure",
     "subjects": [
       "industrial vehicle"
@@ -63,8 +62,6 @@ Recreate the board with `./ldraw-xray board run examples/warehouse-forklift/boar
     "board": "examples/warehouse-forklift/board/mosaic.png",
     "visual_review": "examples/warehouse-forklift/card.json",
     "model_sha256": "4b8a925017d7f8b863c39d6242f4d4ed837c0d62828bf33fe1d4b733ea70deba",
-    "audit_pointer": "/items/25",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/reference-findings.md",
     "techniques": []
   }
 ]

@@ -1,6 +1,6 @@
 # 05 10269 headlight nacelle
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Primary-drive cover with shift lever: four sideways headlight bricks carry a circular panel. (The legacy package name says headlight; the actual parent shows the drive cover.)",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/submodel-audit.json",
     "subjects": [
       "Vehicle SNOT"
     ],
@@ -37,9 +36,7 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/10269-primary-drive-cover/study-notes.json",
     "board": "examples/10269-primary-drive-cover/board/mosaic.png",
     "visual_review": "examples/10269-primary-drive-cover/visual-review.json",
-    "model_sha256": "2e6c8e676619ab3140a1d6c5beff4c619d0f31729250b94d347847a9ff4443d1",
-    "audit_pointer": "/items/4",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/submodel-findings.md"
+    "model_sha256": "2e6c8e676619ab3140a1d6c5beff4c619d0f31729250b94d347847a9ff4443d1"
   }
 ]
 ```

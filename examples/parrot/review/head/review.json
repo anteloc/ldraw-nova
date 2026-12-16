@@ -1,0 +1,42 @@
+{
+  "format": "ldraw-nova-review",
+  "version": 1,
+  "source": {
+    "path": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/snot/parrot/head.plan.json",
+    "sha256": "7756b6ad69523365172bde55d7cba71ea0a736ea5e8b3edf7d4bacbf56e0d69c",
+    "section": null,
+    "colour": null
+  },
+  "output": "/Users/captain/workspaces/workspace-ai/ldraw-nova/output/snot-parrot-head",
+  "checks_passed": true,
+  "physical_validity": "not_proven",
+  "visual_review": "required: open and inspect the images",
+  "model_sha256": "174789849f03290659d06bdadc4926a66ba4ca624bbfa27586e4dcbd5a6cd9e4",
+  "stages": {
+    "validation": "passed",
+    "bom": "passed",
+    "render": "passed",
+    "bom_comparison": "passed"
+  },
+  "artifacts": {
+    "bom-comparison.json": "6d0cfe03e799fe88148e5aec147122a0a49949f004c6a693aa4c326a833a5202",
+    "bom.json": "b8c321d0936ddfae44b86063af719663376742bb5ce98dbcb02f78e8f245198f",
+    "model.mpd": "174789849f03290659d06bdadc4926a66ba4ca624bbfa27586e4dcbd5a6cd9e4",
+    "previews/back.png": "848e8ec959f95ab7849b2b23aecc6f389faced68d6ec878f2a27d8ae3ce4b58f",
+    "previews/home.png": "7f98a55706fed1059d693628e1bfbb3165ebab3232309a3c22d285f7133157ed",
+    "previews/leocad-bom.csv": "b8591fa4e41015a09c3469784480fc00fda6d49632cfd2585130720fe0ec2dc5",
+    "previews/top.png": "a6ce5069a903cf63d8dd1631fe13d6662095da5c17e5ace49bbabc8aebf6c519",
+    "validation.json": "fadafba10d7a4e0301a290e5f2e18482ee7e581f40e8ff5d0dbdeb7eb1e67dc2"
+  },
+  "diagnostics": [
+    {
+      "code": "coverage.collision_review",
+      "severity": "warning",
+      "message": "Some parts lack rectangular body checks; oriented bounds refine candidates, while remaining overlaps require material review.",
+      "line_number": null,
+      "section": null
+    }
+  ],
+  "physical_placements": 14,
+  "exit_code": 0
+}

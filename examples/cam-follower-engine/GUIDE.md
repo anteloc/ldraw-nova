@@ -59,7 +59,7 @@ Python and LeoCAD BOMs match.
 See [source checks](source-checks.json), [manual data](manual.json) and the separate
 `visual-review.json` recorded after every generated image is opened.
 
-Mecha’s lift law is a cam-contact hypothesis. Gravity return, full-cycle surface clearance and spring/loading behaviour remain unverified. The 55-part module is shown in its source pose.
+The source motion study’s (ldraw-mecha) lift law is a cam-contact hypothesis. Gravity return, full-cycle surface clearance and spring/loading behaviour remain unverified. The 55-part module is shown in its source pose.
 
 Analytical mechanism verification remains **deferred**. Operation is intended or
 inferred from the source. The study does not certify motion, loads or physical

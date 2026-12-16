@@ -33,7 +33,6 @@ Run `./ldraw-agent build PATH/scene.plan.json --output output/example.mpd`, then
     ],
     "lesson": "Faceted red/blue bow. Include parent orientation: isolated view appears upright. Origin hash differs from current corpus; preserve frozen artifacts and reconcile provenance before reusable export.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/reference-audit.json",
     "scale": "microscale",
     "subjects": [
       "boat hulls"
@@ -44,8 +43,6 @@ Run `./ldraw-agent build PATH/scene.plan.json --output output/example.mpd`, then
     "preview": "examples/faceted-ship-bow/renders/home.png",
     "visual_review": "examples/faceted-ship-bow/card.json",
     "model_sha256": "6d7bdea4d0b5efb5eea91b669b33d8596894e7d14c8c5f8def11c3b46b2e17a7",
-    "audit_pointer": "/items/7",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/reference-findings.md",
     "techniques": []
   }
 ]

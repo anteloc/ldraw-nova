@@ -15,7 +15,7 @@ Reviewed 2026-10-22 with pyldraw3 1.7.0, the configured official library, the su
 | Warnings | `part.alias_or_internal` (library moved the `41769`/`41770` wedges), `appearance.exposed_side_studs` (12 intake and exhaust studs, kept as detail), `coverage.collision_review` |
 | Exact surface interference, every part pair | None (8 clashing pairs before v6) |
 
-Review artifacts are in `output/snot-halcyon-review/`. The MPD here is byte-identical to its `model.mpd`. Step pages are in `output/snot-halcyon-steps/halcyon/` (7 root steps) and `output/snot-halcyon-steps/halcyon-hull/` (9 hull steps).
+Review records are in [review/](review/), copied from the final review run; the MPD here is byte-identical to its `model.mpd`. Step pages are in [steps/halcyon/](steps/halcyon/manual/00/) (7 root steps) and [steps/halcyon-hull/](steps/halcyon-hull/manual/00/) (9 hull steps).
 
 The overlap candidates that lack a connection were each inspected:
 
@@ -29,11 +29,11 @@ The overlap candidates that lack a connection were each inspected:
 
 ## Images actually inspected
 
-- Final previews: `output/snot-halcyon-review/previews/{home,front,back,left,right,top,bottom}.png`.
+- Final previews: [home](review/previews/home.png), [front](review/previews/front.png), [back](review/previews/back.png), [left](review/previews/left.png), [right](review/previews/right.png), [top](review/previews/top.png), [bottom](review/previews/bottom.png).
 - Root steps 1–7 and hull steps 1–9 (`manual/00/step-NNN-home.png`), plus hull step 5 `back`.
-- Modules in their own frames: `output/snot-halcyon/modules/*/home.png` for flank, pod stripe, nose, intake, exhaust and cannon.
+- Modules in their own frames: `review/modules/*/home.png` for [flank](review/modules/halcyon-flank-s/home.png), [pod stripe](review/modules/halcyon-pod-panel-s/home.png), [nose](review/modules/halcyon-nose/home.png), [intake](review/modules/halcyon-intake/home.png), [exhaust](review/modules/halcyon-exhaust/home.png) and [cannon](review/modules/halcyon-cannon/home.png) ([sheet](history/modules-sheet.png)).
 - Close-ups of the starboard wing (`home`, `back`) and the bare hull (`back`, `right`).
-- Every iteration's `home/front/back/right/top/bottom` sheet: `output/snot-halcyon/v0-r` to `v5-r`.
+- Every iteration's `home/front/back/right/top/bottom` sheet: [v0](history/v0-r/sheet.png), [v1](history/v1-r/sheet.png), [v2](history/v2-r/sheet.png), [v3](history/v3-r/sheet.png), [v4](history/v4-r/sheet.png), [v5](history/v5-r/sheet.png), and the [final sheet](history/final-sheet.png).
 - Part boards for canopies, nose shapes and wing planforms, and a side render of curved slopes, used to choose parts and learn their orientation.
 - v6: the regenerated previews and root step 4, plus top and home renders with the canopy made transparent, before and after the correction.
 

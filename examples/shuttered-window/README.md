@@ -33,7 +33,6 @@ Run `./ldraw-agent build PATH/scene.plan.json --output output/example.mpd`, then
     ],
     "lesson": "Brown frame, grey shutters and blue open frames; avoid calling open frames glass panes. Origin hash differs from current corpus; preserve frozen artifacts and reconcile provenance before reusable export.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/reference-audit.json",
     "scale": "minifigure",
     "subjects": [
       "windows"
@@ -44,8 +43,6 @@ Run `./ldraw-agent build PATH/scene.plan.json --output output/example.mpd`, then
     "preview": "examples/shuttered-window/renders/home.png",
     "visual_review": "examples/shuttered-window/card.json",
     "model_sha256": "d4a3e23b581fe2b304137c753a72d3dd73313a68d5fe90745fccb3ce834f094b",
-    "audit_pointer": "/items/17",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/reference-findings.md",
     "techniques": []
   }
 ]

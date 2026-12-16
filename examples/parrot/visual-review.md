@@ -12,15 +12,15 @@ Reviewed 2026-10-21 with the configured official library, pyldraw3 1.7.0, suppli
 | Python/LeoCAD BOM | Match | Match |
 | Automatic optimistic groups | 1 | 10 |
 
-Full review artifacts are in `output/snot-parrot-head/` and `output/snot-parrot/`. The byte-identical reviewed MPDs and selected previews are retained beside this note. `physical_validity` remains `not_proven`; irregular-part material collisions, strength, legal articulation and colour availability are not certified.
+Review records are in [review/head/](review/head/) and [review/parrot/](review/parrot/), copied from the original review runs. The byte-identical reviewed MPDs and selected previews are retained beside this note. `physical_validity` remains `not_proven`; irregular-part material collisions, strength, legal articulation and colour availability are not certified.
 
 The original export's 0.0001 LDU rectangular overlap between `3004` and `3021` is absent after seating the body on its intended planes. Collision tolerances were not changed. Regression coverage retains the original failing case and checks the repaired geometry and inventory.
 
 ## Images inspected
 
-- `output/snot-parrot-head/previews/home.png` and `back.png`: opposite eyes, staggered beak supports, rear slopes, crown and exposed turntable stem.
-- `output/snot-parrot/previews/home.png` and `top.png`: source silhouette, correctly handed wings, tail connections, perch and preserved wing/foliage poses.
-- All seven `output/snot-parrot-head-steps/manual/00/step-NNN-home.png` images: core exposed before covering, jumper offsets before the beak, eye placement and crown sequence.
+- Head [home](review/head/previews/home.png) and [back](review/head/previews/back.png): opposite eyes, staggered beak supports, rear slopes, crown and exposed turntable stem.
+- Parrot [home](review/parrot/previews/home.png) and [top](review/parrot/previews/top.png): source silhouette, correctly handed wings, tail connections, perch and preserved wing/foliage poses.
+- All seven `head-steps/manual/00/step-NNN-home.png` images of the [head step manual](head-steps/index.html): core exposed before covering, jumper offsets before the beak, eye placement and crown sequence.
 - Both pages of the official instruction PDF from the assessment: compared the core, body, wing, tail and perch construction.
 
 The finished views preserve the supplied model's appearance. The head's staged views expose the useful SNOT construction. Some rear details are obscured in the home sequence; the final back view and explicit source placements supply the other side. No claim is made that every insertion or material clearance was visually visible.

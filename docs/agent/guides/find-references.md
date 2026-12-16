@@ -121,7 +121,7 @@ and connector frames locate real pivots and mounting interfaces.
 ## Keep selection, frame and occurrence identity together
 
 Record original model hash, exact `FILE` section, selected physical occurrence
-paths, composed transforms and effective colours. Mecha's hierarchical paths
+paths, composed transforms and effective colours. The source motion studies' (ldraw-mecha) hierarchical paths
 such as `84/16` are not Nova's flattened `--occurrence` indices. Obtain current
 Nova indices with `inspect`/`connectors` for the same selection before snapping
 or writing a structural contract.
@@ -154,7 +154,7 @@ each new stack using the [structural workflow](technic.md) where supported.
 
 In the Mustang audit, tiny rounded source rotations suppressed many connector
 results: raw analysis found 29 contacts and axle-hole evidence for 0/25 straight
-axles; Mecha's bounded analysis correction found 921 contacts and 25/25 axles.
+axles; the source study's bounded analysis correction found 921 contacts and 25/25 axles.
 Those figures describe its historical analysis policy. Nova does not acquire
 that policy by importing this guide.
 
@@ -177,7 +177,7 @@ report checked, what was inferred or approximated, and what changes in this
 model. A source sweep is not a new-model test; a rendered cutaway is not proof
 of assembly order; sampled surface crossings do not test bore containment.
 
-Mecha-specific spring scaling, hub projection, fixed boundary points, selector
+Motion-study conventions such as spring scaling, hub projection, fixed boundary points, selector
 cam profiles, prescribed paddle timing and added reconstruction gears must not
 quietly become Nova construction rules. Preserve the useful physical pattern
 and its limits. Continue the normal generation/review workflow with analytical

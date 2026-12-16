@@ -33,7 +33,6 @@ Run `./ldraw-agent build PATH/scene.plan.json --output output/example.mpd`, then
     ],
     "lesson": "Platform/rail detail with long support plate and bar/clip railing; not a complete stair flight. Origin hash differs from current corpus; preserve frozen artifacts and reconcile provenance before reusable export.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/reference-audit.json",
     "scale": "minifigure",
     "subjects": [
       "exterior railings"
@@ -44,8 +43,6 @@ Run `./ldraw-agent build PATH/scene.plan.json --output output/example.mpd`, then
     "preview": "examples/fire-escape-railing/renders/home.png",
     "visual_review": "examples/fire-escape-railing/card.json",
     "model_sha256": "487d1277cda48235d99e4e7b1b45882d7c03c9402b0c66de79c04d4ce5e5658d",
-    "audit_pointer": "/items/8",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/reference-findings.md",
     "techniques": []
   }
 ]

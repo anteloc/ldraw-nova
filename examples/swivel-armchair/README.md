@@ -52,7 +52,6 @@ Recreate the board with `./ldraw-xray board run examples/swivel-armchair/board/r
     ],
     "lesson": "Compact black chair and turntable mount. Static-pose scope only; swivel clearance not verified.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/reference-audit.json",
     "scale": "minifigure",
     "subjects": [
       "furniture SNOT"
@@ -63,8 +62,6 @@ Recreate the board with `./ldraw-xray board run examples/swivel-armchair/board/r
     "board": "examples/swivel-armchair/board/mosaic.png",
     "visual_review": "examples/swivel-armchair/card.json",
     "model_sha256": "606fb135f0f2727975835e04f52ab5ce051f7ef5bf3fd5e3931b8c50fc3e17aa",
-    "audit_pointer": "/items/22",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/reference-findings.md",
     "techniques": []
   }
 ]

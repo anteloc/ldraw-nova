@@ -292,7 +292,7 @@ Run normal source and geometry validation and compare Python/LeoCAD BOMs. The sp
 
 Render home/front/back/right/left/top/bottom for a delivered spacecraft, plus exposed frame, cockpit and wing-root views where the exterior hides important work. Judge front/top silhouette, side thickness, rear engines, canopy fit, negative space, detail density and underside supports. Revise after opening the images, including the mandatory [silhouette pass](#soften-blocky-vehicle-silhouettes).
 
-Deliver the editable MPD, reproducible plan/generator, design brief, checks, BOM comparison, attribution and final visual review. Explain source adaptations and outstanding physical limits. Atlas overviews are study images; a new model still needs its own final inspection.
+Deliver the three items in the [review card](../cards/review.md#deliver): metrics, visual evidence and the finalized `ai-NAME.mpd`. Keep the plan or generator, design brief, checks and BOM comparison as internal working files. In the final response, explain source adaptations and outstanding physical limits. Atlas overviews are study images; a new model still needs its own final inspection.
 
 ## Soften blocky vehicle silhouettes
 

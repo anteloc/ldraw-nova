@@ -1,6 +1,6 @@
 # Y wing armour
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Contoured armour and detail panel on the starboard engine nacelle. Preserve the actual parent transform; it is not a port-side fuselage panel. Static source and image evidence only.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/spaceship-audit.json",
     "subjects": [
       "hull"
     ],
@@ -34,8 +33,6 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/y-wing-armour/study-notes.json",
     "visual_review": "examples/y-wing-armour/visual-review.json",
     "model_sha256": "400e59c0758c39c658b68fe14c14c474880e802909b9d30bf5fcfb511be2289e",
-    "audit_pointer": "/items/5",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/spaceship-findings.md",
     "techniques": [],
     "source_group": "ldraw:75181-1"
   }

@@ -1,6 +1,6 @@
 # S03 21319 central perk wall
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Edge-on bricks/plates form floor mosaic, not wall. Side studs provide connections visible during construction; orientation map supports plate-edge texture lesson.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/submodel-audit.json",
     "subjects": [
       "Building pattern"
     ],
@@ -37,9 +36,7 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/21319-patterned-floor/study-notes.json",
     "board": "examples/21319-patterned-floor/board/mosaic.png",
     "visual_review": "examples/21319-patterned-floor/visual-review.json",
-    "model_sha256": "ffb7c8c3557b87f11c7958d09ce6479eaeda269bb310b0e65b248c760b08d9b5",
-    "audit_pointer": "/items/11",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/submodel-findings.md"
+    "model_sha256": "ffb7c8c3557b87f11c7958d09ce6479eaeda269bb310b0e65b248c760b08d9b5"
   }
 ]
 ```

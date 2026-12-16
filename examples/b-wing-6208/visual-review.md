@@ -1,6 +1,6 @@
 # Construction image review
 
-Inspected all **22 generated views** listed by the 13 entries in `study.json`, using the three labeled inspection sheets in `output/b-wing-6208-study/sheet-1.png` through `sheet-3.png`. Also opened individual full-size images for airframe home/back, front home, front-core home, front-fins home, side-shell home and cockpit top. The constituent images and their SHA-256 hashes are retained in each `studies/<key>/study.json`.
+Inspected all **22 generated views** listed by the 13 entries in `study.json`, using three labeled inspection sheets composed from them (not retained). Also opened individual full-size images for airframe home/back, front home, front-core home, front-fins home, side-shell home and cockpit top. The constituent images and their SHA-256 hashes are retained in each `studies/<key>/study.json`.
 
 | Views inspected | What they establish for this lesson |
 |---|---|

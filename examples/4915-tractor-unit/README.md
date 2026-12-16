@@ -33,7 +33,6 @@ Run `./ldraw-agent build PATH/scene.plan.json --output output/example.mpd`, then
     ],
     "lesson": "Rename complete compact four-wheel tractor unit with rear hitch; geometry extends beyond cab. Origin hash differs from current corpus; preserve frozen artifacts and reconcile provenance before reusable export.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/reference-audit.json",
     "scale": "microscale",
     "subjects": [
       "truck cabs"
@@ -44,8 +43,6 @@ Run `./ldraw-agent build PATH/scene.plan.json --output output/example.mpd`, then
     "preview": "examples/4915-tractor-unit/renders/home.png",
     "visual_review": "examples/4915-tractor-unit/card.json",
     "model_sha256": "09e92741746184e39e46701bdc468676cf73361860b6e2259fac857e4912bab6",
-    "audit_pointer": "/items/11",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/reference-findings.md",
     "techniques": []
   }
 ]

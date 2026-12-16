@@ -52,7 +52,6 @@ Recreate the board with `./ldraw-xray board run examples/spacecraft-hatch/board/
     ],
     "lesson": "Blue hinged rear hatch with nozzle/fin. Inherited colour differs between preview and parent. One pose does not certify travel.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/reference-audit.json",
     "scale": "minifigure",
     "subjects": [
       "spacecraft hatch SNOT"
@@ -63,8 +62,6 @@ Recreate the board with `./ldraw-xray board run examples/spacecraft-hatch/board/
     "board": "examples/spacecraft-hatch/board/mosaic.png",
     "visual_review": "examples/spacecraft-hatch/card.json",
     "model_sha256": "71b57d325368b01dfa637213ef1293a30426081381927f24683866e13b8d25d5",
-    "audit_pointer": "/items/20",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/reference-findings.md",
     "techniques": []
   }
 ]

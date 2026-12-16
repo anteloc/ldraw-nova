@@ -19,7 +19,7 @@ Use `--force` on intentional rebuilds. `generate.py --floors 4 --outdir output/f
 
 A storey's `base` is its floor-plate underside at Y=8; `next` is the cornice top at Y=-160. Attachment therefore advances 168 LDU upwards. Each arch replaces reserved wall cells; the dormer replaces conflicting roof slopes. The awning's two-row support beam meets actual slope sockets. Interiors are visible when each storey is rendered separately. Floors lift off; no internal stairwell is represented.
 
-Follow the [visual-design](../../docs/agent/guides/design-models.md) and [complex-model workflows](../../docs/agent/guides/compose-modules.md), and read [verification](../../docs/reports/tooling-verification-history.md). Full-scene contacts are explicitly skipped in auto mode; general shape collisions and connection/stability limits still require review. The generated model demonstrates tooling, not physical certification or inventory availability. It contains no copied OMR geometry.
+Follow the [visual-design](../../docs/agent/guides/design-models.md) and [complex-model workflows](../../docs/agent/guides/compose-modules.md). Full-scene contacts are explicitly skipped in auto mode; general shape collisions and connection/stability limits still require review. The generated model demonstrates tooling, not physical certification or inventory availability. It contains no copied OMR geometry.
 
 ## Knowledge registration
 
@@ -41,12 +41,9 @@ Follow the [visual-design](../../docs/agent/guides/design-models.md) and [comple
     ],
     "lesson": "Three-storey bookshop beside two-storey house; distinct blue dormer roof and red clock-pediment roof, planted pavement and lamps. Retain parameterized facade/composition lesson; no complete circulation plan. Open-topped shop storey has green striped awnings, BOOKS sign, glazing and simple bookcase/table interior. Parent places it at bookshop ground level.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/standalone-audit.json",
     "model": "examples/copper-lane/copper-lane.mpd",
     "generator": "examples/copper-lane/generate.py",
     "model_sha256": "a3ac48138bb5e3b382b076c289c3bc14741380600ac96f36dbcc994424b97c21",
-    "audit_pointer": "/items/0",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/standalone-findings.md",
     "techniques": [],
     "subjects": [
       "architecture"

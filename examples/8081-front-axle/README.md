@@ -1,6 +1,6 @@
 # 01 8081 front axle
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Front suspension arms, shock and steering links are visible; parent frame supplies the pinion. Keep lesson and parent dependency together; no claim of complete steering mechanism in isolated axle.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/submodel-audit.json",
     "subjects": [
       "Technic chassis"
     ],
@@ -37,9 +36,7 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/8081-front-axle/study-notes.json",
     "board": "examples/8081-front-axle/board/mosaic.png",
     "visual_review": "examples/8081-front-axle/visual-review.json",
-    "model_sha256": "7e7813c72f9368b182398eeafc0583fd81ae93a9fc97f1fc2b30a6cac8c378d5",
-    "audit_pointer": "/items/0",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/submodel-findings.md"
+    "model_sha256": "7e7813c72f9368b182398eeafc0583fd81ae93a9fc97f1fc2b30a6cac8c378d5"
   }
 ]
 ```

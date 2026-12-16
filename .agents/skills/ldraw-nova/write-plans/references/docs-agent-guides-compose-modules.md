@@ -4,7 +4,7 @@ Partition by purpose, interfaces and repair boundaries: chassis/body, core/skin,
 
 Before filling a module, record its local origin, envelope, mating parts, attachment frames, palette inheritance and review status. Reserve openings and expose the connectors that neighbouring modules need. Keep a parent section readable. [Plan anchors and includes](../reference/plans.md#define-module-contracts) compose full frames; aligned anchors are intentions that still need real joints.
 
-Use `study FILE --detail full` for hierarchy, reachability, actual parts and source diagnostics. Section names and counts can be misleading: see the preserved [Bookshop source audit](../../reports/bookshop-source-audit.md). `study` is informational, so read `source_checks_passed`. Use [reference discovery](find-references.md) for attributed extraction and dependency boundaries.
+Use `study FILE --detail full` for hierarchy, reachability, actual parts and source diagnostics. Section names and counts can be misleading: see the [Bookshop source audit](../../../examples/dormer-balcony/bookshop-source-audit.md). `study` is informational, so read `source_checks_passed`. Use [reference discovery](find-references.md) for attributed extraction and dependency boundaries.
 
 ## 5. Review at three scales
 
@@ -33,5 +33,5 @@ The LeoCAD adapter materializes embedded DAT definitions and their library depen
 
 ## Example scope
 
-Copper Lane has a three-storey tan/green bookshop beside a two-storey sand-green townhouse. Arched flower windows, striped awnings, a gold BOOKS sign, a dormer and stepped clock pediment distinguish their façades. It includes exposed-side glazing, localized masonry, layered leaf trees, two lamps and five furnished removable floors. The [design guide](design-models.md) explains how category symbols, palette roles and reusable details express these choices. Floor/roof interfaces are studded; levels are accessed by lifting them off, and the example does not include a minifigure stairwell. This is an original modular construction example, not a recreation of set 10270 or a guarantee of retail part/colour availability. See the [verification record](../../reports/tooling-verification-history.md) for measured coverage and remaining physical review limits.
+Copper Lane has a three-storey tan/green bookshop beside a two-storey sand-green townhouse. Arched flower windows, striped awnings, a gold BOOKS sign, a dormer and stepped clock pediment distinguish their façades. It includes exposed-side glazing, localized masonry, layered leaf trees, two lamps and five furnished removable floors. The [design guide](design-models.md) explains how category symbols, palette roles and reusable details express these choices. Floor/roof interfaces are studded; levels are accessed by lifting them off, and the example does not include a minifigure stairwell. This is an original modular construction example, not a recreation of set 10270 or a guarantee of retail part/colour availability. Its [package](../../../examples/copper-lane/README.md) states the measured coverage and remaining physical review limits.
 

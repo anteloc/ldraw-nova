@@ -59,7 +59,7 @@ Python and LeoCAD BOMs match.
 See [source checks](source-checks.json), [manual data](manual.json) and the separate
 `visual-review.json` recorded after every generated image is opened.
 
-The selector cam profile and engagement windows in Mecha are approximations. This source has no added Chiron reconstruction gears. Clutch contact, tooth phase and shifting under load are not certified.
+The selector cam profile and engagement windows in the source motion study (ldraw-mecha) are approximations. This source has no added Chiron reconstruction gears. Clutch contact, tooth phase and shifting under load are not certified.
 
 Analytical mechanism verification remains **deferred**. Operation is intended or
 inferred from the source. The study does not certify motion, loads or physical

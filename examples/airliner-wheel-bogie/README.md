@@ -35,7 +35,6 @@ Run `./ldraw-agent build PATH/scene.plan.json --output output/example.mpd`, then
     ],
     "lesson": "Retired on 2026-11-10: superseded by `7893-wheel-bogie`, extracted from the current corpus with build pages, a board and a review. Four-wheel, two-axle bogie and short upright mount with two parent placements. Origin hash differs from current corpus; preserve frozen artifacts and reconcile provenance before reusable export.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/reference-audit.json",
     "scale": "minifigure",
     "subjects": [
       "aircraft landing gear"
@@ -46,8 +45,6 @@ Run `./ldraw-agent build PATH/scene.plan.json --output output/example.mpd`, then
     "preview": "examples/airliner-wheel-bogie/renders/home.png",
     "visual_review": "examples/airliner-wheel-bogie/card.json",
     "model_sha256": "623fcc3cfab937710d54ad22223d8f715b7124a37e9dc6427414187e75e82e0e",
-    "audit_pointer": "/items/2",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/reference-findings.md",
     "techniques": []
   }
 ]

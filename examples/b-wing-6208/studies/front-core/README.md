@@ -1,6 +1,6 @@
 # Front core
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -24,11 +24,8 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "An authored cutaway of the 16 core placements exposes four 44728 brackets in opposing pairs and one 2436a bracket. This is a visibility selection, not a source construction step.",
     "limits": "Source and image construction study; geometry, collision, connectivity, rubber-band and motion verification deferred. Cutaways are visibility selections, not independently validated assemblies.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/bwing6208-audit.json",
     "model": "examples/b-wing-6208/studies/front-core/source.mpd",
     "model_sha256": "898aad6b5754a40445701ebf9b8345aeae4a2550ef305ec9a8af936a8ac1c614",
-    "audit_pointer": "/items/6",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/bwing6208-findings.md",
     "techniques": [
       "snot",
       "brackets",

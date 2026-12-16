@@ -48,11 +48,13 @@ An axle may stop partway into a hole: it keys or bears on what it fills if it fi
 
 Seating findings (`invalid_seating`, `occupied_hole`, `occupied_span`) are errors only when every part involved has reviewed ports. With a derived port they are warnings, because on official sets the derived ports' findings fire above the one-per-1,000-placements rate an error may have. Fix them all the same.
 
-- Hole pitch is normally 20 LDU. Brick/plate body heights are 24/8. Two plates between studded Technic bricks produce a 40-LDU hole separation.
+- Hole pitch is normally 20 LDU. Brick/plate body heights are 24/8. Two plates between studded Technic bricks produce a 40-LDU hole separation, and five brick heights (120 LDU) equal six hole modules.
+- A Technic brick's hole centre sits 10 LDU below its top, not at mid-height, and its origin differs from a studless beam's.
 - Three beam holes span 40 LDU between their end centres. Solid bounds are not nominal placement dimensions.
 - Sampled thick/thin beams are 20/10 LDU thick. Two thin layers can share a 20-LDU pin grip; one alone does not complete its retaining seat.
 - Origins, axes and keyed roll vary. Use port frames and proper rotations. Never stretch or reflect a physical part to close a frame.
 - Cross holes constrain axle roll; suitable round holes act as bearings. Neither establishes axial retention by itself.
+- Reuse across sets, themes and studded or studless construction depends on each interface, never on the theme. A reused submodel brings its mounting contract: what supports it, its exposed ports and its build order. A frame that was rigid only inside its parent needs that bracing again.
 
 Pins have separate grips; mixed connectors have separate pin and axle ends. Friction comes from reviewed part identity, not colour or LDCad's editor `slide` flag. This repository-owned registry remains active when external shadows are disabled.
 
@@ -60,7 +62,7 @@ Pins have separate grips; mixed connectors have separate pin and axle ends. Fric
 
 Every build that contains Technic ports runs `technic_checks.review`: solid-cell collisions, pins in the air, axles that can slide out, unbacked worms, and the findings of the kinematic graph in `mechanism.py` (rigid groups by union of studs, friction pins and keyed axle fits; revolute joints at frictionless pins and axles in round holes; gear, bevel, worm and rack couplings at the distances measured in the official sets, `ldraw_tools/data/technic-gears.json`). The [Technic card](../cards/technic.md#what-the-build-checks) lists the codes and their fixes.
 
-Each rule was run on the official sets before it was enabled (`scripts/technic_corpus.py checks`; results in `docs/reports/benchmarks/technic-corpus.json`). Errors fire on fewer than 0.2 placements in 1,000 of correct official models. A gear held at an axle end only by its cross hole is how LEGO builds, so it is not reported.
+Each rule was run on the official sets before it was enabled (`scripts/technic_corpus.py checks`; results in `bench/technic-corpus.json`). Errors fire on fewer than 0.2 placements in 1,000 of correct official models. A gear held at an axle end only by its cross hole is how LEGO builds, so it is not reported.
 
 A section's `mechanism` contract runs an instantaneous mobility analysis: the rank of the joint and gear constraints with the frame held still. It reports whether each input can move, which outputs move with it, which pivots are locked and the degrees of freedom of the working parts (pins that only spin are not counted). It ignores play, travel limits and strength, can mislead at a singular pose, and treats ball joints and telescoping parts as rigid. `technic trace PLAN` prints the graph.
 
@@ -92,6 +94,14 @@ Swept insertion paths, hand access, arbitrary solid collisions, strength, stiffn
 Put `"structure": "frame.structure.json"` on the section whose occurrence indices the contract describes. `technic plan` writes this link for you. `build` and `review` run that section's required-joint, seating, restraint and assembly-order checks, even with `--contacts none`. Included plans retain their own section contracts and relative paths.
 
 Review saves the results under `structure` in `validation.json` and copies the contracts into `structure/`. A stale model hash or invalid occurrence index fails explicitly. Regenerate and review contracts after changing structural geometry or ordering; do not discard the mismatch. [Technic contracts](technic.md#check-intended-joints-and-restraint) describe the coverage and limitations.
+
+### Known limits of the Technic checks
+
+- **Old official submodels.** Rotations written with three or four decimals fail `technic.invalid_transform` and the general `assembly.nonrigid`. To reuse such a submodel, re-place its parts with `orient` or `on`, which write exact rotations.
+- **Mirroring.** `"mirror"` reflects only parts with a plane of symmetry, a Left/Right partner, or sprung ports that survive the reflection. Any other part, a worm for example, stops the build: author that side as its own section without `mirror`.
+- **Missing recipes.** There is no differential recipe (the spider gear's post is not a port), and none for crank and piston or for System cladding on a Technic frame. Follow the [pattern index](../guides/technic.md) and check the result.
+- **Hoses.** Hoses are not routed automatically. Every pneumatic part has named nozzles, a plan cannot lower the minimum radius or separation, each fitting gets a 22 LDU straight lead by default, and fittings that face away or sit too close warn early.
+- **Pivots.** No check reports a stiff pivot or a loose structure. A pivot is checked only when a `mechanism` contract names it (`technic.pivot_locked`).
 
 ## Mechanism part inventory
 

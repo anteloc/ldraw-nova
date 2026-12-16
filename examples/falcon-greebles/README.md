@@ -1,6 +1,6 @@
 # Falcon greebles
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "A localized 15-part service cluster occupies a small right-side upper-hull bay. Study detail composition and the actual mounting context; this is not a lesson about the whole Falcon.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/spaceship-audit.json",
     "subjects": [
       "surface-detail"
     ],
@@ -34,8 +33,6 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/falcon-greebles/study-notes.json",
     "visual_review": "examples/falcon-greebles/visual-review.json",
     "model_sha256": "0540d6efedbca2e7d1ad1d041df15e216602c54a5f01e2ba25cd141ad161e4fd",
-    "audit_pointer": "/items/2",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/spaceship-findings.md",
     "techniques": [],
     "source_group": "ldraw:10179-1"
   }

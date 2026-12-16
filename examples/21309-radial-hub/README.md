@@ -1,6 +1,6 @@
 # S04 21309 saturn module
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Eight spoke panels connect around central clip hub in parent cross-section. Isolated exported hub is not the complete eight-panel assembly; keep sibling/parent dependency explicit.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/submodel-audit.json",
     "subjects": [
       "Round body"
     ],
@@ -37,9 +36,7 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/21309-radial-hub/study-notes.json",
     "board": "examples/21309-radial-hub/board/mosaic.png",
     "visual_review": "examples/21309-radial-hub/visual-review.json",
-    "model_sha256": "0c6c73c6df4b8f7521ff5798de28e7afdc6a28c8574473f2d64f1bd97bb98e1f",
-    "audit_pointer": "/items/12",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/submodel-findings.md"
+    "model_sha256": "0c6c73c6df4b8f7521ff5798de28e7afdc6a28c8574473f2d64f1bd97bb98e1f"
   }
 ]
 ```

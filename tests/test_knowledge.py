@@ -73,7 +73,7 @@ def test_paths_are_confined_and_queries_are_literals(tmp_path):
 
 def test_all_legacy_aliases_resolve_with_the_planned_retirements():
     root=Path(__file__).resolve().parents[1]
-    ledger=json.loads((root/'docs/plans/knowledge-base-overhaul/snapshot/example-migration-ledger.json').read_text())
+    ledger=json.loads((root/'tests/fixtures/knowledge-migration/example-migration-ledger.json').read_text())
     records=examples(root)
     by_alias={a:r for r in records for a in r['aliases']}
     assert all(row['alias'] in by_alias for row in ledger['legacy_catalog_aliases'])
@@ -138,7 +138,7 @@ def test_generated_gallery_does_not_readmit_archived_examples(tmp_path):
 
 def test_promoted_sources_and_relocated_geometry_match_preserved_hashes():
     root = Path(__file__).resolve().parents[1]
-    manifest = json.loads((root/'docs/plans/knowledge-base-overhaul/package-relocations.json').read_text())
+    manifest = json.loads((root/'tests/fixtures/knowledge-migration/package-relocations.json').read_text())
     for row in manifest['files']:
         if Path(row['path']).suffix.lower() in {'.mpd', '.ldr', '.dat', '.png', '.jpg'}:
             # A later recorded correction may replace geometry or renders; `sha256` stays the relocated original.

@@ -54,7 +54,7 @@ labelled images for its nonempty source steps.
 ## Ordered layers
 
 Layer options use JSON numbers, booleans, and arrays, not strings containing
-options. Selectors retain the [small selection language](../README.md#select-parts).
+options. Selectors retain the [small selection language](README.md#select-parts).
 
 | Layer | Options and defaults |
 |---|---|

@@ -1,6 +1,6 @@
 # Exhaust
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -24,11 +24,8 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Repeat a round-brick and translucent-dish nozzle on Technic axle-pin supports. Four nozzles form a two-by-two cluster; distinguish this visible construction from the central mechanism.",
     "limits": "Source and image construction study; geometry, collision, connectivity, rubber-band and motion verification deferred. Cutaways are visibility selections, not independently validated assemblies.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/bwing6208-audit.json",
     "model": "examples/b-wing-6208/studies/exhaust/source.mpd",
     "model_sha256": "844ad59f935602a0476b83faceaf3fcb123d58519907ef9a3e6fd2e0ee62b9d3",
-    "audit_pointer": "/items/4",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/bwing6208-findings.md",
     "techniques": [
       "axle-pin-mounts",
       "repetition"

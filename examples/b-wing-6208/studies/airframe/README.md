@@ -1,6 +1,6 @@
 # Airframe
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -24,11 +24,8 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Compose a recognizable asymmetric ship from a central body, one long blade, two smaller wings and an offset cockpit. The dock and pilots belong to the set root, not this airframe.",
     "limits": "Source and image construction study; geometry, collision, connectivity, rubber-band and motion verification deferred. Cutaways are visibility selections, not independently validated assemblies.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/bwing6208-audit.json",
     "model": "examples/b-wing-6208/studies/airframe/source.mpd",
     "model_sha256": "8bb8e7c3911a43e0171a9071955bc47dff1a2762cb588e1b37df9f3279ad88c9",
-    "audit_pointer": "/items/0",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/bwing6208-findings.md",
     "techniques": [
       "snot",
       "module-composition"

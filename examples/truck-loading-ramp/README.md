@@ -33,7 +33,6 @@ Run `./ldraw-agent build PATH/scene.plan.json --output output/example.mpd`, then
     ],
     "lesson": "Paired wheel tracks and bar ends; parent shows upright stowed ramp behind truck. No checked-motion claim. Origin hash differs from current corpus; preserve frozen artifacts and reconcile provenance before reusable export.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/reference-audit.json",
     "scale": "minifigure",
     "subjects": [
       "vehicle loading"
@@ -44,8 +43,6 @@ Run `./ldraw-agent build PATH/scene.plan.json --output output/example.mpd`, then
     "preview": "examples/truck-loading-ramp/renders/home.png",
     "visual_review": "examples/truck-loading-ramp/card.json",
     "model_sha256": "d3f1ae8be73072129c2dd42b033e7cbd9b1179caca06f1e948066b99dbdb65a7",
-    "audit_pointer": "/items/24",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/reference-findings.md",
     "techniques": []
   }
 ]

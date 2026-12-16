@@ -35,7 +35,6 @@ Run `./ldraw-agent build PATH/scene.plan.json --output output/example.mpd`, then
     ],
     "lesson": "Thin black fin, yellow plate and translucent-red top; parent role agrees. Origin hash differs from current corpus; preserve frozen artifacts and reconcile provenance before reusable export.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/reference-audit.json",
     "scale": "unknown",
     "subjects": [
       "aircraft tails"
@@ -46,8 +45,6 @@ Run `./ldraw-agent build PATH/scene.plan.json --output output/example.mpd`, then
     "preview": "examples/sloped-tail-fin/renders/home.png",
     "visual_review": "examples/sloped-tail-fin/card.json",
     "model_sha256": "0a37e3ab2145cadeeed59a3eb687ca6bf227d1a4ab66424241dc8b4b6523c030",
-    "audit_pointer": "/items/18",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/reference-findings.md",
     "techniques": []
   }
 ]

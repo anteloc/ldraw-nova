@@ -1,6 +1,6 @@
 # S02 21307 caterham nose
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Four revolvers create a static exhaust/manifold texture on the engine under the bonnet, not car nose. Parent and construction steps support current corrected lesson.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/submodel-audit.json",
     "subjects": [
       "Vehicle mechanical detail"
     ],
@@ -37,9 +36,7 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/21307-engine-exhaust/study-notes.json",
     "board": "examples/21307-engine-exhaust/board/mosaic.png",
     "visual_review": "examples/21307-engine-exhaust/visual-review.json",
-    "model_sha256": "0bf9e5c853353e7234e521b8c7c9cc031f4c4f86baaf33fbf7e6f94a7b727a64",
-    "audit_pointer": "/items/10",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/submodel-findings.md"
+    "model_sha256": "0bf9e5c853353e7234e521b8c7c9cc031f4c4f86baaf33fbf7e6f94a7b727a64"
   }
 ]
 ```

@@ -70,7 +70,6 @@ Static visual evidence only unless the linked package records specific further c
     ],
     "lesson": "Purpose-made open crate and supporting pallet as fitting snippet. Odd-width placement lattice must be stated; no detailed brick-built cargo-body lesson.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/vehicle-audit.json",
     "subjects": [
       "Vehicle fitting"
     ],
@@ -78,8 +77,6 @@ Static visual evidence only unless the linked package records specific further c
     "plan": "examples/vehicle-fittings/cargo-chest/scene.plan.json",
     "preview": "examples/vehicle-fittings/cargo-chest/home.png",
     "model_sha256": "b4ebddb4df3d448f61b1c0201824404a2d1de6c14e59710eadb8716876512006",
-    "audit_pointer": "/items/6",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/vehicle-findings.md",
     "techniques": []
   },
   {
@@ -98,7 +95,6 @@ Static visual evidence only unless the linked package records specific further c
     ],
     "lesson": "Small seat/steering-stand/dashboard layout on two-by-six floor. Explicitly reserve seat-back and canopy space. This is an interior fitting, not a complete vehicle starter.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/vehicle-audit.json",
     "subjects": [
       "Vehicle fitting"
     ],
@@ -106,8 +102,6 @@ Static visual evidence only unless the linked package records specific further c
     "plan": "examples/vehicle-fittings/driver-cockpit/scene.plan.json",
     "preview": "examples/vehicle-fittings/driver-cockpit/home.png",
     "model_sha256": "19071e76667222d6fbc35482467949576bb13ef38f7733975fb3ffa3b4e08ecd",
-    "audit_pointer": "/items/3",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/vehicle-findings.md",
     "techniques": []
   },
   {
@@ -128,7 +122,6 @@ Static visual evidence only unless the linked package records specific further c
     ],
     "lesson": "Purpose-made engine housing/internal core fitting, with top stud attachment. Source courier jet supplies underside wing sockets. Preserve intake direction and clearance below wing; this is not a brick-built turbine construction.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/vehicle-audit.json",
     "subjects": [
       "Vehicle fitting"
     ],
@@ -136,8 +129,6 @@ Static visual evidence only unless the linked package records specific further c
     "plan": "examples/vehicle-fittings/jet-engine-pod/scene.plan.json",
     "preview": "examples/vehicle-fittings/jet-engine-pod/home.png",
     "model_sha256": "6b80c2c22fc74d96d8509d67c9940c07223c34dcbd29cb0abe15ed77ce5e6c28",
-    "audit_pointer": "/items/8",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/vehicle-findings.md",
     "techniques": []
   },
   {
@@ -156,7 +147,6 @@ Static visual evidence only unless the linked package records specific further c
     ],
     "lesson": "Red/green round lights on short plate crossbar as fitting snippet. Source launch shows use across windscreen. Preserve documented forward direction and colour sides.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/vehicle-audit.json",
     "subjects": [
       "Vehicle fitting"
     ],
@@ -164,8 +154,6 @@ Static visual evidence only unless the linked package records specific further c
     "plan": "examples/vehicle-fittings/navigation-lights/scene.plan.json",
     "preview": "examples/vehicle-fittings/navigation-lights/home.png",
     "model_sha256": "dedea1a1a946f93d3389f5e5a34afca6b9fedb2116afa87293000cec8b313ab5",
-    "audit_pointer": "/items/7",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/vehicle-findings.md",
     "techniques": []
   },
   {
@@ -186,7 +174,6 @@ Static visual evidence only unless the linked package records specific further c
     ],
     "lesson": "Small seat/control-stick/instrument-slope layout on two-by-eight floor. Stick in one upright pose; cockpit envelope and canopy must be provided by parent.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/vehicle-audit.json",
     "subjects": [
       "Vehicle fitting"
     ],
@@ -194,8 +181,6 @@ Static visual evidence only unless the linked package records specific further c
     "plan": "examples/vehicle-fittings/pilot-cockpit/scene.plan.json",
     "preview": "examples/vehicle-fittings/pilot-cockpit/home.png",
     "model_sha256": "2526c5442ddaf34509f4fbb07a9e9b50c6bd9ca5b895d44228e114a617921ccb",
-    "audit_pointer": "/items/4",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/vehicle-findings.md",
     "techniques": []
   },
   {
@@ -214,7 +199,6 @@ Static visual evidence only unless the linked package records specific further c
     ],
     "lesson": "Tiny headlight-brick side-stud tile lesson as fitting snippet. Show mounting orientation and outward-facing mirrored use; no standalone assembly package required if grouped with fittings.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/vehicle-audit.json",
     "subjects": [
       "Vehicle fitting"
     ],
@@ -222,8 +206,6 @@ Static visual evidence only unless the linked package records specific further c
     "plan": "examples/vehicle-fittings/wing-mirror/scene.plan.json",
     "preview": "examples/vehicle-fittings/wing-mirror/home.png",
     "model_sha256": "a66b4cba6b10fbbf373beabcb6c26edfcffdf17f18db185d8a31e3ef83ae8600",
-    "audit_pointer": "/items/5",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/vehicle-findings.md",
     "techniques": []
   }
 ]

@@ -2,7 +2,7 @@
 
 A model's mechanisms are built and checked in the toolkit, in their delivered pose: place parts by their ports ([Technic card](../cards/technic.md)), declare a section's `mechanism` contract, and read `./ldraw-agent technic trace PLAN`. The build reports locked or uncoupled inputs, gears off their mesh distance, shafts without bearings and axles that can slide out. That is enough for a model that must be built correctly; it does not have to move.
 
-This guide is for the rarer study that must show motion: its interface graph, gear and joint relations, and the separate `ldraw-mecha` project that animates them.
+This guide is for the rarer study that must show motion: its interface graph, gear and joint relations, and how to check them. Animated motion studies use the separate [ldraw-mecha](https://github.com/anteloc/ldraw-mecha/tree/v0.5.0) project.
 
 Start with `./ldraw-agent knowledge search 'worm drive support'` or `./ldraw-agent examples --family mechanism`. Read the returned lesson and limits. A rack carriage can need a parent pinion; a gearbox cutaway can lack surrounding bearings. Raw discovery and manual preparation are documented in [find references](find-references.md) and the [CLI reference](../reference/cli.md).
 
@@ -12,7 +12,7 @@ Use the focused patterns for [engines](mechanism-patterns/engines.md), [transmis
 
 For a static construction, review its delivered pose, connections, supports, clearance and assembly sequence with the build's checks and `technic trace`. Scope fixed-rigidity contracts to stationary supports; joint scope can test named moving-part mounts in one pose. Do not require a complete mechanism to be rigid.
 
-When motion is requested, build the interface graph below, then use the independent `ldraw-mecha` workflow from that project's directory and current documentation. Test off-rest configurations and asymmetric inputs. Rendered poses alone do not verify travel, engagement or strength.
+When motion is requested, build the interface graph below, then animate it with [ldraw-mecha](https://github.com/anteloc/ldraw-mecha/tree/v0.5.0), following that project's documentation. Test off-rest configurations and asymmetric inputs. Rendered poses alone do not verify travel, engagement or strength.
 
 ## Find parts and inspect occupied interfaces
 
@@ -105,10 +105,8 @@ the intermediate shaft still varies. Its direction is the vector bisector
 `normalize(input_axis + output_axis)`, not an average of Euler angles. The
 centring mechanism must actually enforce it.
 
-The independent `ldraw-mecha` project provides `linkages.gear_pair`,
-`differential`, `universal_joint` and `double_cardan`. They emit ordinary plan
-signals. The double-Cardan helper assumes a fixed articulation and correct fork
-phase; its centring linkage must be modelled and checked separately.
+A double-Cardan study at a fixed articulation also needs the correct fork
+phase; model and check its centring linkage separately.
 
 ## Check geometry as well as expressions
 
@@ -116,25 +114,20 @@ Keep the supplied source pose intact and report fit residuals. Search tolerances
 are not permission to reshape a historical model or manufacturing allowances.
 Preserve phase offsets when driving keyed groups.
 
-In `ldraw-mecha`, add executable `rigid`, `coaxial`, `rotation` and `distance`
-checks. They measure occurrence transforms and closure, including fixed parts.
-A gear signal agreeing with its own driver proves only program execution.
-
-```sh
-./ldraw-mecha check output/study --require-reviewed --require-constrained
-./ldraw-mecha rig output/study --require-constrained --animate --reopen
-```
+Back each relation with an executable check (rigid, coaxial, rotation,
+distance) that measures occurrence transforms and closure, including fixed
+parts. A gear signal agreeing with its own driver proves only program execution.
 
 Check off-grid angles, both signs, multiple revolutions and asymmetric inputs.
-Mecha's Blender workflow checks off-grid poses and samples the saved timeline
-with animation active; opening the animation remains part of visual review.
+When animating, check off-grid poses and sample the saved timeline with
+animation active; opening the animation remains part of visual review.
 Deliberately break one known coupling and require a failure. Default/rest pose
 alone is insufficient: a gear animated independently of its keyed axle can pass
 at rest and fail immediately when driven.
 
-`--require-constrained` detects bodies without a cross-body check; it does not
-prove sufficient constraints. Inspect the complete demonstration, reopen it in
-a fresh Blender process and assess clearance. Record supported motion,
+Finding no body without a cross-body check does not prove sufficient
+constraints. Inspect the complete demonstration, reopen it in a fresh process
+and assess clearance. Record supported motion,
 unresolved contacts and untested effects separately. Use `technic check` for
 fixed supports; it is not a motion solver for the complete machine.
 

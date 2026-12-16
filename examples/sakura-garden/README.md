@@ -150,13 +150,10 @@ The minifigure stack measurements are reused from this repository's
     ],
     "lesson": "Whole square garden combines five-tier pagoda at back right, foreground pond and humped bridge, torii, three blossom trees, pine and bamboo. Top view confirms distinct paths, gravel patch and planting zones. Retain scene decomposition and constrained terrain lesson; no whole-model physical certification. Layered square terrain with blue tiled pond, exposed bridge footing, tan paths, pagoda foundation zone and striped dry-garden tiles. Parent confirms placement beneath all scene modules.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/standalone-audit.json",
     "model": "examples/sakura-garden/sakura-garden.mpd",
     "plan": "examples/sakura-garden/sakura-garden.plan.json",
     "generator": "examples/sakura-garden/generate.py",
     "model_sha256": "4880c2bdfc218d85629f9cffacbe52985092cdbe3e397f5ec0b2174e22b399a3",
-    "audit_pointer": "/items/2",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/standalone-findings.md",
     "techniques": [],
     "subjects": [
       "architecture"

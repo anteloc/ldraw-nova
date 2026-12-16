@@ -91,5 +91,5 @@ Ctrl+C. Search, rendering, sorting and copy prompts run locally without API keys
 - To add a route, add an entry to `Handler.ROUTES`, or a special case in
   `Handler.translate_path`.
 - To update the viewer from ldraw-nova, compare it with
-  `../ldraw-nova-docker/web/viewer/viewer.html`, keep the trims listed above,
+  [ldraw-nova-docker's `web/viewer/viewer.html`](https://github.com/anteloc/ldraw-nova-docker/blob/v0.6.0/web/viewer/viewer.html), keep the trims listed above,
   and keep `/vendor/` in the script paths.

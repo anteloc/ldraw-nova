@@ -33,7 +33,6 @@ Both the default and changed-height forms were checked for geometry errors and a
     ],
     "lesson": "Fresh home view shows narrow round-brick post, open collar, translucent yellow lamp, inverted dish cap and square foot. Keep adjustable-height recipe.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/reference-audit.json",
     "scale": "minifigure",
     "subjects": [
       "parameterized construction"
@@ -43,8 +42,6 @@ Both the default and changed-height forms were checked for geometry errors and a
     "generator": "examples/street-lantern/generate.py",
     "preview": "examples/street-lantern/renders/home.png",
     "model_sha256": "f471460690ce9202147f9e27f6319a7ab3588e0dba900ff723b043617350a240",
-    "audit_pointer": "/recipes/1",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/reference-findings.md",
     "techniques": []
   }
 ]

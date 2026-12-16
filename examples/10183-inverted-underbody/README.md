@@ -1,6 +1,6 @@
 # S15 10183 underbody
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Curved bricks genuinely inverted under central locomotive body. Retain repair/inspiration classification for four nonrigid transforms; parent view locates assembly but does not prove attachment.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/submodel-audit.json",
     "subjects": [
       "Train underbody"
     ],
@@ -36,9 +35,7 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/10183-inverted-underbody/study-notes.json",
     "board": "examples/10183-inverted-underbody/board/mosaic.png",
     "visual_review": "examples/10183-inverted-underbody/visual-review.json",
-    "model_sha256": "3038ce98ff546dcfd53a2bd6b12fa7e287d6c9deaf377a292073373dfe6b8fe3",
-    "audit_pointer": "/items/22",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/submodel-findings.md"
+    "model_sha256": "3038ce98ff546dcfd53a2bd6b12fa7e287d6c9deaf377a292073373dfe6b8fe3"
   }
 ]
 ```

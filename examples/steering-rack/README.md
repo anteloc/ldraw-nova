@@ -1,6 +1,6 @@
 # Steering rack
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Rack carriage with beam carrier and steering connections. Driving pinion is absent from the extract and supplied by parent tractor. Search result must state this dependency.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/mechanical-audit.json",
     "subjects": [
       "Rack steering"
     ],
@@ -34,8 +33,6 @@ Read the registered construction lesson and its linked audit before adapting the
     "operation": "examples/steering-rack/operation.json",
     "visual_review": "examples/steering-rack/visual-review.json",
     "model_sha256": "d84aa2d79ec31a5c60d2897d83f053e8316755e7b68a5710d69f3fad8a3cdeeb",
-    "audit_pointer": "/items/4",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/mechanical-findings.md",
     "techniques": []
   }
 ]

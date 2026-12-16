@@ -1,0 +1,49 @@
+{
+  "format": "ldraw-nova-review",
+  "version": 1,
+  "source": {
+    "path": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/technic-studies/gear-drive/gear-drive.mpd",
+    "sha256": "7dc910cff77cb212741f9dee7bacb6d61afa0c56c35e566108c11b7797885399",
+    "section": null,
+    "colour": null
+  },
+  "output": "/Users/captain/workspaces/workspace-ai/ldraw-nova/output/gear-drive-review",
+  "checks_passed": true,
+  "physical_validity": "not_proven",
+  "visual_review": "required: open and inspect the images",
+  "model_sha256": "7dc910cff77cb212741f9dee7bacb6d61afa0c56c35e566108c11b7797885399",
+  "stages": {
+    "validation": "passed",
+    "bom": "passed",
+    "render": "passed",
+    "bom_comparison": "passed"
+  },
+  "artifacts": {
+    "bom-comparison.json": "6abed6fcc120c7ee422a1a0b6eb00a84ae936feb7bba74f13e696c0c20f5b4b0",
+    "bom.json": "cbf2ffc7ab4eb697871fc09db2909a804c047db35bc7619eec920c4627dec7be",
+    "model.mpd": "7dc910cff77cb212741f9dee7bacb6d61afa0c56c35e566108c11b7797885399",
+    "previews/front.png": "037862d22d593f2705554f6cdac67594249042b8aab5223880aee7798ef9b0dc",
+    "previews/home.png": "f5e6d6070d08107f78933a7515ae1315782873321dd5986f51171ffc0263bb91",
+    "previews/leocad-bom.csv": "5286d7ae89e725e30038858e2a5705589c45649103c87e75100b8fe731631ece",
+    "previews/top.png": "7581178b5ce1a732b64406198392c4b0a5a95ffbe2819196b93f451fbb816598",
+    "validation.json": "a0342fcf4fd4cb84b9f499b63829694350f2ffe419af241cfb7a42b596c358e5"
+  },
+  "diagnostics": [
+    {
+      "code": "coverage.contacts_skipped",
+      "severity": "warning",
+      "message": "Contacts were not computed. Select a subassembly or request --contacts all; no connectivity conclusion is available.",
+      "line_number": null,
+      "section": null
+    },
+    {
+      "code": "coverage.collision_review",
+      "severity": "warning",
+      "message": "Some parts lack rectangular body checks; oriented bounds refine candidates, while remaining overlaps require material review.",
+      "line_number": null,
+      "section": null
+    }
+  ],
+  "physical_placements": 23,
+  "exit_code": 0
+}

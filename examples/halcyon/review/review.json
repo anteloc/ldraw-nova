@@ -1,0 +1,296 @@
+{
+ "format": "ldraw-nova-review",
+ "version": 1,
+ "source": {
+  "path": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
+  "sha256": "5c64f6750dd4e196b497cb424be43b23d92d1958711e8a89c0ac2216917c1876",
+  "section": null,
+  "colour": null
+ },
+ "output": "/Users/captain/workspaces/workspace-ai/ldraw-nova/output/snot-halcyon-review",
+ "checks_passed": true,
+ "physical_validity": "not_proven",
+ "visual_review": "required: open and inspect the images",
+ "model_sha256": "49ee294139f52baaa999d33c759b035d326242f19d25eb77656aa146666c0c7d",
+ "stages": {"validation": "passed", "bom": "passed", "render": "passed", "bom_comparison": "passed"},
+ "artifacts": {
+  "bom-comparison.json": "d6e2f09483ede12b12a58c45e05077fd9bb3f359e581006c615ed1b132e4bbf9",
+  "bom.json": "63ff4f4250f388a628b542a135c80b5991b999a45d7a9dc8a7e22ad71a15aa51",
+  "connectivity.json": "5d015855005ed61ce8d66d0ef022f345bbfe94dc95bda9df3fbd4f2783e32011",
+  "model.mpd": "49ee294139f52baaa999d33c759b035d326242f19d25eb77656aa146666c0c7d",
+  "previews/back.png": "3b660fa6d64fe76a98b925092227cc88cd1697d9cf5f523c676a5854c45a301b",
+  "previews/bottom.png": "84449affb1fe82d57f372a1b8a5973f270a68e402dfccfa02a1ab9a5a9b3e0f6",
+  "previews/front.png": "2253d096323e2c9317821fcc14b1969835558c1b1f478d40fb1688e350d42912",
+  "previews/home.png": "4eb41d4ea608a4a3f4277232e9c4875d310078936b6ea18dacd366b6a50d216e",
+  "previews/left.png": "ab74e3669b56e24a56344689fb930651aede617c7ca8409794dbad73435bc3a2",
+  "previews/leocad-bom.csv": "d7ca169173f7c6e5c9fd906b5223e4bd1b557bd1c49b0547ad0bff78e7b01667",
+  "previews/right.png": "5a1cf64018a0c5b8d5d78e83a2e752d5b5f50767c3bc1cdae3973352dc6071bd",
+  "previews/top.png": "80659889b36ab9d1bfa0559ff5ce005b7bc8bbab708f4a72c6be02adc541e4d1",
+  "sources/1.json": "5c64f6750dd4e196b497cb424be43b23d92d1958711e8a89c0ac2216917c1876",
+  "validation.json": "0203ba3b12b19f86e55ae78dfd4b27d776c0da21967794ff7be9adcf42cc44e6"
+ },
+ "inputs": {
+  "source": "5c64f6750dd4e196b497cb424be43b23d92d1958711e8a89c0ac2216917c1876",
+  "dependencies": {
+   "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json": "5c64f6750dd4e196b497cb424be43b23d92d1958711e8a89c0ac2216917c1876"
+  },
+  "section": null,
+  "colour": null,
+  "views": ["home", "front", "back", "left", "right", "top", "bottom"],
+  "renders": true,
+  "draft": false,
+  "geometry": {
+   "contacts": "all",
+   "detail": "summary",
+   "instance_limit": 100000,
+   "offset": 0,
+   "output_limit": 200,
+   "pair_limit": 200
+  },
+  "toolkit": "3b7a30ec9049cce20a5aa279a23c368f11d4d4ddbd4916ef5466d9b0241d95f5",
+  "library": "931a5178c141cbf5e28e4d197d13794c925ee6538e789b61dd03e613da90f863"
+ },
+ "coverage": {"scope": "model", "section": null, "final_model_review": true},
+ "diagnostics": [
+  {
+   "code": "part.alias_or_internal",
+   "severity": "warning",
+   "message": "41770.dat has moved to 41770a.dat; use 41770a.dat.",
+   "line_number": 257,
+   "section": "halcyon-nose.ldr",
+   "replacement": "41770a.dat",
+   "placements": [
+    {
+     "index": 93,
+     "path": "nose/wedge-1s",
+     "part": "41770.dat",
+     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
+     "pointer": "/sections/2/steps/0/0"
+    }
+   ]
+  },
+  {
+   "code": "part.alias_or_internal",
+   "severity": "warning",
+   "message": "41769.dat has moved to 41769a.dat; use 41769a.dat.",
+   "line_number": 259,
+   "section": "halcyon-nose.ldr",
+   "replacement": "41769a.dat",
+   "placements": [
+    {
+     "index": 94,
+     "path": "nose/wedge-1p",
+     "part": "41769.dat",
+     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
+     "pointer": "/sections/2/steps/0/1"
+    }
+   ]
+  },
+  {
+   "code": "part.alias_or_internal",
+   "severity": "warning",
+   "message": "41770.dat has moved to 41770a.dat; use 41770a.dat.",
+   "line_number": 262,
+   "section": "halcyon-nose.ldr",
+   "replacement": "41770a.dat",
+   "placements": [
+    {
+     "index": 95,
+     "path": "nose/wedge-2s",
+     "part": "41770.dat",
+     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
+     "pointer": "/sections/2/steps/1/0"
+    }
+   ]
+  },
+  {
+   "code": "part.alias_or_internal",
+   "severity": "warning",
+   "message": "41769.dat has moved to 41769a.dat; use 41769a.dat.",
+   "line_number": 264,
+   "section": "halcyon-nose.ldr",
+   "replacement": "41769a.dat",
+   "placements": [
+    {
+     "index": 96,
+     "path": "nose/wedge-2p",
+     "part": "41769.dat",
+     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
+     "pointer": "/sections/2/steps/1/1"
+    }
+   ]
+  },
+  {
+   "code": "part.alias_or_internal",
+   "severity": "warning",
+   "message": "41770.dat has moved to 41770a.dat; use 41770a.dat.",
+   "line_number": 267,
+   "section": "halcyon-nose.ldr",
+   "replacement": "41770a.dat",
+   "placements": [
+    {
+     "index": 97,
+     "path": "nose/wedge-3s",
+     "part": "41770.dat",
+     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
+     "pointer": "/sections/2/steps/2/0"
+    }
+   ]
+  },
+  {
+   "code": "part.alias_or_internal",
+   "severity": "warning",
+   "message": "41769.dat has moved to 41769a.dat; use 41769a.dat.",
+   "line_number": 269,
+   "section": "halcyon-nose.ldr",
+   "replacement": "41769a.dat",
+   "placements": [
+    {
+     "index": 98,
+     "path": "nose/wedge-3p",
+     "part": "41769.dat",
+     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
+     "pointer": "/sections/2/steps/2/1"
+    }
+   ]
+  },
+  {
+   "code": "part.alias_or_internal",
+   "severity": "warning",
+   "message": "41770.dat has moved to 41770a.dat; use 41770a.dat.",
+   "line_number": 272,
+   "section": "halcyon-nose.ldr",
+   "replacement": "41770a.dat",
+   "placements": [
+    {
+     "index": 99,
+     "path": "nose/wedge-4s",
+     "part": "41770.dat",
+     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
+     "pointer": "/sections/2/steps/3/0"
+    }
+   ]
+  },
+  {
+   "code": "part.alias_or_internal",
+   "severity": "warning",
+   "message": "41769.dat has moved to 41769a.dat; use 41769a.dat.",
+   "line_number": 274,
+   "section": "halcyon-nose.ldr",
+   "replacement": "41769a.dat",
+   "placements": [
+    {
+     "index": 100,
+     "path": "nose/wedge-4p",
+     "part": "41769.dat",
+     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
+     "pointer": "/sections/2/steps/3/1"
+    }
+   ]
+  },
+  {
+   "code": "part.alias_or_internal",
+   "severity": "warning",
+   "message": "41770.dat has moved to 41770a.dat; use 41770a.dat.",
+   "line_number": 277,
+   "section": "halcyon-nose.ldr",
+   "replacement": "41770a.dat",
+   "placements": [
+    {
+     "index": 101,
+     "path": "nose/wedge-5s",
+     "part": "41770.dat",
+     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
+     "pointer": "/sections/2/steps/4/0"
+    }
+   ]
+  },
+  {
+   "code": "part.alias_or_internal",
+   "severity": "warning",
+   "message": "41769.dat has moved to 41769a.dat; use 41769a.dat.",
+   "line_number": 279,
+   "section": "halcyon-nose.ldr",
+   "replacement": "41769a.dat",
+   "placements": [
+    {
+     "index": 102,
+     "path": "nose/wedge-5p",
+     "part": "41769.dat",
+     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
+     "pointer": "/sections/2/steps/4/1"
+    }
+   ]
+  },
+  {
+   "code": "appearance.exposed_side_studs",
+   "severity": "warning",
+   "message": "12 sideways studs have nothing on them and face open space. Cover them with tiles or plates unless bare studs are intended.",
+   "line_number": null,
+   "section": null,
+   "count": 12,
+   "instances": [156, 158, 162, 168, 170, 174],
+   "examples": [
+    {"instance": 156, "at": [110.0, -26.0, 32.0], "facing": "-Z"},
+    {"instance": 156, "at": [110.0, -46.0, 32.0], "facing": "-Z"},
+    {"instance": 156, "at": [70.0, -66.0, 32.0], "facing": "-Z"},
+    {"instance": 156, "at": [90.0, -66.0, 32.0], "facing": "-Z"},
+    {"instance": 158, "at": [80.0, -36.0, -16.0], "facing": "-Z"},
+    {"instance": 162, "at": [80.0, -36.0, 280.0], "facing": "+Z"}
+   ],
+   "placements": [
+    {
+     "index": 156,
+     "path": "intake-s/ring",
+     "part": "60474.dat",
+     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
+     "pointer": "/sections/11/steps/0/0"
+    },
+    {
+     "index": 158,
+     "path": "intake-s/spinner",
+     "part": "98100.dat",
+     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
+     "pointer": "/sections/11/steps/2/0"
+    },
+    {
+     "index": 162,
+     "path": "exhaust-s/core",
+     "part": "4740.dat",
+     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
+     "pointer": "/sections/12/steps/3/0"
+    },
+    {
+     "index": 168,
+     "path": "intake-p/ring",
+     "part": "60474.dat",
+     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
+     "pointer": "/sections/11/steps/0/0"
+    },
+    {
+     "index": 170,
+     "path": "intake-p/spinner",
+     "part": "98100.dat",
+     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
+     "pointer": "/sections/11/steps/2/0"
+    },
+    {
+     "index": 174,
+     "path": "exhaust-p/core",
+     "part": "4740.dat",
+     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
+     "pointer": "/sections/12/steps/3/0"
+    }
+   ]
+  },
+  {
+   "code": "coverage.collision_review",
+   "severity": "warning",
+   "message": "Some parts lack rectangular body checks; oriented bounds refine candidates, while remaining overlaps require material review.",
+   "line_number": null,
+   "section": null
+  }
+ ],
+ "physical_placements": 192,
+ "exit_code": 0
+}

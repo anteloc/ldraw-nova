@@ -68,5 +68,3 @@ The delivered machine is one static pose with an intended hand-driven conveyor
 and pneumatic stop. No animation, pressure circuit simulation, stock hose
 length, tension, strength or physical transport test is claimed. The stop's
 travel and hose slack through that travel require additional work if requested.
-See the [verification record](../../docs/reports/authoring-simplification.md)
-for automated checks, rendered evidence and independent trial results.

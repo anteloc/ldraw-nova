@@ -1,6 +1,6 @@
 # Star destroyer study
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Broad triangular ship with recessed side band, layered superstructure and raised bridge; shape inspiration only, existing 416 non-rigid-transform and 39 overlap errors remain. Main detailed ship section reproduces same whole hull; underside reveals plate/hinge construction but no independent small structural modules. Retain only with whole inspiration package.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/spaceship-audit.json",
     "subjects": [
       "capital-ship"
     ],
@@ -33,8 +32,6 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/10030-star-destroyer/study-notes.json",
     "visual_review": "examples/10030-star-destroyer/visual-review.json",
     "model_sha256": "155b535e6db89919677f9b5fb5de49120deaefb4ce8e78afcae9755209033c2d",
-    "audit_pointer": "/items/6",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/spaceship-findings.md",
     "techniques": [],
     "source_group": "ldraw:10030-1"
   }

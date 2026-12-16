@@ -52,7 +52,6 @@ Recreate the board with `./ldraw-xray board run examples/dormer-balcony/board/re
     ],
     "lesson": "Sloped blue dormer/window bay, turquoise wall and black ornamental railing with brown top.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/reference-audit.json",
     "scale": "minifigure",
     "subjects": [
       "building facade"
@@ -63,8 +62,6 @@ Recreate the board with `./ldraw-xray board run examples/dormer-balcony/board/re
     "board": "examples/dormer-balcony/board/mosaic.png",
     "visual_review": "examples/dormer-balcony/card.json",
     "model_sha256": "9dfd94d7b1e0311b5eb36fe1341949ece9eda603f2dd7f090ccd2650aabf8e52",
-    "audit_pointer": "/items/6",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/reference-findings.md",
     "techniques": []
   }
 ]

@@ -1,6 +1,6 @@
 # 03 42050 v8 engine
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Two cylinder banks and hidden crank are visible in step and transparent views; source role at drag-racer front matches. Static illustration does not establish working motion.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/submodel-audit.json",
     "subjects": [
       "Technic mechanism"
     ],
@@ -37,9 +36,7 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/42050-v8-engine/study-notes.json",
     "board": "examples/42050-v8-engine/board/mosaic.png",
     "visual_review": "examples/42050-v8-engine/visual-review.json",
-    "model_sha256": "b66fbbfb3bfb0370ee6f355c3421d8d3c1f414abb05c02d0dbd2a198c181412d",
-    "audit_pointer": "/items/2",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/submodel-findings.md"
+    "model_sha256": "b66fbbfb3bfb0370ee6f355c3421d8d3c1f414abb05c02d0dbd2a198c181412d"
   }
 ]
 ```

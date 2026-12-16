@@ -1,6 +1,6 @@
 # Driven turntable
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Paired turntable halves, pin-equipped rotating attachment, drive gear and open base frame as one mounting study. Parent vehicle supplies external drive and attached load. Source pose only.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/mechanical-audit.json",
     "subjects": [
       "Turntable"
     ],
@@ -34,8 +33,6 @@ Read the registered construction lesson and its linked audit before adapting the
     "operation": "examples/driven-turntable/operation.json",
     "visual_review": "examples/driven-turntable/visual-review.json",
     "model_sha256": "0acdec7ef5cdd0b5846ce8273d2f59e57f8d6a262cc045a33743653dfcaf5081",
-    "audit_pointer": "/items/1",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/mechanical-findings.md",
     "techniques": []
   }
 ]

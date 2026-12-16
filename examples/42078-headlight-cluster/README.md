@@ -1,6 +1,6 @@
 # 04 42078 headlight
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Two-colour lens cluster and offset mount match truck bumper position. Retain repair candidate; the previously reported tiny overlap cannot be decided from pixels.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/submodel-audit.json",
     "subjects": [
       "Technic-to-System SNOT"
     ],
@@ -37,9 +36,7 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/42078-headlight-cluster/study-notes.json",
     "board": "examples/42078-headlight-cluster/board/mosaic.png",
     "visual_review": "examples/42078-headlight-cluster/visual-review.json",
-    "model_sha256": "cd4d337f2c7bc5cc9320ef952b75bf36593d9fed9dd864af846964f6f30a96b8",
-    "audit_pointer": "/items/3",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/submodel-findings.md"
+    "model_sha256": "cd4d337f2c7bc5cc9320ef952b75bf36593d9fed9dd864af846964f6f30a96b8"
   }
 ]
 ```

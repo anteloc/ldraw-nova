@@ -1,6 +1,6 @@
 # Wing 1
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -24,11 +24,8 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Build a thin wing in a convenient local plane, strengthen its root and concentrate the long projecting detail at the tip. The parent supplies its sideways orientation.",
     "limits": "Source and image construction study; geometry, collision, connectivity, rubber-band and motion verification deferred. Cutaways are visibility selections, not independently validated assemblies.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/bwing6208-audit.json",
     "model": "examples/b-wing-6208/studies/wing-1/source.mpd",
     "model_sha256": "00a10c451d9083978442aba0374389c7cb2b6b42bbd7672b3397d687b1be394b",
-    "audit_pointer": "/items/9",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/bwing6208-findings.md",
     "techniques": [
       "snot",
       "parent-oriented",

@@ -2,7 +2,7 @@
 
 Reviewed 2026-10-25. Source SHA-256:
 `7dc910cff77cb212741f9dee7bacb6d61afa0c56c35e566108c11b7797885399`.
-The generator and retained Nova/Mecha MPDs reproduce these same bytes.
+The generator, the Nova review and the motion run all used these same bytes.
 
 | Check | Observed result |
 |---|---|
@@ -31,7 +31,7 @@ tampering with a keyed gear is detected with animation active and that checking
 restores time, action and controls.
 
 Limits: automatic source contact discovery is skipped; the starter declares
-its complete 23-part scope directly, so Mecha reports missing discovery coverage.
+its complete 23-part scope directly, so the motion check reports missing discovery coverage.
 The whole-model diagnostic excludes same-body pairs and touching contacts
 `0/5–1/4` and `0/6–2/4`. The separate tooth test includes the actual gear pair.
 Surface tests do not establish containment, manufactured fit, load capacity or
@@ -39,22 +39,15 @@ continuous collision freedom between samples. Axial and tooth backlash, bush
 friction and small hub clearance are not simulated; the 24-tooth hub has
 nominal clearance between the half-bush stops.
 
-Reproduce source review with the commands in [README](README.md). In Mecha,
-use `scripts/gear_drive.py`, strict `check`, and `rig --animate --reopen`.
-For the extra diagnostics, run Blender in the background with the saved blend:
-
-```sh
-blender --background output/gear-drive/rigged.blend --python-exit-code 1 \
-  --python scripts/blender/check_clearance.py -- \
-  --plan output/gear-drive/plan.json --controls drive --steps 41 \
-  --report output/gear-drive/clearance.json
-blender --background output/gear-drive/rigged.blend --python-exit-code 1 \
-  --python scripts/blender/sweep_contact.py -- \
-  --plan output/gear-drive/plan.json --control drive --pair 1/1 2/1 \
-  --range -18.84955592153876 18.84955592153876 0.037 --shrink 0 \
-  --report output/gear-drive/tooth-clearance.json
-```
-
-The inspected run lives under `output/gear-drive-demo/` in Mecha and
-`output/gear-drive-review/` in Nova. Generated output can be removed without
-losing the maintained source, recipe or these validation limits.
+Reproduce the source review with the commands in the [README](README.md); its
+records are in [review/](review/). The motion run used
+[ldraw-mecha v0.5.0](https://github.com/anteloc/ldraw-mecha/tree/v0.5.0) (strict `check`, then `rig --animate --reopen`) and
+two Blender diagnostics: whole-model clearance over 41 positions, and a tooth
+sweep of pair `1/1`–`2/1` over -6π…6π in 0.037-radian steps with zero shrink.
+Its reports are in [motion/](motion/): [check](motion/check.json),
+[rig result](motion/rig-result.json), [Blender check](motion/blender-check.json)
+and [after reopening](motion/blender-check-reopen.json),
+[lifecycle](motion/lifecycle.json), [clearance](motion/clearance.json),
+[tooth clearance](motion/tooth-clearance.json), the [motion plan](motion/plan.json),
+and the posed views at [0.731](motion/pose-0731.png) and
+[-2.27](motion/pose-minus227.png) radians.

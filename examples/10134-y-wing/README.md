@@ -1,6 +1,6 @@
 # Ucs y wing study
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -23,7 +23,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Whole ship has a narrow detailed spine, long twin nacelles and rear strut cages, white/yellow forward shell and black display stand. Inspiration only; 37 recorded overlaps remain. Tapered canopy is not a bubble enclosure. Flat tiled hull cheek with shaped underside sits beside forward cockpit; preserve model-local orientation.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/spaceship-audit.json",
     "subjects": [
       "starfighter"
     ],
@@ -34,8 +33,6 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/10134-y-wing/study-notes.json",
     "visual_review": "examples/10134-y-wing/visual-review.json",
     "model_sha256": "9672ecdab2a3ebc10b6234eed450c5723e5f6f9207ca23d29919aa92452fbe42",
-    "audit_pointer": "/items/7",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/spaceship-findings.md",
     "techniques": [],
     "source_group": "ldraw:10134-1"
   }

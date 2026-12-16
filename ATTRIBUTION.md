@@ -25,7 +25,8 @@ Carlos Antelo's **ldraw-mecha** documentation and examples (2026), licensed unde
 CC BY-SA 4.0. The source project is https://github.com/anteloc/ldraw-mecha.
 Changes include construction-focused summaries, explicit source qualifications,
 Nova workflow integration and new design prompts. Three source previews are
-retained unchanged. [The study index](examples/technic-studies/README.md) and
+retained unchanged, and `examples/gear-drive/motion/` keeps the unchanged reports and two
+posed renders of its motion check of the gear-drive starter. [The study index](examples/technic-studies/README.md) and
 [source manifest](examples/technic-studies/sources.json) record exact provenance.
 
 The underlying 42083/42110 LDraw models credit Philippe Hurbain [Philo] and retain

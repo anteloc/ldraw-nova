@@ -1,6 +1,6 @@
 # Frame tower
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Stacked frame tower: rectangular rings, opposed vertical frames and side connectors clearly express repeated bracing. No load rating.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/structural-audit.json",
     "subjects": [
       "Technic structure"
     ],
@@ -32,8 +31,6 @@ Read the registered construction lesson and its linked audit before adapting the
     "preview": "examples/frame-tower/home.png",
     "visual_review": "examples/frame-tower/visual-review.json",
     "model_sha256": "570e01297b7ed08d6379e7145d528bfb6b67481c856b8376f1793d40992be892",
-    "audit_pointer": "/items/5",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/structural-findings.md",
     "techniques": [
       "technic"
     ]

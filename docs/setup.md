@@ -3,8 +3,8 @@
 Run `./setup.sh` from this checkout, on any supported system; it includes flex synthesis by default.
 It runs the part for your system (`scripts/setup-macos.sh`, `scripts/setup-linux.sh`, or
 `scripts/setup-win-wsl.sh` for Windows inside WSL2), which checks your machine, shows what it will
-install and asks before changing anything, then runs the same installer (`scripts/setup-core.sh`). It follows ldraw-mecha's project-local uv tool layout
-and version pins. It installs the tools and library below. No shell profile or global tool
+install and asks before changing anything, then runs the same installer (`scripts/setup-core.sh`). It installs the pinned tools and library below into
+this checkout, in a project-local uv tool layout. No shell profile or global tool
 install is changed.
 
 **You install LeoCAD yourself, first.** Setup never installs it: it is a system-wide app that you
@@ -160,8 +160,7 @@ and is retained by ordinary environment syncing.
 
 ## Model selector
 
-Setup includes Mecha's model selector, adapted to Nova's construction-reference
-workflow. Launch it from the project root:
+Setup includes a model selector for Nova's construction references. Launch it from the project root:
 
 ```sh
 ./model-selector.sh

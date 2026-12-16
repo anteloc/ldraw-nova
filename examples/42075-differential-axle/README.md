@@ -1,6 +1,6 @@
 # 02 42075 rear axle
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Differential, U-joint input, half-shafts and leaning shock match source lesson and mounted rear location. Keep repair/source-study status because known raw shock geometry errors are not disproved by clean rendering.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/submodel-audit.json",
     "subjects": [
       "Technic chassis"
     ],
@@ -36,9 +35,7 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/42075-differential-axle/study-notes.json",
     "board": "examples/42075-differential-axle/board/mosaic.png",
     "visual_review": "examples/42075-differential-axle/visual-review.json",
-    "model_sha256": "2e0ffcd4901fde4841819e762ba168b933126ff4c94ac3b743133a04b69da903",
-    "audit_pointer": "/items/1",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/submodel-findings.md"
+    "model_sha256": "2e0ffcd4901fde4841819e762ba168b933126ff4c94ac3b743133a04b69da903"
   }
 ]
 ```

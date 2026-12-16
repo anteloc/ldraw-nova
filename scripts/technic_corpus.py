@@ -7,7 +7,7 @@
 The official models in data/models-annotated are the evidence: a derived pin
 or axle that almost never sits in a hole there is not a real port, and a rule
 that fires often on them is not a rule. Results go to
-docs/reports/benchmarks/technic-corpus.json.
+bench/technic-corpus.json.
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ from ldraw_tools.common import DATA, atomic_write, get_parts, models_path, shado
 from ldraw_tools.document import parse_source, physical_context  # noqa: E402
 from ldraw_tools.technic import canonical  # noqa: E402
 
-REPORT = ROOT / 'docs' / 'reports' / 'benchmarks' / 'technic-corpus.json'
+REPORT = ROOT / 'bench' / 'technic-corpus.json'
 TOL = 0.5
 MALE = {'pin', 'axle'}
 

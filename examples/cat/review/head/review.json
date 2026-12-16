@@ -1,0 +1,42 @@
+{
+  "format": "ldraw-nova-review",
+  "version": 1,
+  "source": {
+    "path": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/snot/cat/head.plan.json",
+    "sha256": "1b3009d7864e81801808bacb8674d2cbd8b5a876fd74e6bae708a8ae82cc8a9c",
+    "section": null,
+    "colour": null
+  },
+  "output": "/Users/captain/workspaces/workspace-ai/ldraw-nova/output/snot-cat-head",
+  "checks_passed": true,
+  "physical_validity": "not_proven",
+  "visual_review": "required: open and inspect the images",
+  "model_sha256": "97ac7fe21efc5cd1b2d2b32159eec7446052f11338d80eb83a553d4b8ade3e58",
+  "stages": {
+    "validation": "passed",
+    "bom": "passed",
+    "render": "passed",
+    "bom_comparison": "passed"
+  },
+  "artifacts": {
+    "bom-comparison.json": "3a32c3feef4b9d984c8887ab2f06c46872f4b603749bbb137456523138e9359e",
+    "bom.json": "44718c01001ce9dc7ba52899b76efd413817ab78a38add869ed28edac0c9cf3d",
+    "model.mpd": "97ac7fe21efc5cd1b2d2b32159eec7446052f11338d80eb83a553d4b8ade3e58",
+    "previews/bottom.png": "8daf6fd8f1e786d1f6b30dab2e758cfb98bf60723b96487177d36dab5e3cb5a8",
+    "previews/home.png": "2e61b80fe8769533904734dd99bc32d8cb7bedf8fce688ce30b0bc0269e34433",
+    "previews/leocad-bom.csv": "fcaa5af91662c9dcd0c734381b96d0eeae2e93148564d7955ec045167cdaf792",
+    "previews/top.png": "b45637c74771eb2db93670220bc3146ef45cab1cb84d67c9f3f5f82f5444fb8d",
+    "validation.json": "c1ad9f1b3b53d5dd785c96c6c33f63a4a05fe6b26f766fc12016a10674c258a6"
+  },
+  "diagnostics": [
+    {
+      "code": "coverage.collision_review",
+      "severity": "warning",
+      "message": "Some parts lack rectangular body checks; oriented bounds refine candidates, while remaining overlaps require material review.",
+      "line_number": null,
+      "section": null
+    }
+  ],
+  "physical_placements": 16,
+  "exit_code": 0
+}

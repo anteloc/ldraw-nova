@@ -1,6 +1,6 @@
 # Worm drive
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Worm shaft, small driven gear and layered supports. Parent supplies winding assembly; isolated module has no drum/cable and no demonstrated self-locking/load capacity.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/mechanical-audit.json",
     "subjects": [
       "Worm drive"
     ],
@@ -34,8 +33,6 @@ Read the registered construction lesson and its linked audit before adapting the
     "operation": "examples/worm-drive/operation.json",
     "visual_review": "examples/worm-drive/visual-review.json",
     "model_sha256": "413fb5e8a453cd2592be322704781052bafcc15ba8a0bf32b23e35af7d96e7eb",
-    "audit_pointer": "/items/5",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/mechanical-findings.md",
     "techniques": []
   }
 ]

@@ -1,6 +1,6 @@
 # S05 41627 yoda
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Figure and side-stud core support flat panels turned onto head/body. Nested panels must be reviewed individually; source composite includes separate Luke context only.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/submodel-audit.json",
     "subjects": [
       "Character"
     ],
@@ -37,9 +36,7 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/41627-yoda/study-notes.json",
     "board": "examples/41627-yoda/board/mosaic.png",
     "visual_review": "examples/41627-yoda/visual-review.json",
-    "model_sha256": "2a642770a6a25af2ecfd0ddc5667e3efdf01f42e8ab7a81bec38e875143b3a21",
-    "audit_pointer": "/items/13",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/submodel-findings.md"
+    "model_sha256": "2a642770a6a25af2ecfd0ddc5667e3efdf01f42e8ab7a81bec38e875143b3a21"
   }
 ]
 ```

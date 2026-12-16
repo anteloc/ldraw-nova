@@ -90,7 +90,6 @@ measured on these adaptation tasks.
     ],
     "lesson": "Straight cylindrical route with enlarged sleeves at each end; no bend.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/constraint-lab-findings.md",
     "generator": "tests/fixtures/flex-constraints/generate.py",
     "techniques": [
       "flex"
@@ -114,7 +113,6 @@ measured on these adaptation tasks.
     ],
     "lesson": "Tight L-shaped route with visibly abrupt inner bend; preserve expected failure.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/constraint-lab-findings.md",
     "generator": "tests/fixtures/flex-constraints/generate.py",
     "techniques": [
       "flex"
@@ -138,7 +136,6 @@ measured on these adaptation tasks.
     ],
     "lesson": "Rounded right-angle route with straight end approaches; accepted narrowly above fixture minimum.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/constraint-lab-findings.md",
     "generator": "tests/fixtures/flex-constraints/generate.py",
     "techniques": [
       "flex"
@@ -162,7 +159,6 @@ measured on these adaptation tasks.
     ],
     "lesson": "Broader rounded corner in existing home view; sampled radius differs from nominal helper radius.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/constraint-lab-findings.md",
     "generator": "tests/fixtures/flex-constraints/generate.py",
     "techniques": [
       "flex"
@@ -186,7 +182,6 @@ measured on these adaptation tasks.
     ],
     "lesson": "Broad smooth corner with long end approaches; greatest sampled radius among corner baselines.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/constraint-lab-findings.md",
     "generator": "tests/fixtures/flex-constraints/generate.py",
     "techniques": [
       "flex"
@@ -210,7 +205,6 @@ measured on these adaptation tasks.
     ],
     "lesson": "Extra midpoint produces a more angular, tighter two-stage bend than baseline 32; preserve as counterexample to more markers being better.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/constraint-lab-findings.md",
     "generator": "tests/fixtures/flex-constraints/generate.py",
     "techniques": [
       "flex"
@@ -234,7 +228,6 @@ measured on these adaptation tasks.
     ],
     "lesson": "Two distinct parallel red corners, both individually visible with separate sleeves and a gap; same-frame comparison fixture, no supporting hardware.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/constraint-lab-findings.md",
     "generator": "tests/fixtures/flex-constraints/generate.py",
     "techniques": [
       "flex"
@@ -258,7 +251,6 @@ measured on these adaptation tasks.
     ],
     "lesson": "U-shaped return with deliberate broad loop and separate ends; reversal has real routing space, not an instantaneous tangent flip.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/constraint-lab-findings.md",
     "generator": "tests/fixtures/flex-constraints/generate.py",
     "techniques": [
       "flex"

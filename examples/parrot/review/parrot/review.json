@@ -1,0 +1,50 @@
+{
+  "format": "ldraw-nova-review",
+  "version": 1,
+  "source": {
+    "path": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/snot/parrot/parrot.plan.json",
+    "sha256": "c4531a08c2100291eddf40fe64f34ea53997450dcfc3865e9b3cf5cc96a6f56b",
+    "section": null,
+    "colour": null
+  },
+  "output": "/Users/captain/workspaces/workspace-ai/ldraw-nova/output/snot-parrot",
+  "checks_passed": true,
+  "physical_validity": "not_proven",
+  "visual_review": "required: open and inspect the images",
+  "model_sha256": "c7a46f7bc22a452141ab71275c0628404e0fe0c47625c45c37d5c944cd1249fa",
+  "stages": {
+    "validation": "passed",
+    "bom": "passed",
+    "render": "passed",
+    "bom_comparison": "passed"
+  },
+  "artifacts": {
+    "bom-comparison.json": "17eea8fd667363de026332dd69926210de2e79b6dd4ee636aeb38583e8b1f97b",
+    "bom.json": "9d3d8f90d79ff1a0eeff6fcf81a77e249fc4fd1e1b00eaf480e05b0eb4bdbbb9",
+    "model.mpd": "c7a46f7bc22a452141ab71275c0628404e0fe0c47625c45c37d5c944cd1249fa",
+    "previews/back.png": "4430bb08f7ee1356a2c35280b9f86e9a4524a51b2f8885e15b4f328d46828be8",
+    "previews/home.png": "e41a0f655e427a8fd067d6bdc3fa27cfd6122f22e9d156e0d97a799bf7446a44",
+    "previews/leocad-bom.csv": "b0a73fe75cbd188121c34d1cfb657120975cc4c327d018687da64e7ebe9a7e7f",
+    "previews/top.png": "53e017dffa83439de3d1f30ba439b34ce0a72b686321ac8731fb0763aafd6515",
+    "validation.json": "64520647218f218a70637e41971d048ebcac4e2b3ad5c82d3863fef9b7822a32"
+  },
+  "diagnostics": [
+    {
+      "code": "assembly.disconnected_evidence",
+      "severity": "warning",
+      "message": "Connection analysis finds multiple groups. Investigate floating parts, missing connector metadata, or intentional separate objects.",
+      "line_number": null,
+      "section": null,
+      "component_count": 10
+    },
+    {
+      "code": "coverage.collision_review",
+      "severity": "warning",
+      "message": "Some parts lack rectangular body checks; oriented bounds refine candidates, while remaining overlaps require material review.",
+      "line_number": null,
+      "section": null
+    }
+  ],
+  "physical_placements": 66,
+  "exit_code": 0
+}

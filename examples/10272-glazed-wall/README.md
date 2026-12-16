@@ -1,6 +1,6 @@
 # S07 10272 rooftop box
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Windscreen panes form a stand wall; local studs-down frame becomes sideways after parent placement. Retain corrected semantic name and explicitly unverified attachment.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/submodel-audit.json",
     "subjects": [
       "Building glazing"
     ],
@@ -37,9 +36,7 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/10272-glazed-wall/study-notes.json",
     "board": "examples/10272-glazed-wall/board/mosaic.png",
     "visual_review": "examples/10272-glazed-wall/visual-review.json",
-    "model_sha256": "cf2b84ffc8beff4688bd73c7f510b865d643abc05e1f348468c89dae067be308",
-    "audit_pointer": "/items/15",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/submodel-findings.md"
+    "model_sha256": "cf2b84ffc8beff4688bd73c7f510b865d643abc05e1f348468c89dae067be308"
   }
 ]
 ```

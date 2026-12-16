@@ -1,6 +1,6 @@
 # Cockpit
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -24,11 +24,8 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Build the cockpit as its own local tub around the 30384 transparent windscreen, controls and axle core; use a bracket to turn the rear dome sideways. The whole pod has an independent parent orientation.",
     "limits": "Source and image construction study; geometry, collision, connectivity, rubber-band and motion verification deferred. Cutaways are visibility selections, not independently validated assemblies.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/bwing6208-audit.json",
     "model": "examples/b-wing-6208/studies/cockpit/source.mpd",
     "model_sha256": "77d4aa83b5bd6ae493bd2a09b980c37c08f2a1b2a30346ad116a59b5e51cf588",
-    "audit_pointer": "/items/2",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/bwing6208-findings.md",
     "techniques": [
       "snot",
       "brackets",

@@ -1,0 +1,2530 @@
+{
+  "version": 1,
+  "name": "gear_drive",
+  "status": "ready",
+  "source": {
+    "version": 1,
+    "path": "/Users/captain/workspaces/workspace-ai/ldraw-mecha/output/gear-drive-demo/gear-drive.mpd",
+    "sha256": "7dc910cff77cb212741f9dee7bacb6d61afa0c56c35e566108c11b7797885399",
+    "section": "gear-drive.ldr",
+    "description": "DESCRIPTION Supported 8:24 spur reduction; one input drives a slower reverse output on two retained shafts",
+    "author": "LDraw Nova / Mecha original example",
+    "dependencies": {
+      "/Users/captain/workspaces/workspace-ai/ldraw-mecha/output/gear-drive-demo/gear-drive.mpd": "7dc910cff77cb212741f9dee7bacb6d61afa0c56c35e566108c11b7797885399"
+    },
+    "nodes": [
+      {
+        "id": "0",
+        "parent": "root",
+        "ref": "frame.ldr",
+        "kind": "assembly",
+        "embedded": false,
+        "section": "gear-drive.ldr",
+        "index": 0,
+        "line": 8,
+        "colour": "16",
+        "effective_colour": "16",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "DESCRIPTION Fixed base, stacked rails, four round bearings and bonded top caps; holes have centres at Y -62 and Z +/-40"
+      },
+      {
+        "id": "0/0",
+        "parent": "0",
+        "ref": "3958.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "frame.ldr",
+        "index": 0,
+        "line": 22,
+        "colour": "71",
+        "effective_colour": "71",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            20.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            20.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Plate  6 x  6"
+      },
+      {
+        "id": "0/1",
+        "parent": "0",
+        "ref": "3009.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "frame.ldr",
+        "index": 1,
+        "line": 25,
+        "colour": "1",
+        "effective_colour": "1",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            20.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -24.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -40.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            20.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -24.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -40.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Brick  1 x  6"
+      },
+      {
+        "id": "0/2",
+        "parent": "0",
+        "ref": "3009.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "frame.ldr",
+        "index": 2,
+        "line": 27,
+        "colour": "1",
+        "effective_colour": "1",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            20.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -24.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            40.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            20.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -24.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            40.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Brick  1 x  6"
+      },
+      {
+        "id": "0/3",
+        "parent": "0",
+        "ref": "3009.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "frame.ldr",
+        "index": 3,
+        "line": 30,
+        "colour": "1",
+        "effective_colour": "1",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            20.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -48.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -40.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            20.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -48.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -40.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Brick  1 x  6"
+      },
+      {
+        "id": "0/4",
+        "parent": "0",
+        "ref": "3009.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "frame.ldr",
+        "index": 4,
+        "line": 32,
+        "colour": "1",
+        "effective_colour": "1",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            20.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -48.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            40.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            20.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -48.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            40.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Brick  1 x  6"
+      },
+      {
+        "id": "0/5",
+        "parent": "0",
+        "ref": "3700.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "frame.ldr",
+        "index": 5,
+        "line": 35,
+        "colour": "1",
+        "effective_colour": "1",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -72.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -40.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -72.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -40.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Technic Brick  1 x  2 with Hole"
+      },
+      {
+        "id": "0/6",
+        "parent": "0",
+        "ref": "3700.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "frame.ldr",
+        "index": 6,
+        "line": 37,
+        "colour": "1",
+        "effective_colour": "1",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            40.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -72.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -40.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            40.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -72.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -40.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Technic Brick  1 x  2 with Hole"
+      },
+      {
+        "id": "0/7",
+        "parent": "0",
+        "ref": "3700.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "frame.ldr",
+        "index": 7,
+        "line": 39,
+        "colour": "1",
+        "effective_colour": "1",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -72.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            40.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -72.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            40.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Technic Brick  1 x  2 with Hole"
+      },
+      {
+        "id": "0/8",
+        "parent": "0",
+        "ref": "3700.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "frame.ldr",
+        "index": 8,
+        "line": 41,
+        "colour": "1",
+        "effective_colour": "1",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            40.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -72.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            40.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            40.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -72.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            40.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Technic Brick  1 x  2 with Hole"
+      },
+      {
+        "id": "0/9",
+        "parent": "0",
+        "ref": "3666.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "frame.ldr",
+        "index": 9,
+        "line": 44,
+        "colour": "1",
+        "effective_colour": "1",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            20.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -80.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -40.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            20.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -80.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -40.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Plate  1 x  6"
+      },
+      {
+        "id": "0/10",
+        "parent": "0",
+        "ref": "3666.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "frame.ldr",
+        "index": 10,
+        "line": 46,
+        "colour": "1",
+        "effective_colour": "1",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            20.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -80.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            40.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            20.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -80.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            40.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Plate  1 x  6"
+      },
+      {
+        "id": "1",
+        "parent": "root",
+        "ref": "input.ldr",
+        "kind": "assembly",
+        "embedded": false,
+        "section": "gear-drive.ldr",
+        "index": 1,
+        "line": 11,
+        "colour": "16",
+        "effective_colour": "16",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -62.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -62.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "DESCRIPTION Rigid shaft with keyed gear, two inner gear stops and two outer retaining bushes"
+      },
+      {
+        "id": "1/0",
+        "parent": "1",
+        "ref": "3707.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "input.ldr",
+        "index": 0,
+        "line": 55,
+        "colour": "0",
+        "effective_colour": "0",
+        "local": [
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -62.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Technic Axle  8"
+      },
+      {
+        "id": "1/1",
+        "parent": "1",
+        "ref": "3647.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "input.ldr",
+        "index": 1,
+        "line": 57,
+        "colour": "7",
+        "effective_colour": "7",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -62.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Technic Gear  8 Tooth"
+      },
+      {
+        "id": "1/2",
+        "parent": "1",
+        "ref": "32123a.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "input.ldr",
+        "index": 2,
+        "line": 59,
+        "colour": "14",
+        "effective_colour": "14",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -15.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -62.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -15.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Technic Bush  1/2 Smooth with Axle Hole Reduced"
+      },
+      {
+        "id": "1/3",
+        "parent": "1",
+        "ref": "32123a.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "input.ldr",
+        "index": 3,
+        "line": 61,
+        "colour": "14",
+        "effective_colour": "14",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            15.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -62.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            15.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Technic Bush  1/2 Smooth with Axle Hole Reduced"
+      },
+      {
+        "id": "1/4",
+        "parent": "1",
+        "ref": "3713.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "input.ldr",
+        "index": 4,
+        "line": 63,
+        "colour": "4",
+        "effective_colour": "4",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -60.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -62.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -60.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Technic Bush with Two Flanges"
+      },
+      {
+        "id": "1/5",
+        "parent": "1",
+        "ref": "3713.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "input.ldr",
+        "index": 5,
+        "line": 65,
+        "colour": "4",
+        "effective_colour": "4",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            60.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -62.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            60.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Technic Bush with Two Flanges"
+      },
+      {
+        "id": "2",
+        "parent": "root",
+        "ref": "output.ldr",
+        "kind": "assembly",
+        "embedded": false,
+        "section": "gear-drive.ldr",
+        "index": 2,
+        "line": 13,
+        "colour": "16",
+        "effective_colour": "16",
+        "local": [
+          [
+            0.991444861374,
+            -0.13052619222,
+            0.0,
+            40.0
+          ],
+          [
+            0.13052619222,
+            0.991444861374,
+            0.0,
+            -62.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            0.991444861374,
+            -0.13052619222,
+            0.0,
+            40.0
+          ],
+          [
+            0.13052619222,
+            0.991444861374,
+            0.0,
+            -62.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "DESCRIPTION Rigid shaft with keyed gear, two inner gear stops and two outer retaining bushes"
+      },
+      {
+        "id": "2/0",
+        "parent": "2",
+        "ref": "3707.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "output.ldr",
+        "index": 0,
+        "line": 74,
+        "colour": "0",
+        "effective_colour": "0",
+        "local": [
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            0.0,
+            -0.13052619222,
+            -0.991444861374,
+            40.0
+          ],
+          [
+            0.0,
+            0.991444861374,
+            -0.13052619222,
+            -62.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Technic Axle  8"
+      },
+      {
+        "id": "2/1",
+        "parent": "2",
+        "ref": "3648b.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "output.ldr",
+        "index": 1,
+        "line": 76,
+        "colour": "7",
+        "effective_colour": "7",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            0.991444861374,
+            -0.13052619222,
+            0.0,
+            40.0
+          ],
+          [
+            0.13052619222,
+            0.991444861374,
+            0.0,
+            -62.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Technic Gear 24 Tooth with Single Axle Hole"
+      },
+      {
+        "id": "2/2",
+        "parent": "2",
+        "ref": "32123a.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "output.ldr",
+        "index": 2,
+        "line": 78,
+        "colour": "14",
+        "effective_colour": "14",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -15.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            0.991444861374,
+            -0.13052619222,
+            0.0,
+            40.0
+          ],
+          [
+            0.13052619222,
+            0.991444861374,
+            0.0,
+            -62.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -15.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Technic Bush  1/2 Smooth with Axle Hole Reduced"
+      },
+      {
+        "id": "2/3",
+        "parent": "2",
+        "ref": "32123a.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "output.ldr",
+        "index": 3,
+        "line": 80,
+        "colour": "14",
+        "effective_colour": "14",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            15.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            0.991444861374,
+            -0.13052619222,
+            0.0,
+            40.0
+          ],
+          [
+            0.13052619222,
+            0.991444861374,
+            0.0,
+            -62.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            15.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Technic Bush  1/2 Smooth with Axle Hole Reduced"
+      },
+      {
+        "id": "2/4",
+        "parent": "2",
+        "ref": "3713.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "output.ldr",
+        "index": 4,
+        "line": 82,
+        "colour": "4",
+        "effective_colour": "4",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -60.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            0.991444861374,
+            -0.13052619222,
+            0.0,
+            40.0
+          ],
+          [
+            0.13052619222,
+            0.991444861374,
+            0.0,
+            -62.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -60.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Technic Bush with Two Flanges"
+      },
+      {
+        "id": "2/5",
+        "parent": "2",
+        "ref": "3713.dat",
+        "kind": "part",
+        "embedded": false,
+        "section": "output.ldr",
+        "index": 5,
+        "line": 84,
+        "colour": "4",
+        "effective_colour": "4",
+        "local": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            60.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world": [
+          [
+            0.991444861374,
+            -0.13052619222,
+            0.0,
+            40.0
+          ],
+          [
+            0.13052619222,
+            0.991444861374,
+            0.0,
+            -62.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            60.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "description": "Technic Bush with Two Flanges"
+      }
+    ],
+    "diagnostics": [],
+    "coordinate_space": "selected section, LDU, -Y up"
+  },
+  "controls": {
+    "drive": {
+      "default": 0.0,
+      "min": -18.84955592153876,
+      "max": 18.84955592153876,
+      "unit": "radian",
+      "description": "Input shaft angle"
+    }
+  },
+  "signals": {
+    "drive": {
+      "expression": "clamp(v,-18.84955592153876,18.84955592153876)",
+      "variables": {
+        "v": "control:drive"
+      }
+    },
+    "output_angle": {
+      "expression": "-8/24*a",
+      "variables": {
+        "a": "signal:drive"
+      }
+    }
+  },
+  "bodies": {
+    "input": {
+      "kind": "revolute",
+      "instances": [
+        "1/0",
+        "1/1",
+        "1/2",
+        "1/3",
+        "1/4",
+        "1/5"
+      ],
+      "origin": [
+        0.0,
+        -62.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "signal": "drive"
+    },
+    "output": {
+      "kind": "revolute",
+      "instances": [
+        "2/0",
+        "2/1",
+        "2/2",
+        "2/3",
+        "2/4",
+        "2/5"
+      ],
+      "origin": [
+        40.0,
+        -62.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "signal": "output_angle"
+    }
+  },
+  "anchors": {},
+  "checks": [
+    {
+      "name": "input_fit_0",
+      "kind": "coaxial",
+      "a": {
+        "instance": "1/0",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "span": [
+          -79.5,
+          79.5
+        ]
+      },
+      "b": {
+        "instance": "1/1",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "span": [
+          -9.5,
+          9.5
+        ]
+      },
+      "tolerance_ldu": 0.02,
+      "tolerance_degrees": 0.02,
+      "axial_tolerance_ldu": 0.02,
+      "min_overlap_ldu": 18.98
+    },
+    {
+      "name": "input_fit_1",
+      "kind": "coaxial",
+      "a": {
+        "instance": "1/0",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "span": [
+          -79.5,
+          79.5
+        ]
+      },
+      "b": {
+        "instance": "1/2",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "span": [
+          -5,
+          5
+        ]
+      },
+      "tolerance_ldu": 0.02,
+      "tolerance_degrees": 0.02,
+      "axial_tolerance_ldu": 0.02,
+      "min_overlap_ldu": 9.98
+    },
+    {
+      "name": "input_fit_2",
+      "kind": "coaxial",
+      "a": {
+        "instance": "1/0",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "span": [
+          -79.5,
+          79.5
+        ]
+      },
+      "b": {
+        "instance": "1/3",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "span": [
+          -5,
+          5
+        ]
+      },
+      "tolerance_ldu": 0.02,
+      "tolerance_degrees": 0.02,
+      "axial_tolerance_ldu": 0.02,
+      "min_overlap_ldu": 9.98
+    },
+    {
+      "name": "input_fit_3",
+      "kind": "coaxial",
+      "a": {
+        "instance": "1/0",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "span": [
+          -79.5,
+          79.5
+        ]
+      },
+      "b": {
+        "instance": "1/4",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "span": [
+          -10,
+          10
+        ]
+      },
+      "tolerance_ldu": 0.02,
+      "tolerance_degrees": 0.02,
+      "axial_tolerance_ldu": 0.02,
+      "min_overlap_ldu": 19.98
+    },
+    {
+      "name": "input_fit_4",
+      "kind": "coaxial",
+      "a": {
+        "instance": "1/0",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "span": [
+          -79.5,
+          79.5
+        ]
+      },
+      "b": {
+        "instance": "1/5",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "span": [
+          -10,
+          10
+        ]
+      },
+      "tolerance_ldu": 0.02,
+      "tolerance_degrees": 0.02,
+      "axial_tolerance_ldu": 0.02,
+      "min_overlap_ldu": 19.98
+    },
+    {
+      "name": "input_fit_5",
+      "kind": "coaxial",
+      "a": {
+        "instance": "1/0",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "span": [
+          -79.5,
+          79.5
+        ]
+      },
+      "b": {
+        "instance": "0/5",
+        "point": [
+          0,
+          10,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "span": [
+          -10,
+          10
+        ]
+      },
+      "tolerance_ldu": 0.02,
+      "tolerance_degrees": 0.02,
+      "axial_tolerance_ldu": 0.02,
+      "min_overlap_ldu": 19.98
+    },
+    {
+      "name": "input_fit_6",
+      "kind": "coaxial",
+      "a": {
+        "instance": "1/0",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "span": [
+          -79.5,
+          79.5
+        ]
+      },
+      "b": {
+        "instance": "0/7",
+        "point": [
+          0,
+          10,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "span": [
+          -10,
+          10
+        ]
+      },
+      "tolerance_ldu": 0.02,
+      "tolerance_degrees": 0.02,
+      "axial_tolerance_ldu": 0.02,
+      "min_overlap_ldu": 19.98
+    },
+    {
+      "name": "input_key_0",
+      "kind": "rigid",
+      "a": "1/0",
+      "b": "1/1",
+      "tolerance_ldu": 0.002,
+      "tolerance_degrees": 0.002
+    },
+    {
+      "name": "input_key_1",
+      "kind": "rigid",
+      "a": "1/0",
+      "b": "1/2",
+      "tolerance_ldu": 0.002,
+      "tolerance_degrees": 0.002
+    },
+    {
+      "name": "input_key_2",
+      "kind": "rigid",
+      "a": "1/0",
+      "b": "1/3",
+      "tolerance_ldu": 0.002,
+      "tolerance_degrees": 0.002
+    },
+    {
+      "name": "input_key_3",
+      "kind": "rigid",
+      "a": "1/0",
+      "b": "1/4",
+      "tolerance_ldu": 0.002,
+      "tolerance_degrees": 0.002
+    },
+    {
+      "name": "input_key_4",
+      "kind": "rigid",
+      "a": "1/0",
+      "b": "1/5",
+      "tolerance_ldu": 0.002,
+      "tolerance_degrees": 0.002
+    },
+    {
+      "name": "output_fit_0",
+      "kind": "coaxial",
+      "a": {
+        "instance": "2/0",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "span": [
+          -79.5,
+          79.5
+        ]
+      },
+      "b": {
+        "instance": "2/1",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "span": [
+          -9.5,
+          9.5
+        ]
+      },
+      "tolerance_ldu": 0.02,
+      "tolerance_degrees": 0.02,
+      "axial_tolerance_ldu": 0.02,
+      "min_overlap_ldu": 18.98
+    },
+    {
+      "name": "output_fit_1",
+      "kind": "coaxial",
+      "a": {
+        "instance": "2/0",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "span": [
+          -79.5,
+          79.5
+        ]
+      },
+      "b": {
+        "instance": "2/2",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "span": [
+          -5,
+          5
+        ]
+      },
+      "tolerance_ldu": 0.02,
+      "tolerance_degrees": 0.02,
+      "axial_tolerance_ldu": 0.02,
+      "min_overlap_ldu": 9.98
+    },
+    {
+      "name": "output_fit_2",
+      "kind": "coaxial",
+      "a": {
+        "instance": "2/0",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "span": [
+          -79.5,
+          79.5
+        ]
+      },
+      "b": {
+        "instance": "2/3",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "span": [
+          -5,
+          5
+        ]
+      },
+      "tolerance_ldu": 0.02,
+      "tolerance_degrees": 0.02,
+      "axial_tolerance_ldu": 0.02,
+      "min_overlap_ldu": 9.98
+    },
+    {
+      "name": "output_fit_3",
+      "kind": "coaxial",
+      "a": {
+        "instance": "2/0",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "span": [
+          -79.5,
+          79.5
+        ]
+      },
+      "b": {
+        "instance": "2/4",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "span": [
+          -10,
+          10
+        ]
+      },
+      "tolerance_ldu": 0.02,
+      "tolerance_degrees": 0.02,
+      "axial_tolerance_ldu": 0.02,
+      "min_overlap_ldu": 19.98
+    },
+    {
+      "name": "output_fit_4",
+      "kind": "coaxial",
+      "a": {
+        "instance": "2/0",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "span": [
+          -79.5,
+          79.5
+        ]
+      },
+      "b": {
+        "instance": "2/5",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "span": [
+          -10,
+          10
+        ]
+      },
+      "tolerance_ldu": 0.02,
+      "tolerance_degrees": 0.02,
+      "axial_tolerance_ldu": 0.02,
+      "min_overlap_ldu": 19.98
+    },
+    {
+      "name": "output_fit_5",
+      "kind": "coaxial",
+      "a": {
+        "instance": "2/0",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "span": [
+          -79.5,
+          79.5
+        ]
+      },
+      "b": {
+        "instance": "0/6",
+        "point": [
+          0,
+          10,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "span": [
+          -10,
+          10
+        ]
+      },
+      "tolerance_ldu": 0.02,
+      "tolerance_degrees": 0.02,
+      "axial_tolerance_ldu": 0.02,
+      "min_overlap_ldu": 19.98
+    },
+    {
+      "name": "output_fit_6",
+      "kind": "coaxial",
+      "a": {
+        "instance": "2/0",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "span": [
+          -79.5,
+          79.5
+        ]
+      },
+      "b": {
+        "instance": "0/8",
+        "point": [
+          0,
+          10,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "span": [
+          -10,
+          10
+        ]
+      },
+      "tolerance_ldu": 0.02,
+      "tolerance_degrees": 0.02,
+      "axial_tolerance_ldu": 0.02,
+      "min_overlap_ldu": 19.98
+    },
+    {
+      "name": "output_key_0",
+      "kind": "rigid",
+      "a": "2/0",
+      "b": "2/1",
+      "tolerance_ldu": 0.002,
+      "tolerance_degrees": 0.002
+    },
+    {
+      "name": "output_key_1",
+      "kind": "rigid",
+      "a": "2/0",
+      "b": "2/2",
+      "tolerance_ldu": 0.002,
+      "tolerance_degrees": 0.002
+    },
+    {
+      "name": "output_key_2",
+      "kind": "rigid",
+      "a": "2/0",
+      "b": "2/3",
+      "tolerance_ldu": 0.002,
+      "tolerance_degrees": 0.002
+    },
+    {
+      "name": "output_key_3",
+      "kind": "rigid",
+      "a": "2/0",
+      "b": "2/4",
+      "tolerance_ldu": 0.002,
+      "tolerance_degrees": 0.002
+    },
+    {
+      "name": "output_key_4",
+      "kind": "rigid",
+      "a": "2/0",
+      "b": "2/5",
+      "tolerance_ldu": 0.002,
+      "tolerance_degrees": 0.002
+    },
+    {
+      "name": "input_output_mesh",
+      "kind": "rotation",
+      "terms": [
+        {
+          "instance": "1/1",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "coefficient": 8
+        },
+        {
+          "instance": "2/1",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "coefficient": 24
+        }
+      ],
+      "tolerance_radians": 0.0001,
+      "axis_tolerance_degrees": 0.002
+    }
+  ],
+  "notes": [
+    "Assign rigid groups and measured joints before setting status to ready.",
+    "input: Central cross holes on the gear and four bushes share the axle phase. Two 3700 round holes permit spin. Inner half bushes retain the gear; outer full bushes at +/-60 retain the axle against rail faces at +/-50.",
+    "output: Central cross holes on the gear and four bushes share the axle phase. Two 3700 round holes permit spin. Inner half bushes retain the gear; outer full bushes at +/-60 retain the axle against rail faces at +/-50.",
+    "input → output: 3647/3648b external spur gears, 8/24 teeth, parallel Z axes, 40-LDU pitch spacing and coincident tooth midplanes. Output shaft starts at 7.5 degrees for tooth/gap phase; all its keyed parts share that phase.",
+    "Model hierarchy deliberately follows the fixed frame and two rigid shafts.",
+    "Nominal geometry and kinematic checks only; no claim of load capacity or manufactured fit."
+  ],
+  "connections": {},
+  "mechanisms": {
+    "transmission": {
+      "label": "Supported 8:24 spur reduction",
+      "parts": [],
+      "bodies": [
+        "input",
+        "output"
+      ],
+      "inputs": [
+        "control:drive"
+      ],
+      "outputs": [
+        "body:output"
+      ],
+      "notes": [
+        "One independent input; two retained shafts and four round bearings."
+      ],
+      "disposition": "planned",
+      "review": "Original construction with explicitly selected finite interfaces and coupled motion checks."
+    },
+    "frame": {
+      "label": "Fixed support frame",
+      "parts": [
+        "0/0",
+        "0/1",
+        "0/2",
+        "0/3",
+        "0/4",
+        "0/5",
+        "0/6",
+        "0/7",
+        "0/8",
+        "0/9",
+        "0/10"
+      ],
+      "bodies": [],
+      "inputs": [],
+      "outputs": [],
+      "notes": [
+        "Bonded base, rails and caps."
+      ],
+      "disposition": "static",
+      "review": "All eleven support parts remain fixed; bearing holes permit axle rotation."
+    }
+  }
+}

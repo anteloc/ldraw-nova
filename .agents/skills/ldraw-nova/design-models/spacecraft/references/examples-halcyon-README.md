@@ -132,13 +132,10 @@ The final review passes source and geometry checks with no errors. Python and Le
     ],
     "lesson": "Upright local panels rotate onto the hull’s sideways stud faces; preserve the actual handed layouts and interleaving wing splices. The cockpit section is a canopy only; its floor belongs to the hull, and cabin tiles use only the inner rows its rim leaves free. Tip fins take the last stud row so their blades overhang the edge. One core-and-skin lesson, not a default spacecraft shape.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/snot-audit.json",
     "model": "examples/halcyon/halcyon.mpd",
     "plan": "examples/halcyon/halcyon.plan.json",
     "generator": "examples/halcyon/generate.py",
     "model_sha256": "49ee294139f52baaa999d33c759b035d326242f19d25eb77656aa146666c0c7d",
-    "audit_pointer": "/items/2",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/snot-findings.md",
     "techniques": [
       "snot"
     ],

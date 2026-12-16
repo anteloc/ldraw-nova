@@ -56,7 +56,7 @@ The jumper top is `[0,-24,-30]`. The nose has `yaw: 45` and origin `[0,-32,-30]`
   --section cat-head.ldr --outdir output/snot-cat-head-steps --views home bottom
 ```
 
-Open `output/snot-cat-head-steps/index.html`. To reuse the face, include its plan and place `cat-head.ldr` as one module. Its `neck` anchor is the ball centre `[0,12,-30]`. In the full cat, a +90° X rotation faces the panel toward -Z and places that centre on the body's neck socket. An anchor aids placement; it does not validate the joint's movement range.
+Open `output/snot-cat-head-steps/index.html` (a reviewed copy is in [head-steps/](head-steps/index.html)). To reuse the face, include its plan and place `cat-head.ldr` as one module. Its `neck` anchor is the ball centre `[0,12,-30]`. In the full cat, a +90° X rotation faces the panel toward -Z and places that centre on the body's neck socket. An anchor aids placement; it does not validate the joint's movement range.
 
 ## Repeat the leg; pose the paw separately
 
@@ -94,11 +94,8 @@ All three reviews pass source/geometry error checks and match LeoCAD's BOM. The 
     ],
     "lesson": "A flat face stands upright through a ball neck; the brow bracket’s side studs are unused. Ear strips rotate about one engaged stud. Each three-piece leg contains hip socket, shin and ankle clip; paws belong to the parent. Retain the animal silhouette and articulation limits.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/snot-audit.json",
     "model": "examples/cat/cat.mpd",
     "model_sha256": "e2f390a32f43b908b656d015c9f861f119f328372217c7398bfb5341177b6045",
-    "audit_pointer": "/items/1",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/snot-findings.md",
     "techniques": [
       "snot"
     ],

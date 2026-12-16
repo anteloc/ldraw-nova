@@ -1,6 +1,6 @@
 # Four cylinder bank
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Four-cylinder core with alternating piston heights, shared crankshaft and end drive gear. No freestanding support frame. Parent central drive and other banks are required for the source engine role.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Prepared manual export remains blocked until every manual page has a recorded visual review; the package audit does not replace that review.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/mechanical-audit.json",
     "subjects": [
       "Crank engines"
     ],
@@ -33,8 +32,6 @@ Read the registered construction lesson and its linked audit before adapting the
     "manual": "examples/four-cylinder-bank/index.html",
     "operation": "examples/four-cylinder-bank/operation.json",
     "model_sha256": "bc9ba43d82f4a75d8eb1e8fb34a744581a4c5943985812bc6bb04116207e8f1c",
-    "audit_pointer": "/items/9",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/mechanical-findings.md",
     "techniques": [
       "technic"
     ]

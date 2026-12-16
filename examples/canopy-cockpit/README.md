@@ -1,6 +1,6 @@
 # Canopy cockpit
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -24,7 +24,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Octagonal side halves frame a shaped central door spanning the top/front. Study enclosure and pilot envelope; the pilot and helmet are nested context, not separate recommended constructions. Hinge motion and clearance remain unverified.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/spaceship-audit.json",
     "subjects": [
       "cockpit"
     ],
@@ -36,8 +35,6 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/canopy-cockpit/study-notes.json",
     "visual_review": "examples/canopy-cockpit/visual-review.json",
     "model_sha256": "6b882983b13fe53b055e127ecb3973b568e4aa535c1f8e151c0330414ead818d",
-    "audit_pointer": "/items/1",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/spaceship-findings.md",
     "techniques": [],
     "source_group": "ldraw:6887-1"
   }

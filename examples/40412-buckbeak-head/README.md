@@ -1,6 +1,6 @@
 # S13 40412 buckbeak body
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Large face/head on side-stud box with hidden pink core; source parent disproves body-and-wings label. Keep head shaping lesson and inspect core/face children.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/submodel-audit.json",
     "subjects": [
       "Animal head"
     ],
@@ -37,9 +36,7 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/40412-buckbeak-head/study-notes.json",
     "board": "examples/40412-buckbeak-head/board/mosaic.png",
     "visual_review": "examples/40412-buckbeak-head/visual-review.json",
-    "model_sha256": "7263d67571b854a5466058cf46b20199c74a8b2d5efed1b843286e2f49e1523c",
-    "audit_pointer": "/items/20",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/submodel-findings.md"
+    "model_sha256": "7263d67571b854a5466058cf46b20199c74a8b2d5efed1b843286e2f49e1523c"
   }
 ]
 ```

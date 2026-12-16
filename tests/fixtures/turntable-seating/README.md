@@ -1,6 +1,6 @@
 # Turntable frame: manual steps 31–40
 
-A reconstruction of the subassembly on the supplied instruction pages `/tmp/build-instructions/build-33-1.png` … `build-42-1.png` (steps 31–40). The pages show a Technic frame: two light bluish grey 11L beams, a 28-tooth turntable, and four black bent liftarms forming leg frames, linked at their feet by axle joiners.
+A reconstruction of the subassembly on the supplied instruction pages `build-33-1.png` … `build-42-1.png` (steps 31–40; not in the repository). The pages show a Technic frame: two light bluish grey 11L beams, a 28-tooth turntable, and four black bent liftarms forming leg frames, linked at their feet by axle joiners.
 
 - Model: [turntable-frame.mpd](turntable-frame.mpd). Root `turntable-frame.ldr` has one LDraw STEP per manual step. The sub-build from step 37 is `turntable-frame-axle-link.ldr`, used twice.
 - Generator: [generate.py](generate.py) writes [turntable-frame.plan.json](turntable-frame.plan.json). `--write-mpd` also serializes the MPD (see "Checks").
@@ -106,7 +106,6 @@ The right view confirms that the legs drop to the links and that the ear holes f
     ],
     "lesson": "Only as diagnostic/manual-reconstruction fixture; substitute joiner and four invalid-seating findings must remain visible. Exclude construction recommendations until resolved.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/remaining-standalone-findings.md",
     "model": "tests/fixtures/turntable-seating/turntable-frame.mpd",
     "plan": "tests/fixtures/turntable-seating/turntable-frame.plan.json",
     "generator": "tests/fixtures/turntable-seating/generate.py",

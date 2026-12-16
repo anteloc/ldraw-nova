@@ -1,6 +1,6 @@
 # Cockpit arm
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -24,11 +24,8 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Give the offset cockpit a dedicated plate-bonded support arm with Technic interfaces and a tapered exterior.",
     "limits": "Source and image construction study; geometry, collision, connectivity, rubber-band and motion verification deferred. Cutaways are visibility selections, not independently validated assemblies.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/bwing6208-audit.json",
     "model": "examples/b-wing-6208/studies/cockpit-arm/source.mpd",
     "model_sha256": "48984c2ba00184d7969f420ba7fc697cf984f89e9877f7bacf1646316d33bcee",
-    "audit_pointer": "/items/3",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/bwing6208-findings.md",
     "techniques": [
       "plate-layering",
       "technic-system"

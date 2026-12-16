@@ -49,11 +49,11 @@ Before you add a Technic check or change a threshold, measure it on the official
 .venv/bin/python scripts/technic_corpus.py checks
 ```
 
-An error must fire less than once per 1,000 official placements; anything noisier ships as a warning. The command writes its rates and examples to `docs/reports/benchmarks/technic-corpus.json`. The mutation test in `tests/test_technic_checks.py` and the Walker1 cross-check in `tests/test_mechanism_crosscheck.py` must keep passing. The cross-check reads `../LegoTechnicSimulation` and skips when that checkout is absent.
+An error must fire less than once per 1,000 official placements; anything noisier ships as a warning. The command writes its rates and examples to `bench/technic-corpus.json`; [the November 2026 record](../../bench/2026-11-technic.md) explains those rates and the causes fixed so far. The mutation test in `tests/test_technic_checks.py` and the Walker1 cross-check in `tests/test_mechanism_crosscheck.py` must keep passing. The cross-check reads `../LegoTechnicSimulation` and skips when that checkout is absent.
 
 ## Change the knowledge base
 
-Package READMEs own `ldraw-knowledge` registrations. Edit those owners and regenerate compatibility catalogs with each atlas README's command. Keep scopes, aliases, source attribution and source, BOM and visual freshness gates. `docs/reports/` holds historical findings; `data/` and `lsynth-examples/` hold source research, not admitted construction lessons. Preserve the planning baseline in `docs/plans/knowledge-base-overhaul/snapshot/` and record later decisions in the implementation record.
+Package READMEs own `ldraw-knowledge` registrations. Edit those owners and regenerate compatibility catalogs with each atlas README's command. Keep scopes, aliases, source attribution and source, BOM and visual freshness gates. `data/` and `lsynth-examples/` hold source research, not admitted construction lessons. The 2026 plans and reports were removed on 2026-12-13; read them from git history: `git log --diff-filter=D --name-only -- docs/plans docs/reports`.
 
 Lessons are most useful as recipes: a small plan that `review` builds, using `on` and `orient` placements an agent can copy, plus one paragraph on when to use it. A lesson made only of a finished MPD and prose forces the agent to re-derive coordinates.
 

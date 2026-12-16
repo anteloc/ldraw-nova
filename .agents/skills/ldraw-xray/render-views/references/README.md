@@ -11,7 +11,7 @@ with [LeoCAD](https://www.leocad.org) and adds what plain renders don't show:
 - put several views on one labelled **inspection board** (`mosaic.png`).
 
 Your model and parts library are never modified. Every command prints JSON, so it's equally easy
-to use by hand, from scripts, or by AI agents (see [AGENTS.md](AGENTS.md)).
+to use by hand, from scripts, or by AI agents (see [AGENTS.md](https://github.com/anteloc/ldraw-xray/blob/v0.5.0/AGENTS.md)).
 
 ## Install
 
@@ -105,7 +105,7 @@ ldraw-xray render 8071.mpd --output out/
 ldraw-xray render 8071.mpd --section '8071 - cabin.ldr' --view home --view front --output out/cabin/
 ```
 
-![The whole 8071 truck, home view](img/render.png)
+![The whole 8071 truck, home view](https://raw.githubusercontent.com/anteloc/ldraw-xray/v0.5.0/img/render.png)
 
 Open `out/cabin/panels/*.png`. Every command prints a JSON result with the paths of what it
 wrote:
@@ -140,7 +140,7 @@ ldraw-xray render 8071.mpd --section '8071 - front-axle.ldr' \
 ldraw-xray render 8071.mpd --section '8071 - front-axle.ldr' --highlight 'step:3' --output out/
 ```
 
-![Front axle: steering shaft and arms highlighted, the rest ghosted](img/highlight-ghost.png)
+![Front axle: steering shaft and arms highlighted, the rest ghosted](https://raw.githubusercontent.com/anteloc/ldraw-xray/v0.5.0/img/highlight-ghost.png)
 
 ### A section in its parent
 
@@ -156,7 +156,7 @@ ldraw-xray render 8071.mpd --section '8071 - headlight-lamp.ldr' --parent headLi
   --highlight section --output out/
 ```
 
-![The front axle highlighted inside the ghosted truck](img/parent.png)
+![The front axle highlighted inside the ghosted truck](https://raw.githubusercontent.com/anteloc/ldraw-xray/v0.5.0/img/parent.png)
 
 Bare `--parent` works when there's only one parent; otherwise the error lists them:
 
@@ -188,7 +188,7 @@ three sides. `--colour` picks the glass: `47` (Trans-Clear, default), any LDraw 
 ldraw-xray board xray 8071.mpd --select 'ref:8071 - cabin.ldr' --colour Xray_Glass --output out/xray/
 ```
 
-![X-ray board: the truck as built, then with the cabin as blue glass from three sides](img/board-xray.png)
+![X-ray board: the truck as built, then with the cabin as blue glass from three sides](https://raw.githubusercontent.com/anteloc/ldraw-xray/v0.5.0/img/board-xray.png)
 
 ### Build steps
 
@@ -203,7 +203,7 @@ ldraw-xray render 8071.mpd --section '8071 - front-axle.ldr' --steps 3,6,10,15 -
 ldraw-xray mosaic out/some-steps/manifest.json --output out/steps.png
 ```
 
-![Front axle, source steps 3, 6, 10 and 15](img/steps.png)
+![Front axle, source steps 3, 6, 10 and 15](https://raw.githubusercontent.com/anteloc/ldraw-xray/v0.5.0/img/steps.png)
 
 Steps keep the numbering of the source file. They render the section on its own (no `--parent`)
 and can't be combined with `--highlight` or `--ghost`.
@@ -218,7 +218,7 @@ ldraw-xray render 8071.mpd --section '8071 - cabin.ldr' --stud-map --output out/
 ldraw-xray palette          # what each colour means
 ```
 
-![Cabin coloured by stud direction](img/stud-map.png)
+![Cabin coloured by stud direction](https://raw.githubusercontent.com/anteloc/ldraw-xray/v0.5.0/img/stud-map.png)
 
 `--stud-map` and `--xray` are alternatives: use one per render.
 
@@ -248,11 +248,11 @@ ldraw-xray board cutaway 8071.mpd --section '8071 - cabin.ldr' --view front --de
 `overview`, `stud-map` and `pivot` add the parent automatically when it's unique; pass
 `--parent NAME` when there are several. `--no-mosaic` writes the panels without `mosaic.png`.
 
-![Overview board: the crane in the truck, then on its own from two sides](img/board-overview.png)
+![Overview board: the crane in the truck, then on its own from two sides](https://raw.githubusercontent.com/anteloc/ldraw-xray/v0.5.0/img/board-overview.png)
 
-![Pivot board: the turntable axis, then the boom at 0, 45 and 90 degrees](img/board-pivot.png)
+![Pivot board: the turntable axis, then the boom at 0, 45 and 90 degrees](https://raw.githubusercontent.com/anteloc/ldraw-xray/v0.5.0/img/board-pivot.png)
 
-![Cutaway board: the cabin uncut, then sliced at three depths](img/board-cutaway.png)
+![Cutaway board: the cabin uncut, then sliced at three depths](https://raw.githubusercontent.com/anteloc/ldraw-xray/v0.5.0/img/board-cutaway.png)
 
 ### Finding a pivot
 
@@ -278,7 +278,7 @@ ldraw-xray board run out/overview/recipe.json --output out/overview-v2/
 
 Recipes can do more than the flags: recolour selections, close-ups, contact markers, overlap
 candidates, connected groups, custom cameras. The full format is in the
-[reference](docs/reference.md).
+[reference](https://github.com/anteloc/ldraw-xray/blob/v0.5.0/docs/reference.md).
 
 ## Select parts
 
@@ -365,7 +365,7 @@ session.board("out/recipe.json", output="replay")
 ```
 
 `XrayConfig`, `Style`, `Camera` and `compose_mosaic` are public too; see the
-[reference](docs/reference.md).
+[reference](https://github.com/anteloc/ldraw-xray/blob/v0.5.0/docs/reference.md).
 
 ## Development
 
@@ -392,5 +392,5 @@ is nothing to bump), and attaches it to the `v0.9.0` release. Tags on commits th
 
 ## License
 
-Code: [AGPL-3.0](LICENSE). Documentation: [CC BY-SA 4.0](CC-BY-SA-4.0). The mosaic composer and
+Code: [AGPL-3.0](https://github.com/anteloc/ldraw-xray/blob/v0.5.0/LICENSE). Documentation: [CC BY-SA 4.0](https://github.com/anteloc/ldraw-xray/blob/v0.5.0/CC-BY-SA-4.0). The mosaic composer and
 pyldraw3 connection-frame adapter are adapted from ldraw-nova by the same author.

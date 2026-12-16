@@ -53,7 +53,6 @@ Change the generator for reproducible structural edits; changing only the emitte
     ],
     "lesson": "Microscale massing with a stepped tan tower, glazed slab tower and low pavilion on one plinth. Two towers and one pavilion, not three towers; do not transfer its proportions to minifigure-scale buildings.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/building-audit.json",
     "scale": "microscale",
     "subjects": [
       "Microscale architecture and landmarks"
@@ -62,8 +61,6 @@ Change the generator for reproducible structural edits; changing only the emitte
     "plan": "examples/microscale-skyline/scene.plan.json",
     "preview": "examples/microscale-skyline/home.png",
     "model_sha256": "2cb9ec3a4d5a00516ee632035bd4dd9ca2131e3c891c501208f1d42a0f8307a7",
-    "audit_pointer": "/items/2",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/building-findings.md",
     "techniques": []
   }
 ]

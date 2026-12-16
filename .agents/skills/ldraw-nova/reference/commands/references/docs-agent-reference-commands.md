@@ -109,7 +109,7 @@ Find curated examples across families
 - `--family`: Example family; validated when examples are searched
 - `--diversify {source,none}`: Spaceship default: interleave source models; none preserves relevance order
 - `--scope {default,construction,tutorial,inspiration,diagnostic,research,archive,hold,all}` (default default)
-- `--full`: Every recorded field, including hashes and audit pointers
+- `--full`: Every recorded field, including hashes
 
 ### `knowledge`
 
@@ -122,7 +122,7 @@ Rank lessons and guide sections; documents with every query word first
 - `QUERY`
 - `--limit` (default 5)
 - `--scope {default,construction,tutorial,inspiration,diagnostic,research,archive,hold,all,guidance}` (default default): guidance: guide sections only
-- `--full`: Every recorded field, including hashes and audit pointers
+- `--full`: Every recorded field, including hashes
 - `--family`
 - `--subject`
 - `--technique`
@@ -134,7 +134,7 @@ Read a lesson (ID or qualified alias) or a guide section (path#anchor from searc
 
 - `ID`
 - `--family`
-- `--full`: Every recorded field, including hashes and audit pointers
+- `--full`: Every recorded field, including hashes
 
 ### `technic`
 

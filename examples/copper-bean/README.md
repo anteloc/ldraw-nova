@@ -125,13 +125,10 @@ original design, not a recreation of any set.
     ],
     "lesson": "Three-storey composition: green cafe beneath two tan apartment shells, roof terrace and planted pavement. Glazed green shop with striped awning. Additional top view confirms rear counter, very abstract block espresso prop, two round pedestal tables and four small stools; no stair/circulation route.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/standalone-audit.json",
     "model": "examples/copper-bean/copper-bean.mpd",
     "plan": "examples/copper-bean/copper-bean.plan.json",
     "generator": "examples/copper-bean/generate.py",
     "model_sha256": "5a4aa4f553f1c21c30972880b0af819b0863828d50688712986d601f7ff0a504",
-    "audit_pointer": "/items/1",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/standalone-findings.md",
     "techniques": [],
     "subjects": [
       "architecture"

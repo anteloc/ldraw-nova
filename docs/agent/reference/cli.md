@@ -405,8 +405,9 @@ The package README owns one fenced `ldraw-knowledge` JSON list. Each entry has a
 stable `id`, `title`, `scope`, `lesson`, qualified `aliases` and `families`.
 `kind`, `subjects` and `techniques` describe independent dimensions. Paths such as
 `model`, `plan`, `manual`, `visual_review` and `generator` are repository-relative.
-`model_sha256` binds an entry to its reviewed model. The authored `limits` and
-linked `audit` must retain missing parent interfaces and check coverage.
+`model_sha256` binds an entry to its reviewed model. The authored `limits`, and
+the `visual_review` file where there is one, must record missing parent
+interfaces and check coverage.
 
 Keep one lesson entry per distinct construction. Colour variants and identical
 copies share it; studies and cutaways identify their actual parent/selection.

@@ -1,6 +1,6 @@
 # S09 10258 bus roof
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Brackets carry sideways curved bricks along both long edges. Roof is visibly rounded and placed atop bus deck; useful body-edge lesson.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/submodel-audit.json",
     "subjects": [
       "Vehicle body"
     ],
@@ -37,9 +36,7 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/10258-rounded-roof/study-notes.json",
     "board": "examples/10258-rounded-roof/board/mosaic.png",
     "visual_review": "examples/10258-rounded-roof/visual-review.json",
-    "model_sha256": "f7736868fe4c1316f9864b62782a952c0cbeb2015c4f5068eb57da6d31d92302",
-    "audit_pointer": "/items/17",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/submodel-findings.md"
+    "model_sha256": "f7736868fe4c1316f9864b62782a952c0cbeb2015c4f5068eb57da6d31d92302"
   }
 ]
 ```

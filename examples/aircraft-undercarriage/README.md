@@ -54,7 +54,6 @@ Recreate the board with `./ldraw-xray board run examples/aircraft-undercarriage/
     ],
     "lesson": "Wheel-strut geometry in one source pose; retractable is not demonstrated. Preserve parent mounts; no checked travel claim.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/reference-audit.json",
     "scale": "minifigure",
     "subjects": [
       "aircraft Technic"
@@ -65,8 +64,6 @@ Recreate the board with `./ldraw-xray board run examples/aircraft-undercarriage/
     "board": "examples/aircraft-undercarriage/board/mosaic.png",
     "visual_review": "examples/aircraft-undercarriage/card.json",
     "model_sha256": "a6849d4f565ffa20a4a74e9ea1a67280300ab6a5ce64ffff05be72f29fbe31ee",
-    "audit_pointer": "/items/0",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/reference-findings.md",
     "techniques": []
   }
 ]

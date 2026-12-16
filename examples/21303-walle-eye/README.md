@@ -1,6 +1,6 @@
 # S14 21303 walle eye
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Housing, rounded eye contour and ribbed-hose decoration match scene. Retain source/inspiration or repair classification; visually plausible hoses do not resolve 49 nonrigid diagnostics.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/submodel-audit.json",
     "subjects": [
       "Robot character"
     ],
@@ -36,9 +35,7 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/21303-walle-eye/study-notes.json",
     "board": "examples/21303-walle-eye/board/mosaic.png",
     "visual_review": "examples/21303-walle-eye/visual-review.json",
-    "model_sha256": "a7d4fa91cac566d9ae9adf5c318b4091a049724b18d4945324a369f47e5b0367",
-    "audit_pointer": "/items/21",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/submodel-findings.md"
+    "model_sha256": "a7d4fa91cac566d9ae9adf5c318b4091a049724b18d4945324a369f47e5b0367"
   }
 ]
 ```

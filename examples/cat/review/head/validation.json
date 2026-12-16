@@ -1,0 +1,2362 @@
+{
+  "checks_passed": true,
+  "physical_validity": "not_proven",
+  "diagnostics": [
+    {
+      "code": "coverage.collision_review",
+      "severity": "warning",
+      "message": "Some parts lack rectangular body checks; oriented bounds refine candidates, while remaining overlaps require material review.",
+      "line_number": null,
+      "section": null
+    }
+  ],
+  "geometry": {
+    "complete": true,
+    "connection_coverage": {
+      "complete": 16,
+      "partial": 0,
+      "none": 0
+    },
+    "collision_method": "AABB broad phase, oriented bounds separation, curated rectangular body SAT",
+    "physical_validity": "not_proven",
+    "bounds": {
+      "min": [
+        -54.1421356237,
+        -32.0,
+        -40.0
+      ],
+      "max": [
+        54.009927114199996,
+        23.9441,
+        34.841466679999996
+      ]
+    },
+    "occurrence_count": 16,
+    "detail": "full",
+    "instance_offset": 0,
+    "instances": [
+      {
+        "index": 0,
+        "part": "32803.dat",
+        "description": "Slope Brick Curved 2 x 2 Inverted",
+        "colour": {
+          "code": 484,
+          "name": null,
+          "rgb": null,
+          "alpha": null,
+          "colour_attributes": null
+        },
+        "position": [
+          0.0,
+          8.0,
+          10.0
+        ],
+        "matrix": [
+          [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        ],
+        "bounds": {
+          "min": [
+            -20.0,
+            4.0,
+            -20.0
+          ],
+          "max": [
+            20.0,
+            23.9441,
+            20.000647
+          ]
+        },
+        "section": "cat-head.ldr",
+        "line_number": 7,
+        "source_path": [
+          7
+        ],
+        "step": 1,
+        "body_profile": false,
+        "connector_count": 10,
+        "placement_path": [
+          0
+        ],
+        "connection_metadata": {
+          "coverage": "complete",
+          "source_count": 1,
+          "recognized_record_count": 1,
+          "unsupported_record_count": 0,
+          "invalid_record_count": 0,
+          "diagnostics": []
+        }
+      },
+      {
+        "index": 1,
+        "part": "14417.dat",
+        "description": "Plate 1 x 2 with Ball Joint-8 on Side",
+        "colour": {
+          "code": 72,
+          "name": null,
+          "rgb": null,
+          "alpha": null,
+          "colour_attributes": null
+        },
+        "position": [
+          0.0,
+          8.0,
+          -10.0
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "bounds": {
+          "min": [
+            -20.0,
+            4.0,
+            -38.0
+          ],
+          "max": [
+            20.0,
+            20.0,
+            0.0
+          ]
+        },
+        "section": "cat-head.ldr",
+        "line_number": 9,
+        "source_path": [
+          9
+        ],
+        "step": 1,
+        "body_profile": false,
+        "connector_count": 9,
+        "placement_path": [
+          1
+        ],
+        "connection_metadata": {
+          "coverage": "complete",
+          "source_count": 4,
+          "recognized_record_count": 6,
+          "unsupported_record_count": 0,
+          "invalid_record_count": 0,
+          "diagnostics": []
+        }
+      },
+      {
+        "index": 2,
+        "part": "3020.dat",
+        "description": "Plate 2 x 4",
+        "colour": {
+          "code": 25,
+          "name": null,
+          "rgb": null,
+          "alpha": null,
+          "colour_attributes": null
+        },
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "bounds": {
+          "min": [
+            -40.0,
+            -4.0,
+            -20.0
+          ],
+          "max": [
+            40.0,
+            8.0,
+            20.0
+          ]
+        },
+        "section": "cat-head.ldr",
+        "line_number": 12,
+        "source_path": [
+          12
+        ],
+        "step": 2,
+        "body_profile": true,
+        "connector_count": 16,
+        "placement_path": [
+          2
+        ],
+        "connection_metadata": {
+          "coverage": "complete",
+          "source_count": 3,
+          "recognized_record_count": 2,
+          "unsupported_record_count": 0,
+          "invalid_record_count": 0,
+          "diagnostics": []
+        }
+      },
+      {
+        "index": 3,
+        "part": "99781.dat",
+        "description": "Bracket 1 x 2 - 1 x 2 Down",
+        "colour": {
+          "code": 25,
+          "name": null,
+          "rgb": null,
+          "alpha": null,
+          "colour_attributes": null
+        },
+        "position": [
+          0.0,
+          -8.0,
+          10.0
+        ],
+        "matrix": [
+          [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        ],
+        "bounds": {
+          "min": [
+            -20.0,
+            -12.0,
+            0.0
+          ],
+          "max": [
+            20.0,
+            12.0,
+            28.0
+          ]
+        },
+        "section": "cat-head.ldr",
+        "line_number": 15,
+        "source_path": [
+          15
+        ],
+        "step": 3,
+        "body_profile": false,
+        "connector_count": 9,
+        "placement_path": [
+          3
+        ],
+        "connection_metadata": {
+          "coverage": "complete",
+          "source_count": 4,
+          "recognized_record_count": 5,
+          "unsupported_record_count": 0,
+          "invalid_record_count": 0,
+          "diagnostics": []
+        }
+      },
+      {
+        "index": 4,
+        "part": "26601.dat",
+        "description": "Plate 2 x 2 without Corner",
+        "colour": {
+          "code": 25,
+          "name": null,
+          "rgb": null,
+          "alpha": null,
+          "colour_attributes": null
+        },
+        "position": [
+          20.0,
+          -8.0,
+          -20.0
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            -12.0,
+            -40.0
+          ],
+          "max": [
+            40.0,
+            0.0,
+            0.0
+          ]
+        },
+        "section": "cat-head.ldr",
+        "line_number": 18,
+        "source_path": [
+          18
+        ],
+        "step": 4,
+        "body_profile": false,
+        "connector_count": 11,
+        "placement_path": [
+          4
+        ],
+        "connection_metadata": {
+          "coverage": "complete",
+          "source_count": 3,
+          "recognized_record_count": 3,
+          "unsupported_record_count": 0,
+          "invalid_record_count": 0,
+          "diagnostics": []
+        }
+      },
+      {
+        "index": 5,
+        "part": "26601.dat",
+        "description": "Plate 2 x 2 without Corner",
+        "colour": {
+          "code": 25,
+          "name": null,
+          "rgb": null,
+          "alpha": null,
+          "colour_attributes": null
+        },
+        "position": [
+          -20.0,
+          -8.0,
+          -20.0
+        ],
+        "matrix": [
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "bounds": {
+          "min": [
+            -40.0,
+            -12.0,
+            -40.0
+          ],
+          "max": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "section": "cat-head.ldr",
+        "line_number": 20,
+        "source_path": [
+          20
+        ],
+        "step": 4,
+        "body_profile": false,
+        "connector_count": 11,
+        "placement_path": [
+          5
+        ],
+        "connection_metadata": {
+          "coverage": "complete",
+          "source_count": 3,
+          "recognized_record_count": 3,
+          "unsupported_record_count": 0,
+          "invalid_record_count": 0,
+          "diagnostics": []
+        }
+      },
+      {
+        "index": 6,
+        "part": "35480.dat",
+        "description": "Plate 1 x 2 with Round Ends and 2 Open Studs",
+        "colour": {
+          "code": 19,
+          "name": null,
+          "rgb": null,
+          "alpha": null,
+          "colour_attributes": null
+        },
+        "position": [
+          36.8601264181,
+          -8.0,
+          17.275896201
+        ],
+        "matrix": [
+          [
+            0.6860126418,
+            0.0,
+            -0.7275896201
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.7275896201,
+            0.0,
+            0.6860126418
+          ]
+        ],
+        "bounds": {
+          "min": [
+            20.004418406205104,
+            -12.0,
+            0.0044184061050991374
+          ],
+          "max": [
+            53.7158344299949,
+            0.0,
+            34.5473739958949
+          ]
+        },
+        "section": "cat-head.ldr",
+        "line_number": 23,
+        "source_path": [
+          23
+        ],
+        "step": 5,
+        "body_profile": false,
+        "connector_count": 7,
+        "placement_path": [
+          6
+        ],
+        "connection_metadata": {
+          "coverage": "complete",
+          "source_count": 3,
+          "recognized_record_count": 3,
+          "unsupported_record_count": 0,
+          "invalid_record_count": 0,
+          "diagnostics": []
+        }
+      },
+      {
+        "index": 7,
+        "part": "25269.dat",
+        "description": "Tile 1 x 1 Corner Round",
+        "colour": {
+          "code": 25,
+          "name": null,
+          "rgb": null,
+          "alpha": null,
+          "colour_attributes": null
+        },
+        "position": [
+          43.7202528362,
+          -16.0,
+          24.551792402
+        ],
+        "matrix": [
+          [
+            0.0293996922,
+            0.0,
+            0.9995677356
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            -0.9995677356,
+            0.0,
+            0.0293996922
+          ]
+        ],
+        "bounds": {
+          "min": [
+            33.4305785582,
+            -16.0,
+            14.850111968
+          ],
+          "max": [
+            54.009927114199996,
+            -8.0,
+            34.841466679999996
+          ]
+        },
+        "section": "cat-head.ldr",
+        "line_number": 25,
+        "source_path": [
+          25
+        ],
+        "step": 5,
+        "body_profile": false,
+        "connector_count": 1,
+        "placement_path": [
+          7
+        ],
+        "connection_metadata": {
+          "coverage": "complete",
+          "source_count": 1,
+          "recognized_record_count": 1,
+          "unsupported_record_count": 0,
+          "invalid_record_count": 0,
+          "diagnostics": []
+        }
+      },
+      {
+        "index": 8,
+        "part": "35480.dat",
+        "description": "Plate 1 x 2 with Round Ends and 2 Open Studs",
+        "colour": {
+          "code": 19,
+          "name": null,
+          "rgb": null,
+          "alpha": null,
+          "colour_attributes": null
+        },
+        "position": [
+          -37.0710678119,
+          -8.0,
+          17.0710678119
+        ],
+        "matrix": [
+          [
+            0.7071067812,
+            0.0,
+            0.7071067812
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            -0.7071067812,
+            0.0,
+            0.7071067812
+          ]
+        ],
+        "bounds": {
+          "min": [
+            -54.142039723630404,
+            -12.0,
+            9.590016960103753e-05
+          ],
+          "max": [
+            -20.0000959001696,
+            0.0,
+            34.142039723630404
+          ]
+        },
+        "section": "cat-head.ldr",
+        "line_number": 27,
+        "source_path": [
+          27
+        ],
+        "step": 5,
+        "body_profile": false,
+        "connector_count": 7,
+        "placement_path": [
+          8
+        ],
+        "connection_metadata": {
+          "coverage": "complete",
+          "source_count": 3,
+          "recognized_record_count": 3,
+          "unsupported_record_count": 0,
+          "invalid_record_count": 0,
+          "diagnostics": []
+        }
+      },
+      {
+        "index": 9,
+        "part": "25269.dat",
+        "description": "Tile 1 x 1 Corner Round",
+        "colour": {
+          "code": 25,
+          "name": null,
+          "rgb": null,
+          "alpha": null,
+          "colour_attributes": null
+        },
+        "position": [
+          -44.1421356237,
+          -16.0,
+          24.1421356237
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "bounds": {
+          "min": [
+            -54.1421356237,
+            -16.0,
+            14.1421356237
+          ],
+          "max": [
+            -34.1421356237,
+            -8.0,
+            34.1421356237
+          ]
+        },
+        "section": "cat-head.ldr",
+        "line_number": 29,
+        "source_path": [
+          29
+        ],
+        "step": 5,
+        "body_profile": false,
+        "connector_count": 1,
+        "placement_path": [
+          9
+        ],
+        "connection_metadata": {
+          "coverage": "complete",
+          "source_count": 1,
+          "recognized_record_count": 1,
+          "unsupported_record_count": 0,
+          "invalid_record_count": 0,
+          "diagnostics": []
+        }
+      },
+      {
+        "index": 10,
+        "part": "14769p0k.dat",
+        "description": "Tile 2 x 2 Round with Eye with Metallic Light Blue Iris and Black Pupil Pattern",
+        "colour": {
+          "code": 15,
+          "name": null,
+          "rgb": null,
+          "alpha": null,
+          "colour_attributes": null
+        },
+        "position": [
+          20.0,
+          -16.0,
+          0.0
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "bounds": {
+          "min": [
+            -0.0005049100000036333,
+            -16.0,
+            -20.000504910000004
+          ],
+          "max": [
+            40.000504910000004,
+            -8.0,
+            20.000504910000004
+          ]
+        },
+        "section": "cat-head.ldr",
+        "line_number": 32,
+        "source_path": [
+          32
+        ],
+        "step": 6,
+        "body_profile": false,
+        "connector_count": 6,
+        "placement_path": [
+          10
+        ],
+        "connection_metadata": {
+          "coverage": "complete",
+          "source_count": 2,
+          "recognized_record_count": 3,
+          "unsupported_record_count": 0,
+          "invalid_record_count": 0,
+          "diagnostics": []
+        }
+      },
+      {
+        "index": 11,
+        "part": "14769p0k.dat",
+        "description": "Tile 2 x 2 Round with Eye with Metallic Light Blue Iris and Black Pupil Pattern",
+        "colour": {
+          "code": 15,
+          "name": null,
+          "rgb": null,
+          "alpha": null,
+          "colour_attributes": null
+        },
+        "position": [
+          -20.0,
+          -16.0,
+          0.0
+        ],
+        "matrix": [
+          [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "bounds": {
+          "min": [
+            -40.000504910000004,
+            -16.0,
+            -20.000504910000004
+          ],
+          "max": [
+            0.0005049100000036333,
+            -8.0,
+            20.000504910000004
+          ]
+        },
+        "section": "cat-head.ldr",
+        "line_number": 34,
+        "source_path": [
+          34
+        ],
+        "step": 6,
+        "body_profile": false,
+        "connector_count": 6,
+        "placement_path": [
+          11
+        ],
+        "connection_metadata": {
+          "coverage": "complete",
+          "source_count": 2,
+          "recognized_record_count": 3,
+          "unsupported_record_count": 0,
+          "invalid_record_count": 0,
+          "diagnostics": []
+        }
+      },
+      {
+        "index": 12,
+        "part": "60897.dat",
+        "description": "Plate 1 x 1 with Clip Vertical (Thick C-Clip)",
+        "colour": {
+          "code": 15,
+          "name": null,
+          "rgb": null,
+          "alpha": null,
+          "colour_attributes": null
+        },
+        "position": [
+          10.0,
+          -16.0,
+          -30.0
+        ],
+        "matrix": [
+          [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            -20.0,
+            -40.0
+          ],
+          "max": [
+            34.0298,
+            -8.0,
+            -20.0
+          ]
+        },
+        "section": "cat-head.ldr",
+        "line_number": 37,
+        "source_path": [
+          37
+        ],
+        "step": 7,
+        "body_profile": false,
+        "connector_count": 4,
+        "placement_path": [
+          12
+        ],
+        "connection_metadata": {
+          "coverage": "complete",
+          "source_count": 4,
+          "recognized_record_count": 4,
+          "unsupported_record_count": 0,
+          "invalid_record_count": 0,
+          "diagnostics": []
+        }
+      },
+      {
+        "index": 13,
+        "part": "60897.dat",
+        "description": "Plate 1 x 1 with Clip Vertical (Thick C-Clip)",
+        "colour": {
+          "code": 15,
+          "name": null,
+          "rgb": null,
+          "alpha": null,
+          "colour_attributes": null
+        },
+        "position": [
+          -10.0,
+          -16.0,
+          -30.0
+        ],
+        "matrix": [
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "bounds": {
+          "min": [
+            -34.0298,
+            -20.0,
+            -40.0
+          ],
+          "max": [
+            0.0,
+            -8.0,
+            -20.0
+          ]
+        },
+        "section": "cat-head.ldr",
+        "line_number": 39,
+        "source_path": [
+          39
+        ],
+        "step": 7,
+        "body_profile": false,
+        "connector_count": 4,
+        "placement_path": [
+          13
+        ],
+        "connection_metadata": {
+          "coverage": "complete",
+          "source_count": 4,
+          "recognized_record_count": 4,
+          "unsupported_record_count": 0,
+          "invalid_record_count": 0,
+          "diagnostics": []
+        }
+      },
+      {
+        "index": 14,
+        "part": "15573.dat",
+        "description": "Plate 1 x 2 with Groove with 1 Centre Stud, without Understud",
+        "colour": {
+          "code": 15,
+          "name": null,
+          "rgb": null,
+          "alpha": null,
+          "colour_attributes": null
+        },
+        "position": [
+          0.0,
+          -24.0,
+          -30.0
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "bounds": {
+          "min": [
+            -20.0,
+            -28.0,
+            -40.0
+          ],
+          "max": [
+            20.0,
+            -16.0,
+            -20.0
+          ]
+        },
+        "section": "cat-head.ldr",
+        "line_number": 42,
+        "source_path": [
+          42
+        ],
+        "step": 8,
+        "body_profile": false,
+        "connector_count": 5,
+        "placement_path": [
+          14
+        ],
+        "connection_metadata": {
+          "coverage": "complete",
+          "source_count": 2,
+          "recognized_record_count": 3,
+          "unsupported_record_count": 0,
+          "invalid_record_count": 0,
+          "diagnostics": []
+        }
+      },
+      {
+        "index": 15,
+        "part": "25269.dat",
+        "description": "Tile 1 x 1 Corner Round",
+        "colour": {
+          "code": 29,
+          "name": null,
+          "rgb": null,
+          "alpha": null,
+          "colour_attributes": null
+        },
+        "position": [
+          0.0,
+          -32.0,
+          -30.0
+        ],
+        "matrix": [
+          [
+            0.7071067812,
+            0.0,
+            0.7071067812
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            -0.7071067812,
+            0.0,
+            0.7071067812
+          ]
+        ],
+        "bounds": {
+          "min": [
+            -14.142135624000002,
+            -32.0,
+            -35.8576725754608
+          ],
+          "max": [
+            14.142135624000002,
+            -24.0,
+            -15.857864375999998
+          ]
+        },
+        "section": "cat-head.ldr",
+        "line_number": 44,
+        "source_path": [
+          44
+        ],
+        "step": 8,
+        "body_profile": false,
+        "connector_count": 1,
+        "placement_path": [
+          15
+        ],
+        "connection_metadata": {
+          "coverage": "complete",
+          "source_count": 1,
+          "recognized_record_count": 1,
+          "unsupported_record_count": 0,
+          "invalid_record_count": 0,
+          "diagnostics": []
+        }
+      }
+    ],
+    "instances_truncated": false,
+    "contacts_checked": true,
+    "contact_count": 25,
+    "contacts": [
+      {
+        "instances": [
+          0,
+          2
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "ldcad_shadow"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stud2a@R10/studO",
+          "snap_cyl@L8:I5"
+        ],
+        "residual": {
+          "distance": 0.0,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 12.0
+        }
+      },
+      {
+        "instances": [
+          0,
+          2
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "ldcad_shadow"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stud2a@R16/studO",
+          "snap_cyl@L8:I3"
+        ],
+        "residual": {
+          "distance": 0.0,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 12.0
+        }
+      },
+      {
+        "instances": [
+          1,
+          2
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "ldcad_shadow"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stug2-1x2@R4/stud2@R0/studO@L9:I0",
+          "snap_cyl@L8:I2"
+        ],
+        "residual": {
+          "distance": 0.0,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 12.0
+        }
+      },
+      {
+        "instances": [
+          1,
+          2
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "ldcad_shadow"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stug2-1x2@R4/stud2@R1/studO@L9:I0",
+          "snap_cyl@L8:I4"
+        ],
+        "residual": {
+          "distance": 0.0,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 12.0
+        }
+      },
+      {
+        "instances": [
+          2,
+          4
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "primitive"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stud@R10/studC",
+          "stud4@R0/stud4:socket:-1-1"
+        ],
+        "residual": {
+          "distance": 0.0,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 12.0
+        }
+      },
+      {
+        "instances": [
+          2,
+          4
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "primitive"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stud@R9/studC",
+          "stud4@R0/stud4:socket:+1-1"
+        ],
+        "residual": {
+          "distance": 0.0,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 12.0
+        }
+      },
+      {
+        "instances": [
+          2,
+          5
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "primitive"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stud@R11/studC",
+          "stud4@R0/stud4:socket:-1-1"
+        ],
+        "residual": {
+          "distance": 0.0,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 12.0
+        }
+      },
+      {
+        "instances": [
+          2,
+          5
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "primitive"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stud@R12/studC",
+          "stud4@R0/stud4:socket:-1+1"
+        ],
+        "residual": {
+          "distance": 0.0,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 12.0
+        }
+      },
+      {
+        "instances": [
+          2,
+          6
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "primitive"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stud@R5/studC",
+          "stud3@R0/stud3:socket:+0+1"
+        ],
+        "residual": {
+          "distance": 1.000017846308765e-10,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 12.0
+        }
+      },
+      {
+        "instances": [
+          2,
+          8
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "primitive"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stud@R8/studC",
+          "stud3@R0/stud3:socket:+0-1"
+        ],
+        "residual": {
+          "distance": 1.4142262401810999e-10,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 12.0
+        }
+      },
+      {
+        "instances": [
+          3,
+          10
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "ldcad_shadow"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stug-1x2@R14/stud@R0/studC",
+          "s/14769s01@R0/snap_cyl@L8:I1"
+        ],
+        "residual": {
+          "distance": 0.0,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 8.0
+        }
+      },
+      {
+        "instances": [
+          3,
+          11
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "ldcad_shadow"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stug-1x2@R14/stud@R1/studC",
+          "s/14769s01@R0/snap_cyl@L8:I2"
+        ],
+        "residual": {
+          "distance": 0.0,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 8.0
+        }
+      },
+      {
+        "instances": [
+          4,
+          10
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "ldcad_shadow"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stud@R10/studC",
+          "s/14769s01@R0/snap_cyl@L8:I0"
+        ],
+        "residual": {
+          "distance": 0.0,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 8.0
+        }
+      },
+      {
+        "instances": [
+          4,
+          10
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "ldcad_shadow"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stud@R9/studC",
+          "s/14769s01@R0/snap_cyl@L8:I2"
+        ],
+        "residual": {
+          "distance": 0.0,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 8.0
+        }
+      },
+      {
+        "instances": [
+          4,
+          12
+        ],
+        "status": "potential",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "heuristic"
+        ],
+        "confidence": [
+          1.0,
+          0.8
+        ],
+        "feature_ids": [
+          "stud@R11/studC",
+          "snap_incl@L8:I0/snap_cyl@L8:I0"
+        ],
+        "residual": {
+          "distance": 0.0,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 12.0
+        }
+      },
+      {
+        "instances": [
+          5,
+          11
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "ldcad_shadow"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stud@R10/studC",
+          "s/14769s01@R0/snap_cyl@L8:I0"
+        ],
+        "residual": {
+          "distance": 0.0,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 8.0
+        }
+      },
+      {
+        "instances": [
+          5,
+          11
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "ldcad_shadow"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stud@R11/studC",
+          "s/14769s01@R0/snap_cyl@L8:I1"
+        ],
+        "residual": {
+          "distance": 0.0,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 8.0
+        }
+      },
+      {
+        "instances": [
+          5,
+          13
+        ],
+        "status": "potential",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "heuristic"
+        ],
+        "confidence": [
+          1.0,
+          0.8
+        ],
+        "feature_ids": [
+          "stud@R9/studC",
+          "snap_incl@L8:I0/snap_cyl@L8:I0"
+        ],
+        "residual": {
+          "distance": 0.0,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 12.0
+        }
+      },
+      {
+        "instances": [
+          6,
+          7
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "ldcad_shadow"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stud2a@R13/studO",
+          "s/25269s01@R0/snap_cyl@L8:I0"
+        ],
+        "residual": {
+          "distance": 9.999467926663113e-11,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 8.0
+        }
+      },
+      {
+        "instances": [
+          6,
+          10
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "ldcad_shadow"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stud2a@R28/studO",
+          "s/14769s01@R0/snap_cyl@L8:I3"
+        ],
+        "residual": {
+          "distance": 1.000017846308765e-10,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 8.0
+        }
+      },
+      {
+        "instances": [
+          8,
+          9
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "ldcad_shadow"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stud2a@R28/studO",
+          "s/25269s01@R0/snap_cyl@L8:I0"
+        ],
+        "residual": {
+          "distance": 2.8284776017299775e-10,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 8.0
+        }
+      },
+      {
+        "instances": [
+          8,
+          11
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "ldcad_shadow"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stud2a@R13/studO",
+          "s/14769s01@R0/snap_cyl@L8:I3"
+        ],
+        "residual": {
+          "distance": 1.4142262401810999e-10,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 8.0
+        }
+      },
+      {
+        "instances": [
+          12,
+          14
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "ldcad_shadow"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stud@R5/studC",
+          "snap_cyl@L8:I2"
+        ],
+        "residual": {
+          "distance": 0.0,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 12.0
+        }
+      },
+      {
+        "instances": [
+          13,
+          14
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "ldcad_shadow"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stud@R5/studC",
+          "snap_cyl@L8:I0"
+        ],
+        "residual": {
+          "distance": 0.0,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 12.0
+        }
+      },
+      {
+        "instances": [
+          14,
+          15
+        ],
+        "status": "confirmed",
+        "kinds": [
+          "stud",
+          "stud_receptacle"
+        ],
+        "sources": [
+          "ldcad_shadow",
+          "ldcad_shadow"
+        ],
+        "confidence": [
+          1.0,
+          1.0
+        ],
+        "feature_ids": [
+          "stud2@R16/studO@L9:I0",
+          "s/25269s01@R0/snap_cyl@L8:I0"
+        ],
+        "residual": {
+          "distance": 0.0,
+          "axial_gap": 0.0,
+          "alignment": 1.0,
+          "roll_alignment": 1.0,
+          "entry_face_gap": 0.0,
+          "penetration": 8.0
+        }
+      }
+    ],
+    "contacts_truncated": false,
+    "confirmed_components": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        12,
+        13,
+        14,
+        15
+      ]
+    ],
+    "optimistic_components": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    ],
+    "optimistic_component_count": 1,
+    "confirmed_component_count": 2,
+    "components_truncated": false,
+    "overlap_candidate_count": 31,
+    "overlaps": [
+      {
+        "instances": [
+          9,
+          8
+        ],
+        "depths": [
+          19.999904099930404,
+          4.0,
+          19.999904099930404
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 1
+      },
+      {
+        "instances": [
+          9,
+          11
+        ],
+        "depths": [
+          5.858369286300004,
+          8.0,
+          5.858369286300004
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 0
+      },
+      {
+        "instances": [
+          8,
+          11
+        ],
+        "depths": [
+          20.000409009830403,
+          4.0,
+          20.000409009830403
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 1
+      },
+      {
+        "instances": [
+          8,
+          2
+        ],
+        "depths": [
+          19.9999040998304,
+          4.0,
+          19.9999040998304
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 1
+      },
+      {
+        "instances": [
+          11,
+          5
+        ],
+        "depths": [
+          40.0,
+          4.0,
+          20.000504910000004
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 2
+      },
+      {
+        "instances": [
+          11,
+          13
+        ],
+        "depths": [
+          34.0298,
+          8.0,
+          0.0005049100000036333
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 0
+      },
+      {
+        "instances": [
+          11,
+          3
+        ],
+        "depths": [
+          20.000504910000004,
+          4.0,
+          20.000504910000004
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 1
+      },
+      {
+        "instances": [
+          11,
+          10
+        ],
+        "depths": [
+          0.0010098200000072666,
+          8.0,
+          40.00100982000001
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 0
+      },
+      {
+        "instances": [
+          11,
+          4
+        ],
+        "depths": [
+          0.0005049100000036333,
+          4.0,
+          20.000504910000004
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 0
+      },
+      {
+        "instances": [
+          11,
+          12
+        ],
+        "depths": [
+          0.0005049100000036333,
+          8.0,
+          0.0005049100000036333
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 0
+      },
+      {
+        "instances": [
+          2,
+          5
+        ],
+        "depths": [
+          40.0,
+          4.0,
+          20.0
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 2
+      },
+      {
+        "instances": [
+          2,
+          0
+        ],
+        "depths": [
+          40.0,
+          4.0,
+          40.0
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 2
+      },
+      {
+        "instances": [
+          2,
+          1
+        ],
+        "depths": [
+          40.0,
+          4.0,
+          20.0
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 2
+      },
+      {
+        "instances": [
+          2,
+          3
+        ],
+        "depths": [
+          40.0,
+          12.0,
+          20.0
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 0
+      },
+      {
+        "instances": [
+          2,
+          4
+        ],
+        "depths": [
+          40.0,
+          4.0,
+          20.0
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 2
+      },
+      {
+        "instances": [
+          2,
+          6
+        ],
+        "depths": [
+          19.995581593794896,
+          4.0,
+          19.9955815938949
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 1
+      },
+      {
+        "instances": [
+          5,
+          13
+        ],
+        "depths": [
+          34.0298,
+          4.0,
+          20.0
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 1
+      },
+      {
+        "instances": [
+          5,
+          10
+        ],
+        "depths": [
+          0.0005049100000036333,
+          4.0,
+          20.000504910000004
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 0
+      },
+      {
+        "instances": [
+          13,
+          14
+        ],
+        "depths": [
+          20.0,
+          4.0,
+          20.0
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 1
+      },
+      {
+        "instances": [
+          13,
+          10
+        ],
+        "depths": [
+          0.0005049100000036333,
+          8.0,
+          0.0005049100000036333
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 0
+      },
+      {
+        "instances": [
+          0,
+          1
+        ],
+        "depths": [
+          40.0,
+          16.0,
+          20.0
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 0
+      },
+      {
+        "instances": [
+          0,
+          3
+        ],
+        "depths": [
+          40.0,
+          8.0,
+          20.000647
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 0
+      },
+      {
+        "instances": [
+          3,
+          10
+        ],
+        "depths": [
+          20.000504910000004,
+          4.0,
+          20.000504910000004
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 1
+      },
+      {
+        "instances": [
+          14,
+          15
+        ],
+        "depths": [
+          28.284271248000003,
+          4.0,
+          15.857672575460803
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 1
+      },
+      {
+        "instances": [
+          14,
+          12
+        ],
+        "depths": [
+          20.0,
+          4.0,
+          20.0
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 1
+      },
+      {
+        "instances": [
+          10,
+          4
+        ],
+        "depths": [
+          40.0,
+          4.0,
+          20.000504910000004
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 2
+      },
+      {
+        "instances": [
+          10,
+          12
+        ],
+        "depths": [
+          34.0298,
+          8.0,
+          0.0005049100000036333
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 0
+      },
+      {
+        "instances": [
+          10,
+          6
+        ],
+        "depths": [
+          19.9960865037949,
+          4.0,
+          19.996086503894904
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 1
+      },
+      {
+        "instances": [
+          10,
+          7
+        ],
+        "depths": [
+          6.569926351800007,
+          8.0,
+          5.150392942000003
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 0
+      },
+      {
+        "instances": [
+          4,
+          12
+        ],
+        "depths": [
+          34.0298,
+          4.0,
+          20.0
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 1
+      },
+      {
+        "instances": [
+          6,
+          7
+        ],
+        "depths": [
+          20.285255871794902,
+          4.0,
+          19.6972620278949
+        ],
+        "status": "review_oriented_bounds",
+        "body_penetration": null,
+        "connection_count": 1
+      }
+    ],
+    "overlaps_truncated": false,
+    "diagnostics": [
+      {
+        "code": "coverage.collision_review",
+        "severity": "warning",
+        "message": "Some parts lack rectangular body checks; oriented bounds refine candidates, while remaining overlaps require material review.",
+        "line_number": null,
+        "section": null
+      }
+    ],
+    "limitations": [
+      "AABB candidates do not prove collisions; stud/socket bounding boxes normally overlap.",
+      "Connector matches, including 'confirmed', are computational evidence, not buildability certification.",
+      "No material intersection, clutch strength, stability, legal connection stress, or real colour availability proof."
+    ]
+  },
+  "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/snot/cat/head.plan.json",
+  "section": null,
+  "profile": "assembly",
+  "model_sha256": "97ac7fe21efc5cd1b2d2b32159eec7446052f11338d80eb83a553d4b8ade3e58"
+}

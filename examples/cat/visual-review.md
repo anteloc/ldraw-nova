@@ -12,16 +12,16 @@ Reviewed 2026-10-21 with pyldraw3 1.7.0, the configured official library, suppli
 | Python/LeoCAD BOM | Match | Match | Match |
 | Automatic optimistic groups | 1 | 1 | 4 |
 
-Review artifacts are in `output/snot-cat-head/`, `output/snot-cat-leg/` and `output/snot-cat-cat/`. The MPDs beside this note are byte-identical to their reviewed outputs. All eight head construction stages were also rendered into `output/snot-cat-head-steps/index.html`.
+Review records are in [review/head/](review/head/), [review/leg/](review/leg/) and [review/cat/](review/cat/), copied from the original review runs. The MPDs beside this note are byte-identical to their reviewed outputs. All eight head construction stages are in the [head step manual](head-steps/index.html).
 
 ## Images actually inspected
 
-- Source cat: `output/cat-snot-assessment/previews/home.png` and `right.png`.
-- Comparison model: `output/boombox-review/previews/home.png`, alongside its design brief, generator and review notes.
-- Prepared head: `output/snot-cat-head/previews/{home,top,bottom}.png`.
-- Prepared leg: `output/snot-cat-leg/previews/{home,bottom}.png`.
-- Prepared cat: `output/snot-cat-cat/previews/{home,front,back,right,top,bottom}.png`.
-- Head stages: all eight `output/snot-cat-head-steps/manual/00/step-NNN-home.png` images and `step-001-bottom.png`.
+- Source cat: [home](review/source/home.png) and [right](review/source/right.png).
+- Comparison model: the [boombox home preview](../boombox/evidence/review/previews/home.png), alongside its [design brief](../boombox/design-brief.md), generator and review notes.
+- Prepared head: [home](review/head/previews/home.png), [top](review/head/previews/top.png), [bottom](review/head/previews/bottom.png).
+- Prepared leg: [home](review/leg/previews/home.png), [bottom](review/leg/previews/bottom.png).
+- Prepared cat: [home](review/cat/previews/home.png), [front](review/cat/previews/front.png), [back](review/cat/previews/back.png), [right](review/cat/previews/right.png), [top](review/cat/previews/top.png), [bottom](review/cat/previews/bottom.png).
+- Head stages: all eight `head-steps/manual/00/step-NNN-home.png` images and [step-001-bottom.png](head-steps/manual/00/step-001-bottom.png).
 - Both pages of LEGO's [official instruction sheet](https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6310454.pdf), including head steps 11–18 and limb/tail construction.
 
 The stage views expose the ear pivots before the eyes cover them. The head underside shows the neck ball and rear curve. The complete model's side and bottom views show the four paw bars, hip positions, shallow head and tail contour. The small seating corrections preserve the supplied silhouette; no aesthetic redesign was attempted.

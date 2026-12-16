@@ -1,6 +1,6 @@
 # S06 10278 door column
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Sideways stone-texture column and projecting bars support the vine lesson; parent location beside doorway matches. Review leaf child separately.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/submodel-audit.json",
     "subjects": [
       "Building ornament"
     ],
@@ -37,9 +36,7 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/10278-vine-column/study-notes.json",
     "board": "examples/10278-vine-column/board/mosaic.png",
     "visual_review": "examples/10278-vine-column/visual-review.json",
-    "model_sha256": "6bfe1b70d0b637a46cf6ac31c9ebc0401790b302e95d37ff1494b97c576f1347",
-    "audit_pointer": "/items/14",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/submodel-findings.md"
+    "model_sha256": "6bfe1b70d0b637a46cf6ac31c9ebc0401790b302e95d37ff1494b97c576f1347"
   }
 ]
 ```

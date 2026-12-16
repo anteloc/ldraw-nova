@@ -38,7 +38,6 @@ Static visual evidence only unless the linked package records specific further c
     ],
     "lesson": "Red tiled hull panel lies flat in its local frame and becomes lower bow side in parent; curved bilge edge visible. No evidence here of measured attachment to neighbouring sections.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/submodel-audit.json",
     "subjects": [
       "Ship hull"
     ],
@@ -53,9 +52,7 @@ Static visual evidence only unless the linked package records specific further c
     "study_notes": "examples/10294-hull-panels/s17-10294-titanic-hull/study-notes.json",
     "board": "examples/10294-hull-panels/s17-10294-titanic-hull/board/mosaic.png",
     "visual_review": "examples/10294-hull-panels/s17-10294-titanic-hull/visual-review.json",
-    "model_sha256": "882b422821ac1ba3024f04d4b8101c551adf39d8212e5a40da5313c0e7628aba",
-    "audit_pointer": "/items/24",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/submodel-findings.md"
+    "model_sha256": "882b422821ac1ba3024f04d4b8101c551adf39d8212e5a40da5313c0e7628aba"
   },
   {
     "id": "10294-hull-panels#s17b-10294-titanic-hull-cabins",
@@ -73,7 +70,6 @@ Static visual evidence only unless the linked package records specific further c
     ],
     "lesson": "Paired open studs form portholes in port hull wall; child units use a counter-rotation. Lesson supported; inspect nested ring-bearing units separately.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/submodel-audit.json",
     "subjects": [
       "Ship hull"
     ],
@@ -88,9 +84,7 @@ Static visual evidence only unless the linked package records specific further c
     "study_notes": "examples/10294-hull-panels/s17b-10294-titanic-hull-cabins/study-notes.json",
     "board": "examples/10294-hull-panels/s17b-10294-titanic-hull-cabins/board/mosaic.png",
     "visual_review": "examples/10294-hull-panels/s17b-10294-titanic-hull-cabins/visual-review.json",
-    "model_sha256": "deea76e23704177c0e83b408b8aad28533b612f565e74fc3d90f8ae2d066f7bb",
-    "audit_pointer": "/items/25",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/submodel-findings.md"
+    "model_sha256": "deea76e23704177c0e83b408b8aad28533b612f565e74fc3d90f8ae2d066f7bb"
   }
 ]
 ```

@@ -77,6 +77,62 @@ To stop it:
 docker compose down
 ```
 
+## Install - main branch
+
+> [!NOTE]
+> This installs the **current** ldraw-nova on your own machine, without Docker.
+> Everything goes inside the cloned folder (about 1.5 GB): nothing is installed system-wide and your shell profile is not edited.
+> The only exception is optional: on Debian/Ubuntu, setup offers `sudo apt-get` if `curl`, `tar` or `unzip` are missing.
+
+Run **ldraw-nova** on **macOS** (Apple silicon or Intel), **Linux** (x86_64 or arm64) or **Windows** through WSL2 with Ubuntu. You'll need [Git](https://git-scm.com/downloads), `curl`, `tar`, `unzip`, network access, and an AI agent that reads `AGENTS.md`, such as [Claude Code](https://claude.com/claude-code) or [Codex](https://github.com/openai/codex).
+
+**1. Install** [LeoCAD](https://www.leocad.org/) yourself, as setup never installs it. Agents use it to render the images they inspect, and you can use it to open the models they generate:
+
+| System  | Install LeoCAD |
+| ------- | -------------- |
+| macOS   | Open the `.dmg`, drag `LeoCAD.app` to `/Applications`, then open it once so that macOS lets it run. |
+| Linux   | Install the AppImage or the package, so that `leocad` is on your `PATH`. |
+| Windows | In PowerShell, run `wsl --install -d Ubuntu-24.04` once. In the Ubuntu terminal, install the **Linux** LeoCAD so that `leocad` is on your `PATH`; WSLg shows its window. |
+
+On Linux and WSL2, LeoCAD needs an X display to render, even when nothing appears on screen: a desktop session or WSLg provides one, and a headless machine needs Xvfb. See [Local setup](docs/setup.md) for the OpenGL and X libraries it uses.
+
+**2. Clone** the repo. On Windows, do it in the Ubuntu terminal, inside your Linux home (not under `/mnt/c`):
+
+```bash
+git clone https://github.com/anteloc/ldraw-nova.git
+cd ldraw-nova
+```
+
+**3. Check** your machine. This changes nothing: it finds LeoCAD and lists what would be installed:
+
+```bash
+./setup.sh --check
+```
+
+**4. Install** the tools and the LDraw parts library. Setup asks before changing anything (`--yes` answers yes to every question) and ends with a one-brick test render:
+
+```bash
+./setup.sh
+```
+
+**5. Set** the environment. Setup prints a few `export` lines (`LDRAW_DIR`, `LDRAWDIR`, ...): add them to `~/.zshrc` on macOS, or to `~/.bashrc` and `~/.profile` on Linux and WSL2. Optionally, add your TypeSafe API key for semantic search; without it, agents fall back to full-text search:
+
+```bash
+export TYPESAFE_API_KEY=...
+```
+
+Then open a new terminal, so that it picks up the new variables.
+
+**6. Verify** that every tool is found:
+
+```bash
+./ldraw-agent doctor
+```
+
+**7. Build** a model: start your agent from the repo root, in that new terminal, and give it a model idea, e.g. *"Build a harbour tower crane"*. Results (`ai-NAME.mpd`, previews, xray mosaics and timings) go to `output/<task>/`.
+
+For details, options and troubleshooting, see [Local setup](docs/setup.md). To browse the reference models agents learn from, run `./model-selector.sh` and open http://127.0.0.1:8770/.
+
 ## Why all of this?
 
 Well, to summarize: I did this in order to get **agentic LLMs capable of designing buildable, physical things!**

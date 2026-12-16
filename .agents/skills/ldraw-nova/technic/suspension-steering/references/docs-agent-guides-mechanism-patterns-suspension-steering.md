@@ -42,13 +42,13 @@ shock compression is about 11.86/15.90 LDU. Attachment position and angle determ
 the relation. Preserve the shock's two real eyes and surrounding pin supports;
 do not use a shock as a convenient telescoping decoration with unattached ends.
 
-Complete-shock shortcuts `76537.dat` and `41838.dat` were split in Mecha into
+Complete-shock shortcuts `76537.dat` and `41838.dat` were split in the source motion study (ldraw-mecha) into
 rod `4254.dat`, cylinder `4255.dat`, and spring `22977.dat` or `41837.dat` for
 animation. Nova can retain a suitable complete shortcut in its authored pose.
 If studying separate components, preserve the official child transforms and
 the BOM boundary; never count both the complete shortcut and its children.
 
-Mecha compresses the spring mesh by axial scaling for presentation. **Do not
+The motion study compresses the spring mesh by axial scaling for presentation. **Do not
 copy that scale into a Nova physical-part placement.** Keep physical transforms
 rigid and use a supported part/assembly pose. A visually shortened coil does
 not establish stroke, coil binding or spring strength.

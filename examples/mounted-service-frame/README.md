@@ -1,6 +1,6 @@
 # Mounted frame
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -23,7 +23,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Named-plan version as canonical service-platform starter. Technic box frame, System deck, trim and upper cover match original service-platform geometry; consolidate duplicate catalog entry.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/structural-audit.json",
     "subjects": [
       "Complete workshop starter"
     ],
@@ -33,8 +32,6 @@ Read the registered construction lesson and its linked audit before adapting the
     "preview": "examples/mounted-service-frame/review/previews/home.png",
     "visual_review": "examples/mounted-service-frame/visual-review.json",
     "model_sha256": "1a4da42ba87b08fa4c04ee29ed43227a654037229f264e04a14814c1f4d6c3b2",
-    "audit_pointer": "/items/1",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/structural-findings.md",
     "techniques": [
       "technic"
     ]

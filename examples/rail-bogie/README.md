@@ -52,7 +52,6 @@ Recreate the board with `./ldraw-xray board run examples/rail-bogie/board/recipe
     ],
     "lesson": "Two-axle bogie, central pivot, buffers and coupling: two single-axle parts form one bogie.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/reference-audit.json",
     "scale": "minifigure",
     "subjects": [
       "rail transport"
@@ -63,8 +62,6 @@ Recreate the board with `./ldraw-xray board run examples/rail-bogie/board/recipe
     "board": "examples/rail-bogie/board/mosaic.png",
     "visual_review": "examples/rail-bogie/card.json",
     "model_sha256": "4662b664674955ef8a5f1e746c9dd4d5504fddeb5ba7a3aac7ffffe600c3e2ab",
-    "audit_pointer": "/items/15",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/reference-findings.md",
     "techniques": []
   }
 ]

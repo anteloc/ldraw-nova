@@ -1,6 +1,6 @@
 # X wing wing
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Thin plate wing, nacelle-1, projecting tip cannon and root trim form this local construction. The engine and laser cannon are separate roles. Preserve parent mounting context; the whole X-wing is not a single dish.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/spaceship-audit.json",
     "subjects": [
       "wing"
     ],
@@ -34,8 +33,6 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/x-wing-wing/study-notes.json",
     "visual_review": "examples/x-wing-wing/visual-review.json",
     "model_sha256": "09d0daa26aeba02e8a68d1bb35151f63bc20e78ff95de58bd6adc35d3dd80cc0",
-    "audit_pointer": "/items/4",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/spaceship-findings.md",
     "techniques": [],
     "source_group": "ldraw:7191-1"
   }

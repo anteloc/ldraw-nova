@@ -535,11 +535,11 @@ instead of the Zensical workflow artifact.
 
 ## Contributing
 
-Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for the fork/branch/PR workflow.
+Contributions are welcome! See [CONTRIBUTING.md](https://github.com/hbmartin/pyldraw3/blob/main/CONTRIBUTING.md) for the fork/branch/PR workflow.
 
 ## License
 
-This project is licensed under the GNU General Public License v3.0 or later - see the [license (COPYING)](COPYING) file for details.
+This project is licensed under the GNU General Public License v3.0 or later - see the [license (COPYING)](https://github.com/hbmartin/pyldraw3/blob/main/COPYING) file for details.
 
 ```
 pyldraw, a Python package for creating LDraw format files.

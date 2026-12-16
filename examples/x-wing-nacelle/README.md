@@ -1,6 +1,6 @@
 # X wing nacelle
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Concentric engine construction with transverse mounts, reviewed in both actual wing parents. Nacelle-1 has different mounting details and is not an interchangeable duplicate. No new contact or motion certification.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/spaceship-audit.json",
     "subjects": [
       "engine"
     ],
@@ -34,8 +33,6 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/x-wing-nacelle/study-notes.json",
     "visual_review": "examples/x-wing-nacelle/visual-review.json",
     "model_sha256": "6c12514ba6590f7cb23b97e1157f889d7fd55bf67d303c981f370f2474e396ef",
-    "audit_pointer": "/items/3",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/spaceship-findings.md",
     "techniques": [],
     "source_group": "ldraw:7191-1"
   }

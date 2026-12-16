@@ -662,7 +662,7 @@ These retired aliases preserve their source paths and retirement reasons for exp
     "legacy_groups": [
       "examples"
     ],
-    "lesson": "Removed on 2026-11-10 as a poor aircraft precedent: flat single-layer plate wing, stepped box belly and nose, blunt tail, box visor, no cockpit interior and no retraction. Its generator, plan, model and evidence were deleted from examples/an225; the historical promotion record stays in docs/plans/knowledge-base-overhaul/. Use the aircraft guide and the aircraft atlas packages instead.",
+    "lesson": "Removed on 2026-11-10 as a poor aircraft precedent: flat single-layer plate wing, stepped box belly and nose, blunt tail, box visor, no cockpit interior and no retraction. Its generator, plan, model and evidence were deleted from examples/an225; its historical promotion record was removed on 2026-12-13 and remains in git history. Use the aircraft guide and the aircraft atlas packages instead.",
     "techniques": [
       "system"
     ],

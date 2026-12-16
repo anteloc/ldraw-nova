@@ -1,0 +1,53 @@
+{
+  "format": "ldraw-nova-review",
+  "version": 1,
+  "source": {
+    "path": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/snot/cat/cat.plan.json",
+    "sha256": "44c35973754e7e7b569074d927bd2e5996f66f4b695cd8e197d12adfb181071c",
+    "section": null,
+    "colour": null
+  },
+  "output": "/Users/captain/workspaces/workspace-ai/ldraw-nova/output/snot-cat-cat",
+  "checks_passed": true,
+  "physical_validity": "not_proven",
+  "visual_review": "required: open and inspect the images",
+  "model_sha256": "e2f390a32f43b908b656d015c9f861f119f328372217c7398bfb5341177b6045",
+  "stages": {
+    "validation": "passed",
+    "bom": "passed",
+    "render": "passed",
+    "bom_comparison": "passed"
+  },
+  "artifacts": {
+    "bom-comparison.json": "269233f819265be9b67af73805b0a9c4d1533c1506845cb33b59bcdfab4f0278",
+    "bom.json": "6e46ea2d0adc5dd12c2b9c702d9ef21f4eb6fa4105a99aadb73a91ae914973aa",
+    "model.mpd": "e2f390a32f43b908b656d015c9f861f119f328372217c7398bfb5341177b6045",
+    "previews/back.png": "20d87ae64046329be9d1634e45eb5bb8b559a4405d8122329625b8ed05cd8b25",
+    "previews/bottom.png": "738cfb0f2de7578419787a9ba22d053ac3e77b43bf5e63484d603f6b5d17f9ec",
+    "previews/front.png": "ff7b4e123173c5db743e1f41ea0f6f1a70762f3b78337a7793e2f0a0d2c0847f",
+    "previews/home.png": "6adb4a91a87067b794ced225ca1fcc3dedb00b2cd7ca71c71695f2271bc565cc",
+    "previews/leocad-bom.csv": "270dbbb5d2b7605902f169c73e860981073e0d79b9269689505ff4637191cb29",
+    "previews/right.png": "013b438f558ca3e0c63f319d147115e5b3d50906f9968e46729c004612e02568",
+    "previews/top.png": "6d3e762ec9e72eeb8db209380f3c4aa1de76107171b79930100a0be4913c4229",
+    "validation.json": "d161114cee1dff7ab3988a242dc963231f6eccc5de82d03f0e7babb85cd67df2"
+  },
+  "diagnostics": [
+    {
+      "code": "assembly.disconnected_evidence",
+      "severity": "warning",
+      "message": "Connection analysis finds multiple groups. Investigate floating parts, missing connector metadata, or intentional separate objects.",
+      "line_number": null,
+      "section": null,
+      "component_count": 4
+    },
+    {
+      "code": "coverage.collision_review",
+      "severity": "warning",
+      "message": "Some parts lack rectangular body checks; oriented bounds refine candidates, while remaining overlaps require material review.",
+      "line_number": null,
+      "section": null
+    }
+  ],
+  "physical_placements": 55,
+  "exit_code": 0
+}

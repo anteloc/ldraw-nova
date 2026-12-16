@@ -6,8 +6,8 @@ Gives you eyes on LDraw models (`.ldr` / `.mpd`): renders a model or one of its 
 (submodels) with LeoCAD, with highlighting, ghosting, x-ray, build steps, stud maps, poses and
 cutaways, and lays the images out on a labelled board. Then you look at the PNGs.
 
-Source files and the parts library are never modified. Human docs: [README.md](README.md). Recipe
-format, layers, cameras, style: [docs/reference.md](docs/reference.md).
+Source files and the parts library are never modified. Human docs: [README.md](https://github.com/anteloc/ldraw-xray/blob/v0.5.0/README.md). Recipe
+format, layers, cameras, style: [docs/reference.md](https://github.com/anteloc/ldraw-xray/blob/v0.5.0/docs/reference.md).
 
 ## Before you start
 

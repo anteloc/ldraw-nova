@@ -51,4 +51,4 @@ These are patterns, not a list of permitted subjects: a car's wing linkage can t
 
 ## Structure contracts and motion
 
-A section's `structure` contract names joints that must exist and the order in which they are assembled ([Technic reference](../reference/technic.md#name-the-intended-connections)); a `mechanism` contract states what should move. For animation or travel studies, the separate `ldraw-mecha` project is optional; the [mechanisms guide](mechanisms.md) describes its relations.
+A section's `structure` contract names joints that must exist and the order in which they are assembled ([Technic reference](../reference/technic.md#name-the-intended-connections)); a `mechanism` contract states what should move. For animation or travel studies, the separate [ldraw-mecha](https://github.com/anteloc/ldraw-mecha/tree/v0.5.0) project is optional; the [mechanisms guide](mechanisms.md) describes its relations.

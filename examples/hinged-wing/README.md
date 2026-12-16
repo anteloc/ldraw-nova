@@ -35,7 +35,6 @@ Run `./ldraw-agent build PATH/scene.plan.json --output output/example.mpd`, then
     ],
     "lesson": "Tapered wing with actual bar/clip root: 60478 handle plates, not hinge fingers. No validated sweep claim. Origin hash differs from current corpus; preserve frozen artifacts and reconcile provenance before reusable export.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/reference-audit.json",
     "scale": "unknown",
     "subjects": [
       "aircraft wings"
@@ -46,8 +45,6 @@ Run `./ldraw-agent build PATH/scene.plan.json --output output/example.mpd`, then
     "preview": "examples/hinged-wing/renders/home.png",
     "visual_review": "examples/hinged-wing/card.json",
     "model_sha256": "a2112d85b7808db8f2dcd0c8c5cbf4d5e84018af256732a2229ed1ba1b8e2ffd",
-    "audit_pointer": "/items/9",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/reference-findings.md",
     "techniques": []
   }
 ]

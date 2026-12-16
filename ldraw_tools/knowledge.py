@@ -256,14 +256,10 @@ def _sections(text):
         yield heading, anchor, start, '\n'.join(body)
 
 
-def documents(root=None, *, include_research=False):
+def documents(root=None):
     root = Path(root or ROOT)
-    paths = list((root/'docs/agent').rglob('*.md'))
-    if include_research:
-        paths += list((root/'docs/reports').glob('*.md'))
-    for path in sorted(paths):
-        # Historical verification is not current guidance; relocated reports are
-        # outside this allowlisted root. Redirect stubs do not duplicate results.
+    for path in sorted((root/'docs/agent').rglob('*.md')):
+        # Historical verification is not current guidance. Redirect stubs do not duplicate results.
         if path.name == 'verification.md': continue
         text = path.read_text(encoding='utf-8')
         if '<!-- knowledge-redirect -->' in text: continue
@@ -284,8 +280,7 @@ def documents(root=None, *, include_research=False):
         for heading, anchor, line, body in _sections(text):
             context = contexts.get(line, [title, heading])
             yield dict(id=relative + ('#' + anchor if anchor else ''), title=' > '.join(context), headings=context,
-                       scope='research' if path.is_relative_to(root/'docs/reports') else 'guidance',
-                       kind='report' if path.is_relative_to(root/'docs/reports') else 'guide', guide=str(path.resolve()), anchor=anchor,
+                       scope='guidance', kind='guide', guide=str(path.resolve()), anchor=anchor,
                        line=line, lesson=body, source_sha256=hashlib.sha256(text.encode()).hexdigest())
 
 
@@ -316,7 +311,7 @@ def search(query='', *, limit=5, scope='default', family=None, kind=None,
     diversify = diversify or ('source' if family == 'spaceship' else 'none')
     if diversify not in {'source', 'none'}: raise ValueError('Choose source or none diversification')
     records = [] if scope == 'guidance' else examples(root)
-    if not only_examples: records.extend(documents(root, include_research=scope in ('research','all')))
+    if not only_examples: records.extend(documents(root))
     eligible = []
     for row in records:
         if scope == 'default' and row['scope'] not in DEFAULT_SCOPES: continue
@@ -397,7 +392,7 @@ def brief(row, root=None):
 
 
 def detail(row, root=None):
-    """`knowledge show`: the lesson or guide text and its files, without audit bookkeeping."""
+    """`knowledge show`: the lesson or guide text and its files, without hashes or other bookkeeping."""
     if row.get('kind') in ('guide', 'guide-section'):
         return dict(id=row['id'], title=row['title'], open=f"{relative(row['guide'], root)}:{row['line']}",
                     text=row['lesson'])

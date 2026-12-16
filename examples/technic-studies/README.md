@@ -25,7 +25,7 @@ Those separate prepared studies can be exported by directory after review.
 | [Defender drivetrain](#defender-drivetrain-and-controls) | Differentials, Cardan shafts, steering, selectors, cams and drum drive | Fixed suspension height, approximate hub spin, unimplemented rope/pawl action |
 | [Standalone suspension](#standalone-defender-suspension) | Wishbones, shocks, corner interfaces and subsystem extraction | Omitted supports; no steering/drive; spring scaling is animation-only |
 | [Chiron lift and selectors](#chiron-lift-and-selector-studies) | Parallelogram lift, linkage packaging, pawls and staged selection | Fixed-pivot assumption, prescribed stepper timing, two added gearbox gears |
-| [Mustang discovery audit](#mustang-discovery-audit) | Finite worm engagement and investigation of missing contacts | Crank-to-frame coupling unresolved; correction policy belongs to Mecha |
+| [Mustang discovery audit](#mustang-discovery-audit) | Finite worm engagement and investigation of missing contacts | Crank-to-frame coupling unresolved; correction policy belongs to the source study |
 
 ## Chiron W16
 
@@ -119,15 +119,17 @@ the sibling revision and local modifications, matching local model hashes, and
 the unchanged copied previews. [evidence.json](evidence.json) contains selected
 values from the sibling's saved review reports with JSON pointers. These are
 retained observations; no motion or Blender check was rerun for this transfer.
-The [transfer report](../../docs/reports/technic-knowledge-transfer.md) records
+The [transfer report](transfer.md) records
 the checks actually performed here.
 
-Supplementary originals, when the sibling checkout is present:
-[reference documentation](../../../ldraw-mecha/docs/reference/README.md) and
-[example artifacts](../../../ldraw-mecha/examples/reference).
+Supplementary originals are public in ldraw-mecha v0.5.0:
+[reference documentation](https://github.com/anteloc/ldraw-mecha/blob/v0.5.0/docs/reference/README.md) and
+[example artifacts](https://github.com/anteloc/ldraw-mecha/tree/v0.5.0/examples/reference).
 The source working tree had local edits: individual file hashes, rather than
-the Git revision alone, identify the material used. Some upstream Markdown still
-mentions old `output/` locations; the retained `examples/reference/` paths in
+the Git revision alone, identify the material used. 35 of the 53 source files
+in [sources.json](sources.json) are byte-identical at v0.5.0; the others changed
+after the transfer. Some upstream Markdown still
+mentions old `output/` locations; the retained ldraw-mecha `examples/reference/` paths in
 the manifest identify the actual files inspected.
 
 Adapted from **Carlos Antelo, ldraw-mecha (2026), CC BY-SA 4.0**, as specified in

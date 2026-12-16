@@ -105,11 +105,8 @@ A first attempt used ribbed hose on a helmet. It showed visible breaks: LSynth d
     ],
     "lesson": "Named-plan static press: portal frame, mounted pump/valve/cylinder and three distinct hoses following actual fitting interfaces. Preserve their geometric limits and passage; no tested control circuit, fixed stock length or moving-machine claim.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/mounted-flex-audit.json",
     "model": "examples/pneumatic-press/named-review/model.mpd",
     "model_sha256": "2b21bb66b901e8d623c617470907a4f5d5cea79dc81fe12032f77dcc860afa15",
-    "audit_pointer": "/press",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/mounted-flex-findings.md",
     "plan": "examples/pneumatic-press/named.plan.json",
     "techniques": [
       "technic",

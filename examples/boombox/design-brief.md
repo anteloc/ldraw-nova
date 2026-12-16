@@ -36,4 +36,4 @@
 
 **Build order.** Feet and base → wall plates and smooth sills → six 22885 courses → side walls with lug mounts → back wall with two 30414 courses → fascia → rear panel → lid → keys and lid tiles → handle and aerial.
 
-**Reference and discovery.** The SNOT method follows `docs/agent/snot.md` and the parrot head. The Jev availability check passed (`stats.api_calls` > 0). Jev part discovery was used for handle candidates, which were compared on part boards (`output/boombox-handles/`, `output/boombox-shortlist/`). No source model was copied.
+**Reference and discovery.** The SNOT method follows the [SNOT guide](../../docs/agent/guides/snot.md) and the [parrot head](../parrot/README.md). The Jev availability check passed (`stats.api_calls` > 0). Jev part discovery was used for handle candidates, which were compared on part boards ([handles](history/handles/), [shortlist](history/shortlist/)). No source model was copied.

@@ -33,7 +33,6 @@ Run `./ldraw-agent build PATH/scene.plan.json --output output/example.mpd`, then
     ],
     "lesson": "Rename small vehicle chassis/wheel module. Whole-source view shows separate wheeled buggy in multi-object scene, not spacecraft landing gear. Remove deployed-landing-clearance guidance. Origin hash differs from current corpus; preserve frozen artifacts and reconcile provenance before reusable export.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/reference-audit.json",
     "scale": "unknown",
     "subjects": [
       "spacecraft landing gear"
@@ -44,8 +43,6 @@ Run `./ldraw-agent build PATH/scene.plan.json --output output/example.mpd`, then
     "preview": "examples/5980-buggy-chassis/renders/home.png",
     "visual_review": "examples/5980-buggy-chassis/card.json",
     "model_sha256": "54ba749780582886136a049f2003f11e95767dda1b4c354dd38b5e672063e0b5",
-    "audit_pointer": "/items/21",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/reference-findings.md",
     "techniques": []
   }
 ]

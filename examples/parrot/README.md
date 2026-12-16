@@ -39,7 +39,7 @@ Official step 17 attaches the head to the body. This standalone study completes 
   --section parrot-head.ldr --outdir output/snot-head-steps --views home back
 ```
 
-Open `output/snot-head-steps/index.html`. The [SNOT guide](../../docs/agent/guides/snot.md) explains the socket alignment, half-stud offsets and rotations to reuse in another model. Add this head plan through `includes` and place `parrot-head.ldr` as one rigid module, preserving its author credit. Its palette is explicit; a parent colour does not recolour the internal parts.
+Open `output/snot-head-steps/index.html` (a reviewed copy is in [head-steps/](head-steps/index.html)). The [SNOT guide](../../docs/agent/guides/snot.md) explains the socket alignment, half-stud offsets and rotations to reuse in another model. Add this head plan through `includes` and place `parrot-head.ldr` as one rigid module, preserving its author credit. Its palette is explicit; a parent colour does not recolour the internal parts.
 
 ## Complete bird and preparation
 
@@ -73,11 +73,8 @@ Both reviews pass source and geometry error checks and match LeoCAD's BOM. **The
     ],
     "lesson": "Multi-sided stud core supports perpendicular eye and beak assemblies in a turntable-mounted head. Whole animal combines articulated handed wings, tail segments and a separate foliage perch. Preserve source credits and actual handed layouts.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/snot-audit.json",
     "model": "examples/parrot/parrot.mpd",
     "model_sha256": "c7a46f7bc22a452141ab71275c0628404e0fe0c47625c45c37d5c944cd1249fa",
-    "audit_pointer": "/items/0",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/snot-findings.md",
     "techniques": [
       "snot"
     ],

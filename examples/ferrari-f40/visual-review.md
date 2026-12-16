@@ -4,9 +4,9 @@ Reviewed the supplied source, its section/STEP structure, declared child transfo
 
 ## Images inspected
 
-The 73 saved-callout `catalog/01` through `catalog/73` home previews were inspected in five labeled overview sheets, generated from the corresponding manual overview renders. Working sheets are `output/ferrari-f40-assessment/sheet-01.png`, `sheet-17.png`, `sheet-33.png`, `sheet-49.png` and `sheet-65.png`. Also inspected the complete, bounds-fitted `catalog/00/renders/home.png`. Earlier raw home/back/right/top views in the working output helped identify body roles; some orthographic views were cropped, so they are not the retained whole-car preview.
+The 73 saved-callout `catalog/01` through `catalog/73` home previews were inspected in five labeled overview sheets, generated from the corresponding manual overview renders. The sheets (starting at callouts 01, 17, 33, 49 and 65) were not retained; they only composed these catalog renders. Also inspected the complete, bounds-fitted `catalog/00/renders/home.png`. Earlier raw home/back/right/top views in the working output helped identify body roles; some orthographic views were cropped, so they are not the retained whole-car preview.
 
-For the five exported studies, inspected every home/back source-step image and final home preview in labeled sheets under `output/ferrari-f40-studies/<study>/contact-sheet.png`. These comprise 9 body-mount images, 5 door-rail images, 9 rear-lamp images, 7 window-louver images and 7 fascia-core images: **37 images total**. Each retained `studies/<study>/visual-review.json` enumerates those exact source image paths and binds the review to the exported evidence. The sheets were a viewing aid; their constituent images are retained with the manuals.
+For the five exported studies, inspected every home/back source-step image and final home preview in one labeled contact sheet per study (not retained). These comprise 9 body-mount images, 5 door-rail images, 9 rear-lamp images, 7 window-louver images and 7 fascia-core images: **37 images total**. Each retained `studies/<study>/visual-review.json` enumerates those exact source image paths and binds the review to the exported evidence. The sheets were a viewing aid; their constituent images are retained with the manuals.
 
 ## Observations and decisions
 

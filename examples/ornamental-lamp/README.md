@@ -33,7 +33,6 @@ Run `./ldraw-agent build PATH/scene.plan.json --output output/example.mpd`, then
     ],
     "lesson": "White base, grey post, clear cup/yellow bulb and green/red decoration alongside post. Decoration is not on top. Origin hash differs from current corpus; preserve frozen artifacts and reconcile provenance before reusable export.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/reference-audit.json",
     "scale": "minifigure",
     "subjects": [
       "street lighting"
@@ -44,8 +43,6 @@ Run `./ldraw-agent build PATH/scene.plan.json --output output/example.mpd`, then
     "preview": "examples/ornamental-lamp/renders/home.png",
     "visual_review": "examples/ornamental-lamp/card.json",
     "model_sha256": "1118d481587469c19c5ff021f0a43d314939e6abf220299588f4e8475c933af3",
-    "audit_pointer": "/items/13",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/reference-findings.md",
     "techniques": []
   }
 ]

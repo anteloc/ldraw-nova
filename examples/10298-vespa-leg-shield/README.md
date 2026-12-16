@@ -1,6 +1,6 @@
 # S01 10298 vespa front
 
-Read the registered construction lesson and its linked audit before adapting the source.
+Read the registered construction lesson and its limits before adapting the source.
 
 ## Knowledge registration
 
@@ -22,7 +22,6 @@ Read the registered construction lesson and its linked audit before adapting the
     ],
     "lesson": "Studs-forward column and tiled skin visibly become tilted leg shield on scooter. Keep scoped panel lesson; stud-map uses diagnostic colours.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-    "audit": "docs/plans/knowledge-base-overhaul/snapshot/submodel-audit.json",
     "subjects": [
       "Vehicle body"
     ],
@@ -38,9 +37,7 @@ Read the registered construction lesson and its linked audit before adapting the
     "study_notes": "examples/10298-vespa-leg-shield/study-notes.json",
     "board": "examples/10298-vespa-leg-shield/board/mosaic.png",
     "visual_review": "examples/10298-vespa-leg-shield/visual-review.json",
-    "model_sha256": "3779de6f858907be8a2427737c933ca12e59d6da8f84a9c56f90e16f6681bb15",
-    "audit_pointer": "/items/9",
-    "findings": "docs/plans/knowledge-base-overhaul/snapshot/submodel-findings.md"
+    "model_sha256": "3779de6f858907be8a2427737c933ca12e59d6da8f84a9c56f90e16f6681bb15"
   }
 ]
 ```

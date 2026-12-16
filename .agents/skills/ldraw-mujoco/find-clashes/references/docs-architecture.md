@@ -486,7 +486,7 @@ interference and `support.py` (every part its own body; the clusters its
 confirmed connectors hold together, each classified as misaligned, floating,
 loose or grounded, with move and drop hints), then `hold` only when both pass,
 unless asked for all stages. `fixes` ranks the hints across stages; the README's
-[check section](../README.md#check-a-model-stage-by-stage) describes them. Hold runs strictly there: no settle window. With hold's
+[check section](README.md#check-a-model-stage-by-stage) describes them. Hold runs strictly there: no settle window. With hold's
 usual 0.2 s settle (and the 1 mm drop imports then had), an unattached
 overhanging plate falls and comes to rest unjudged. The attached baobab moves at
 most 0.11 mm in 5 s from the ground (0.03 mm after a 0.2 s settle).
