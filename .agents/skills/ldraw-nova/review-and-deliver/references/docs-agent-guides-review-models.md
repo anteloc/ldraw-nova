@@ -11,7 +11,7 @@ Repair the first failed prerequisite, then recheck the affected interface and fi
 
 Use `review PLAN --no-render` to check for clashes while editing. For a stability concern, run `review PLAN --mujoco` and inspect any hold-failure board. After finalization, run `review ai-NAME.mpd --final` for the whole-model physical check and seven delivery views.
 
-After structural changes and before finalizing, read the lint summary from the successful build. Use the [review card](../cards/review.md#review-lint-suggestions) to assess suggestions and record intentional choices.
+After structural changes and before finalizing, review estimated savings and the selected edits in the successful build report. Check visible seams against the brief, rebuild chosen edits and compare the renders. Use the [review card](../cards/review.md#review-lint-suggestions) to assess suggestions and record intentional choices.
 
 ## Inspect with ldraw-xray
 

@@ -1,4 +1,4 @@
-"""Rebuild disjoint groups of Copper Bean suggestions in memory and compare every installed pose."""
+"""Rebuild direct lint suggestions in memory and compare every installed pose."""
 import argparse
 from copy import deepcopy
 import json
@@ -22,12 +22,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('plan', type=Path)
     parser.add_argument('build_report', type=Path)
+    parser.add_argument('--recommended', action='store_true', help='Check only the jointly selected edits')
+    parser.add_argument('--family', help='Limit to one family, e.g. slope-31')
     args = parser.parse_args()
     plan = load_plan(args.plan)
     library = get_parts()
     original = resolved(plan, library)
+    report = json.loads(args.build_report.read_bytes())
     groups = []
-    for c in json.loads(args.build_report.read_bytes())['lint']['candidates']:
+    for c in report.get('lint', report)['candidates']:
+        if args.recommended and not c.get('selected') or args.family and args.family != c.get('family'):
+            continue
         if c['status'] not in ('accepted', 'conditional'):
             continue
         assert 'source_review' not in c, 'This control covers direct replacements inside mounted modules'
@@ -38,8 +43,11 @@ def main():
         else:
             edits = {}
             groups.append(edits)
-        edits[ids[0]], edits[ids[1]] = c['replacement'], None
+        edits[ids[0]] = c['replacement']
+        edits.update(dict.fromkeys(ids[1:]))
 
+    if args.recommended:
+        assert len(groups) == 1, 'Expected one non-empty, non-overlapping selection'
     for number, edits in enumerate(groups, 1):
         trial = deepcopy(plan)
         for section in trial['sections']:
@@ -68,7 +76,9 @@ def main():
                 np.testing.assert_allclose(jsonable(occ.position), jsonable(before.position) + parent @ delta,
                                            atol=1e-6, rtol=0)
         assert expected == after.keys()
-        print(f'Batch {number}: {len(edits)//2} suggestions, {untouched} unchanged occurrences', flush=True)
+        print(f'{len(original)} to {len(after)} parts, saving {len(original)-len(after)}')
+        suggestions = sum(v is not None for v in edits.values())
+        print(f'Batch {number}: {suggestions} suggestions, {untouched} unchanged occurrences', flush=True)
 
 
 if __name__ == '__main__':

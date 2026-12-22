@@ -336,3 +336,15 @@ def test_review_reports_placements_disconnected_by_an_edit(tmp_path, official):
     second, _ = review(plan, official, official.path.parent, renders=False)
     lost = [d for d in second['diagnostics'] if d['code'] == 'assembly.became_floating']
     assert len(lost) == 1 and lost[0]['placements'] == [{'path': 'top'}]
+
+
+def test_nested_shadow_change_invalidates_cached_review(source, parts, tmp_path):
+    shadow = tmp_path / 'shadow'
+    subparts = shadow / 'parts' / 's'
+    subparts.mkdir(parents=True)
+    def inspect():
+        return review(source, parts, parts.path.parent, shadows=[shadow], renders=False)[0]
+    inspect()
+    assert inspect().get('reused')
+    (subparts / 'test.dat').write_text('0 Test shadow\n')
+    assert not inspect().get('reused')

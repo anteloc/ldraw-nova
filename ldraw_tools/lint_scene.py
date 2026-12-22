@@ -1,4 +1,4 @@
-"""Per-run spatial index for rectangular lint trials on pyldraw3 1.7.0."""
+"""Per-run spatial index for lint trials on pyldraw3 1.7.0."""
 from collections import defaultdict
 from dataclasses import replace
 from functools import cached_property
@@ -29,6 +29,7 @@ class LintSceneIndex:
         self.library = baseline.library
         self.original_hits = {}
         self.section_groups = {}
+        self.surface_checks = {}
         self.contacts = by_owner(baseline.contacts)
         self.groups = {idx: number for number, group in enumerate(baseline.components) for idx in group}
         self.frames = baseline.contact_index or FrameIndex(baseline.frames)

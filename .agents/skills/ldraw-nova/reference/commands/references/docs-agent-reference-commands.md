@@ -293,7 +293,7 @@ Add the licence comment and AI keywords to a built MPD and check its delivery me
 
 ### `lint`
 
-Suggest rectangular part merges with connection and collision evidence
+Suggest fewer parts using rectangular and slope runs with seam and connection evidence
 
 - `FILE`: Nova plan, MPD or LDR to inspect read-only
 - `--max-candidates`: Limit assessed proposals (default: all)

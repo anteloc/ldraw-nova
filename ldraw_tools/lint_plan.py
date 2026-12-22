@@ -1,4 +1,4 @@
-"""Plan-side constraints on a geometrically assessed rectangular merge."""
+"""Plan-side constraints on a geometrically assessed merge."""
 from collections import defaultdict
 
 import numpy as np
@@ -75,16 +75,16 @@ class PlanDependencies:
             if not entry or 'repeat' in entry:
                 return 'derived_placement'
             loc['authored_colour'] = entry['colour']
-        if locations[0]['authored_colour'] != locations[1]['authored_colour']:
+        if any(loc['authored_colour'] != locations[0]['authored_colour'] for loc in locations[1:]):
             return 'different_palette_bindings'
         return None
 
-    def source_review(self, locations, pair, target, parts):
-        """Describe only dependencies on the two edited IDs. Module anchors are section-local constants."""
+    def source_review(self, locations, members, target, parts):
+        """Describe only dependencies on the edited IDs. Module anchors are section-local constants."""
         owner = normalized(locations[0]['section'])
         requests = []
         retained = locations[0]['id']
-        for loc, item in zip(locations, pair):
+        for loc, item in zip(locations, members, strict=True):
             name = loc['id']
             authored = self.entries[owner][name]
             if 'at' not in authored:

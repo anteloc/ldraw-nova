@@ -30,7 +30,7 @@ Many checking commands share these:
 | Command | Use | Key options |
 |---|---|---|
 | `build PLAN` | build a validated MPD from a JSON plan, then advisory design lint | `--output` (default NAME.mpd beside the plan), `--report`, `--force`, `--no-lint`, shared options |
-| `lint FILE` | read-only rectangular-merge suggestions for a plan, MPD or LDR, with per-copy evidence | `--max-candidates N` (default all), `--report NEW_FILE` |
+| `lint FILE` | read-only part savings across rectangular and slope runs, with seam and per-copy evidence | `--max-candidates N` (default all), `--report NEW_FILE` |
 | `review FILE` | build if needed, check, render and compare BOMs in one folder | `--outdir` (default SOURCE-review), `--no-render`, `--mujoco`, `--final`, `--draft`, `--views` (default home top front; `--final`: all seven), `--timeout` 90, `--force`, shared options |
 | `finalize MODEL` | add the licence comment and AI keywords to `ai-NAME.mpd`, check delivery metadata | `--output` (default: in place) |
 | `validate FILE` | check an MPD's source; `--geometry` adds assembly geometry | `--profile {assembly,syntax}`, `--geometry`, `--strict` (warnings fail), shared options |

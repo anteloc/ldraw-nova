@@ -24,7 +24,10 @@ def main():
         report = json.loads((args.reports / f'final-{i}.json').read_text())
         if not report['validation']['checks_passed'] or report['budget_exhausted']:
             raise ValueError(f'Incomplete benchmark report for {path}')
-        for old, new in zip(model['candidates'], report['candidates'], strict=True):
+        # The frozen policy study covered rectangular pairs only.
+        pairs = (c for c in report['candidates'] if len(c['placements']) == 2
+                 and c.get('rule', 'design.merge-rectangular') == 'design.merge-rectangular')
+        for old, new in zip(model['candidates'], pairs, strict=True):
             placements = [dict(p, file=str(Path(p['file']).resolve().relative_to(Path.cwd())))
                           for p in new['placements']]
             if old['placements'] != placements or old['replacement'] != new['replacement']:

@@ -322,6 +322,8 @@ def run(path, oracle):
     observed = {}
     def sample(index, copies, target, regular, paths, steps, **kwargs):
         original = baseline_assess(index, copies, target, regular, paths, steps, **kwargs)
+        if len(copies[0]) != 2 or target['ref'][:-4] not in rule.FAMILY:
+            return original
         a = copies[0][0]
         addr = '/'.join(map(str, paths[a.index])) + '+' + str(paths[copies[0][1].index][-1])
         study = audit(index, copies, target, regular, paths, steps, oracle == {'all'} or addr in oracle)
@@ -336,7 +338,8 @@ def run(path, oracle):
     with patch.object(rule, 'LintSceneIndex', StudyIndex), patch.object(rule, 'assess', sample):
         baseline = rule.lint(path, parts, max_candidates=100000)
     rows = []
-    for n, c in enumerate(baseline['candidates'], 1):
+    pairs = (c for c in baseline['candidates'] if len(c['placements']) == 2 and c['rule'] == rule.RECTANGLE)
+    for n, c in enumerate(pairs, 1):
         ev = c['evidence']
         addr, study = (studies[tuple(map(tuple, ev[0]['placement_paths']))] if ev and 'placement_paths' in ev[0]
                        else (None, None))

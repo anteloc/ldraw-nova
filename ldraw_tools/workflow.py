@@ -174,6 +174,17 @@ def toolkit_fingerprint():
     return hashlib.sha256('\n'.join(rows).encode()).hexdigest()
 
 
+def shadow_fingerprint(source):
+    """Include nested subpart shadows when deciding whether to reuse a review."""
+    if source.is_file():
+        return sha256(source)
+    rows = []
+    for path in source.rglob('*.dat'):
+        info = path.stat()
+        rows.append(f'{path.relative_to(source)}:{info.st_size}:{info.st_mtime_ns}')
+    return hashlib.sha256('\n'.join(sorted(rows)).encode()).hexdigest()
+
+
 def review_inputs(source, source_hash, parts, *, section, colour, views, renders, draft, geometry_options):
     """Everything a review result depends on; equal inputs reuse the bundle."""
     dependencies = {}
@@ -263,9 +274,11 @@ def review(source, parts, library, *, outdir=None, force=False, section=None, co
         inputs = review_inputs(source, source_hash, parts, section=section, colour=colour, views=views,
                                renders=renders, draft=draft, geometry_options=geometry_options)
         if inputs is not None:
+            sources = shadow_paths(shadows)
             inputs.update(mujoco='check' if mujoco else 'interference', final=final,
                           checker=tool, library_path=str(Path(library).resolve()),
-                          shadows=[str(p) for p in shadow_paths(shadows)])
+                          shadows=[str(p) for p in sources],
+                          shadow_fingerprints=[shadow_fingerprint(p) for p in sources])
     except (OSError, ValueError, jsonschema.ValidationError):
         inputs = None  # the review itself reports the failure
     previous_connectivity = None

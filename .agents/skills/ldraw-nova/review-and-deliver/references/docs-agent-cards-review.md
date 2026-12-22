@@ -12,12 +12,12 @@ If the hold reports movement, open each reported `xray/hold-failure-*/mosaic.png
 
 ## Review lint suggestions
 
-Each successful `build` checks the whole plan for design suggestions. Read its lint summary after structural changes and before finalizing. The rule covers adjacent pairs of plain rectangular bricks, plates and tiles.
+After structural changes and before finalizing, read the estimated savings in the build summary. Lint considers straight runs of two to four plain bricks, plates, tiles or compatible slopes. It never edits the model.
 
-- Evaluate both `accepted` and `conditional` suggestions in the installed model. For conditional suggestions, inspect the connector or collision caveats for each affected copy. Apply worthwhile changes to the plan or generator, rebuild, and rerun review on the edited construction.
-- Keep module anchors. When a finding includes `source_review`, preserve the named seats, review the suggested target paths and selectors, and compare the affected placements after rebuilding.
-- Keep a pair when merging it would harm appearance, strength, assembly sequence or function. In working notes outside the review bundle, identify the placements and give the reason, for example “keep the two roof tiles so the hatch lifts off.” A finished model can retain lint findings.
-- Check `lint.coverage` and `skipped_adjacencies`. Use `build --report FILE` for every candidate, its reason and per-copy evidence. Standalone `lint PLAN` also provides these details. Both assess all eligible candidates by default.
+1. Use `build PLAN --report FILE`. Read `lint.optimization.recommended` as one-based candidate numbers. These edits use disjoint placements and have been checked together at the proposed poses. Other candidates may overlap. Never add up all their savings.
+2. Prioritize `low_risk` seams. For `visible_seam` and `unknown`, compare each installed copy with the brief and renders. Preserve intentional joints such as paving patterns, facet lines and removable covers. Even an `accepted` change can spoil a design.
+3. Check per-copy caveats on `conditional` edits. For `source_review`, keep named anchors and seats, remap dependent paths and selectors, and verify positions and orientations after rebuilding. Apply chosen changes in the generator or plan. Compare renders and rerun lint and interference checks. Repeat while worthwhile.
+4. Record retained placements and reasons outside the review bundle. Strength, assembly order and function matter. Check connector, optimization and assessment coverage separately. Complete connector data can coexist with unsupported parts. A finished model may retain suggestions.
 
 ## Look at the model
 
