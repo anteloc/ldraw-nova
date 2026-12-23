@@ -13,7 +13,7 @@ import jsonschema
 from ldraw.errors import PartError
 
 from .builder import build_plan, load_plan, rotation
-from .common import ROOT, DATA, tool_path, atomic_write, database_path, dumps, get_parts, jsonable, library_path, models_path, shadow_paths
+from .common import ROOT, DATA, tool_path, atomic_write, database_path, dumps, get_parts, jsonable, library_path, models_path, moved_to, shadow_paths
 from .external import cad_check, render, prepare_glb, compare_bom
 from .geometry import analyze_geometry, profiles
 from .resources import search_spec, search_models, model_sections
@@ -916,9 +916,8 @@ def run(args):
             from .placement import facts
             from .flex_plan import ports
             result = facts(parts, code)
-            replacement = getattr(part.metadata, 'replacement', None)
-            if replacement or part.description.startswith('~Moved to'):
-                result['moved_to'] = str(replacement or part.description.split()[-1]).removesuffix('.dat') + '.dat'
+            if replacement := moved_to(part):
+                result['moved_to'] = replacement
             result['on_profile'] = code in profiles()
             try:
                 found = ports(parts, code)
@@ -936,6 +935,9 @@ def run(args):
                                   'join: {to, holes, side}. --full: every connector.')
             else:
                 result['note'] = 'Local LDU, -Y up. on: {to, face, stud, socket} counts in this order. --full: every connector.'
+            from .knowledge import techniques_by_part
+            if using := techniques_by_part().get(result.get('moved_to', code).removesuffix('.dat')):
+                result['techniques'] = dict(total=len(using), first=using[:5], next='knowledge show ID')
             return result, 0
         g = parts.geometry(code)
         from .flex_plan import ports

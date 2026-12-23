@@ -18,6 +18,17 @@ If you cite this work in writing, a suggested citation can be found at:
 
 > anteloc. *ldraw-nova - Agent tooling for generative LEGO model building, powered by Jev*. GitHub repository, 2026.
 
+## Advanced construction techniques
+
+`examples/techniques` adapts the 257 technique models of **brick.camp** by Tobias
+Buckdahn, licensed under CC BY 4.0. The source is `content/entries` of
+https://github.com/brickcamp/site at commit
+`0ffda1aa61860f988acb07b76abc8e86a3f827f5`. The renderings are unchanged. The
+models are split into named sections with current part numbers, part lines that
+repeat another one are dropped in three of them, and the descriptions were written
+for this project. Every page links its source entry. Thumbnails of linked articles
+and part photos are not covered by that licence and were not copied.
+
 ## Technic construction knowledge
 
 The Technic design guide, pattern notes and `examples/technic-studies` adapt

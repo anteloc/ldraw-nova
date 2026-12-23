@@ -88,7 +88,7 @@ def test_parrot_head_is_connected_and_removed_eye_is_detected(official):
     assert analyze_geometry(broken,official)['optimistic_component_count'] > 1
 
 
-def test_parrot_preparation_preserves_inventory_and_fixes_overlap(official):
+def test_parrot_preparation_preserves_inventory_and_removes_rounding(official):
     manifest = json.loads((REFERENCE/'preparation.json').read_text())
     assert hashlib.sha256((REFERENCE/'source.ldr').read_bytes()).hexdigest() == manifest['original_sha256']
     source = parse_source(REFERENCE/'source.ldr')
@@ -105,9 +105,10 @@ def test_parrot_preparation_preserves_inventory_and_fixes_overlap(official):
     assert report['occurrence_count'] == 66
     assert report['complete']
     assert not [d for d in report['diagnostics'] if d['severity']=='error']
+    # The source's own overlaps are CAD rounding, which is no error.
     original = analyze_geometry(source,official,contacts='none')
-    assert any(d['code']=='assembly.body_overlap' for d in original['diagnostics'])
-    assert max(p['correction_distance_ldu'] for p in manifest['parts']) < 0.012
+    assert not any(d['code']=='assembly.body_overlap' for d in original['diagnostics'])
+    assert 0 < max(p['correction_distance_ldu'] for p in manifest['parts']) < 0.012
 
     # These authored sockets are recessed relative to the part's overall box.
     # Check their actual entry frames without overriding the generic checker.

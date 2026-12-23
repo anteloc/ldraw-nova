@@ -8,7 +8,7 @@ import numpy as np
 from ldraw import parse_model_result
 from ldraw.lines import Line, OptionalLine, Triangle, Quadrilateral
 
-from .common import issue, normalized
+from .common import issue, moved_to, normalized
 
 ROTATION_TOLERANCE = 1e-4  # Permits six-place trigonometric rounding, not shear.
 BFC = {"CERTIFY", "CERTIFY CCW", "CERTIFY CW", "NOCERTIFY", "CW", "CCW",
@@ -204,9 +204,7 @@ def validate_text(text, parts, *, name="model.mpd", assembly=True, raw=None, ins
                     if "/" in normalized(piece.reference) or str(filetype) not in {"part", "shortcut"}:
                         problems.append(issue("assembly.library_internal", "Place physical library parts, not subparts or primitives.", line=line, section=sub.name))
                     if description.startswith(("~", "=")):
-                        moved = getattr(part.metadata, "replacement", None) or (
-                            description.split()[-1] if description.startswith("~Moved to") else None)
-                        replacement = str(moved).removesuffix(".dat") + ".dat" if moved else None
+                        replacement = moved_to(part)
                         message = (f"{piece.part}.dat has moved to {replacement}; use {replacement}." if replacement else
                                    "Inspect this alias/internal part and prefer a current physical part.")
                         problems.append(issue("part.alias_or_internal", message, line=line, section=sub.name,

@@ -49,6 +49,7 @@ class Identity:
     def __init__(self, plan):
         self.sources = getattr(plan, 'sources', {})
         self.entries = {}
+        self.imported = {}  # the parts of each imported section, which have no IDs: @0 is the first
         self.origins = {}
         for si, section in enumerate(plan['sections']):
             key = normalized(section['name'])
@@ -67,25 +68,17 @@ class Identity:
                                              section=section['name'], placement=name, **where)
                         self.origins[key, name] = where
 
-    def mirror(self, name, made):
-        """Register a mirrored section's parts under the original section's IDs."""
-        key = normalized(name)
-        if key in self.entries and self.entries[key]:
+    def copied(self, original, model):
+        """Register ``model``, a changed copy of the section ``original``, under the original's placement IDs."""
+        source, key = normalized(original), normalized(model.name)
+        if source in self.imported:
+            self.imported[key] = model.pieces
+        if source not in self.entries or key in self.entries:
             return
-        model = made[name]
-        stem = name.rsplit('-mirror-', 1)[0] + '.ldr'
-        source = self.entries.get(normalized(stem))
-        if source is None:
-            # A mirror of a mirror's child: its original is named before the first suffix.
-            return
-        pieces = iter(model.pieces)
-        self.entries[key] = {}
-        for ident, record in source.items():
-            if record['piece'] is None:
-                continue
-            self.entries[key][ident] = dict(piece=next(pieces), flex=False)
-            if (normalized(stem), ident) in self.origins:
-                self.origins[key, ident] = self.origins[normalized(stem), ident]
+        self.entries[key] = {ident: dict(piece=piece, flex=False)
+                             for ident, piece in zip(self.entries[source], model.pieces, strict=True)}
+        self.origins.update({(key, ident): self.origins[source, ident] for ident in self.entries[source]
+                             if (source, ident) in self.origins})
 
     def where(self, section, name):
         return dict(section=section, placement=name, **self.origins.get((normalized(section), name), {}))
@@ -93,12 +86,23 @@ class Identity:
     def add(self, section, entry, piece):
         self.entries[normalized(section)][entry['id']] = dict(piece=piece, flex='flex' in entry)
 
+    def names(self, section):
+        """What a plan calls the parts of a section."""
+        key = normalized(section)
+        return [f'@{n}' for n in range(len(self.imported[key]))] if key in self.imported else list(self.entries[key])
+
     def resolve(self, section, path):
-        """Resolve one authored rigid leaf, composing every parent transform."""
+        """Resolve one rigid leaf, authored or imported, composing every parent transform."""
         matrix, position = np.eye(3), np.zeros(3)
         current = normalized(section)
         for i, name in enumerate(path.split('/')):
             record = self.entries.get(current, {}).get(name)
+            if current in self.imported:
+                names = self.names(current)
+                if name not in names:
+                    raise ValueError(f'Unknown placement {path!r} in {section}; {current} is imported, so its parts go by '
+                                     f'their lines: {names[0]} to {names[-1]}')
+                record = dict(piece=self.imported[current][names.index(name)], flex=False)
             if record is None:
                 raise ValueError(f'Unknown placement {path!r} in {section}; use placement IDs, including every parent')
             if record['flex']:

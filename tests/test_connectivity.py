@@ -144,6 +144,27 @@ def test_rotated_body_overlap_and_touch(connected):
         assert any(d['code']=='assembly.body_overlap' for d in report['diagnostics']) is collides
 
 
+@pytest.mark.parametrize('shift, collides', [(0.4, False), (0.6, True)])
+def test_an_overlap_within_cad_rounding_is_no_error(shift, collides, connected):
+    """ldraw-mujoco, which measures the real surfaces in review, takes up to 0.5 LDU as rounding; so does the build."""
+    m = Model.from_pieces([Piece.place('3001', colour=4), Piece.place('3001', colour=4, position=Vector(0, 0, 40 - shift))], name='main.ldr')
+    report = analyze_geometry(m, connected, contacts='none')
+    assert any(d['code'] == 'assembly.body_overlap' for d in report['diagnostics']) is collides
+
+
+@pytest.mark.parametrize('standing, depth, collides', [
+    (True, 4, False),    # the edge of a plate in the hollow underside of an upright one
+    (True, 6, True),     # it goes through the plate's 4 LDU top
+    (False, 4, True)])   # two flat plates at the wrong height
+def test_a_part_across_a_hollow_underside_is_left_to_the_exact_check(standing, depth, collides, official):
+    host = Piece.place('3021', colour=4, matrix=rotation('x', 90) if standing else rotation('x', 0))
+    down = host.matrix * Vector(0, 1, 0)
+    place = host.matrix * Vector(0, 8 - depth, 0) + (down * 10 if standing else Vector(0, 0, 0))
+    m = Model.from_pieces([host, Piece.place('3023b', colour=4, position=place)], name='main.ldr')
+    report = analyze_geometry(m, official, contacts='none')
+    assert any(d['code'] == 'assembly.body_overlap' for d in report['diagnostics']) is collides
+
+
 def test_oriented_bounds_separate_aabb_false_positive(connected):
     from ldraw_tools.collision import collision_pairs
     orient = rotation('y', 45)

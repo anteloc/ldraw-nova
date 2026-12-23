@@ -11,13 +11,12 @@ are mirrored recursively.
 from __future__ import annotations
 
 import re
-from dataclasses import replace
 
 import numpy as np
-from ldraw import Matrix, Model, Piece, Vector
-from ldraw.lines import Comment
+from ldraw import Matrix, Piece, Vector
 
 from .common import jsonable, normalized
+from .section_copies import copy_section
 
 AXES = dict(x=0, y=1, z=2)
 REFLECTIONS = (np.diag([-1.0, 1, 1]), np.diag([1.0, -1, 1]), np.diag([1.0, 1, -1]))
@@ -90,30 +89,19 @@ def symmetry(parts, code):
     return result
 
 
-def mirror_model(model, axis, models, parts, made):
-    """A mirrored copy of ``model`` (registered in ``models`` and ``made``) and its name."""
-    name = f"{Path_stem(model.name)}-mirror-{axis}.ldr"
-    if name in made:
-        return made[name]
+def mirror_section(model, axis, models, copies, parts):
+    """A mirrored copy of ``model``, registered in ``models`` and ``copies``."""
     flip = np.eye(3)
     flip[AXES[axis], AXES[axis]] = -1
-    copy = Model(name=name)
-    copy.set_header(description=(model.description or model.name) + f' (mirrored in {axis})', name=name,
-                    author=model.author or 'ldraw-nova', ldraw_org='Model')
-    if model.license:
-        copy.set_header(license=model.license)
-    by_name = {normalized(n): m for n, m in models.items()}
-    for obj in model.objects:
-        if not isinstance(obj, Piece):
-            copy.objects.append(obj)
-            continue
-        rotation = np.asarray(obj.matrix.rows, float)
-        position = flip @ np.asarray(jsonable(obj.position), float)
-        reference = obj.reference
-        child = by_name.get(normalized(reference))
+    sections = {normalized(n): m for n, m in models.items()}
+
+    def change(piece):
+        rotation = np.asarray(piece.matrix.rows, float)
+        position = flip @ np.asarray(jsonable(piece.position), float)
+        reference = piece.reference
+        child = sections.get(normalized(reference))
         if child is not None and not reference.casefold().endswith('.dat'):
-            mirrored = mirror_model(child, axis, models, parts, made)
-            reference, rotation = mirrored.name, flip @ rotation @ flip
+            reference, rotation = mirror_section(child, axis, models, copies, parts).name, flip @ rotation @ flip
         else:
             found = symmetry(parts, reference.casefold().removesuffix('.dat'))
             if found is None:
@@ -121,12 +109,7 @@ def mirror_model(model, axis, models, parts, made):
                                  f"mirrored; place the other side's {reference} by hand")
             code, reflection = found
             reference, rotation = code if code.casefold().endswith('.dat') else code + '.dat', flip @ rotation @ reflection
-        copy.objects.append(Piece.place(reference, colour=getattr(obj.colour, 'code', obj.colour), position=Vector(*position),
-                                        matrix=Matrix(np.round(rotation, 12).tolist())))
-    made[name] = copy
-    models[name] = copy
-    return copy
+        return Piece.place(reference, colour=getattr(piece.colour, 'code', piece.colour), position=Vector(*position),
+                           matrix=Matrix(np.round(rotation, 12).tolist()))
 
-
-def Path_stem(name):
-    return name[:-4] if name.casefold().endswith('.ldr') else name
+    return copy_section(model, f'mirror-{axis}', f'mirrored in {axis}', change, models, copies)

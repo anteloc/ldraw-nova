@@ -1,0 +1,136 @@
+0 FILE 0027.ldr
+0 Interlock an upside-down frame turned 90 degrees: 4 objects side by side
+0 Name: 0027.ldr
+0 Author: Tobias Buckdahn [brick.camp]
+0 !LDRAW_ORG Unofficial_Model
+0 !LICENSE Licensed under CC BY 4.0 : see https://brick.camp/legal
+0 !HISTORY 2026-12-23 [ldraw-nova] Named section of https://brick.camp/entry/tile-turned-in-plate-frame/, parts unchanged, old part numbers updated
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 0027 - turned-frames-brick.ldr
+0 STEP
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 0027 - turned-frames-brick-exploded.ldr
+0 STEP
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 0027 - turned-frames-plate.ldr
+0 STEP
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 0027 - turned-frames-plate-exploded.ldr
+0 STEP
+0 FILE 0027 - turned-frames-brick.ldr
+0 Brick version: two interlocked halves with tiles between them.
+0 Name: 0027 - turned-frames-brick.ldr
+0 Author: Tobias Buckdahn [brick.camp]
+0 !LICENSE Licensed under CC BY 4.0 : see https://brick.camp/legal
+0 !HISTORY 2026-12-23 [ldraw-nova] Named section of https://brick.camp/entry/tile-turned-in-plate-frame/, parts unchanged, old part numbers updated
+0 /* upright frame: plates and side bricks */
+0 // Plate  2 x  4 (red)
+1 4 60 -192 0 1 0 0 0 1 0 -0 0 1 3020.dat
+0 // Plate  2 x  4 (red)
+1 4 60 -224 0 1 0 0 0 1 0 -0 0 1 3020.dat
+0 // Brick  1 x  2 (yellow)
+1 14 30 -216 0 0 0 1 0 1 0 -1 0 0 3004.dat
+0 // Brick  1 x  2 (yellow)
+1 14 90 -216 0 0 0 1 0 1 0 -1 0 0 3004.dat
+0 /* cap plate */
+0 // Plate  1 x  2 (yellow)
+1 14 60 -216 30 -1 0 0 0 -1 0 0 0 1 3023b.dat
+0 /* tile in upright frame */
+0 // Tile  2 x  2 with Groove (orange)
+1 25 60 -200 0 1 0 0 0 1 0 -0 0 1 3068b.dat
+0 /* crossing plate and its tile, inverted */
+0 // Plate  2 x  4 (red)
+1 4 60 -208 0 0 0 -1 0 -1 0 -1 0 0 3020.dat
+0 // Tile  2 x  2 with Groove (orange)
+1 25 60 -200 0 0 0 -1 0 -1 0 -1 0 0 3068b.dat
+0 /* inverted bricks */
+0 // Brick  1 x  2 (yellow)
+1 14 60 -184 30 1 0 0 0 -1 0 0 0 -1 3004.dat
+0 // Brick  1 x  2 (yellow)
+1 14 60 -184 -30 1 0 0 0 -1 0 0 0 -1 3004.dat
+0 /* cap plate */
+0 // Plate  1 x  2 (yellow)
+1 14 60 -216 -30 -1 0 0 0 -1 0 0 0 1 3023b.dat
+0 STEP
+0 FILE 0027 - turned-frames-brick-exploded.ldr
+0 The brick version pulled apart into layers.
+0 Name: 0027 - turned-frames-brick-exploded.ldr
+0 Author: Tobias Buckdahn [brick.camp]
+0 !LICENSE Licensed under CC BY 4.0 : see https://brick.camp/legal
+0 !HISTORY 2026-12-23 [ldraw-nova] Named section of https://brick.camp/entry/tile-turned-in-plate-frame/, parts unchanged, old part numbers updated
+0 // Plate  2 x  4 (red)
+1 4 60 32 0 1 0 0 0 1 0 -0 0 1 3020.dat
+0 // Plate  2 x  4 (red)
+1 4 60 -128 0 1 0 0 0 1 0 -0 0 1 3020.dat
+0 // Brick  1 x  2 (yellow)
+1 14 30 8 0 0 0 1 0 1 0 -1 0 0 3004.dat
+0 // Brick  1 x  2 (yellow)
+1 14 90 8 0 0 0 1 0 1 0 -1 0 0 3004.dat
+0 // Plate  1 x  2 (yellow)
+1 14 60 -120 30 -1 0 0 0 -1 0 0 0 1 3023b.dat
+0 // Tile  2 x  2 with Groove (orange)
+1 25 60 24 0 1 0 0 0 1 0 -0 0 1 3068b.dat
+0 // Plate  2 x  4 (red)
+1 4 60 -64 0 0 0 -1 0 -1 0 -1 0 0 3020.dat
+0 // Tile  2 x  2 with Groove (orange)
+1 25 60 -56 0 0 0 -1 0 -1 0 -1 0 0 3068b.dat
+0 // Brick  1 x  2 (yellow)
+1 14 60 -40 30 1 0 0 0 -1 0 0 0 -1 3004.dat
+0 // Brick  1 x  2 (yellow)
+1 14 60 -40 -30 1 0 0 0 -1 0 0 0 -1 3004.dat
+0 // Plate  1 x  2 (yellow)
+1 14 60 -120 -30 -1 0 0 0 -1 0 0 0 1 3023b.dat
+0 STEP
+0 FILE 0027 - turned-frames-plate.ldr
+0 Flatter version using 1x4 two-stud plates and 1x2 plates, one brick high.
+0 Name: 0027 - turned-frames-plate.ldr
+0 Author: Tobias Buckdahn [brick.camp]
+0 !LICENSE Licensed under CC BY 4.0 : see https://brick.camp/legal
+0 !HISTORY 2026-12-23 [ldraw-nova] Named section of https://brick.camp/entry/tile-turned-in-plate-frame/, parts unchanged, old part numbers updated
+0 // Plate  1 x  4 with Two Studs (orange)
+1 25 180 -200 110 1 0 0 0 1 0 -0 0 1 92593.dat
+0 // Plate  1 x  4 with Two Studs (orange)
+1 25 180 -200 130 1 0 0 0 1 0 -0 0 1 92593.dat
+0 // Plate  1 x  2 (yellow)
+1 14 210 -208 120 0 0 -1 0 1 0 1 0 0 3023b.dat
+0 // Plate  2 x  4 (red)
+1 4 180 -216 120 1 0 0 0 1 0 -0 0 1 3020.dat
+0 // Plate  1 x  2 (yellow)
+1 14 150 -208 120 0 0 -1 0 1 0 1 0 0 3023b.dat
+0 // Plate  1 x  4 with Two Studs (orange)
+1 25 170 -200 120 0 0 1 0 -1 0 1 0 0 92593.dat
+0 // Plate  1 x  4 with Two Studs (orange)
+1 25 190 -200 120 0 0 1 0 -1 0 1 0 0 92593.dat
+0 // Plate  1 x  2 (yellow)
+1 14 180 -192 150 1 0 0 0 -1 0 0 0 -1 3023b.dat
+0 // Plate  1 x  2 (yellow)
+1 14 180 -208 90.000015 1 0 0 0 -1 0 0 0 -1 3023b.dat
+0 // Plate  1 x  2 (yellow)
+1 14 180 -192 90 1 0 0 0 -1 0 0 0 -1 3023b.dat
+0 // Plate  1 x  2 (yellow)
+1 14 180 -208 150 1 0 0 0 -1 0 0 0 -1 3023b.dat
+0 STEP
+0 FILE 0027 - turned-frames-plate-exploded.ldr
+0 The plate version pulled apart into layers.
+0 Name: 0027 - turned-frames-plate-exploded.ldr
+0 Author: Tobias Buckdahn [brick.camp]
+0 !LICENSE Licensed under CC BY 4.0 : see https://brick.camp/legal
+0 !HISTORY 2026-12-23 [ldraw-nova] Named section of https://brick.camp/entry/tile-turned-in-plate-frame/, parts unchanged, old part numbers updated
+0 // Plate  1 x  4 with Two Studs (orange)
+1 25 180 16 110 1 0 0 0 1 0 -0 0 1 92593.dat
+0 // Plate  1 x  4 with Two Studs (orange)
+1 25 180 16 130 1 0 0 0 1 0 -0 0 1 92593.dat
+0 // Plate  1 x  2 (yellow)
+1 14 210 -104 120 0 0 -1 0 1 0 1 0 0 3023b.dat
+0 // Plate  2 x  4 (red)
+1 4 180 -112 120 1 0 0 0 1 0 -0 0 1 3020.dat
+0 // Plate  1 x  2 (yellow)
+1 14 150 -104 120 0 0 -1 0 1 0 1 0 0 3023b.dat
+0 // Plate  1 x  4 with Two Studs (orange)
+1 25 170 -40 120 0 0 1 0 -1 0 1 0 0 92593.dat
+0 // Plate  1 x  4 with Two Studs (orange)
+1 25 190 -40 120 0 0 1 0 -1 0 1 0 0 92593.dat
+0 // Plate  1 x  2 (yellow)
+1 14 180 -32 150 1 0 0 0 -1 0 0 0 -1 3023b.dat
+0 // Plate  1 x  2 (yellow)
+1 14 180 -48 90.000015 1 0 0 0 -1 0 0 0 -1 3023b.dat
+0 // Plate  1 x  2 (yellow)
+1 14 180 -32 90 1 0 0 0 -1 0 0 0 -1 3023b.dat
+0 // Plate  1 x  2 (yellow)
+1 14 180 -48 150 1 0 0 0 -1 0 0 0 -1 3023b.dat

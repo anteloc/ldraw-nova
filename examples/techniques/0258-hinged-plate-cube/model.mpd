@@ -1,0 +1,57 @@
+0 FILE 0258.ldr
+0 Six open square faces clipped together into a cube.
+0 Name: 0258.ldr
+0 Author: Tobias Buckdahn [brick.camp]
+0 !LDRAW_ORG Unofficial_Model
+0 !LICENSE Licensed under CC BY 4.0 : see https://brick.camp/legal
+0 !HISTORY 2026-12-23 [ldraw-nova] Named section of https://brick.camp/entry/platonic-solids-via-hinged-plates/, parts unchanged, old part numbers updated
+1 16 0.3333 -82.8333 0.0074 1 0 0 0 1 0 0 0 1 0258 - face.ldr
+1 16 0.3333 82.1667 0.0074 1 0 0 0 -1 0 0 0 -1 0258 - face.ldr
+1 16 -0.1667 0.1667 -82.4926 0 0 -1 -1 0 0 0 1 0 0258 - face.ldr
+1 16 -0.1667 0.1667 82.5074 0 0 -1 1 0 0 0 -1 0 0258 - face.ldr
+1 16 82.3333 0.1667 0.0074 0 -1 0 0 0 1 -1 0 0 0258 - face.ldr
+1 16 -82.6667 0.1667 0.0074 0 1 0 0 0 1 1 0 0 0258 - face.ldr
+0 STEP
+0 FILE 0258 - face.ldr
+0 One square face: four edge strips pivoted together at the corners.
+0 Name: 0258 - face.ldr
+0 Author: Tobias Buckdahn [brick.camp]
+0 !LDRAW_ORG Unofficial_Model
+0 !LICENSE Licensed under CC BY 4.0 : see https://brick.camp/legal
+0 !HISTORY 2026-12-23 [ldraw-nova] Named section of https://brick.camp/entry/platonic-solids-via-hinged-plates/, parts unchanged, old part numbers updated
+1 16 0 -1.4479 74 1 0 0 0 1 0 0 0 1 0258 - edge-with-bar.ldr
+1 16 0 -1.4479 -74 -1 0 0 0 1 0 0 0 -1 0258 - edge-with-bar.ldr
+1 16 73 0 -0.0149 0 0 -1 0 1 0 1 0 0 0258 - edge-with-clips.ldr
+1 16 -73 0 -0.0149 0 0 1 0 1 0 -1 0 0 0258 - edge-with-clips.ldr
+0 STEP
+0 FILE 0258 - edge-with-bar.ldr
+0 Edge strip with a handle plate in the middle.
+0 Name: 0258 - edge-with-bar.ldr
+0 Author: Tobias Buckdahn [brick.camp]
+0 !LDRAW_ORG Unofficial_Model
+0 !LICENSE Licensed under CC BY 4.0 : see https://brick.camp/legal
+0 !HISTORY 2026-12-23 [ldraw-nova] Named section of https://brick.camp/entry/platonic-solids-via-hinged-plates/, parts unchanged, old part numbers updated
+0 // Hinge Plate  1 x  4 Base (tan)
+1 19 60 -8 -14 1 0 0 0 1 0 0 0 1 2429.dat
+0 // Hinge Plate  1 x  4 Top (tan)
+1 19 -60 -8 -14 1 0 0 0 1 0 0 0 1 2430.dat
+0 // Plate  1 x  2 with Handle Type 2 (orange)
+1 25 0 -8 -4 -1 0 0 0 1 0 0 0 -1 48336.dat
+0 // Plate  1 x  6 (bright_green)
+1 10 0 -16 -4 -1 0 0 0 1 0 0 0 -1 3666.dat
+0 STEP
+0 FILE 0258 - edge-with-clips.ldr
+0 Edge strip with a clip plate in the middle.
+0 Name: 0258 - edge-with-clips.ldr
+0 Author: Tobias Buckdahn [brick.camp]
+0 !LDRAW_ORG Unofficial_Model
+0 !LICENSE Licensed under CC BY 4.0 : see https://brick.camp/legal
+0 !HISTORY 2026-12-23 [ldraw-nova] Named section of https://brick.camp/entry/platonic-solids-via-hinged-plates/, parts unchanged, old part numbers updated
+0 // Plate  1 x  2 with  2 Clips Horizontal (Thick C-Clips) (yellow)
+1 14 0 -9.4479 3.0149 1 0 0 0 1 0 0 0 1 60470b.dat
+0 // Hinge Plate  1 x  4 Base (tan)
+1 19 -60 -9.4479 13.0149 -1 0 0 0 1 0 0 0 -1 2429.dat
+0 // Hinge Plate  1 x  4 Top (tan)
+1 19 60 -9.4479 13.0149 -1 0 0 0 1 0 0 0 -1 2430.dat
+0 // Plate  1 x  6 (bright_green)
+1 10 0 -17.4479 3.0149 -1 0 0 0 1 0 0 0 -1 3666.dat

@@ -76,6 +76,12 @@ def normalized(name):
     return name.replace("\\", "/").casefold()
 
 
+def moved_to(part):
+    """The file that replaces an old or alias part number, or None. For an obsolete part the library only knows what it is drawn from."""
+    now = part.metadata.replacement if part.metadata.status != 'obsolete' else None
+    return now and now.removesuffix('.dat') + '.dat'
+
+
 def jsonable(value):
     if isinstance(value, Vector):
         return [float(value.x), float(value.y), float(value.z)]
