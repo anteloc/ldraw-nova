@@ -1,4 +1,4 @@
-"""`schematics` puts x2cad drawing scripts beside a finished model and draws them as PNG images."""
+"""`schematics` draws a design before there is a model, and a finished model, as x2cad scripts and PNG images."""
 import struct
 
 import pytest
@@ -83,6 +83,90 @@ def test_a_broken_script_is_named_and_the_others_are_drawn(tmp_path, fake_x2cad)
     assert status == 1 and not report['checks_passed']
     failed, = [sheet for sheet in report['sheets'] if 'error' in sheet]
     assert failed['source'].endswith('gate.py') and 'NameError: broken' in failed['error']
+
+
+def names(report):
+    return [sheet['image'].rsplit('/', 1)[1] for sheet in report['sheets']]
+
+
+def test_a_design_folder_starts_with_a_drawing_to_edit(tmp_path, fake_x2cad):
+    folder = tmp_path / 'design'
+    report, status = schematics.schematics(folder, '/library')
+    assert status == 0 and names(report) == ['design.png', 'features.png']
+    assert (folder / '_sheet.py').exists()  # Shared helpers, not a sheet
+    assert 'compare' in report['next'] or 'design.py' in report['next']
+
+
+def test_a_building_starts_from_its_floor_plans(tmp_path, fake_x2cad):
+    report, _ = schematics.schematics(tmp_path / 'design', '/library', floors=True)
+    assert names(report) == ['design.png', 'features.png', 'floors.png']
+    assert 'OPENINGS' in (tmp_path / 'design/design.py').read_text()
+
+
+def test_a_design_is_redrawn_and_never_overwritten(tmp_path, fake_x2cad):
+    schematics.schematics(tmp_path / 'design', '/library')
+    (tmp_path / 'design/design.py').write_text('# my design\n')
+    (tmp_path / 'design/detail.py').write_text('# one more sheet\n')
+    report, _ = schematics.schematics(tmp_path / 'design', '/library')
+    assert (tmp_path / 'design/design.py').read_text() == '# my design\n'
+    assert report['created'] == [] and 'detail.png' in names(report)
+
+
+def test_a_folder_that_holds_models_is_not_a_design(tmp_path, fake_x2cad):
+    model(tmp_path)
+    with pytest.raises(ValueError, match='ai-tiny-tower.mpd'):
+        schematics.schematics(tmp_path, '/library')
+    with pytest.raises(ValueError, match='.mpd or .ldr'):
+        schematics.schematics(tmp_path / 'notes.txt', '/library')
+
+
+def test_a_model_is_compared_with_the_design_beside_it(tmp_path, fake_x2cad):
+    path = model(tmp_path)
+    report, _ = schematics.schematics(path, '/library')
+    assert 'compare.png' not in names(report)
+    schematics.schematics(tmp_path / 'design', '/library')
+    report, _ = schematics.schematics(path, '/library')
+    assert 'compare.png' in names(report) and 'compare-floors.png' not in names(report)
+    source = (tmp_path / 'schematics/compare.py').read_text()
+    assert '"../design"' in source and '"../ai-tiny-tower.mpd"' in source
+    (tmp_path / 'design/floors.py').write_text('# floors\n')
+    report, _ = schematics.schematics(path, '/library')
+    assert 'compare-floors.png' in names(report)
+
+
+@pytest.mark.parametrize('floors', [False, True])
+def test_real_designs_are_drawn_and_compared(tmp_path, floors):
+    if not tool_path('x2cad'):
+        pytest.skip('Requires x2cad from ./setup.sh')
+    report, status = schematics.schematics(tmp_path / 'design', library_path(), floors=floors)
+    assert status == 0, report
+    assert not any(sheet['warnings'] for sheet in report['sheets']), report
+    with (tmp_path / 'design/design.py').open('a') as design:
+        design.write('PANELS["DETAIL A"] = next(iter(PANELS.values()))\n')
+    report, status = schematics.schematics(model(tmp_path, 'top.ldr'), library_path())  # Too low for the upper floor
+    assert status == 0 and {'compare.png', *(['compare-floors.png'] if floors else [])} <= set(names(report)), report
+    assert 'DETAIL A' not in (tmp_path / 'schematics/compare.hgl').read_text(errors='ignore')  # Enlarged, so not over the model
+
+
+
+def test_a_mechanism_is_measured_in_studs_in_every_direction(tmp_path):
+    if not tool_path('x2cad'):
+        pytest.skip('Requires x2cad from ./setup.sh')
+    folder = tmp_path / 'design'
+    schematics.schematics(folder, library_path())
+    assert 'BRICKS' in (folder / 'design.hgl').read_text(errors='ignore')
+    (folder / 'design.py').write_text("""import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+from _sheet import STUD, Panel, box, sheet
+TITLE, CREDIT, PALETTE = "Engine", "", {"black": "#1B2A34"}
+PANELS = {"SIDE": Panel("front", [("BED", "black", box(0, 0, 8, 4, unit=STUD))], unit=STUD)}
+plot = sheet(TITLE, "OUTLINE", PANELS, PALETTE)
+""")
+    report, status = schematics.schematics(folder, library_path())
+    assert status == 0, report
+    for name in ('design', 'features'):
+        assert 'BRICKS' not in (folder / f'{name}.hgl').read_text(errors='ignore')
 
 
 def test_real_sheets_are_readable_images(tmp_path):

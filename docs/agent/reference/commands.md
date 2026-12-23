@@ -294,9 +294,10 @@ Add the licence comment and AI keywords to a built MPD and check its delivery me
 
 ### `schematics`
 
-Draw a built model as schematics: x2cad scripts and PNG sheets in its schematics/ folder
+Draw a design before it is built, or a built model, as schematics: x2cad scripts and PNG sheets
 
-- `MODEL`: Built .mpd or .ldr; the scripts read their parts from it
+- `SOURCE`: A folder for the design of a new model, such as output/TASK/design, or a built .mpd or .ldr
+- `--floors`: Start the design of a building: rooms, floor plans and a section first
 - `--section` (default []): Add a sheet of this submodel instead of the standard sheets; repeatable
 - `--outdir`: Folder of the scripts and images (default: schematics/ beside the model)
 - `--timeout` (default 600): Seconds allowed per sheet
