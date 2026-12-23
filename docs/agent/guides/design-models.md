@@ -58,13 +58,13 @@ or must accommodate seats, controls, a driver, headroom and an access route.
 ./ldraw-agent examples --family vehicle --details
 ./ldraw-agent design palettes heritage-racing
 ./ldraw-agent examples --family vehicle
-./ldraw-agent vehicle plan grand-tourer --output output/tourer.plan.json
+./ldraw-agent vehicle plan touring-motorcycle --output output/motorcycle.plan.json
 ```
 
 `vehicle plan` exports an ordinary version-1 plan and a sibling
-`tourer.plan.brief.json`. It is an editable construction starting point, not a
+`motorcycle.plan.brief.json`. It is an editable construction starting point, not a
 substitute for designing the requested vehicle. It does not scale parts or promise
-colour availability. Change the brief and source together. Use current knowledge results for admitted vehicle lessons. The older road recipes remain available as historical fixtures; they are retired from default retrieval.
+colour availability. Change the brief and source together. The recipes are a motorcycle and a harbour launch; there is no road-vehicle recipe, so build cars and trucks from this guidance, the [Ferrari F40](../../../examples/ferrari-f40/README.md) studies and current knowledge results.
 
 ### Choose dedicated parts before building substitutes
 

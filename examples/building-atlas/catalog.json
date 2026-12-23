@@ -4,12 +4,12 @@
   "family": "building",
   "examples": [
     {
-      "id": "archive/building/market-court",
-      "title": "Marigold Market Court",
-      "scope": "archive",
+      "id": "building-atlas/cathedral",
+      "title": "Aurelia Cathedral",
+      "scope": "construction",
       "kind": "assembly",
       "aliases": [
-        "building:market-court"
+        "building:cathedral"
       ],
       "families": [
         "building"
@@ -17,128 +17,34 @@
       "legacy_groups": [
         "examples"
       ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
+      "lesson": "Twin bell towers frame a ribbed blue rose window and a deep pointed portal; a long slate nave, six flying buttresses and projecting transepts carry the silhouette. Place details: Keep the west front as the focal elevation; repeat lancet bays along the nave and let buttresses step down outside the aisles. Avoid: Do not present it as a replica of a real cathedral or as a physically proven build; the interior is compressed.",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Six door-infill parts sit half a stud off the stud lattice. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
       "techniques": [],
       "subjects": [
-        "architecture"
+        "architecture",
+        "Cathedrals and Gothic churches"
       ],
-      "model": "../archive/building-atlas/market-court/market-court.mpd",
-      "plan": "../archive/building-atlas/market-court/scene.plan.json",
-      "preview": "../archive/building-atlas/market-court/home.png",
-      "model_sha256": "ba5abfca6dfb90a3fa95aeada3cbbb1314dea1a110c54fdffd6858851cdd175c",
-      "guide": "../archive/README.md",
-      "source_sha256": "ba5abfca6dfb90a3fa95aeada3cbbb1314dea1a110c54fdffd6858851cdd175c",
-      "key": "market-court",
+      "model": "cathedral/cathedral.mpd",
+      "plan": "cathedral/scene.plan.json",
+      "generator": "cathedral/generate.py",
+      "preview": "cathedral/home.png",
+      "visual_review": "cathedral/visual-review.json",
+      "model_sha256": "a2a437ef1e4e9a4de5ea9f748c0e426711bf4f21fc61e180c57fcbc98f830643",
+      "guide": "cathedral/README.md",
+      "source_sha256": "a2a437ef1e4e9a4de5ea9f748c0e426711bf4f21fc61e180c57fcbc98f830643",
+      "key": "cathedral",
       "group": "examples",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
-      "category": "architecture",
+      "use": "adapt",
+      "readme_sha256": "4e947bed9f57d42715a29362effe05981890a7c5931670b9dba0edf664b869d9",
+      "category": "architecture, Cathedrals and Gothic churches",
       "checks_passed": true,
       "bom_matches": true
     },
     {
-      "id": "archive/building/museum",
-      "title": "Aster Museum Pavilion",
-      "scope": "archive",
-      "kind": "assembly",
-      "aliases": [
-        "building:museum"
-      ],
-      "families": [
-        "building"
-      ],
-      "legacy_groups": [
-        "examples"
-      ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
-      "techniques": [],
-      "subjects": [
-        "architecture"
-      ],
-      "model": "../archive/building-atlas/museum/museum.mpd",
-      "plan": "../archive/building-atlas/museum/scene.plan.json",
-      "preview": "../archive/building-atlas/museum/home.png",
-      "model_sha256": "6ce126ba3f434375382e968ecfae39bbd56724fcceffbf0f94efbb5bb8f29a4d",
-      "guide": "../archive/README.md",
-      "source_sha256": "6ce126ba3f434375382e968ecfae39bbd56724fcceffbf0f94efbb5bb8f29a4d",
-      "key": "museum",
-      "group": "examples",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
-      "category": "architecture",
-      "checks_passed": true,
-      "bom_matches": true
-    },
-    {
-      "id": "archive/building/fire-station",
-      "title": "Cinder Bay Fire Station",
-      "scope": "archive",
-      "kind": "assembly",
-      "aliases": [
-        "building:fire-station"
-      ],
-      "families": [
-        "building"
-      ],
-      "legacy_groups": [
-        "examples"
-      ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
-      "techniques": [],
-      "subjects": [
-        "architecture"
-      ],
-      "model": "../archive/building-atlas/fire-station/fire-station.mpd",
-      "plan": "../archive/building-atlas/fire-station/scene.plan.json",
-      "preview": "../archive/building-atlas/fire-station/home.png",
-      "model_sha256": "1343ba5dde6f20790d64e78f93540a906a16e73fbdbd8f19c254d8fb6ada9a68",
-      "guide": "../archive/README.md",
-      "source_sha256": "1343ba5dde6f20790d64e78f93540a906a16e73fbdbd8f19c254d8fb6ada9a68",
-      "key": "fire-station",
-      "group": "examples",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
-      "category": "architecture",
-      "checks_passed": true,
-      "bom_matches": true
-    },
-    {
-      "id": "archive/building/school",
-      "title": "Sunbeam Learning Courtyard",
-      "scope": "archive",
-      "kind": "assembly",
-      "aliases": [
-        "building:school"
-      ],
-      "families": [
-        "building"
-      ],
-      "legacy_groups": [
-        "examples"
-      ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
-      "techniques": [],
-      "subjects": [
-        "architecture"
-      ],
-      "model": "../archive/building-atlas/school/school.mpd",
-      "plan": "../archive/building-atlas/school/scene.plan.json",
-      "preview": "../archive/building-atlas/school/home.png",
-      "model_sha256": "bc33e48c8df56847c259973915e5da9de0b8339695fbc4030bcc0f6d430c0e7e",
-      "guide": "../archive/README.md",
-      "source_sha256": "bc33e48c8df56847c259973915e5da9de0b8339695fbc4030bcc0f6d430c0e7e",
-      "key": "school",
-      "group": "examples",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
-      "category": "architecture",
-      "checks_passed": true,
-      "bom_matches": true
-    },
-    {
-      "id": "archive/building/clinic",
+      "id": "building-atlas/clinic",
       "title": "Seabreeze Community Clinic",
-      "scope": "archive",
+      "scope": "construction",
       "kind": "assembly",
       "aliases": [
         "building:clinic"
@@ -149,425 +55,34 @@
       "legacy_groups": [
         "examples"
       ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
+      "lesson": "A low horizontal wing, a taller glazed reception and a clear medical marker distinguish a clinic. Place details: A broad level approach leads to reception; a quiet planted side court balances the sign. Avoid: No stairs at the main entrance; the cross is a functional identifier, not scattered decoration.",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
       "techniques": [],
       "subjects": [
-        "architecture"
+        "architecture",
+        "Healthcare"
       ],
-      "model": "../archive/building-atlas/clinic/clinic.mpd",
-      "plan": "../archive/building-atlas/clinic/scene.plan.json",
-      "preview": "../archive/building-atlas/clinic/home.png",
+      "model": "clinic/clinic.mpd",
+      "plan": "clinic/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "clinic/home.png",
+      "visual_review": "clinic/visual-review.json",
       "model_sha256": "dda3d2e6d67a3094361c84ede49e1b18c6b7b7f6c554e8bf88b6a2ba6d4677cf",
-      "guide": "../archive/README.md",
+      "guide": "clinic/README.md",
       "source_sha256": "dda3d2e6d67a3094361c84ede49e1b18c6b7b7f6c554e8bf88b6a2ba6d4677cf",
       "key": "clinic",
       "group": "examples",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
-      "category": "architecture",
+      "use": "adapt",
+      "readme_sha256": "804bf0b34d58330ea6213a34d93dae294f03260999d9342e18160685845e0145",
+      "category": "architecture, Healthcare",
       "checks_passed": true,
       "bom_matches": true
     },
     {
-      "id": "archive/building/workshop",
-      "title": "Copperworks Repair Yard",
-      "scope": "archive",
-      "kind": "assembly",
-      "aliases": [
-        "building:workshop"
-      ],
-      "families": [
-        "building"
-      ],
-      "legacy_groups": [
-        "examples"
-      ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
-      "techniques": [],
-      "subjects": [
-        "architecture"
-      ],
-      "model": "../archive/building-atlas/workshop/workshop.mpd",
-      "plan": "../archive/building-atlas/workshop/scene.plan.json",
-      "preview": "../archive/building-atlas/workshop/home.png",
-      "model_sha256": "76a82b441e8e597611f430528b0de0c23a3b5d5b72ef6e0f0d8befdaef938c0e",
-      "guide": "../archive/README.md",
-      "source_sha256": "76a82b441e8e597611f430528b0de0c23a3b5d5b72ef6e0f0d8befdaef938c0e",
-      "key": "workshop",
-      "group": "examples",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
-      "category": "architecture",
-      "checks_passed": true,
-      "bom_matches": true
-    },
-    {
-      "id": "archive/building/railway-station",
-      "title": "Hawthorn Halt",
-      "scope": "archive",
-      "kind": "assembly",
-      "aliases": [
-        "building:railway-station"
-      ],
-      "families": [
-        "building"
-      ],
-      "legacy_groups": [
-        "examples"
-      ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
-      "techniques": [],
-      "subjects": [
-        "architecture"
-      ],
-      "model": "../archive/building-atlas/railway-station/railway-station.mpd",
-      "plan": "../archive/building-atlas/railway-station/scene.plan.json",
-      "preview": "../archive/building-atlas/railway-station/home.png",
-      "model_sha256": "b95d8a6c2aae52dd6518874591e9c18ddeee1a19571600a849f1d4d52f8fe4f4",
-      "guide": "../archive/README.md",
-      "source_sha256": "b95d8a6c2aae52dd6518874591e9c18ddeee1a19571600a849f1d4d52f8fe4f4",
-      "key": "railway-station",
-      "group": "examples",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
-      "category": "architecture",
-      "checks_passed": true,
-      "bom_matches": true
-    },
-    {
-      "id": "archive/building/farmstead",
-      "title": "Red Barn Farmstead",
-      "scope": "archive",
-      "kind": "assembly",
-      "aliases": [
-        "building:farmstead"
-      ],
-      "families": [
-        "building"
-      ],
-      "legacy_groups": [
-        "examples"
-      ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
-      "techniques": [],
-      "subjects": [
-        "architecture"
-      ],
-      "model": "../archive/building-atlas/farmstead/farmstead.mpd",
-      "plan": "../archive/building-atlas/farmstead/scene.plan.json",
-      "preview": "../archive/building-atlas/farmstead/home.png",
-      "model_sha256": "7d61457487641e59c1b4a79ce4bf8d5a38b4d325d3d71d1a79053ded1396e815",
-      "guide": "../archive/README.md",
-      "source_sha256": "7d61457487641e59c1b4a79ce4bf8d5a38b4d325d3d71d1a79053ded1396e815",
-      "key": "farmstead",
-      "group": "examples",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
-      "category": "architecture",
-      "checks_passed": true,
-      "bom_matches": true
-    },
-    {
-      "id": "archive/building/gatehouse",
-      "title": "Greywatch Gatehouse",
-      "scope": "archive",
-      "kind": "assembly",
-      "aliases": [
-        "building:gatehouse"
-      ],
-      "families": [
-        "building"
-      ],
-      "legacy_groups": [
-        "examples"
-      ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
-      "techniques": [],
-      "subjects": [
-        "architecture"
-      ],
-      "model": "../archive/building-atlas/gatehouse/gatehouse.mpd",
-      "plan": "../archive/building-atlas/gatehouse/scene.plan.json",
-      "preview": "../archive/building-atlas/gatehouse/home.png",
-      "model_sha256": "da84b7a80156d192b539da01a46fedd05a2659d81569311fb8dae54b91e38a9c",
-      "guide": "../archive/README.md",
-      "source_sha256": "da84b7a80156d192b539da01a46fedd05a2659d81569311fb8dae54b91e38a9c",
-      "key": "gatehouse",
-      "group": "examples",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
-      "category": "architecture",
-      "checks_passed": true,
-      "bom_matches": true
-    },
-    {
-      "id": "archive/building/medieval-village",
-      "title": "Hazelbridge Village",
-      "scope": "archive",
-      "kind": "assembly",
-      "aliases": [
-        "building:medieval-village"
-      ],
-      "families": [
-        "building"
-      ],
-      "legacy_groups": [
-        "examples"
-      ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
-      "techniques": [],
-      "subjects": [
-        "architecture"
-      ],
-      "model": "../archive/building-atlas/medieval-village/medieval-village.mpd",
-      "plan": "../archive/building-atlas/medieval-village/scene.plan.json",
-      "preview": "../archive/building-atlas/medieval-village/home.png",
-      "model_sha256": "12ab1fb22ff1ce3d0e7bdbc58b0a1931c8a0317a2648fd77d80562cc7b56931f",
-      "guide": "../archive/README.md",
-      "source_sha256": "12ab1fb22ff1ce3d0e7bdbc58b0a1931c8a0317a2648fd77d80562cc7b56931f",
-      "key": "medieval-village",
-      "group": "examples",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
-      "category": "architecture",
-      "checks_passed": true,
-      "bom_matches": true
-    },
-    {
-      "id": "archive/building/temple",
-      "title": "Jade Terrace Pavilion",
-      "scope": "archive",
-      "kind": "assembly",
-      "aliases": [
-        "building:temple"
-      ],
-      "families": [
-        "building"
-      ],
-      "legacy_groups": [
-        "examples"
-      ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
-      "techniques": [],
-      "subjects": [
-        "architecture"
-      ],
-      "model": "../archive/building-atlas/temple/temple.mpd",
-      "plan": "../archive/building-atlas/temple/scene.plan.json",
-      "preview": "../archive/building-atlas/temple/home.png",
-      "model_sha256": "e781547e89b562fce4254794c804be6f5ea2922c171f845fc3a54513419f9968",
-      "guide": "../archive/README.md",
-      "source_sha256": "e781547e89b562fce4254794c804be6f5ea2922c171f845fc3a54513419f9968",
-      "key": "temple",
-      "group": "examples",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
-      "category": "architecture",
-      "checks_passed": true,
-      "bom_matches": true
-    },
-    {
-      "id": "archive/building/treehouse",
-      "title": "Canopy Field Station",
-      "scope": "archive",
-      "kind": "assembly",
-      "aliases": [
-        "building:treehouse"
-      ],
-      "families": [
-        "building"
-      ],
-      "legacy_groups": [
-        "examples"
-      ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
-      "techniques": [],
-      "subjects": [
-        "architecture"
-      ],
-      "model": "../archive/building-atlas/treehouse/treehouse.mpd",
-      "plan": "../archive/building-atlas/treehouse/scene.plan.json",
-      "preview": "../archive/building-atlas/treehouse/home.png",
-      "model_sha256": "f8bd6b24c219f234bfa943e22630acfb5a74b1e2a558a0cc170df30a0b6ce3c1",
-      "guide": "../archive/README.md",
-      "source_sha256": "f8bd6b24c219f234bfa943e22630acfb5a74b1e2a558a0cc170df30a0b6ce3c1",
-      "key": "treehouse",
-      "group": "examples",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
-      "category": "architecture",
-      "checks_passed": true,
-      "bom_matches": true
-    },
-    {
-      "id": "archive/building/lighthouse",
-      "title": "Saltwind Light and Keeper Cottage",
-      "scope": "archive",
-      "kind": "assembly",
-      "aliases": [
-        "building:lighthouse"
-      ],
-      "families": [
-        "building"
-      ],
-      "legacy_groups": [
-        "examples"
-      ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
-      "techniques": [],
-      "subjects": [
-        "architecture"
-      ],
-      "model": "../archive/building-atlas/lighthouse/lighthouse.mpd",
-      "plan": "../archive/building-atlas/lighthouse/scene.plan.json",
-      "preview": "../archive/building-atlas/lighthouse/home.png",
-      "model_sha256": "a710f98cca6b9945b87e516b56d2c6e076109b2bc287b078e778699b8d2a0460",
-      "guide": "../archive/README.md",
-      "source_sha256": "a710f98cca6b9945b87e516b56d2c6e076109b2bc287b078e778699b8d2a0460",
-      "key": "lighthouse",
-      "group": "examples",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
-      "category": "architecture",
-      "checks_passed": true,
-      "bom_matches": true
-    },
-    {
-      "id": "archive/building/winter-lodge",
-      "title": "Snowbell Alpine Lodge",
-      "scope": "archive",
-      "kind": "assembly",
-      "aliases": [
-        "building:winter-lodge"
-      ],
-      "families": [
-        "building"
-      ],
-      "legacy_groups": [
-        "examples"
-      ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
-      "techniques": [],
-      "subjects": [
-        "architecture"
-      ],
-      "model": "../archive/building-atlas/winter-lodge/winter-lodge.mpd",
-      "plan": "../archive/building-atlas/winter-lodge/scene.plan.json",
-      "preview": "../archive/building-atlas/winter-lodge/home.png",
-      "model_sha256": "022919ef4b6be4ee0af4149044b04ca54d53a9e9322b6d3a070aa649504cc854",
-      "guide": "../archive/README.md",
-      "source_sha256": "022919ef4b6be4ee0af4149044b04ca54d53a9e9322b6d3a070aa649504cc854",
-      "key": "winter-lodge",
-      "group": "examples",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
-      "category": "architecture",
-      "checks_passed": true,
-      "bom_matches": true
-    },
-    {
-      "id": "archive/building/wizard-tower",
-      "title": "Moonflower Observatory",
-      "scope": "archive",
-      "kind": "assembly",
-      "aliases": [
-        "building:wizard-tower"
-      ],
-      "families": [
-        "building"
-      ],
-      "legacy_groups": [
-        "examples"
-      ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
-      "techniques": [],
-      "subjects": [
-        "architecture"
-      ],
-      "model": "../archive/building-atlas/wizard-tower/wizard-tower.mpd",
-      "plan": "../archive/building-atlas/wizard-tower/scene.plan.json",
-      "preview": "../archive/building-atlas/wizard-tower/home.png",
-      "model_sha256": "d3660a513dd6f9565d962d53c71d8c395663119f9974eb22e401390a855b4d13",
-      "guide": "../archive/README.md",
-      "source_sha256": "d3660a513dd6f9565d962d53c71d8c395663119f9974eb22e401390a855b4d13",
-      "key": "wizard-tower",
-      "group": "examples",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
-      "category": "architecture",
-      "checks_passed": true,
-      "bom_matches": true
-    },
-    {
-      "id": "archive/building/moon-base",
-      "title": "Selene Research Outpost",
-      "scope": "archive",
-      "kind": "assembly",
-      "aliases": [
-        "building:moon-base"
-      ],
-      "families": [
-        "building"
-      ],
-      "legacy_groups": [
-        "examples"
-      ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
-      "techniques": [],
-      "subjects": [
-        "architecture"
-      ],
-      "model": "../archive/building-atlas/moon-base/moon-base.mpd",
-      "plan": "../archive/building-atlas/moon-base/scene.plan.json",
-      "preview": "../archive/building-atlas/moon-base/home.png",
-      "model_sha256": "a84cd95abe738008f73b9f0e7bb2796bb93eb6eb9837b37ab0be08ce9b57c1ca",
-      "guide": "../archive/README.md",
-      "source_sha256": "a84cd95abe738008f73b9f0e7bb2796bb93eb6eb9837b37ab0be08ce9b57c1ca",
-      "key": "moon-base",
-      "group": "examples",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
-      "category": "architecture",
-      "checks_passed": true,
-      "bom_matches": true
-    },
-    {
-      "id": "archive/building/frontier",
-      "title": "Mesa Crossing Trading Post",
-      "scope": "archive",
-      "kind": "assembly",
-      "aliases": [
-        "building:frontier"
-      ],
-      "families": [
-        "building"
-      ],
-      "legacy_groups": [
-        "examples"
-      ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
-      "techniques": [],
-      "subjects": [
-        "architecture"
-      ],
-      "model": "../archive/building-atlas/frontier/frontier.mpd",
-      "plan": "../archive/building-atlas/frontier/scene.plan.json",
-      "preview": "../archive/building-atlas/frontier/home.png",
-      "model_sha256": "42718606b46fcf4c8d6a72d0ea26b469849dec769d631ddf6f1edd8255e20f37",
-      "guide": "../archive/README.md",
-      "source_sha256": "42718606b46fcf4c8d6a72d0ea26b469849dec769d631ddf6f1edd8255e20f37",
-      "key": "frontier",
-      "group": "examples",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
-      "category": "architecture",
-      "checks_passed": true,
-      "bom_matches": true
-    },
-    {
-      "id": "archive/building/desert-sanctuary",
+      "id": "building-atlas/desert-sanctuary",
       "title": "Sunwell Desert Sanctuary",
-      "scope": "archive",
+      "scope": "construction",
       "kind": "assembly",
       "aliases": [
         "building:desert-sanctuary"
@@ -578,22 +93,635 @@
       "legacy_groups": [
         "examples"
       ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
+      "lesson": "A stepped platform, open colonnade and paired pylons express an archaeological adventure setting. Place details: Use a clear ceremonial axis and sparse warm stone accents; leave the ruins visually open. Avoid: Do not invent historical accuracy or place unrelated medieval/gothic decoration on the sanctuary.",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
       "techniques": [],
       "subjects": [
-        "architecture"
+        "architecture",
+        "Adventure ruins and ancient monuments"
       ],
-      "model": "../archive/building-atlas/desert-sanctuary/desert-sanctuary.mpd",
-      "plan": "../archive/building-atlas/desert-sanctuary/scene.plan.json",
-      "preview": "../archive/building-atlas/desert-sanctuary/home.png",
+      "model": "desert-sanctuary/desert-sanctuary.mpd",
+      "plan": "desert-sanctuary/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "desert-sanctuary/home.png",
+      "visual_review": "desert-sanctuary/visual-review.json",
       "model_sha256": "75f2261348ea793bc35f7a5e0cc7f76a44f428bdc6d861f6404eb78f575aa26a",
-      "guide": "../archive/README.md",
+      "guide": "desert-sanctuary/README.md",
       "source_sha256": "75f2261348ea793bc35f7a5e0cc7f76a44f428bdc6d861f6404eb78f575aa26a",
       "key": "desert-sanctuary",
       "group": "examples",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
-      "category": "architecture",
+      "use": "adapt",
+      "readme_sha256": "3963d317fe7bb4205b5521762efe988e3513f56ca51eebeda9b0a19ccd66dda8",
+      "category": "architecture, Adventure ruins and ancient monuments",
+      "checks_passed": true,
+      "bom_matches": true
+    },
+    {
+      "id": "building-atlas/farmstead",
+      "title": "Red Barn Farmstead",
+      "scope": "construction",
+      "kind": "assembly",
+      "aliases": [
+        "building:farmstead"
+      ],
+      "families": [
+        "building"
+      ],
+      "legacy_groups": [
+        "examples"
+      ],
+      "lesson": "A tall barn, smaller granary, fenced yard and crop patch make a working cluster. Place details: Leave a broad barn approach; use fences to describe the yard rather than enclose every edge. Avoid: Avoid urban paving and lampposts; the crops belong in rows away from vehicle access.",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
+      "techniques": [],
+      "subjects": [
+        "architecture",
+        "Agriculture"
+      ],
+      "model": "farmstead/farmstead.mpd",
+      "plan": "farmstead/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "farmstead/home.png",
+      "visual_review": "farmstead/visual-review.json",
+      "model_sha256": "7d61457487641e59c1b4a79ce4bf8d5a38b4d325d3d71d1a79053ded1396e815",
+      "guide": "farmstead/README.md",
+      "source_sha256": "7d61457487641e59c1b4a79ce4bf8d5a38b4d325d3d71d1a79053ded1396e815",
+      "key": "farmstead",
+      "group": "examples",
+      "use": "adapt",
+      "readme_sha256": "11fa8ca6f1d46d2d373063d26eaf8b431aee692a0d19bdbaa5d65b5ed749cf31",
+      "category": "architecture, Agriculture",
+      "checks_passed": true,
+      "bom_matches": true
+    },
+    {
+      "id": "building-atlas/fire-station",
+      "title": "Cinder Bay Fire Station",
+      "scope": "construction",
+      "kind": "assembly",
+      "aliases": [
+        "building:fire-station"
+      ],
+      "families": [
+        "building"
+      ],
+      "legacy_groups": [
+        "examples"
+      ],
+      "lesson": "A wide vehicle portal, hose tower and red/white bands make the function readable. Place details: The vehicle apron stays empty; the tower sits behind one edge of the garage. Avoid: Do not put trees, benches or stairs in the vehicle exit.",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
+      "techniques": [],
+      "subjects": [
+        "architecture",
+        "Emergency services"
+      ],
+      "model": "fire-station/fire-station.mpd",
+      "plan": "fire-station/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "fire-station/home.png",
+      "visual_review": "fire-station/visual-review.json",
+      "model_sha256": "1343ba5dde6f20790d64e78f93540a906a16e73fbdbd8f19c254d8fb6ada9a68",
+      "guide": "fire-station/README.md",
+      "source_sha256": "1343ba5dde6f20790d64e78f93540a906a16e73fbdbd8f19c254d8fb6ada9a68",
+      "key": "fire-station",
+      "group": "examples",
+      "use": "adapt",
+      "readme_sha256": "1638894aec15f6bc045e50aa4615962575cc317d975c2f48a8ea7db0ed8aa637",
+      "category": "architecture, Emergency services",
+      "checks_passed": true,
+      "bom_matches": true
+    },
+    {
+      "id": "building-atlas/frontier",
+      "title": "Mesa Crossing Trading Post",
+      "scope": "construction",
+      "kind": "assembly",
+      "aliases": [
+        "building:frontier"
+      ],
+      "families": [
+        "building"
+      ],
+      "legacy_groups": [
+        "examples"
+      ],
+      "lesson": "A false-front shop, boardwalk and small stable establish a frontier settlement. Place details: Timber porches and a dusty open yard belong here; keep the false front above the lower roof. Avoid: Do not rely on lettering alone to distinguish the building from a modern shop.",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
+      "techniques": [],
+      "subjects": [
+        "architecture",
+        "Western and frontier"
+      ],
+      "model": "frontier/frontier.mpd",
+      "plan": "frontier/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "frontier/home.png",
+      "visual_review": "frontier/visual-review.json",
+      "model_sha256": "42718606b46fcf4c8d6a72d0ea26b469849dec769d631ddf6f1edd8255e20f37",
+      "guide": "frontier/README.md",
+      "source_sha256": "42718606b46fcf4c8d6a72d0ea26b469849dec769d631ddf6f1edd8255e20f37",
+      "key": "frontier",
+      "group": "examples",
+      "use": "adapt",
+      "readme_sha256": "03fe12dbfe5b246c47cde54ef002ff6b8e3dfe474a259258c25bce4bb8cc9025",
+      "category": "architecture, Western and frontier",
+      "checks_passed": true,
+      "bom_matches": true
+    },
+    {
+      "id": "building-atlas/gatehouse",
+      "title": "Greywatch Gatehouse",
+      "scope": "construction",
+      "kind": "assembly",
+      "aliases": [
+        "building:gatehouse"
+      ],
+      "families": [
+        "building"
+      ],
+      "legacy_groups": [
+        "examples"
+      ],
+      "lesson": "Paired crenellated towers flank an open arch and a clear defended approach. Place details: Keep the gate visually dominant; use sparse green at the foot of heavy stone walls. Avoid: Do not add cottage windows everywhere or block the gate with a tree.",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
+      "techniques": [],
+      "subjects": [
+        "architecture",
+        "Castles and fortifications"
+      ],
+      "model": "gatehouse/gatehouse.mpd",
+      "plan": "gatehouse/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "gatehouse/home.png",
+      "visual_review": "gatehouse/visual-review.json",
+      "model_sha256": "da84b7a80156d192b539da01a46fedd05a2659d81569311fb8dae54b91e38a9c",
+      "guide": "gatehouse/README.md",
+      "source_sha256": "da84b7a80156d192b539da01a46fedd05a2659d81569311fb8dae54b91e38a9c",
+      "key": "gatehouse",
+      "group": "examples",
+      "use": "adapt",
+      "readme_sha256": "085f0e55a8a164deface62422036dce1cbb31605d2e94b777dfb983a28b9bf6b",
+      "category": "architecture, Castles and fortifications",
+      "checks_passed": true,
+      "bom_matches": true
+    },
+    {
+      "id": "building-atlas/lighthouse",
+      "title": "Saltwind Light and Keeper Cottage",
+      "scope": "construction",
+      "kind": "assembly",
+      "aliases": [
+        "building:lighthouse"
+      ],
+      "families": [
+        "building"
+      ],
+      "legacy_groups": [
+        "examples"
+      ],
+      "lesson": "A slender banded tower and low cottage balance a waterside composition. Place details: The beacon is the skyline focus; the cottage stays lower and the water remains uncluttered. Avoid: Do not imply a working Fresnel lens or motor; this is a static architectural study.",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
+      "techniques": [],
+      "subjects": [
+        "architecture",
+        "Coastal and maritime"
+      ],
+      "model": "lighthouse/lighthouse.mpd",
+      "plan": "lighthouse/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "lighthouse/home.png",
+      "visual_review": "lighthouse/visual-review.json",
+      "model_sha256": "a710f98cca6b9945b87e516b56d2c6e076109b2bc287b078e778699b8d2a0460",
+      "guide": "lighthouse/README.md",
+      "source_sha256": "a710f98cca6b9945b87e516b56d2c6e076109b2bc287b078e778699b8d2a0460",
+      "key": "lighthouse",
+      "group": "examples",
+      "use": "adapt",
+      "readme_sha256": "0cb3ca9838de5b9d2d5e24039c866e528264548aaacb7ef03cf41b5b4b259b10",
+      "category": "architecture, Coastal and maritime",
+      "checks_passed": true,
+      "bom_matches": true
+    },
+    {
+      "id": "building-atlas/market-court",
+      "title": "Marigold Market Court",
+      "scope": "construction",
+      "kind": "assembly",
+      "aliases": [
+        "building:market-court"
+      ],
+      "families": [
+        "building"
+      ],
+      "legacy_groups": [
+        "examples"
+      ],
+      "lesson": "Two different shops and a produce stall share one pedestrian court. Place details: Keep the middle court open; repeat cream trim but vary roof colour and storefront width. Avoid: Do not mirror every detail or fill the court with furniture.",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
+      "techniques": [],
+      "subjects": [
+        "architecture",
+        "Commercial and hospitality"
+      ],
+      "model": "market-court/market-court.mpd",
+      "plan": "market-court/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "market-court/home.png",
+      "visual_review": "market-court/visual-review.json",
+      "model_sha256": "ba5abfca6dfb90a3fa95aeada3cbbb1314dea1a110c54fdffd6858851cdd175c",
+      "guide": "market-court/README.md",
+      "source_sha256": "ba5abfca6dfb90a3fa95aeada3cbbb1314dea1a110c54fdffd6858851cdd175c",
+      "key": "market-court",
+      "group": "examples",
+      "use": "adapt",
+      "readme_sha256": "6f28fcb2fdd169419c8499009501d922966ba2f8e1f9bee92ebbe463c532a8a4",
+      "category": "architecture, Commercial and hospitality",
+      "checks_passed": true,
+      "bom_matches": true
+    },
+    {
+      "id": "building-atlas/medieval-village",
+      "title": "Hazelbridge Village",
+      "scope": "construction",
+      "kind": "assembly",
+      "aliases": [
+        "building:medieval-village"
+      ],
+      "families": [
+        "building"
+      ],
+      "legacy_groups": [
+        "examples"
+      ],
+      "lesson": "A tall timber inn and a smaller smithy frame a shared working square. Place details: Use shared timber/stone colours but different roof heights; put the stall on the square edge. Avoid: Avoid identical paired façades and modern lighting.",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
+      "techniques": [],
+      "subjects": [
+        "architecture",
+        "Historic vernacular villages"
+      ],
+      "model": "medieval-village/medieval-village.mpd",
+      "plan": "medieval-village/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "medieval-village/home.png",
+      "visual_review": "medieval-village/visual-review.json",
+      "model_sha256": "12ab1fb22ff1ce3d0e7bdbc58b0a1931c8a0317a2648fd77d80562cc7b56931f",
+      "guide": "medieval-village/README.md",
+      "source_sha256": "12ab1fb22ff1ce3d0e7bdbc58b0a1931c8a0317a2648fd77d80562cc7b56931f",
+      "key": "medieval-village",
+      "group": "examples",
+      "use": "adapt",
+      "readme_sha256": "9aefa50fd6b27b9e30c7816ec5c3964ab1abeca988468c3b2281ca957bfe8b6f",
+      "category": "architecture, Historic vernacular villages",
+      "checks_passed": true,
+      "bom_matches": true
+    },
+    {
+      "id": "building-atlas/moon-base",
+      "title": "Selene Research Outpost",
+      "scope": "construction",
+      "kind": "assembly",
+      "aliases": [
+        "building:moon-base"
+      ],
+      "families": [
+        "building"
+      ],
+      "legacy_groups": [
+        "examples"
+      ],
+      "lesson": "Two low habitats, a linking passage and a separate landing pad form a coherent functional compound. Place details: Use white hulls, dark equipment and localized blue glazing; beacons define the landing edge. Avoid: Keep terrestrial landscaping and Victorian lamps out; the dish is static, not an articulated mechanism.",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
+      "techniques": [],
+      "subjects": [
+        "architecture",
+        "Science fiction and space habitats"
+      ],
+      "model": "moon-base/moon-base.mpd",
+      "plan": "moon-base/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "moon-base/home.png",
+      "visual_review": "moon-base/visual-review.json",
+      "model_sha256": "a84cd95abe738008f73b9f0e7bb2796bb93eb6eb9837b37ab0be08ce9b57c1ca",
+      "guide": "moon-base/README.md",
+      "source_sha256": "a84cd95abe738008f73b9f0e7bb2796bb93eb6eb9837b37ab0be08ce9b57c1ca",
+      "key": "moon-base",
+      "group": "examples",
+      "use": "adapt",
+      "readme_sha256": "8ec8bf81350fdfdb3a4c72ebb91747c67f36e1cc52d55898e0d0dbe6ee6a35f2",
+      "category": "architecture, Science fiction and space habitats",
+      "checks_passed": true,
+      "bom_matches": true
+    },
+    {
+      "id": "building-atlas/museum",
+      "title": "Aster Museum Pavilion",
+      "scope": "construction",
+      "kind": "assembly",
+      "aliases": [
+        "building:museum"
+      ],
+      "families": [
+        "building"
+      ],
+      "legacy_groups": [
+        "examples"
+      ],
+      "lesson": "Symmetry, a columned portico and a stepped pediment establish a civic focal point. Place details: Pair lamps beside the central approach; reserve the central axis for the portico. Avoid: Avoid striped shop awnings and random bright accents on the classical front.",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
+      "techniques": [],
+      "subjects": [
+        "architecture",
+        "Civic and cultural"
+      ],
+      "model": "museum/museum.mpd",
+      "plan": "museum/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "museum/home.png",
+      "visual_review": "museum/visual-review.json",
+      "model_sha256": "6ce126ba3f434375382e968ecfae39bbd56724fcceffbf0f94efbb5bb8f29a4d",
+      "guide": "museum/README.md",
+      "source_sha256": "6ce126ba3f434375382e968ecfae39bbd56724fcceffbf0f94efbb5bb8f29a4d",
+      "key": "museum",
+      "group": "examples",
+      "use": "adapt",
+      "readme_sha256": "eeb1eb3231eee7dc78c3ebb70d0ddf7cf6f9cb32f33e29890a8a095bfc39ceb6",
+      "category": "architecture, Civic and cultural",
+      "checks_passed": true,
+      "bom_matches": true
+    },
+    {
+      "id": "building-atlas/railway-station",
+      "title": "Hawthorn Halt",
+      "scope": "construction",
+      "kind": "assembly",
+      "aliases": [
+        "building:railway-station"
+      ],
+      "families": [
+        "building"
+      ],
+      "legacy_groups": [
+        "examples"
+      ],
+      "lesson": "An elongated platform, shelter and ticket house establish direction and passenger circulation. Place details: The canopy runs along the platform; benches face the implied track edge at the front. Avoid: Do not put furnishings in the platform edge strip; no rolling-stock clearance is claimed.",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
+      "techniques": [],
+      "subjects": [
+        "architecture",
+        "Transport terminals"
+      ],
+      "model": "railway-station/railway-station.mpd",
+      "plan": "railway-station/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "railway-station/home.png",
+      "visual_review": "railway-station/visual-review.json",
+      "model_sha256": "b95d8a6c2aae52dd6518874591e9c18ddeee1a19571600a849f1d4d52f8fe4f4",
+      "guide": "railway-station/README.md",
+      "source_sha256": "b95d8a6c2aae52dd6518874591e9c18ddeee1a19571600a849f1d4d52f8fe4f4",
+      "key": "railway-station",
+      "group": "examples",
+      "use": "adapt",
+      "readme_sha256": "2ec7f6c08daa93e9605fbed8bb835a97cd0d2664d1fdbbc463f8e11177a84947",
+      "category": "architecture, Transport terminals",
+      "checks_passed": true,
+      "bom_matches": true
+    },
+    {
+      "id": "building-atlas/school",
+      "title": "Sunbeam Learning Courtyard",
+      "scope": "construction",
+      "kind": "assembly",
+      "aliases": [
+        "building:school"
+      ],
+      "families": [
+        "building"
+      ],
+      "legacy_groups": [
+        "examples"
+      ],
+      "lesson": "A classroom wing, clock block and courtyard create a small campus with an obvious entrance. Place details: Use the courtyard for gathering and the quieter side for a garden bench. Avoid: Keep trees outside the classroom window band and the entrance axis.",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
+      "techniques": [],
+      "subjects": [
+        "architecture",
+        "Education"
+      ],
+      "model": "school/school.mpd",
+      "plan": "school/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "school/home.png",
+      "visual_review": "school/visual-review.json",
+      "model_sha256": "bc33e48c8df56847c259973915e5da9de0b8339695fbc4030bcc0f6d430c0e7e",
+      "guide": "school/README.md",
+      "source_sha256": "bc33e48c8df56847c259973915e5da9de0b8339695fbc4030bcc0f6d430c0e7e",
+      "key": "school",
+      "group": "examples",
+      "use": "adapt",
+      "readme_sha256": "54166bd14d136d500eaf2cdb7e9b702b8b42f730fb16468bf8717fb8b2afe068",
+      "category": "architecture, Education",
+      "checks_passed": true,
+      "bom_matches": true
+    },
+    {
+      "id": "building-atlas/temple",
+      "title": "Jade Terrace Pavilion",
+      "scope": "construction",
+      "kind": "assembly",
+      "aliases": [
+        "building:temple"
+      ],
+      "families": [
+        "building"
+      ],
+      "legacy_groups": [
+        "examples"
+      ],
+      "lesson": "Three diminishing roof tiers and repeated red columns establish a vertical ceremonial rhythm. Place details: Keep a clear central stair and frame the entrance with paired planters. Avoid: Do not describe this stylized pavilion as an accurate reconstruction of a particular culture or monument.",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
+      "techniques": [],
+      "subjects": [
+        "architecture",
+        "Temples and East Asian pavilions"
+      ],
+      "model": "temple/temple.mpd",
+      "plan": "temple/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "temple/home.png",
+      "visual_review": "temple/visual-review.json",
+      "model_sha256": "e781547e89b562fce4254794c804be6f5ea2922c171f845fc3a54513419f9968",
+      "guide": "temple/README.md",
+      "source_sha256": "e781547e89b562fce4254794c804be6f5ea2922c171f845fc3a54513419f9968",
+      "key": "temple",
+      "group": "examples",
+      "use": "adapt",
+      "readme_sha256": "67c31e8748d3609b73ff5add12c80b531cfed96d337090867107d871aba15e57",
+      "category": "architecture, Temples and East Asian pavilions",
+      "checks_passed": true,
+      "bom_matches": true
+    },
+    {
+      "id": "building-atlas/treehouse",
+      "title": "Canopy Field Station",
+      "scope": "construction",
+      "kind": "assembly",
+      "aliases": [
+        "building:treehouse"
+      ],
+      "families": [
+        "building"
+      ],
+      "legacy_groups": [
+        "examples"
+      ],
+      "lesson": "An elevated hut, visible support trunk, access stair and surrounding canopy form a vertical nature scene. Place details: Let the trunk remain visible below the platform; foliage frames the hut instead of intersecting it. Avoid: Never float a hut in leaves; the platform needs a continuous load path and access.",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
+      "techniques": [],
+      "subjects": [
+        "architecture",
+        "Treehouses and nature shelters"
+      ],
+      "model": "treehouse/treehouse.mpd",
+      "plan": "treehouse/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "treehouse/home.png",
+      "visual_review": "treehouse/visual-review.json",
+      "model_sha256": "f8bd6b24c219f234bfa943e22630acfb5a74b1e2a558a0cc170df30a0b6ce3c1",
+      "guide": "treehouse/README.md",
+      "source_sha256": "f8bd6b24c219f234bfa943e22630acfb5a74b1e2a558a0cc170df30a0b6ce3c1",
+      "key": "treehouse",
+      "group": "examples",
+      "use": "adapt",
+      "readme_sha256": "4fb551702f3de4f4dd5c1fb43d6d1d2113a883022318ad61a18ce121cf70b08d",
+      "category": "architecture, Treehouses and nature shelters",
+      "checks_passed": true,
+      "bom_matches": true
+    },
+    {
+      "id": "building-atlas/winter-lodge",
+      "title": "Snowbell Alpine Lodge",
+      "scope": "construction",
+      "kind": "assembly",
+      "aliases": [
+        "building:winter-lodge"
+      ],
+      "families": [
+        "building"
+      ],
+      "legacy_groups": [
+        "examples"
+      ],
+      "lesson": "A steep snow roof, warm timber walls and sheltered porch create a winter retreat. Place details: Keep snow as broad roof/ground masses; warm accents cluster around the entrance. Avoid: Do not scatter white studs indiscriminately or place foliage through the roof.",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
+      "techniques": [],
+      "subjects": [
+        "architecture",
+        "Seasonal and alpine buildings"
+      ],
+      "model": "winter-lodge/winter-lodge.mpd",
+      "plan": "winter-lodge/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "winter-lodge/home.png",
+      "visual_review": "winter-lodge/visual-review.json",
+      "model_sha256": "022919ef4b6be4ee0af4149044b04ca54d53a9e9322b6d3a070aa649504cc854",
+      "guide": "winter-lodge/README.md",
+      "source_sha256": "022919ef4b6be4ee0af4149044b04ca54d53a9e9322b6d3a070aa649504cc854",
+      "key": "winter-lodge",
+      "group": "examples",
+      "use": "adapt",
+      "readme_sha256": "b39e3a8bcfeddfa89deae3cfdd8c4c44f9e78c62be3bffeda7739f5c1d273b70",
+      "category": "architecture, Seasonal and alpine buildings",
+      "checks_passed": true,
+      "bom_matches": true
+    },
+    {
+      "id": "building-atlas/wizard-tower",
+      "title": "Moonflower Observatory",
+      "scope": "construction",
+      "kind": "assembly",
+      "aliases": [
+        "building:wizard-tower"
+      ],
+      "families": [
+        "building"
+      ],
+      "legacy_groups": [
+        "examples"
+      ],
+      "lesson": "Offset tower masses, a pointed roof and restrained magical colour create a fantasy silhouette. Place details: Use the high spire as the focal feature; keep magical accents small and repeat the same palette. Avoid: Do not use arbitrary floating geometry or add a different bright colour to every tier.",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
+      "techniques": [],
+      "subjects": [
+        "architecture",
+        "Fantasy and enchanted buildings"
+      ],
+      "model": "wizard-tower/wizard-tower.mpd",
+      "plan": "wizard-tower/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "wizard-tower/home.png",
+      "visual_review": "wizard-tower/visual-review.json",
+      "model_sha256": "d3660a513dd6f9565d962d53c71d8c395663119f9974eb22e401390a855b4d13",
+      "guide": "wizard-tower/README.md",
+      "source_sha256": "d3660a513dd6f9565d962d53c71d8c395663119f9974eb22e401390a855b4d13",
+      "key": "wizard-tower",
+      "group": "examples",
+      "use": "adapt",
+      "readme_sha256": "58918c07e25ad14840d4e45b5de987e33b5e98eaecc1312b0f2b32e292c3ffd6",
+      "category": "architecture, Fantasy and enchanted buildings",
+      "checks_passed": true,
+      "bom_matches": true
+    },
+    {
+      "id": "building-atlas/workshop",
+      "title": "Copperworks Repair Yard",
+      "scope": "construction",
+      "kind": "assembly",
+      "aliases": [
+        "building:workshop"
+      ],
+      "families": [
+        "building"
+      ],
+      "legacy_groups": [
+        "examples"
+      ],
+      "lesson": "Repeated glazed roof bays and a separate utility stack communicate a workshop. Place details: Keep the working yard sparse, use darker materials low down, and group equipment to one side. Avoid: Do not use domestic flower boxes or a ceremonial entrance.",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
+      "techniques": [],
+      "subjects": [
+        "architecture",
+        "Industrial and workshops"
+      ],
+      "model": "workshop/workshop.mpd",
+      "plan": "workshop/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "workshop/home.png",
+      "visual_review": "workshop/visual-review.json",
+      "model_sha256": "76a82b441e8e597611f430528b0de0c23a3b5d5b72ef6e0f0d8befdaef938c0e",
+      "guide": "workshop/README.md",
+      "source_sha256": "76a82b441e8e597611f430528b0de0c23a3b5d5b72ef6e0f0d8befdaef938c0e",
+      "key": "workshop",
+      "group": "examples",
+      "use": "adapt",
+      "readme_sha256": "d2c1404acde40e09baad878c76c4a0dce51ea4d314e2c106a3bfcbaa6b795a54",
+      "category": "architecture, Industrial and workshops",
       "checks_passed": true,
       "bom_matches": true
     },
@@ -705,10 +833,10 @@
   ],
   "details": [
     {
-      "id": "archive/building/bench",
-      "title": "bench",
-      "scope": "archive",
-      "kind": "assembly",
+      "id": "building-atlas#bench",
+      "title": "Garden bench",
+      "scope": "construction",
+      "kind": "detail",
       "aliases": [
         "building:bench"
       ],
@@ -718,29 +846,34 @@
       "legacy_groups": [
         "details"
       ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
+      "lesson": "Four-stud garden/platform bench; bottom Y=0; front -Z",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
       "techniques": [],
       "subjects": [
         "architecture"
       ],
-      "model": "../archive/building-atlas/details/bench/bench.mpd",
-      "plan": "../archive/building-atlas/details/bench/scene.plan.json",
+      "model": "details/bench/bench.mpd",
+      "plan": "details/bench/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "details/bench/home.png",
+      "visual_review": "details/bench/visual-review.json",
       "model_sha256": "66f749924ae0615fcedb1c2339b64aa583081652fe38bc326e1f4b22386a2c76",
-      "guide": "../archive/README.md",
+      "guide": "README.md",
       "source_sha256": "66f749924ae0615fcedb1c2339b64aa583081652fe38bc326e1f4b22386a2c76",
       "key": "bench",
       "group": "details",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
+      "use": "adapt",
+      "readme_sha256": "45b2fe72c9f96cbd8588d163e438c83dd79ef63ea7e3062fb4d477de709c019d",
       "category": "architecture",
       "checks_passed": true,
       "bom_matches": true
     },
     {
-      "id": "archive/building/tree",
-      "title": "tree",
-      "scope": "archive",
-      "kind": "assembly",
+      "id": "building-atlas#tree",
+      "title": "Layered garden tree",
+      "scope": "construction",
+      "kind": "detail",
       "aliases": [
         "building:tree"
       ],
@@ -750,29 +883,34 @@
       "legacy_groups": [
         "details"
       ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
+      "lesson": "Layered garden tree; bottom Y=0; foliage needs a nine-stud clearing",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
       "techniques": [],
       "subjects": [
         "architecture"
       ],
-      "model": "../archive/building-atlas/details/tree/tree.mpd",
-      "plan": "../archive/building-atlas/details/tree/scene.plan.json",
+      "model": "details/tree/tree.mpd",
+      "plan": "details/tree/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "details/tree/home.png",
+      "visual_review": "details/tree/visual-review.json",
       "model_sha256": "fd7e35eb733e731deaad74071d16be46dc3aa2a1de43830c0cf56a451bee3716",
-      "guide": "../archive/README.md",
+      "guide": "README.md",
       "source_sha256": "fd7e35eb733e731deaad74071d16be46dc3aa2a1de43830c0cf56a451bee3716",
       "key": "tree",
       "group": "details",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
+      "use": "adapt",
+      "readme_sha256": "45b2fe72c9f96cbd8588d163e438c83dd79ef63ea7e3062fb4d477de709c019d",
       "category": "architecture",
       "checks_passed": true,
       "bom_matches": true
     },
     {
-      "id": "archive/building/lamppost",
-      "title": "lamppost",
-      "scope": "archive",
-      "kind": "assembly",
+      "id": "building-atlas#lamppost",
+      "title": "Fluted lamppost",
+      "scope": "construction",
+      "kind": "detail",
       "aliases": [
         "building:lamppost"
       ],
@@ -782,29 +920,34 @@
       "legacy_groups": [
         "details"
       ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
+      "lesson": "Fluted lamppost with warm lantern; bottom Y=0, 2x2 stud foot",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
       "techniques": [],
       "subjects": [
         "architecture"
       ],
-      "model": "../archive/building-atlas/details/lamppost/lamppost.mpd",
-      "plan": "../archive/building-atlas/details/lamppost/scene.plan.json",
+      "model": "details/lamppost/lamppost.mpd",
+      "plan": "details/lamppost/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "details/lamppost/home.png",
+      "visual_review": "details/lamppost/visual-review.json",
       "model_sha256": "9273350c0aad4860072d9cadb1fd92999d953e36ca4043db6b3492061fb7053d",
-      "guide": "../archive/README.md",
+      "guide": "README.md",
       "source_sha256": "9273350c0aad4860072d9cadb1fd92999d953e36ca4043db6b3492061fb7053d",
       "key": "lamppost",
       "group": "details",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
+      "use": "adapt",
+      "readme_sha256": "45b2fe72c9f96cbd8588d163e438c83dd79ef63ea7e3062fb4d477de709c019d",
       "category": "architecture",
       "checks_passed": true,
       "bom_matches": true
     },
     {
-      "id": "archive/building/fountain",
-      "title": "fountain",
-      "scope": "archive",
-      "kind": "assembly",
+      "id": "building-atlas#fountain",
+      "title": "Fountain",
+      "scope": "construction",
+      "kind": "detail",
       "aliases": [
         "building:fountain"
       ],
@@ -814,29 +957,34 @@
       "legacy_groups": [
         "details"
       ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
+      "lesson": "Six-stud pool and central water column; base Y=0, front -Z",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
       "techniques": [],
       "subjects": [
         "architecture"
       ],
-      "model": "../archive/building-atlas/details/fountain/fountain.mpd",
-      "plan": "../archive/building-atlas/details/fountain/scene.plan.json",
+      "model": "details/fountain/fountain.mpd",
+      "plan": "details/fountain/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "details/fountain/home.png",
+      "visual_review": "details/fountain/visual-review.json",
       "model_sha256": "696f1e98e0025e6d84ec8e2613a29fda278a558a9deac3e293069854edc13057",
-      "guide": "../archive/README.md",
+      "guide": "README.md",
       "source_sha256": "696f1e98e0025e6d84ec8e2613a29fda278a558a9deac3e293069854edc13057",
       "key": "fountain",
       "group": "details",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
+      "use": "adapt",
+      "readme_sha256": "45b2fe72c9f96cbd8588d163e438c83dd79ef63ea7e3062fb4d477de709c019d",
       "category": "architecture",
       "checks_passed": true,
       "bom_matches": true
     },
     {
-      "id": "archive/building/market-stall",
-      "title": "market-stall",
-      "scope": "archive",
-      "kind": "assembly",
+      "id": "building-atlas#market-stall",
+      "title": "Market stall",
+      "scope": "construction",
+      "kind": "detail",
       "aliases": [
         "building:market-stall"
       ],
@@ -846,20 +994,25 @@
       "legacy_groups": [
         "details"
       ],
-      "lesson": "Retire from default; preserve legacy source pending any explicit reselection. This entry was not selected for the curated corpus; explicit archive access does not imply visual or construction acceptance.",
+      "lesson": "Four-stud market stall; supported counter, posts and striped canopy",
+      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+      "scale": "minifigure",
       "techniques": [],
       "subjects": [
         "architecture"
       ],
-      "model": "../archive/building-atlas/details/market-stall/market-stall.mpd",
-      "plan": "../archive/building-atlas/details/market-stall/scene.plan.json",
+      "model": "details/market-stall/market-stall.mpd",
+      "plan": "details/market-stall/scene.plan.json",
+      "generator": "generate.py",
+      "preview": "details/market-stall/home.png",
+      "visual_review": "details/market-stall/visual-review.json",
       "model_sha256": "20d5b1df533913b600a5038d980ce2092319f5158f95343fd2dcafbaf57cf84f",
-      "guide": "../archive/README.md",
+      "guide": "README.md",
       "source_sha256": "20d5b1df533913b600a5038d980ce2092319f5158f95343fd2dcafbaf57cf84f",
       "key": "market-stall",
       "group": "details",
-      "use": "inspiration",
-      "readme_sha256": "9f26b451d8541f8a878584c4f2da8bfe9a015d1b2503c91cf1d35b42559b416c",
+      "use": "adapt",
+      "readme_sha256": "45b2fe72c9f96cbd8588d163e438c83dd79ef63ea7e3062fb4d477de709c019d",
       "category": "architecture",
       "checks_passed": true,
       "bom_matches": true

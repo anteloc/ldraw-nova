@@ -13,6 +13,7 @@ BUN_VERSION=1.4.4
 MPD2GLB_VERSION=0.9.1
 export UV_CACHE_DIR="$root/.cache/uv"
 export UV_PYTHON_INSTALL_DIR="$root/bin/python"
+export UV_PYTHON_PREFERENCE=only-managed
 export UV_TOOL_DIR="$root/bin/uv-tools"
 export UV_TOOL_BIN_DIR="$root/bin"
 for tool in curl tar unzip; do
@@ -38,11 +39,11 @@ case "$(bin/uv --version 2>/dev/null || true)" in
     tar -xzf "$tmp/uv.tar.gz" --strip-components=1 -C bin
     ;;
 esac
-bin/uv tool install --python 3.12 --reinstall "https://github.com/anteloc/ldraw-xray/releases/download/v$LDRAW_XRAY_VERSION/ldraw_xray-$LDRAW_XRAY_VERSION-py3-none-any.whl"
-bin/uv tool install --python 3.12 --reinstall "https://github.com/anteloc/jev-rerank/releases/download/v$JEV_RERANK_VERSION/jev_rerank-$JEV_RERANK_VERSION-py3-none-any.whl"
-bin/uv tool install --python 3.12 --reinstall "https://github.com/anteloc/ldraw-annotator-nova/releases/download/v$LDRAW_ANNOTATOR_VERSION/ldraw_annotator_nova-$LDRAW_ANNOTATOR_VERSION-py3-none-any.whl"
-bin/uv tool install --python 3.12 --reinstall "https://github.com/anteloc/lsynth-nova/releases/download/v$LSYNTH_NOVA_VERSION/lsynth_nova-$LSYNTH_NOVA_VERSION-py3-none-any.whl"
-bin/uv tool install --python 3.12 --reinstall "https://github.com/anteloc/ldraw-mujoco/releases/download/v$LDRAW_MUJOCO_VERSION/ldraw_mujoco-$LDRAW_MUJOCO_VERSION-py3-none-any.whl"
+bin/uv tool install --python 3.13 --reinstall "https://github.com/anteloc/ldraw-xray/releases/download/v$LDRAW_XRAY_VERSION/ldraw_xray-$LDRAW_XRAY_VERSION-py3-none-any.whl"
+bin/uv tool install --python 3.13 --reinstall "https://github.com/anteloc/jev-rerank/releases/download/v$JEV_RERANK_VERSION/jev_rerank-$JEV_RERANK_VERSION-py3-none-any.whl"
+bin/uv tool install --python 3.13 --reinstall "https://github.com/anteloc/ldraw-annotator-nova/releases/download/v$LDRAW_ANNOTATOR_VERSION/ldraw_annotator_nova-$LDRAW_ANNOTATOR_VERSION-py3-none-any.whl"
+bin/uv tool install --python 3.13 --reinstall "https://github.com/anteloc/lsynth-nova/releases/download/v$LSYNTH_NOVA_VERSION/lsynth_nova-$LSYNTH_NOVA_VERSION-py3-none-any.whl"
+bin/uv tool install --python 3.13 --reinstall "https://github.com/anteloc/ldraw-mujoco/releases/download/v$LDRAW_MUJOCO_VERSION/ldraw_mujoco-$LDRAW_MUJOCO_VERSION-py3-none-any.whl"
 # GLB export: bun runs the single-file mpd2glb bundle; scripts/mpd2glb.sh uses only these two.
 if [ "$(bin/bun --version 2>/dev/null || true)" != "$BUN_VERSION" ]; then
   fetch "https://github.com/oven-sh/bun/releases/download/bun-v$BUN_VERSION/bun-$bun_platform.zip" "$tmp/bun.zip"

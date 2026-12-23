@@ -422,88 +422,6 @@
       "bom_matches": true
     },
     {
-      "id": "airliner-engine",
-      "title": "Airliner engine and pylon",
-      "scope": "archive",
-      "kind": "assembly",
-      "aliases": [
-        "reference:airliner-engine",
-        "aircraft:airliner-engine-retired"
-      ],
-      "families": [
-        "reference",
-        "aircraft"
-      ],
-      "legacy_groups": [
-        "examples",
-        "details"
-      ],
-      "lesson": "Retired on 2026-11-10: superseded by `7893-jet-nacelle`, extracted from the current corpus with build pages, a board and a review. Fan housing and long thin pylon; four parent placements clarify attachment. Origin hash differs from current corpus; preserve frozen artifacts and reconcile provenance before reusable export.",
-      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-      "scale": "minifigure",
-      "subjects": [
-        "aircraft engines"
-      ],
-      "export_blocker": "Existing discover export rejects stale origin identity; reconcile provenance before enabling export. Frozen artifact agreement does not waive this gate.",
-      "model": "../airliner-engine/preview.mpd",
-      "plan": "../airliner-engine/scene.plan.json",
-      "preview": "../airliner-engine/renders/home.png",
-      "visual_review": "../airliner-engine/card.json",
-      "model_sha256": "72c4462e668332a6c6a540c04c31ec796b68b0f71646eda652c9fb373c290f05",
-      "techniques": [],
-      "guide": "../airliner-engine/README.md",
-      "source_sha256": "10b98f841e6aa4f33014cc417b61e2f09d50d98bf3ef735aa00bf1778719bb18",
-      "key": "airliner-engine-retired",
-      "group": "examples",
-      "use": "inspiration",
-      "readme_sha256": "bd352cd1376aa05c46ac2aac784431dd2ea62ea7c0d301f270f63055795de8a3",
-      "category": "aircraft engines",
-      "reference_id": "submodel-9dd2ac5bcbd1c1dabf67779c",
-      "source_checks_passed": true,
-      "bom_matches": true
-    },
-    {
-      "id": "airliner-wheel-bogie",
-      "title": "Airliner wheel bogie",
-      "scope": "archive",
-      "kind": "assembly",
-      "aliases": [
-        "reference:airliner-wheel-bogie",
-        "aircraft:airliner-wheel-bogie-retired"
-      ],
-      "families": [
-        "reference",
-        "aircraft"
-      ],
-      "legacy_groups": [
-        "examples",
-        "details"
-      ],
-      "lesson": "Retired on 2026-11-10: superseded by `7893-wheel-bogie`, extracted from the current corpus with build pages, a board and a review. Four-wheel, two-axle bogie and short upright mount with two parent placements. Origin hash differs from current corpus; preserve frozen artifacts and reconcile provenance before reusable export.",
-      "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
-      "scale": "minifigure",
-      "subjects": [
-        "aircraft landing gear"
-      ],
-      "export_blocker": "Existing discover export rejects stale origin identity; reconcile provenance before enabling export. Frozen artifact agreement does not waive this gate.",
-      "model": "../airliner-wheel-bogie/preview.mpd",
-      "plan": "../airliner-wheel-bogie/scene.plan.json",
-      "preview": "../airliner-wheel-bogie/renders/home.png",
-      "visual_review": "../airliner-wheel-bogie/card.json",
-      "model_sha256": "623fcc3cfab937710d54ad22223d8f715b7124a37e9dc6427414187e75e82e0e",
-      "techniques": [],
-      "guide": "../airliner-wheel-bogie/README.md",
-      "source_sha256": "10b98f841e6aa4f33014cc417b61e2f09d50d98bf3ef735aa00bf1778719bb18",
-      "key": "airliner-wheel-bogie-retired",
-      "group": "examples",
-      "use": "inspiration",
-      "readme_sha256": "e6d57e3f7f2185c358f3f3c4d360161a2a5915236e23250a0b893f3c2e043647",
-      "category": "aircraft landing gear",
-      "reference_id": "submodel-8c004489e1f4ececee31c06d",
-      "source_checks_passed": true,
-      "bom_matches": true
-    },
-    {
       "id": "hinged-wing",
       "title": "Tapered wing with hinge root",
       "scope": "hold",
@@ -1835,7 +1753,7 @@
       "legacy_groups": [
         "details"
       ],
-      "lesson": "Purpose-made engine housing/internal core fitting, with top stud attachment. Source courier jet supplies underside wing sockets. Preserve intake direction and clearance below wing; this is not a brick-built turbine construction.",
+      "lesson": "Purpose-made engine housing/internal core fitting, with top stud attachment. The parent wing must supply underside sockets. Preserve intake direction and clearance below wing; this is not a brick-built turbine construction.",
       "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
       "subjects": [
         "Vehicle fitting"
@@ -1850,7 +1768,7 @@
       "key": "jet-engine-pod",
       "group": "details",
       "use": "adapt",
-      "readme_sha256": "6fa8caf51913ee04ea4c8ed73c2f5417d92d7f3c0d2cf2ba21400b68634a099a",
+      "readme_sha256": "de2eec36f211f85c3f849f8ce5f233343061d904ed143c4a10356897ec26bb64",
       "category": "Vehicle fitting",
       "checks_passed": true,
       "bom_matches": true
@@ -1886,7 +1804,7 @@
       "key": "pilot-cockpit",
       "group": "details",
       "use": "adapt",
-      "readme_sha256": "6fa8caf51913ee04ea4c8ed73c2f5417d92d7f3c0d2cf2ba21400b68634a099a",
+      "readme_sha256": "de2eec36f211f85c3f849f8ce5f233343061d904ed143c4a10356897ec26bb64",
       "category": "Vehicle fitting",
       "checks_passed": true,
       "bom_matches": true

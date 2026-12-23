@@ -17,9 +17,8 @@ from ldraw_tools.lint_scene import LintSceneIndex
 @pytest.mark.parametrize('source,budget', [
     ('building-fittings/porch/scene.plan.json', 100),
     ('building-fittings/battlement/scene.plan.json', 100),
-    ('archive/building-atlas/details/market-stall/scene.plan.json', 100),
+    ('building-atlas/details/market-stall/scene.plan.json', 100),
     ('7893-boarding-stairs/7893-boarding-stairs.mpd', 100),
-    ('archive/vehicle-atlas/pickup/scene.plan.json', 100),
     ('boombox/boombox.plan.json', 100),
     ('copper-bean/copper-bean.mpd', 25),
 ])

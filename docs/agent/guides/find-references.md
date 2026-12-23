@@ -8,7 +8,7 @@ Search current local knowledge first:
 ./ldraw-agent knowledge search 'spacecraft silhouette' --scope inspiration
 ```
 
-Retrieve a few role-specific lessons, open their construction documentation/model source paths (not library part definitions), and compare interfaces, scale and limits. Default search includes current guides, construction lessons and tutorials. Inspiration, diagnostics, holds, archives and research need explicit scopes. No match is useful information; do not silently fill the list from a weaker source. See the [search and registration contract](../reference/cli.md#retrieve-construction-knowledge).
+Retrieve a few role-specific lessons, open their construction documentation/model source paths (not library part definitions), and compare interfaces, scale and limits. Never search or reuse `output/` for examples: it holds other tasks' half-done models and experiments, not reviewed lessons. Default search includes current guides, construction lessons and tutorials. Inspiration, diagnostics, holds and research need explicit scopes. No match is useful information; do not silently fill the list from a weaker source. See the [search and registration contract](../reference/cli.md#retrieve-construction-knowledge).
 
 For original spacecraft, use the [source comparison workflow](design-models.md#compare-construction-sources-before-selecting-one).
 `--family spaceship` interleaves matching source models by default, so sibling

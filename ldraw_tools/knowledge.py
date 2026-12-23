@@ -18,7 +18,7 @@ from pathlib import Path
 
 from .common import ROOT
 
-SCOPES = ('default', 'construction', 'tutorial', 'inspiration', 'diagnostic', 'research', 'archive', 'hold', 'all')
+SCOPES = ('default', 'construction', 'tutorial', 'inspiration', 'diagnostic', 'research', 'hold', 'all')
 SEARCH_SCOPES = (*SCOPES, 'guidance')
 DEFAULT_SCOPES = {'guidance', 'construction', 'tutorial'}
 STOPWORDS = {'a', 'an', 'the', 'to', 'of', 'for', 'and', 'with', 'in', 'into', 'from', 'by', 'is', 'are', 'how'}
@@ -227,7 +227,7 @@ def write_compat_catalog(family, directory, *, root=None):
                  '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Construction lessons</title>'
                  '<style>body{font:16px/1.5 system-ui;max-width:900px;margin:2rem auto;padding:0 1rem}img{max-width:100%}article{margin:2rem 0}</style>'
                  '<h1>'+html.escape(family)+' construction lessons</h1><p>Generated from package READMEs. '
-                 'Inspiration, held, diagnostic and retired sources require explicit knowledge search scopes.</p>'
+                 'Inspiration, held and diagnostic sources require explicit knowledge search scopes.</p>'
                  +''.join(cards)+'</html>\n')
     return rows
 

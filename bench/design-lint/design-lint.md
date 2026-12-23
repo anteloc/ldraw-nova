@@ -1,5 +1,7 @@
 # Rectangular merge lint, first increment
 
+> 2026-12-22: the pickup input was removed together with its source model, so its rows, paragraphs and contributions to the totals were deleted and the totals recomputed from the remaining inputs; the market stall moved to `examples/building-atlas/details/market-stall`. The original seven-input figures are in git history at `5c4ddd22`.
+
 The measurements here describe the first implementation. See the [revised rule and evaluation](design-lint-revised.md) for the current behaviour and the [performance report](design-lint-performance.md) for the introduction of the indexed evaluator.
 
 Run the optional command on an authored plan to get edit locations in the declaring JSON files. An LDR or MPD gives locations in the supplied LDraw source.
@@ -34,21 +36,20 @@ The current rule deliberately misses replacements. It withholds partial repeats,
 
 ## Repository experiment
 
-Each row is one fresh CLI process, timed from launch through JSON output. The processes used the installed official library, repository shadow data, a warm library index, pyldraw3 1.7.0 and CPython 3.14.4. The source file's SHA-256 was checked before and after each run. All seven baselines passed Nova's assembly checks. The Copper Bean run used a budget of 25; the other runs used 100. Counts refer to definition-level proposals.
+Each row is one fresh CLI process, timed from launch through JSON output. The processes used the installed official library, repository shadow data, a warm library index, pyldraw3 1.7.0 and CPython 3.14.4. The source file's SHA-256 was checked before and after each run. All six baselines passed Nova's assembly checks. The Copper Bean run used a budget of 25; the other runs used 100. Counts refer to definition-level proposals.
 
 | Input | Physical occurrences | Accepted | Rejected | Unassessed | Wall seconds |
 |---|---:|---:|---:|---:|---:|
 | [Porch plan](../../examples/building-fittings/porch/scene.plan.json) | 36 | 6 | 4 | 0 | 1.20 |
 | [Battlement plan](../../examples/building-fittings/battlement/scene.plan.json) | 25 | 0 | 0 | 1 | 1.09 |
-| [Market stall plan](../../examples/archive/building-atlas/details/market-stall/scene.plan.json) | 33 | 1 | 5 | 2 | 1.15 |
+| [Market stall plan](../../examples/building-atlas/details/market-stall/scene.plan.json) | 33 | 1 | 5 | 2 | 1.15 |
 | [Boarding stairs MPD](../../examples/7893-boarding-stairs/7893-boarding-stairs.mpd) | 21 | 0 | 0 | 0 | 1.74 |
-| [Pickup plan](../../examples/archive/vehicle-atlas/pickup/scene.plan.json) | 129 | 2 | 0 | 24 | 4.26 |
 | [Boombox plan](../../examples/boombox/boombox.plan.json) | 392 | 0 | 6 | 9 | 14.88 |
 | [Copper Bean MPD](../../examples/copper-bean/copper-bean.mpd) | 1,022 | 9 | 0 | 420 | 101.59 |
 
 **Porch.** Replacing dark-bluish-grey tiles `p0029` and `p0030` with `87079.dat` at `[-40,-168,-20]` preserved eight sites on `p0027`. The adjacent pair `p0030` and `p0031` is an alternative, so the six accepted rows cannot be added up as six parts saved. Across the two rows of tiles, four proposed merges would join previously separate components.
 
-**Market stall and pickup.** The stall's `p0027` and `p0028` can become one `3001.dat` with 16 preserved external sites. Five other stall pairs cross colour boundaries. On the pickup, the proposed plate merge for `pickup-chassis.ldr` placements `p0009` and `p0010` preserves 32 sites. Twelve pickup pairs lack a shared support below, eleven involve an unverified mating site, and one cabin pair has a support outside its section or step. Foundation plates held together from above are a plausible missed opportunity for a future rule revision. The evidence here does not establish that each withheld edit is desirable.
+**Market stall.** The stall's `p0027` and `p0028` can become one `3001.dat` with 16 preserved external sites. Five other stall pairs cross colour boundaries. Foundation plates held together from above are a plausible missed opportunity for a future rule revision. The evidence here does not establish that each withheld edit is desirable.
 
 **Boombox.** The pair `tuner-scale-9-low` and `tuner-scale-10-low` preserved all eight occupied sites in the trial, but a nearby envelope remained unexplained. Its peer path is `[166,26,0]`. Six other candidates span building steps. Seventy-seven additional edge matches lacked an admitted rectangle. This is a count of the limited catalogue's coverage, not 77 verified opportunities.
 

@@ -68,7 +68,7 @@ project data; setup does not replace them or download another database.
 
 Setup supports macOS and Linux on arm64/x86_64, and Windows through WSL2.
 It needs `curl`, `tar`, `unzip` and network access to the pinned GitHub releases
-and the official LDraw library. uv provisions Python 3.12 when needed. Poppler (`pdftotext`) is optional:
+and the official LDraw library. uv provisions Python 3.13 when needed. Poppler (`pdftotext`) is optional:
 the specification text is committed in `docs/ldraw-specs.pages.json` and `pdftotext` is only a fallback if the PDF changes.
 On headless Linux, provide a display for LeoCAD such as Xvfb; on WSL, use WSLg.
 

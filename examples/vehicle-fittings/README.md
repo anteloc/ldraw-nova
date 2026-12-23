@@ -20,7 +20,7 @@ Static visual evidence only unless the linked package records specific further c
 
 ## Jet Engine Pod
 
-Purpose-made engine housing/internal core fitting, with top stud attachment. Source courier jet supplies underside wing sockets. Preserve intake direction and clearance below wing; this is not a brick-built turbine construction.
+Purpose-made engine housing/internal core fitting, with top stud attachment. The parent wing must supply underside sockets. Preserve intake direction and clearance below wing; this is not a brick-built turbine construction.
 
 Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.
 
@@ -120,7 +120,7 @@ Static visual evidence only unless the linked package records specific further c
     "legacy_groups": [
       "details"
     ],
-    "lesson": "Purpose-made engine housing/internal core fitting, with top stud attachment. Source courier jet supplies underside wing sockets. Preserve intake direction and clearance below wing; this is not a brick-built turbine construction.",
+    "lesson": "Purpose-made engine housing/internal core fitting, with top stud attachment. The parent wing must supply underside sockets. Preserve intake direction and clearance below wing; this is not a brick-built turbine construction.",
     "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength.",
     "subjects": [
       "Vehicle fitting"

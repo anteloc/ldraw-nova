@@ -55,7 +55,7 @@ esac
     for row in installs:
         assert row.startswith('|'.join(str(project / p) for p in
                               ['bin/uv-tools', 'bin', '.cache/uv', 'bin/python']) + '|')
-        assert 'tool install --python 3.12 --reinstall https://' in row
+        assert 'tool install --python 3.13 --reinstall https://' in row
     assert 'ldraw_xray-0.5.0' in installs[0]
     assert 'jev_rerank-0.5.0' in installs[1]
     assert 'ldraw_annotator_nova-0.5.0' in installs[2]

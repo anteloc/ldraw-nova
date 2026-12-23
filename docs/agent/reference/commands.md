@@ -108,7 +108,7 @@ Find curated examples across families
 - `--details`
 - `--family`: Example family; validated when examples are searched
 - `--diversify {source,none}`: Spaceship default: interleave source models; none preserves relevance order
-- `--scope {default,construction,tutorial,inspiration,diagnostic,research,archive,hold,all}` (default default)
+- `--scope {default,construction,tutorial,inspiration,diagnostic,research,hold,all}` (default default)
 - `--full`: Every recorded field, including hashes
 
 ### `knowledge`
@@ -121,7 +121,7 @@ Rank lessons and guide sections; documents with every query word first
 
 - `QUERY`
 - `--limit` (default 5)
-- `--scope {default,construction,tutorial,inspiration,diagnostic,research,archive,hold,all,guidance}` (default default): guidance: guide sections only
+- `--scope {default,construction,tutorial,inspiration,diagnostic,research,hold,all,guidance}` (default default): guidance: guide sections only
 - `--full`: Every recorded field, including hashes
 - `--family`
 - `--subject`
@@ -202,7 +202,7 @@ Review seated joints, restraints, required mounts and assembly order
 
 ### `vehicle`
 
-System road, motorcycle, boat and aircraft designs, dedicated fittings and review
+System motorcycle and boat designs, dedicated fittings, wheel packs and road, motorcycle, boat and aircraft review
 
 #### `vehicle list`
 
@@ -238,7 +238,7 @@ Review supported vehicle interfaces in a selected family profile
 
 - `FILE`
 - `--profile {road,motorcycle,watercraft,aircraft}` (default road)
-- `--recipe {touring-motorcycle,harbour-launch,courier-jet}`: Opt in to dedicated-part requirements for this exact recipe
+- `--recipe {touring-motorcycle,harbour-launch}`: Opt in to dedicated-part requirements for this exact recipe
 - `--ground-y`
 - `--report`
 - `--limit` (default 100)

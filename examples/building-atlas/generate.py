@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -608,6 +609,19 @@ def desert():
     m.add(stairs(6,3),71,0,0,-3.5)
     path(m,-3,-15,6,10,484)
     return m
+
+
+@example('cathedral','Aurelia Cathedral','Cathedrals and Gothic churches',
+         'Twin bell towers frame a ribbed blue rose window and a deep pointed portal; a long slate nave, six flying buttresses and projecting transepts carry the silhouette.',
+         'https://www.lego.com/en-us/product/notre-dame-de-paris-21061',
+         fit='Keep the west front as the focal elevation; repeat lancet bays along the nave and let buttresses step down outside the aisles.',
+         avoid='Do not present it as a replica of a real cathedral or as a physically proven build; the interior is compressed.',
+         modules=['towers','rose window','flying buttresses','interior'])
+def cathedral():
+    """Composed in its own package; see cathedral/generate.py."""
+    spec=importlib.util.spec_from_file_location('atlas_cathedral',ROOT/'cathedral'/'generate.py')
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return module.scene()
 
 
 def generate(keys=None, outdir=ROOT, *, snapshots=False, views=('home','front','top')):

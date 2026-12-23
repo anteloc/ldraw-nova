@@ -12,7 +12,7 @@ from .vehicles import WHEEL_PACKS
 
 
 PROFILES = ('road', 'motorcycle', 'watercraft', 'aircraft')
-RECIPES = {'touring-motorcycle': 'motorcycle', 'harbour-launch': 'watercraft', 'courier-jet': 'aircraft'}
+RECIPES = {'touring-motorcycle': 'motorcycle', 'harbour-launch': 'watercraft'}
 
 
 def family_evidence(inspection, profile, diagnostics):
@@ -33,17 +33,6 @@ def family_evidence(inspection, profile, diagnostics):
                 diagnostics.append(issue('vehicle.assembly_fit', 'Expected one matching dedicated part at the measured interface.',
                                          instance=item.index, ref=source+'.dat', mate=target+'.dat', expected_position=at.tolist()))
         return origins
-    def symmetric_pair(first, second):
-        left, right = find(first), find(second)
-        if first == second:
-            left = [i for i in left if i.occurrence.position.x < 0]
-            right = [i for i in right if i.occurrence.position.x > 0]
-        if len(left) != 1 or len(right) != 1:
-            diagnostics.append(issue('vehicle.family_pair', 'Expected one supported part on each side.', refs=[first,second]))
-            return
-        a,b = [np.array(jsonable(i.occurrence.position)) for i in (left[0],right[0])]
-        if a[0] >= 0 or b[0] <= 0 or not np.allclose(a*[-1,1,1], b, atol=.05, rtol=0):
-            diagnostics.append(issue('vehicle.family_symmetry', 'Dedicated left/right parts must share height and longitudinal station about X=0.', refs=[first,second]))
     if profile == 'motorcycle':
         required = {'frame':'50859b', 'fairing':'85983'}
         matched('85983','50859b',(0,41.5,-60))
@@ -53,22 +42,8 @@ def family_evidence(inspection, profile, diagnostics):
                 at = np.array(jsonable(o.position)) + np.array(o.matrix.rows) @ [0,-3.7,z]
                 if not any(np.allclose(jsonable(w.occurrence.position),at,atol=.05,rtol=0) for w in find('50862')):
                     diagnostics.append(issue('vehicle.motorcycle_axle', 'Wheel is missing from a measured frame axle.', instance=frame.index, expected_position=at.tolist()))
-    elif profile == 'watercraft':
-        required = {'hull':'2551', 'seat':'4079', 'helm':'3829c01'}
     else:
-        required = {'nose':'87613', 'glazing':'87612', 'nose_floor':'87611',
-                    'rear':'87616', 'port_wing':'30355', 'starboard_wing':'30356',
-                    'engine_shell':'4868b', 'engine_core':'4869', 'pilot_seat':'4079'}
-        matched('87613','87612')
-        matched('87613','87611',(0,96,-20))
-        matched('4868b','4869')
-        symmetric_pair('30355','30356')
-        symmetric_pair('4868b','4868b')
-        for code, expected in [('30355',90),('30356',-90)]:
-            from .builder import rotation
-            for item in find(code):
-                if not np.allclose(item.occurrence.matrix.rows, rotation('y',expected).rows, atol=1e-5):
-                    diagnostics.append(issue('vehicle.wing_orientation', 'Supported swept wing must face across X with its broad root at the fuselage.', instance=item.index))
+        required = {'hull':'2551', 'seat':'4079', 'helm':'3829c01'}
     evidence = {role: [i.index for i in find(code)] for role,code in required.items()}
     for role, indices in evidence.items():
         if not indices:
@@ -169,7 +144,7 @@ def review_vehicle(model, parts, *, profile='road', recipe=None, ground_y=0.0, l
                     truncated=any(len(v)>limit for v in evidence.values()),
                     coverage=dict(geometry_complete=inspection.complete, occurrences=len(occurrences),
                                   wheel_review='not_applicable',
-                                  interfaces=('Known recipe hull/cockpit inventory' if profile=='watercraft' else 'Known recipe nose/glazing/core transforms and symmetric wing/engine positions') if recipe else 'not_checked'),
+                                  interfaces='Known recipe hull/cockpit inventory' if recipe else 'not_checked'),
                     limitations=['Dedicated-part requirements apply only to an explicitly selected recipe.',
                                  'Run assembly geometry/contact checks and open renders; part presence and alignment alone do not prove attachment or clearance.',
                                  'No buoyancy, seaworthiness, flight, balance, landing-gear, strength, minifigure fit or retail colour-availability claim.'])

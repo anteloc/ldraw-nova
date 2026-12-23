@@ -1,4 +1,4 @@
-"""Reproduce the revised candidate CSV from the seven saved benchmark reports."""
+"""Reproduce the revised candidate CSV from the six saved benchmark reports."""
 import argparse
 import csv
 import gzip
@@ -10,7 +10,7 @@ import sys
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('reports', type=Path, help='Directory containing final-0.json through final-6.json')
+    parser.add_argument('reports', type=Path, help='Directory containing final-0.json through final-5.json')
     args = parser.parse_args()
     with gzip.open('bench/design-lint/design-lint-policy-evidence.json.gz', 'rt') as source:
         models = json.load(source)['models']

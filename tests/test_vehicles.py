@@ -22,6 +22,26 @@ def errors(diagnostics):
     return [d for d in diagnostics if d['severity']=='error']
 
 
+def road_fixture():
+    """Two touring axles under a plain deck: the smallest road vehicle the road review accepts."""
+    from ldraw_tools.architecture import Module, slab
+    root=Module('road-fixture','Two touring axles on a deck; front -Z, ground Y=0')
+    running=axle('touring')
+    for sign,label in [(-1,'front'),(1,'rear')]:
+        root.add(running,0,z=sign*5,id=label+'-axle')
+    deck=Module('road-fixture-deck','Two-stud spine tying both axle holders; clear of the tyres')
+    slab(deck,-1,-7,2,14,30,71)
+    root.add(deck,71,id='deck')
+    return root.plan()
+
+
+def test_road_fixture_passes_the_road_review(official):
+    _,model,diagnostics=build_plan(road_fixture(),official)
+    report=review_vehicle(model,official)
+    assert not errors(diagnostics)
+    assert report['checks_passed'] and report['wheel_count']==4 and report['axle_count']==2
+
+
 @pytest.mark.parametrize('name', DESIGNS)
 def test_vehicle_plans_resolve_without_body_collisions_or_wheel_intrusions(official, name):
     plan = vehicle_plan(name)
@@ -84,7 +104,7 @@ def test_wide_rim_uses_its_hole_axis_without_mutating_geometry(official):
     ('asymmetry','vehicle.axle_symmetry'),
 ])
 def test_vehicle_review_catches_actual_wheel_failures(official, mutation, code):
-    plan = vehicle_plan('grand-tourer')
+    plan = road_fixture()
     wheel = next(s for s in plan['sections'] if s['name']=='axle-touring.ldr')['steps'][0]
     tyre = next(p for p in wheel if p['id']=='left-tyre')
     if mutation=='axis':
@@ -100,7 +120,7 @@ def test_vehicle_review_catches_actual_wheel_failures(official, mutation, code):
 
 
 def test_wheel_space_is_a_review_candidate_and_reports_are_bounded(official):
-    plan = vehicle_plan('grand-tourer')
+    plan = road_fixture()
     plan['sections'][0]['steps'][0].append(dict(id='obstruction', ref='3001.dat', colour=4, at=[46,-30,-100]))
     _, model, _ = build_plan(plan, official)
     report = review_vehicle(model, official, limit=1)
@@ -122,14 +142,14 @@ def test_no_wheels_is_not_a_successful_vehicle_review(official):
 
 def test_vehicle_palette_and_family_errors_are_explicit():
     with pytest.raises(ValueError, match='Unknown vehicle'):vehicle_plan('imaginary')
-    with pytest.raises(ValueError, match='vehicle palette'):vehicle_plan('pickup','botanical-bookshop')
+    with pytest.raises(ValueError, match='vehicle palette'):vehicle_plan('touring-motorcycle','botanical-bookshop')
     assert search_examples(family='vehicle',scale='microscale')['total'] == 0
     with pytest.raises(ValueError, match='Unknown vehicle detail'):detail_plan('imaginary')
     with pytest.raises(ValueError, match='vehicle palette'):detail_plan('driver-cockpit','botanical-bookshop')
 
 
 def test_unknown_wheels_warn_and_mixed_construction_is_allowed(official):
-    plan=vehicle_plan('pickup')
+    plan=road_fixture()
     plan['sections'][0]['steps'][0].extend([
         dict(id='unknown-tyre',ref='11209.dat',colour=0,at=[200,-100,0]),
         dict(id='technic',ref='3700.dat',colour=0,at=[200,-150,0]),
@@ -145,11 +165,11 @@ def test_unknown_wheels_warn_and_mixed_construction_is_allowed(official):
 def test_cli_exports_plan_and_brief_and_protects_both_paths(official, tmp_path, monkeypatch):
     from ldraw_tools import cli
     monkeypatch.setattr(cli,'get_parts',lambda *a,**kw:official)
-    target=tmp_path/'pickup.plan.json'
-    args=cli.parser().parse_args(['vehicle','plan','pickup','--output',str(target)])
+    target=tmp_path/'motorcycle.plan.json'
+    args=cli.parser().parse_args(['vehicle','plan','touring-motorcycle','--output',str(target)])
     report,status=cli.run(args)
-    assert status==0 and json.loads(target.read_text())==vehicle_plan('pickup')
-    assert json.loads((tmp_path/'pickup.plan.brief.json').read_text())['wheel_pack']=='touring'
+    assert status==0 and json.loads(target.read_text())==vehicle_plan('touring-motorcycle')
+    assert json.loads((tmp_path/'motorcycle.plan.brief.json').read_text())['profile']=='motorcycle'
     target.unlink()
     with pytest.raises(ValueError,match='Plan/brief exists'):cli.run(args)
     args.force=True
@@ -172,8 +192,10 @@ def test_saved_examples_are_reproducible_and_reports_match_current_revision(offi
         sha=hashlib.sha256(text.encode()).hexdigest()
         for report in ['validation','bom','bom-comparison','render-manifest','visual-review']+([] if is_detail else ['vehicle-check']):
             assert json.loads((folder/(report+'.json')).read_text())['source_sha256']==sha
-    assert search_examples('pickup',family='vehicle')['total']==0
-    assert search_examples('pickup',family='vehicle',scope='archive')['total']==1
+    for removed in ('pickup', 'courier'):
+        assert search_examples(removed,family='vehicle',scope='all')['total']==0
+    with pytest.raises(ValueError,match='Unknown vehicle'):vehicle_plan('pickup')
+    with pytest.raises(ValueError,match='Unknown vehicle'):vehicle_plan('courier-jet')
     assert search_examples(family='vehicle',limit=1)['truncated']
     assert search_examples('cockpit',family='vehicle',details=True)['total']==2
 
@@ -197,8 +219,6 @@ def test_vehicle_fitting_interfaces_resolve_and_are_connected(official, name):
 @pytest.mark.parametrize('name,part,delta,code', [
     ('touring-motorcycle','85983.dat',[0,8,0],'vehicle.assembly_fit'),
     ('touring-motorcycle','50861.dat',[20,0,0],'vehicle.motorcycle_wheel'),
-    ('courier-jet','87612.dat',[0,0,20],'vehicle.assembly_fit'),
-    ('courier-jet','30355.dat',[-20,0,0],'vehicle.family_symmetry'),
     ('harbour-launch','2551.dat',None,'vehicle.family_part'),
 ])
 def test_family_review_detects_missing_and_misaligned_dedicated_parts(official,name,part,delta,code):
@@ -239,7 +259,7 @@ def test_cli_vehicle_details_and_profile_selection(official,tmp_path,monkeypatch
     assert cli.run(parsed)[1]==1
 
 
-def test_aircraft_profile_does_not_require_courier_jet_parts(official):
+def test_aircraft_profile_reviews_any_airframe_generically(official):
     plan = {'version': 1, 'author': 'Tests', 'sections': [{
         'name': 'different-airframe.ldr', 'description': 'Mixed technique interface probe',
         'steps': [[{'id': 'support', 'ref': '3700.dat', 'colour': 0, 'at': [0, 0, 0]}]]}]}
@@ -249,8 +269,5 @@ def test_aircraft_profile_does_not_require_courier_jet_parts(official):
     assert report['coverage']['interfaces'] == 'not_checked'
     assert report['physical_validity'] == 'not_proven'
     assert report['diagnostics'][-1]['code'] == 'vehicle.interfaces_unreviewed'
-    recipe = review_vehicle(model, official, profile='aircraft', recipe='courier-jet')
-    assert not recipe['checks_passed']
-    assert 'vehicle.family_part' in {d['code'] for d in recipe['diagnostics']}
     with pytest.raises(ValueError, match='recipe'):
         review_vehicle(model, official, profile='aircraft', recipe='harbour-launch')

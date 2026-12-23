@@ -125,10 +125,6 @@ def test_aircraft_family_search_and_scopes():
     assert {r['key'] for r in PROMOTED if r['use'] == 'inspiration' and r['catalog_group'] == 'examples'} <= inspiration
     found = {r['id'] for r in search_examples('propeller', family='aircraft', details=True, limit=20)['results']}
     assert '10226-geared-propeller' in found
-    # Retired and removed aircraft lessons stay out of default retrieval but resolve by identity.
-    assert resolve('an225')['scope'] == 'archive' and resolve('courier-jet')['scope'] == 'archive'
-    assert resolve('airliner-engine')['scope'] == 'archive' and '7893-jet-nacelle' in resolve('airliner-engine')['lesson']
-    assert not [r for r in examples() if r['id'] in {'an225', 'courier-jet', 'airliner-engine', 'airliner-wheel-bogie'} and r['scope'] != 'archive']
 
 
 def test_readme_and_guide_links_resolve():

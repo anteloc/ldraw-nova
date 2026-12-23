@@ -10,8 +10,8 @@ import time
 
 EXAMPLES = Path(__file__).resolve().parents[1] / 'examples'
 PLANS = dict(porch='building-fittings/porch/scene.plan.json', battlement='building-fittings/battlement/scene.plan.json',
-             market='archive/building-atlas/details/market-stall/scene.plan.json', stairs='7893-boarding-stairs/scene.plan.json',
-             pickup='archive/vehicle-atlas/pickup/scene.plan.json', boombox='boombox/boombox.plan.json',
+             market='building-atlas/details/market-stall/scene.plan.json', stairs='7893-boarding-stairs/scene.plan.json',
+             boombox='boombox/boombox.plan.json',
              copper='copper-bean/copper-bean.plan.json')
 
 

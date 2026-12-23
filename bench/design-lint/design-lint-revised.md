@@ -1,6 +1,8 @@
 # Rectangular merge suggestions after the policy revision
 
-The revised rule offers **452 suggestions from 489 candidates**. Of these, **113** have well-supported connector and collision evidence and **339** need further review. The previous version offered 139 suggestions. All 15 previous rejections remain rejected. The revised rule also identifies 22 proposals that would join separate assemblies within a construction step or installed section. The [candidate ledger](design-lint-revised-candidates.csv) gives the old and new decisions, caveats, replacement and source locations for every pair.
+> 2026-12-22: the pickup input was removed together with its source model, so its rows, paragraphs and contributions to the totals were deleted and the totals recomputed from the remaining inputs; the market stall moved to `examples/building-atlas/details/market-stall`. The original seven-input figures are in git history at `5c4ddd22`.
+
+The revised rule offers **438 suggestions from 463 candidates**. Of these, **108** have well-supported connector and collision evidence and **330** need further review. The previous version offered 137 suggestions. All 15 previous rejections remain rejected. The revised rule also identifies 10 proposals that would join separate assemblies within a construction step or installed section. The [candidate ledger](design-lint-revised-candidates.csv) gives the old and new decisions, caveats, replacement and source locations for every pair.
 
 ## How to read a suggestion
 
@@ -18,9 +20,9 @@ Source and grouping checks still protect authored step and colour bindings, decl
 
 For other overlaps to qualify for a conditional suggestion, the collision classification must already exist against an original member. The applicable oriented or body depth must not increase, and the trial’s intersecting world-axis bounding box must fit within the union of qualifying original intersections, within Nova’s collision tolerance. All combinations of original members are considered when both endpoints are edited copies. Comparing footprint as well as depth catches a replacement entering a new area at the same penetration depth. The comparison uses existing bounds and witnesses. Material inside a hollow, grooved or irregular part can change while all of these measurements stay equal. [Collision evidence](../../ldraw_tools/collision.py)
 
-## Seven-model evaluation
+## Six-model evaluation
 
-Each input used the same original bytes, library, shadow data and unexhausted candidate budget. The definition-level source placements and proposed changes match the earlier evaluation for all 489 rows. Every inspected source’s SHA-256 matched the committed model after the run. [Previous investigation and evidence](design-lint-policy.md)
+Each input used the same original bytes, library, shadow data and unexhausted candidate budget. The definition-level source placements and proposed changes match the earlier evaluation for all 463 rows. Every inspected source’s SHA-256 matched the committed model after the run. [Previous investigation and evidence](design-lint-policy.md)
 
 | Model | Candidates | Previous suggestions | Well-supported | Conditional | Rejected |
 |---|---:|---:|---:|---:|---:|
@@ -28,12 +30,11 @@ Each input used the same original bytes, library, shadow data and unexhausted ca
 | Battlement | 1 | 0 | 0 | 1 | 0 |
 | Market stall | 8 | 1 | 1 | 2 | 5 |
 | Boarding stairs | 0 | 0 | 0 | 0 | 0 |
-| Pickup | 26 | 2 | 5 | 9 | 12 |
 | Boombox | 15 | 0 | 0 | 9 | 6 |
 | Copper Bean | 429 | 130 | 101 | 318 | 10 |
-| **Total** | **489** | **139** | **113** | **339** | **37** |
+| **Total** | **463** | **137** | **108** | **330** | **25** |
 
-Across the corpus, 11 previously unassessed cases became well-supported suggestions and 302 became conditional suggestions. Of the original 139 suggestions, 102 remain well-supported and 37 now explicitly flag potential seats. No corpus candidate remained unassessed. Among conditional suggestions, 315 have potential sites, 281 have pre-existing unresolved envelopes and 29 have weaker connector evidence. These caveats overlap.
+Across the corpus, 8 previously unassessed cases became well-supported suggestions and 293 became conditional suggestions. Of the original 137 suggestions, 100 remain well-supported and 37 now explicitly flag potential seats. No corpus candidate remained unassessed. Among conditional suggestions, 308 have potential sites, 274 have pre-existing unresolved envelopes and 29 have weaker connector evidence. These caveats overlap.
 
 On Copper Bean, **266 of the 276** former `unverified_mating_site` cases now yield conditional suggestions. The other ten require a connection outside the section or step-local assembly. The **18** former `no_shared_stud_support` cases yield eight well-supported and ten conditional suggestions. None needs a shared immediate support.
 
@@ -41,16 +42,14 @@ On Copper Bean, **266 of the 276** former `unverified_mating_site` cases now yie
 
 | Candidate | Decision and interpretation |
 |---|---|
-| Pickup **#24**, chassis p0010 + p0011 | Two black 3795 plates → 3032 under the body. All 32 confirmed sites survive. The hidden seam and same-section connection make this a plausible simplification. |
 | Market stall **#1**, p0001 + p0002 | Two foundation plates connect exclusively through pieces above. All 12 sites survive, four with potential grade. Offered conditionally. |
 | Copper Bean **#1**, MPD lines 1010 + 1012 | Two 3010 bricks → 3008. All 16 sites survive, eight going from confirmed to potential. Two window neighbours have pre-existing unresolved envelopes. Both caveats and the affected endpoints are visible. |
 | Copper Bean **#166**, lines 18 + 20 | Two 3070b tiles → 3069b on a 3811 baseplate. Both occupied studs survive. The old and new envelopes have the same measured depth of 4 LDU. Conditional on the heuristic seats and clearance review. |
 | Copper Bean **#392**, lines 423 + 429 | Two tiles → 87079 on separate underlying plates. All eight sites are confirmed, with no collision veto. The larger tile visibly interrupts the paving pattern. A well-supported mechanical suggestion can still be aesthetically undesirable. |
 | Copper Bean **#163** and **#164**, bench lines 1940 + 1942 and 1944 + 1946 | Each proposal mutates a definition installed three times. All three copies preserve the seats. Each reports its own envelope witness and occupied peer paths. |
 | Porch **#4**, p0029 + p0033 | All eight confirmed engagements would survive, but the larger tile would join two previously independent components. Rejected. |
-| Pickup **#21**, cabin p0041 + p0042 | The two tiles connect through the body outside the cabin. Rejected even though the completed vehicle is globally connected. The five market-stall colour splits and six boombox build-step splits also remain rejected. |
 
-The mesh views show the paving joint, the two halves of the porch, and the pickup’s hidden chassis joint in their installed context. [Copper Bean before and after](design-lint-policy-copper.webp) · [Support and boundary examples](design-lint-policy-support.webp)
+The five market-stall colour splits and six boombox build-step splits remain rejected. The mesh views show the paving joint and the two halves of the porch in their installed context. [Copper Bean before and after](design-lint-policy-copper.webp) · [Support and boundary examples](design-lint-policy-support.webp)
 
 ### Independent material review
 
@@ -73,11 +72,10 @@ The table shows previous → revised. Each cell comes from one fresh-process ben
 | Battlement | 1.24 → 1.54 | 0.33 → 0.45 | 0.00 → 0.05 | 0 → 6 | 111.3 → 111.5 |
 | Market stall | 1.50 → 1.70 | 0.42 → 0.45 | 0.07 → 0.24 | 19 → 43 | 111.2 → 111.5 |
 | Boarding stairs | 2.09 → 2.17 | 1.28 → 1.27 | 0.00 → 0.00 | 0 → 0 | 111.4 → 111.4 |
-| Pickup | 3.51 → 4.22 | 2.24 → 2.05 | 0.22 → 1.09 | 45 → 687 | 160.3 → 164.4 |
 | Boombox | 8.53 → 8.67 | 7.33 → 7.16 | 0.09 → 0.32 | 32 → 227 | 148.8 → 150.3 |
 | Copper Bean | 17.07 → 22.44 | 13.80 → 13.21 | 2.18 → 8.00 | 2,299 → 6,389 | 187.3 → 208.6 |
 
-**Differential verification covered all 489 candidates.** For the six smaller inputs, the full and indexed reports agreed, including source locations and exclusions. On Copper Bean the full-scene reference inspected the original model and ran all 429 hypothetical overlays, distributing independent trials to eight workers. Their decisions, reasons, ordered contacts, confidence, collision witnesses and installed paths agreed with the indexed evidence. A second full-scene replay checked the final endpoint layout and stationary-site safeguard. That replay reused native pair results only for identical unchanged objects and tolerance arguments. It reran the native broad phase on every complete overlay and recomputed every pair involving a replacement.
+**Differential verification covered all 463 candidates.** For the five smaller inputs, the full and indexed reports agreed, including source locations and exclusions. On Copper Bean the full-scene reference inspected the original model and ran all 429 hypothetical overlays, distributing independent trials to eight workers. Their decisions, reasons, ordered contacts, confidence, collision witnesses and installed paths agreed with the indexed evidence. A second full-scene replay checked the final endpoint layout and stationary-site safeguard. That replay reused native pair results only for identical unchanged objects and tolerance arguments. It reran the native broad phase on every complete overlay and recomputed every pair involving a replacement.
 
 **Regression results.** The full suite on the rule-change commit `571e012f` produced **844 passed, 79 failed and one skipped** using CPython 3.12. All 910 pre-existing test IDs had identical outcomes to the historical run on the indexed evaluator, including the same 79 failures and skip. All 14 new cases in that suite passed. The final stationary-contact fallback change passed the 39 focused rule and synthetic differential cases, including a simulated globally displaced engagement, together with the separate repository differentials above. Cases cover positive and negative geometric changes, confidence loss, a rotated bridge from above, a later-step bridge, independent components, nested copies, a second-copy collision witness, occupied-site competition and an increased footprint at the same overlap depth.
 
@@ -90,7 +88,7 @@ python -m bench.design_lint examples/copper-bean/copper-bean.mpd --max-candidate
 cmp /tmp/copper-indexed.json /tmp/copper-reference.json
 ```
 
-To regenerate the candidate ledger, use a fresh report directory and the seven input paths in the archived study order. Run from the repository root with Nova's Python environment active.
+To regenerate the candidate ledger, use a fresh report directory and the six input paths in the archived study order. Run from the repository root with Nova's Python environment active.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1

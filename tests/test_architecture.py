@@ -69,6 +69,7 @@ def test_named_roof_anchor_uses_body_plane(official):
 def test_each_building_is_reproducible_resolved_and_on_its_site_grid(official,key):
     from ldraw_tools.knowledge import resolve
     folder=Path(resolve(key, family='building')['model']).parent
+    assert 'archive' not in folder.parts
     generated=atlas.DESIGNS[key]['factory']().plan()
     saved=json.loads((folder/'scene.plan.json').read_text())
     assert generated==saved
@@ -91,10 +92,25 @@ def test_each_building_is_reproducible_resolved_and_on_its_site_grid(official,ke
             assert abs(phase-round(phase))<1e-6,(key,o.reference,o.position)
 
 
+# These designs became their own top-level packages; the atlas owns every other one.
+OWN_PACKAGES={'cottage','conservatory','skyline'}
+MIGRATED_DETAILS={'bench','tree','lamppost','fountain','market-stall'}
+
+
+def test_atlas_owns_and_admits_its_generated_buildings():
+    from ldraw_tools.knowledge import resolve
+    for key in set(atlas.DESIGNS)-OWN_PACKAGES:
+        row=resolve(key, family='building')
+        assert Path(row['model']).parent==ATLAS/key and row['scope']=='construction', key
+    for key in MIGRATED_DETAILS:
+        row=resolve(key, family='building')
+        assert Path(row['model']).parent==ATLAS/'details'/key and row['scope']=='construction', key
+
+
 def test_catalog_covers_each_family_and_only_current_artifacts():
     manifest=json.loads((ATLAS/'catalog.json').read_text())
     assert {r['key'] for r in manifest['examples']}==set(atlas.DESIGNS)
-    assert all(r['scope'] in {'construction', 'hold', 'archive'} for r in manifest['examples'])
+    assert all(r['scope'] in {'construction', 'hold'} for r in manifest['examples'])
     assert len(manifest['details'])>=18
     for row in manifest['examples']+manifest['details']:
         source=ATLAS/row['model'];sha=hashlib.sha256(source.read_bytes()).hexdigest()
@@ -105,8 +121,7 @@ def test_catalog_covers_each_family_and_only_current_artifacts():
 
 
 def test_bounded_example_selection_and_scale():
-    assert search_examples('farm', family='building')['total'] == 0
-    r=search_examples('farmstead',limit=2, family='building', scope='archive')
+    r=search_examples('farmstead',limit=2, family='building')
     assert r['total'] and r['results'][0]['key']=='farmstead'
     r=search_examples(scale='microscale', family='building');assert [v['key'] for v in r['results']]==['skyline']
     assert search_examples('porch',details=True)['total']

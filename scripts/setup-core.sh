@@ -12,8 +12,9 @@ fi
 ./scripts/setup-viewer.sh
 export UV_CACHE_DIR="$task_dir/.cache/uv"
 export UV_PYTHON_INSTALL_DIR="$task_dir/bin/python"
+export UV_PYTHON_PREFERENCE=only-managed
 # Nova imports LSynth configuration and runs synthesis through its own Python.
-bin/uv sync --locked --python 3.12 --extra test
+bin/uv sync --locked --python 3.13 --extra test
 # Print checkout-specific configuration without changing the user's shell profile.
 cat <<EOF_ENV
 Tools installed under $task_dir/bin; official library under $task_dir/data/ldraw.

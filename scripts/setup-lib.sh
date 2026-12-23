@@ -117,7 +117,7 @@ This will set up ldraw-nova's tools for $platform_label, all inside
 
 EOT
   row "uv $(ver UV_VERSION)" "bin/uv, bin/uvx"
-  row "Python environment" ".venv (Python 3.12, downloaded by uv into bin/python)"
+  row "Python environment" ".venv (Python 3.13, downloaded by uv into bin/python)"
   row "ldraw-xray $(ver LDRAW_XRAY_VERSION)" "bin/ldraw-xray"
   row "jev-rerank $(ver JEV_RERANK_VERSION)" "bin/jev-rerank"
   row "ldraw-annotator $(ver LDRAW_ANNOTATOR_VERSION)" "bin/ldraw-annotator"

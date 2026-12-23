@@ -132,7 +132,7 @@ results, retaining all scope and evidence gates.
 ./ldraw-agent manual export examples/10258-rounded-roof --outdir output/my-roof
 ```
 
-Results come from the package README registrations. Each identifies its lesson, scope, guide, source and available evidence. `--details` selects legacy detail aliases. Default retrieval excludes inspiration, held and retired examples; `--scope inspiration` is explicit. Current manual export checks remain separate from search admission.
+Results come from the package README registrations. Each identifies its lesson, scope, guide, source and available evidence. `--details` selects legacy detail aliases. Default retrieval excludes inspiration and held examples; `--scope inspiration` is explicit. Current manual export checks remain separate from search admission.
 
 ## Mechanism studies and reuse
 
@@ -170,16 +170,16 @@ The [Technic workflow](../guides/technic.md) covers supported ports, seated pins
 ./ldraw-agent vehicle wheels touring
 ./ldraw-agent vehicle details driver-cockpit --output output/cockpit.plan.json
 ./ldraw-agent examples --family vehicle --details
-./ldraw-agent vehicle plan pickup --palette desert-utility --output output/pickup.plan.json
+./ldraw-agent vehicle plan harbour-launch --output output/launch.plan.json
 ./ldraw-agent examples --family vehicle --limit 3
-./ldraw-agent vehicle check output/pickup.mpd --report output/pickup.vehicle.json
+./ldraw-agent vehicle check output/car.mpd --report output/car.vehicle.json
 ```
 
 `vehicle plan` writes an ordinary editable plan and a sibling `.brief.json`,
 resolving parts before writing; use `--force` to replace either. Run normal
 `build`/`validate --geometry` afterwards. Vehicle palettes also appear under
 `design palettes`; architectural detail recipes require architectural palettes.
-Example search has no default subject family; retired recipes are excluded from default retrieval.
+Example search has no default subject family.
 
 `vehicle details` lists six dedicated fitting recipes or exports a named recipe
 as a plan, using vehicle palettes and protecting existing files with `--force`.
@@ -187,11 +187,11 @@ as a plan, using vehicle palettes and protecting existing files with `--force`.
 
 `vehicle check` accepts `--profile road|motorcycle|watercraft|aircraft`, optional `--recipe`, `--section`, `--colour`, `--ground-y`, `--limit` and `--max-instances`. Mixed System/Technic construction is allowed. Road and motorcycle profiles check supported wheel layouts in their documented frame; unknown wheels remain unreviewed. Aircraft and watercraft profiles report interfaces as `not_checked` unless an exact recipe is requested.
 
-Use `--recipe courier-jet` with `--profile aircraft`, `harbour-launch` with `watercraft`, or `touring-motorcycle` with `motorcycle` to require those recipes' particular parts and measured alignments. These requirements do not apply to other designs. All profiles retain `physical_validity: not_proven`; assembly validation and opened images remain necessary.
+Use `--recipe harbour-launch` with `--profile watercraft` or `touring-motorcycle` with `motorcycle` to require those recipes' particular parts and measured alignments. These requirements do not apply to other designs. All profiles retain `physical_validity: not_proven`; assembly validation and opened images remain necessary.
 
 ```sh
 ./ldraw-agent vehicle check output/jet.mpd --profile aircraft
-./ldraw-agent vehicle check output/courier.mpd --profile aircraft --recipe courier-jet
+./ldraw-agent vehicle check output/launch.mpd --profile watercraft --recipe harbour-launch
 ```
 
 ### General discovery
@@ -417,8 +417,8 @@ results stay empty; broaden the construction role deliberately or use raw
 [source discovery](../guides/find-references.md).
 
 Default scope includes guidance, construction lessons and tutorials. Explicit
-scopes include `inspiration`, `diagnostic`, `research`, `archive` and `hold`.
-`all` is for auditing. Retired/held examples can be resolved by exact ID so their
+scopes include `inspiration`, `diagnostic`, `research` and `hold`.
+`all` is for auditing. Held examples can be resolved by exact ID so their
 reason is visible; this does not authorize reusable export. A changed registered
 model is automatically held until its visual/evidence review is reconciled.
 

@@ -1,6 +1,8 @@
 # Rectangular merge lint performance
 
-The optimized rule produced byte-identical diagnostic JSON on all seven evaluation inputs. On Copper Bean it assessed all 429 candidates in **21.58 s** including library acquisition and serialization, compared with **1,391.73 s** in the original implementation. Of the optimized total, **2.87 s** was candidate assessment and **17.65 s** was baseline geometry validation. The result contained 130 accepted and 299 unassessed candidates, with no budget exclusions.
+> 2026-12-22: the pickup input was removed together with its source model, so its rows, paragraphs and contributions to the totals were deleted and the totals recomputed from the remaining inputs; the market stall moved to `examples/building-atlas/details/market-stall`. The original seven-input figures are in git history at `5c4ddd22`.
+
+The optimized rule produced byte-identical diagnostic JSON on all six evaluation inputs. On Copper Bean it assessed all 429 candidates in **21.58 s** including library acquisition and serialization, compared with **1,391.73 s** in the original implementation. Of the optimized total, **2.87 s** was candidate assessment and **17.65 s** was baseline geometry validation. The result contained 130 accepted and 299 unassessed candidates, with no budget exclusions.
 
 ## What runs once
 
@@ -17,7 +19,7 @@ The per-invocation `LintSceneIndex` uses stable occurrence IDs for geometry, fra
 
 The local matcher is enabled for pyldraw3 1.7.0 and the original stable occurrence ordering. A different version, unavailable frames, nonmonotone ordering, or a managed Technic port on a changed member or replacement sends the trial through the original full-scene contact and collision code. Unchanged managed-to-managed contacts keep their validated fit evidence. The internal `reference=True` entry point independently reconstructs the original scene and runs whole-scene trials. Both paths use the same policy and diagnostic construction. [Rule implementation](../../ldraw_tools/design_lint.py)
 
-## Seven-model benchmark
+## Six-model benchmark
 
 Timings and memory are shown as **original → optimized**. The first pair is an uninstrumented end-to-end CLI measurement from process launch through complete JSON output. The other columns come from separate instrumented runs. Baseline seconds include geometry validation and, in the original, the duplicate root geometry and contact inspection. Candidate seconds sum the assessments, including the first use of the local spatial index. Enumeration, library acquisition, source validation, report formatting and interpreter startup are outside those two phase columns.
 
@@ -27,7 +29,6 @@ Timings and memory are shown as **original → optimized**. The first pair is an
 | Battlement | 100 | 1.24 → 1.08 | 0.42 → 0.33 | 0.001 → 0.000 | 112.2 → 111.4 |
 | Market stall | 100 | 1.41 → 1.14 | 0.46 → 0.28 | 0.087 → 0.057 | 112.0 → 111.4 |
 | Boarding stairs | 100 | 1.81 → 1.78 | 1.47 → 1.31 | 0.000 → 0.000 | 112.2 → 111.3 |
-| Pickup | 100 | 4.55 → 3.00 | 3.63 → 1.98 | 1.416 → 0.410 | 160.0 → 160.3 |
 | Boombox | 100 | 15.04 → 7.40 | 14.08 → 7.44 | 4.798 → 0.147 | 149.1 → 148.9 |
 | Copper Bean | 25 | 103.62 → 14.53 | 31.15 → 14.69 | 103.267 → 0.230 | 190.4 → 186.0 |
 
@@ -43,11 +44,10 @@ Occurrence pairs count generic narrow-phase `_paired_contacts` invocations. Feat
 | Battlement | 186 → 93 | 0 → 0 | 1,568 → 784 | 0 → 0 |
 | Market stall | 252 → 126 | 120 → 19 | 2,000 → 1,000 | 696 → 248 |
 | Boarding stairs | 106 → 53 | 0 → 0 | 1,374 → 687 | 0 → 0 |
-| Pickup | 2,102 → 1,051 | 2,074 → 45 | 12,602 → 6,301 | 12,794 → 960 |
 | Boombox | 10,056 → 5,028 | 5,012 → 32 | 126,334 → 63,167 | 63,127 → 88 |
 | Copper Bean | 16,016 → 8,008 | 71,997 → 94 | 100,650 → 50,325 | 453,218 → 912 |
 
-Across the seven model/budget combinations, 19 candidates reached a trial contact query. The optimized path used **0 full-scene fallbacks out of 19**, for **0 s** of fallback work. A separate forced-fallback run on the porch exercised all six trials. Their complete candidate assessments took **0.208 s** together, with 549 pair comparisons. The baseline still ran once and the report matched the original. Candidates stopped at an earlier policy check do not count as fallback opportunities.
+Across the six model/budget combinations, 17 candidates reached a trial contact query. The optimized path used **0 full-scene fallbacks out of 17**, for **0 s** of fallback work. A separate forced-fallback run on the porch exercised all six trials. Their complete candidate assessments took **0.208 s** together, with 549 pair comparisons. The baseline still ran once and the report matched the original. Candidates stopped at an earlier policy check do not count as fallback opportunities.
 
 ### Copper Bean with larger budgets
 
@@ -72,9 +72,9 @@ The complete test suite ran on both revisions in isolated checkouts with the sam
 | Original implementation, `0e195253` | 818 | 79 | 1 | 359.44 |
 | Optimized implementation, `25c11e0e` | 830 | 79 | 1 | 537.25 |
 
-All 897 unchanged test IDs had identical outcomes, including the same 79 failures and skip. One previously passing lost-site test now runs against both match paths and passed twice. Eleven additional cases passed. The full-suite failures predate this change in this environment, including existing Technic, flex, review-tool and sandbox-dependent fixtures. The seven repository differential cases took 185.9 s within the optimized suite.
+All 897 unchanged test IDs had identical outcomes, including the same 79 failures and skip. One previously passing lost-site test now runs against both match paths and passed twice. Eleven additional cases passed. The full-suite failures predate this change in this environment, including existing Technic, flex, review-tool and sandbox-dependent fixtures. The repository differential cases took 185.9 s within the optimized suite (seven cases at the time of measurement).
 
-The differential tests compare entire reports on all seven inputs. Synthetic trials compare ordered contact objects with residuals, exact collision dictionaries and graph partitions against full recomputation. They exercise a bridge removal that splits one component and joins another, a cap bridging independent supports, two simultaneous replacements with competing coincident seats, rotated and repeated nested placements, an obstruction in only the second copy and a forced version fallback. Source pointers, effective colours and first decisive reasons are included in report equality. All inspected repository inputs retain their original committed bytes. [Differential tests](../../tests/test_design_lint_differential.py) · [Rule fixtures](../../tests/test_design_lint.py)
+The differential tests compare entire reports on all repository inputs. Synthetic trials compare ordered contact objects with residuals, exact collision dictionaries and graph partitions against full recomputation. They exercise a bridge removal that splits one component and joins another, a cap bridging independent supports, two simultaneous replacements with competing coincident seats, rotated and repeated nested placements, an obstruction in only the second copy and a forced version fallback. Source pointers, effective colours and first decisive reasons are included in report equality. All inspected repository inputs retain their original committed bytes. [Differential tests](../../tests/test_design_lint_differential.py) · [Rule fixtures](../../tests/test_design_lint.py)
 
 Benchmarks used a warm library index, a fresh process for each configuration, CPython 3.14.4, pyldraw3 1.7.0, an AMD Ryzen 9 8945HS and one OpenBLAS thread. Both revisions used identical input paths, the same library and repository shadow tree, and the same budgets. The uninstrumented measurements ran the CLI module in alternating revision order. Instrumented totals run from Nova imports through library acquisition, lint and JSON serialization. Peak RSS is the operating system’s high-water mark for the whole worker, including native allocations. Times are observations from single runs on a shared host. Pair counts and report equality are deterministic.
 

@@ -53,7 +53,11 @@ An error must fire less than once per 1,000 official placements; anything noisie
 
 ### Design lint
 
-`ldraw_tools/design_lint.py` uses a fast contact path only for the pinned pyldraw3; after a dependency change, `tests/test_design_lint_differential.py` must still match the full-scene reference on its seven repository models. The [design plan](../../bench/design-lint/design-linter.md), evaluation reports and the evidence read by `bench/design_lint*.py` live in `bench/design-lint/`.
+`ldraw_tools/design_lint.py` uses a fast contact path only for the pinned pyldraw3; after a dependency change, `tests/test_design_lint_differential.py` must still match the full-scene reference on its six repository models. The [design plan](../../bench/design-lint/design-linter.md), evaluation reports and the evidence read by `bench/design_lint*.py` live in `bench/design-lint/`.
+
+## Learn from output/
+
+`output/` is the agents' work directory: one folder per task with plans, generators, `metrics.md` timings, review bundles, notes and, when `LDRAW_AGENT_TRACE` is set, a JSONL trace of every CLI call. It is the source for forensics: which lessons and references agents actually used, how they used them, what worked and what failed. It is never an example source; agents are told not to search it, and nothing in `ldraw_tools` indexes it. Promote a construction from `output/` only through a package registration with its own review (for aircraft, the atlas `--install` gates).
 
 ## Change the knowledge base
 

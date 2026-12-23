@@ -1,5 +1,7 @@
 # Rectangular merge suggestions in attachment-based plans
 
+> 2026-12-22: the pickup input was removed together with its source model, so its rows, paragraphs and contributions to the totals were deleted and the totals recomputed from the remaining inputs; the market stall moved to `examples/building-atlas/details/market-stall`. The original seven-input figures are in git history at `5c4ddd22`.
+
 Copper Bean’s original plan now produces 101 well-supported suggestions, 318 conditional suggestions and 10 rejections. All 429 candidates received a decision. The absolute-placement control has the same physical evidence. Six of the model’s 1,022 occurrences have incomplete connector metadata, so both builds still report partial coverage. The 10 rejections would join separate assemblies at the candidate’s build step.
 
 ## Which dependencies matter
@@ -56,12 +58,11 @@ Median wall seconds from three fresh CLI processes per configuration on one pinn
 | Battlement | 0 | 1 | 0 | 0 | 1.31 | 1.25 | 1.20 |
 | Market stall | 1 | 2 | 5 | 0 | 1.27 | 1.41 | 1.43 |
 | Boarding stairs | 0 | 0 | 0 | 0 | 2.00 | 1.86 | 1.88 |
-| Pickup | 5 | 9 | 12 | 0 | 3.43 | 4.09 | 4.06 |
 | Boombox | 0 | 9 | 6 | 0 | 8.85 | 8.78 | 7.16 |
 | Copper Bean, authored | 101 | 318 | 10 | 0 | 9.25 | 14.74 | 12.68 |
 | Copper Bean, absolute control | 101 | 318 | 10 | 0 | 9.28 | 14.62 | 12.79 |
 
-Across the seven distinct models there were 113 well-supported, 339 conditional and 37 rejected candidates. Boarding stairs, Pickup and Copper Bean reported incomplete connector metadata for four, eight and six occurrences respectively. Copper Bean also reported 215 adjacencies without a reviewed replacement size. No candidate budget was set. The on/off ranges overlap for Battlement, Boarding Stairs and Boombox. Their small negative median differences reflect timing variation.
+Across the six distinct models there were 108 well-supported, 330 conditional and 25 rejected candidates. Boarding stairs and Copper Bean reported incomplete connector metadata for four and six occurrences respectively. Copper Bean also reported 215 adjacencies without a reviewed replacement size. No candidate budget was set. The on/off ranges overlap for Battlement, Boarding Stairs and Boombox. Their small negative median differences reflect timing variation.
 
 On the same absolute control, revision `f48d2682` took 9.12 s without lint, 28.84 s with lint and 26.73 s standalone (three-run medians). The current automatic build takes 14.62 s. The added build time fell from 19.73 s to 5.34 s, a 73% reduction. The original integration report measured 30.45 s of additional time on a separate run. On the attachment-based plan automatic lint now adds 5.49 s and delivers all 419 suggestions. The previous branch skipped the contact baseline on that plan and returned 429 unassessed candidates, so its original-plan time measured different work.
 
@@ -69,7 +70,7 @@ On the same absolute control, revision `f48d2682` took 9.12 s without lint, 28.8
 
 All 429 decisions in the mounted plan and its control were compared with the Copper Bean MPD report from the previous full-scene verification. Status, reason, installed paths, effective colours, replacement part and transform, ordered contact endpoints, grades, confidence, collision witnesses and caveats agreed. Each of the 858 source pointers per plan resolved to the expected placement ID, part and authored colour. The full standalone candidate lists also matched their corresponding build reports, including source locations. Enabled and disabled builds of both forms reproduced the committed example MPD’s 75,803 bytes (SHA-256 `5a4aa4f553f1c21c30972880b0af819b0863828d50688712986d601f7ff0a504`). [Full-scene comparison and replay instructions](design-lint-revised.md#performance-and-verification)
 
-The focused rule and differential suites passed all 58 collected cases, including all seven live repository comparisons against the native reference. The Copper Bean live reference test selects 25 candidates. The comparison above covers the remaining candidates using the archived full-scene evidence. The additional default-roll rebuild regression passed individually. The existing policy-study harness also ran successfully on all ten porch candidates.
+The focused rule and differential suites passed all 58 collected cases, including all live repository comparisons against the native reference. The Copper Bean live reference test selects 25 candidates. The comparison above covers the remaining candidates using the archived full-scene evidence. The additional default-roll rebuild regression passed individually. The existing policy-study harness also ran successfully on all ten porch candidates.
 
 The full suite ran in an isolated checkout with the same library and tool links as the build-integration run. It took 721.53 s and reported **858 passed, 78 failed and one skipped**. Comparing JUnit test IDs with the earlier 850/78/1 run, every existing test retained its outcome and all eight new cases passed. The focused run above covered the final scene-snapshot compatibility adjustment. The later automatic-roll regression adds one passing case outside the full-suite count.
 
@@ -80,7 +81,7 @@ Run from the repository root with the pinned Python dependencies, parts and shad
 ```sh
 export OPENBLAS_NUM_THREADS=1
 .venv/bin/python -m bench.design_lint_builds --rounds 3 \
-    --models porch battlement market stairs pickup boombox copper absolute \
+    --models porch battlement market stairs boombox copper absolute \
     --absolute-control "$work/copper-absolute.plan.json"
 ./ldraw-agent build examples/copper-bean/copper-bean.plan.json \
     --output "$work/original.mpd" --report "$work/report.json"

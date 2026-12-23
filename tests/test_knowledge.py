@@ -19,7 +19,7 @@ def test_default_is_allowlisted_and_never_falls_back_to_research(tmp_path):
     register(tmp_path,'frame',lesson='Supported wheel axle')
     register(tmp_path,'inspiration',scope='inspiration',lesson='Quantum zeppelin')
     register(tmp_path,'held',scope='hold',lesson='Quantum zeppelin')
-    register(tmp_path,'archive',scope='archive',lesson='Quantum zeppelin')
+    register(tmp_path,'research',scope='research',lesson='Quantum zeppelin')
     raw=tmp_path/'examples/raw';raw.mkdir();(raw/'README.md').write_text('Quantum zeppelin')
     assert search('Quantum',root=tmp_path)['results']==[]
     assert [r['id'] for r in search('Quantum',scope='inspiration',root=tmp_path)['results']]==['inspiration']
@@ -71,18 +71,13 @@ def test_paths_are_confined_and_queries_are_literals(tmp_path):
     with pytest.raises(ValueError,match='escapes'):examples(tmp_path)
 
 
-def test_all_legacy_aliases_resolve_with_the_planned_retirements():
+def test_non_default_entries_stay_out_of_default_search():
     root=Path(__file__).resolve().parents[1]
-    ledger=json.loads((root/'tests/fixtures/knowledge-migration/example-migration-ledger.json').read_text())
-    records=examples(root)
-    by_alias={a:r for r in records for a in r['aliases']}
-    assert all(row['alias'] in by_alias for row in ledger['legacy_catalog_aliases'])
-    for row in ledger['retired_catalog_entries']:
-        assert by_alias[row['alias']]['scope']=='archive'
+    by_alias={a:r for r in examples(root) for a in r['aliases']}
     assert by_alias['technic:service-platform']['id']==by_alias['technic:mounted-frame-named']['id']
     assert by_alias['reference:rounded-cockpit-shell']['scope']=='hold'
     assert 'body' in by_alias['reference:rounded-cockpit-shell']['lesson']
-    assert all(r['scope'] not in {'hold','archive','inspiration','research','diagnostic'}
+    assert all(r['scope'] not in {'hold','inspiration','research','diagnostic'}
                for r in search('',limit=1000,only_examples=True,root=root)['results'])
 
 
@@ -123,35 +118,56 @@ def test_grouped_lessons_export_their_actual_source_directory(tmp_path):
     assert export_directory('group', root=tmp_path) == source.parent
 
 
-def test_generated_gallery_does_not_readmit_archived_examples(tmp_path):
+def test_generated_gallery_does_not_admit_held_examples(tmp_path):
     from ldraw_tools.knowledge import write_compat_catalog
     register(tmp_path, 'current', lesson='Sideways panel attachment')
-    register(tmp_path, 'retired', scope='archive', lesson='Old template')
+    register(tmp_path, 'retired', scope='hold', lesson='Old template')
     out = tmp_path/'catalog'; out.mkdir()
     write_compat_catalog('test', out, root=tmp_path)
     catalog = json.loads((out/'catalog.json').read_text())
     rows = catalog['examples'] + catalog['details']
-    assert {r['id']: r['scope'] for r in rows} == {'current':'construction', 'retired':'archive'}
+    assert {r['id']: r['scope'] for r in rows} == {'current':'construction', 'retired':'hold'}
     html = (out/'index.html').read_text()
     assert 'Sideways panel attachment' in html and 'Old template' not in html
 
 
-def test_promoted_sources_and_relocated_geometry_match_preserved_hashes():
+def test_boombox_review_matches_its_model():
     root = Path(__file__).resolve().parents[1]
-    manifest = json.loads((root/'tests/fixtures/knowledge-migration/package-relocations.json').read_text())
-    for row in manifest['files']:
-        if Path(row['path']).suffix.lower() in {'.mpd', '.ldr', '.dat', '.png', '.jpg'}:
-            # A later recorded correction may replace geometry or renders; `sha256` stays the relocated original.
-            expected = row['current_sha256'] if 'change' in row else row['sha256']
-            assert hashlib.sha256((root/row['path']).read_bytes()).hexdigest() == expected, row['path']
     row = resolve('boombox',root=root)
     assert row['scope'] == 'construction'
     evidence = json.loads(Path(row['visual_review']).read_text())
     assert row['model_sha256'] == evidence['source_sha256']
     assert len(evidence['sections']) == 6
-    # The An-225 package was removed on 2026-11-10; only its retirement tombstone remains.
-    tomb = resolve('an225',root=root)
-    assert tomb['scope'] == 'archive' and 'model' not in tomb
+
+
+def test_archive_scope_is_rejected(tmp_path):
+    register(tmp_path, 'old', scope='archive')
+    with pytest.raises(ValueError, match='Invalid knowledge scope'):
+        examples(tmp_path)
+
+
+@pytest.mark.parametrize('identity', ['an225', 'courier-jet', 'airliner-engine', 'airliner-wheel-bogie'])
+def test_removed_models_no_longer_resolve(identity):
+    with pytest.raises(ValueError, match='Unknown'):
+        resolve(identity)
+
+
+def test_no_registration_points_into_the_removed_archive():
+    root = Path(__file__).resolve().parents[1]
+    assert not (root/'examples/archive').exists()
+    paths = [str(row[key]) for row in examples(root) for key in ('guide', 'model', 'plan', 'generator', 'preview') if row.get(key)]
+    assert not [p for p in paths if '/examples/archive/' in p]
+
+
+def test_output_work_dirs_are_never_indexed(tmp_path):
+    register(tmp_path, 'kept', lesson='Supported wheel axle')
+    work = tmp_path/'output/half-done'
+    work.mkdir(parents=True)
+    entry = dict(id='half-done', title='half-done', scope='construction', lesson='Supported wheel axle',
+                 aliases=['test:half-done'], families=['test'])
+    (work/'README.md').write_text('```ldraw-knowledge\n'+json.dumps([entry])+'\n```\n')
+    assert [r['id'] for r in examples(tmp_path)] == ['kept']
+    assert [r['id'] for r in search('axle', root=tmp_path)['results']] == ['kept']
 
 
 def test_registered_manual_export_carries_corrected_lesson(tmp_path):
