@@ -291,15 +291,9 @@ def seat(support_frame, support_code, moving_code, options, parts, orientation=N
     if orientation is None:
         base = turning(socket_axis, -stud_axis)
         if roll is None and moving_code.casefold().endswith('.dat'):
-            # Default: the quarter turn that seats the most studs; ties keep the smallest turn.
-            best = None
-            for turn in (0, 90, 180, 270):
-                candidate = about(-stud_axis, turn) @ base
-                origin = target - candidate @ socket_at
-                count = mated(support_frame, support_code, (candidate, origin), moving_code, parts)
-                if best is None or count > best[0]:
-                    best = (count, turn)
-            roll = best[1]
+            def count(turned):
+                return mated(support_frame, support_code, (turned, target - turned @ socket_at), moving_code, parts)
+            roll = max(quarter_turns(-stud_axis, base, rotation), key=lambda turn: count(about(-stud_axis, turn) @ base))
         orientation = about(-stud_axis, roll or 0) @ base
     elif roll:
         raise ValueError('Use on.roll or orient, not both')
@@ -325,6 +319,17 @@ def mated(support_frame, support_code, moving_frame, moving_code, parts, hanging
     fixed = [(rs @ np.array(s['at']) + ts, rs @ np.array(s['axis'])) for s in fixed]
     loose = [(rm @ np.array(s['at']) + tm, rm @ np.array(s['axis'])) for s in loose]
     return sum(any(np.linalg.norm(p - q) < 0.05 and a @ b < -0.999 for q, b in loose) for p, a in fixed)
+
+
+def quarter_turns(axis, base, support):
+    """Turns about ``axis`` to try for a part at ``base``: square to the grid, then square to a support at an angle.
+
+    The first turn that covers the most studs is the default one.
+    """
+    across = [min(frame.T, key=lambda column: abs(column @ axis)) for frame in (base, support)]
+    mine, its = (v - (v @ axis) * axis for v in across)
+    angle = math.degrees(math.atan2(axis @ np.cross(mine, its), mine @ its)) % 90
+    return [start + turn for start in ([0] if min(angle, 90 - angle) < 1e-4 else [0, angle]) for turn in (0, 90, 180, 270)]
 
 
 def hang(support_frame, support_code, moving_code, options, parts, orientation=None):
@@ -356,14 +361,9 @@ def hang(support_frame, support_code, moving_code, options, parts, orientation=N
     if orientation is None:
         base = turning(stud_axis, -socket_axis)
         if roll is None and moving_code.casefold().endswith('.dat'):
-            best = None
-            for turn in (0, 90, 180, 270):
-                candidate = about(socket_axis, turn) @ base
-                origin = target - candidate @ stud_at
-                count = mated(support_frame, support_code, (candidate, origin), moving_code, parts, hanging=True)
-                if best is None or count > best[0]:
-                    best = (count, turn)
-            roll = best[1]
+            def count(turned):
+                return mated(support_frame, support_code, (turned, target - turned @ stud_at), moving_code, parts, hanging=True)
+            roll = max(quarter_turns(socket_axis, base, rotation), key=lambda turn: count(about(socket_axis, turn) @ base))
         orientation = about(socket_axis, roll or 0) @ base
     elif roll:
         raise ValueError('Use under.roll or orient, not both')

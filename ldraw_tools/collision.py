@@ -6,6 +6,8 @@ import numpy as np
 from .common import jsonable
 
 TOLERANCE = 1e-5  # LDU; touching faces are not penetration.
+ROUNDING = 0.5  # LDU of body overlap that is CAD rounding, as in ldraw-mujoco: parts at an angle rarely fit exactly.
+ROOF = 4  # LDU; the solid top of a brick or plate above its hollow underside.
 
 
 def oriented_box(item, profile=None):
@@ -54,6 +56,13 @@ def penetration(first, second, tolerance=TOLERANCE):
     return None if found is None else found[0]
 
 
+def across_underside(first, second, depth, axis):
+    """One body stands at right angles in the hollow underside of the other, so the boxes cannot tell whether they clash."""
+    (_, a, ha), (_, b, hb) = first, second
+    return abs(a[:, 1] @ b[:, 1]) < 0.1 and any(push @ down > 0.999 and depth <= 2 * half - ROOF + TOLERANCE
+                                                for push, down, half in ((axis, a[:, 1], ha[1]), (-axis, b[:, 1], hb[1])))
+
+
 def collision_pairs(inspection, regular, *, moving=None):
     """Yield AABB candidates, refined by oriented geometry/body envelopes.
 
@@ -84,11 +93,12 @@ def collision_pairs(inspection, regular, *, moving=None):
                 status = 'oriented_bounds_separated' if oriented is None else 'review_oriented_bounds'
             ba, bb = bodies.get(first.index), bodies.get(second.index)
             if status != 'oriented_bounds_separated' and ba is not None and bb is not None:
-                found = separation(ba, bb)
-                if found is not None:
-                    depth, axis = found
+                found = separation(ba, bb, ROUNDING)
+                if found is None:
+                    status = 'stud_zone_overlap_review_connections'
+                elif not across_underside(ba, bb, *found):
+                    status, (depth, axis) = 'rectangular_body_overlap', found
                     push = [round(float(v), 4) + 0.0 for v in axis * depth]
-                status = 'rectangular_body_overlap' if depth is not None else 'stud_zone_overlap_review_connections'
             yield dict(instances=indices, depths=depths.tolist(), status=status,
                        body_penetration=depth, oriented_penetration=oriented,
                        **({'separation': push} if push is not None else {}))

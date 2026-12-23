@@ -88,9 +88,9 @@ def test_a_broken_script_is_named_and_the_others_are_drawn(tmp_path, fake_x2cad)
 def test_real_sheets_are_readable_images(tmp_path):
     if not tool_path('x2cad'):
         pytest.skip('Requires x2cad from ./setup.sh')
-    path = model(tmp_path, 'top.ldr', title='[AI-GENERATED] Café, "Porto"')
+    path = model(tmp_path, 'long-name' * 12 + '.ldr', '0057 - top.ldr', '0108.ldr', title='[AI-GENERATED] Café, "Porto"')
     report, status = schematics.schematics(path, library_path())
-    assert status == 0, report
+    assert status == 0 and not any(sheet['warnings'] for sheet in report['sheets']), report
     for name in ('overview', 'cuts', 'plans', 'submodels'):
         header = (tmp_path / f'schematics/{name}.png').read_bytes()[:24]
         assert max(struct.unpack('>II', header[16:24])) == 3000

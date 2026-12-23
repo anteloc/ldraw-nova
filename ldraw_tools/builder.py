@@ -238,7 +238,7 @@ def leaf_frame(target, model, placed, identity, mode):
         raise ValueError(f"{mode} {target!r} must name an earlier placement in this section (or module/part path)")
     piece = placed[target][0]
     if not piece.reference.casefold().endswith(".dat"):
-        raise ValueError(f"{mode} {target!r} is a section; name a part inside it, e.g. {target}/ID")
+        raise ValueError(f"{mode} {target!r} is a section; name a part inside it, e.g. {target}/{identity.names(piece.reference)[0]}")
     return piece.reference, (np.asarray(piece.matrix.rows, float), np.asarray(jsonable(piece.position), float))
 
 
@@ -290,7 +290,7 @@ def connector_placement(entry, model, placed, identity, parts, context):
         support_code = piece.reference
         frame = (np.asarray(piece.matrix.rows, float), np.asarray(jsonable(piece.position), float))
     if not support_code.casefold().endswith(".dat"):
-        raise ValueError(f"{mode}.to {target!r} is a section; name a part inside it, e.g. {target}/ID")
+        raise ValueError(f"{mode}.to {target!r} is a section; name a part inside it, e.g. {target}/{identity.names(support_code)[0]}")
     fixed = orient(entry["orient"]["up"], entry["orient"].get("x")) if "orient" in entry else None
     if mode == "under":
         rotation_matrix, position, details = hang(frame, support_code, entry["ref"], options, parts, orientation=fixed)
@@ -309,6 +309,36 @@ def connector_placement(entry, model, placed, identity, parts, context):
         context.setdefault("seats", []).append(dict(section=model.name, placement=entry["id"], mode=mode, on=target,
                                                     **record))
     return Vector(*position), Matrix(rotation_matrix.tolist())
+
+
+def changed_section(entry, models, copies, pending, identity, anchors, parts):
+    """The name of a copy of the entry's section with its ``recolour`` and ``mirror`` applied."""
+    from .mirror import mirror_section
+    from .section_copies import recolour_section
+    ref = entry["ref"]
+    section = next((m for m in models.values() if normalized(m.name) == normalized(ref)), None)
+    if section is None or ref.casefold().endswith(".dat"):
+        raise ValueError(f"{'mirror' if 'mirror' in entry else 'recolour'} applies to a section placement; {ref} is a single part")
+    if "recolour" in entry:
+        section = recolour_section(section, {int(old): new for old, new in entry["recolour"].items()}, models, copies, parts)
+        anchors[normalized(section.name)] = anchors.get(normalized(ref), {})
+    if "mirror" in entry:
+        section = mirror_section(section, entry["mirror"], models, copies, parts)
+    for name, original in copies.items():
+        route = next((flex["id"] for model, flex, _ in pending if model is original), None)
+        if route:
+            raise ValueError(f"{original.name} holds the generated route {route!r}, which a copy would lose: "
+                             "place the hose or chain outside the module")
+        identity.copied(original.name, models[name])
+    return section.name
+
+
+def attach_sections(root, models, authored):
+    """Give the root its sections: all the plan's own, but of an asset only what the model uses."""
+    from .document import dependency_closure
+    root.submodels = {normalized(m.name): m for m in models.values() if m is not root}
+    used = authored | {normalized(m.name) for m in dependency_closure(root)}
+    root.submodels = {key: m for key, m in root.submodels.items() if key in used}
 
 
 def build_plan(plan, parts, *, instance_limit=100000, asset_reports=None, context=None):
@@ -337,11 +367,12 @@ def build_plan(plan, parts, *, instance_limit=100000, asset_reports=None, contex
                 raise ValueError(f"Duplicate section {sub.name}; extract assets with unique namespaces")
             from dataclasses import replace
             models[sub.name] = replace(sub, submodels={})
+            identity.imported[normalized(sub.name)] = sub.pieces
     known = set(map(normalized, models))
     anchors = {normalized(s["name"]): {name:frame(value) for name,value in s.get("anchors",{}).items()} for s in plan["sections"]}
     regular = profiles()
     pending = []
-    made_mirrors = {}
+    copies = {}
     for section in dependency_order(plan["sections"]):
         model = models[section["name"]]
         model.set_header(description=section["description"], name=model.name, author=section.get("author",plan["author"]), ldraw_org="Model")
@@ -378,17 +409,9 @@ def build_plan(plan, parts, *, instance_limit=100000, asset_reports=None, contex
                         raise ValueError(f"Unknown reference {ref}; search/inspect the library first")
                     if entry["colour"] not in parts.colours_by_code or entry["colour"] == 24:
                         raise ValueError(f"Unknown or unsuitable placement colour {entry['colour']}")
-                    if "mirror" in entry:
-                        if ref.casefold().endswith(".dat") or normalized(ref) not in known:
-                            raise ValueError("mirror applies to a section placement: build the module once and place "
-                                             "it again with \"mirror\": \"x\"")
-                        from .mirror import mirror_model
-                        source = next(m for n, m in models.items() if normalized(n) == normalized(ref))
-                        mirrored = mirror_model(source, entry["mirror"], models, parts, made_mirrors)
-                        for made in made_mirrors.values():
-                            identity.mirror(made.name, made_mirrors)
-                        known.update(map(normalized, made_mirrors))
-                        ref = mirrored.name
+                    if entry.keys() & {"recolour", "mirror"}:
+                        ref = changed_section(entry, models, copies, pending, identity, anchors, parts)
+                        known.update(map(normalized, copies))
                         entry = dict(entry, ref=ref)
                     if "orient" in entry:
                         from .placement import orient
@@ -460,7 +483,8 @@ def build_plan(plan, parts, *, instance_limit=100000, asset_reports=None, contex
                     raise BuildError(str(exc), **identity.where(model.name, entry['id'])) from exc
     root = models[names[0]]
     # MPD namespace is shared across all sections; serializer emits each section once.
-    root.submodels = {normalized(m.name): m for m in list(models.values())[1:]}
+    authored = set(map(normalized, names))
+    attach_sections(root, models, authored)
     if pending:
         # All rigid transforms use the existing builder. Flex leaves are filled
         # only after the rigid source is valid, retaining their original STEP.
@@ -494,7 +518,7 @@ def build_plan(plan, parts, *, instance_limit=100000, asset_reports=None, contex
                 raise BuildError(str(exc), stage='flex', **identity.where(model.name, entry['id'])) from exc
         if context is not None:
             context['curves'] = curves
-        root.submodels = {normalized(m.name): m for m in list(models.values())[1:]}
+        attach_sections(root, models, authored)
     text = serialize_mpd(root)
     parsed, diagnostics = validate_text(text, parts, name=names[0], instance_limit=instance_limit)
     return text, parsed, diagnostics

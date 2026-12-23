@@ -1,6 +1,6 @@
 # Build with studs facing sideways
 
-The [SNOT card](../cards/snot.md) is the short how-to: choose a support with side studs and seat parts on them with `on`. This guide adds worked references and the reasoning behind them.
+The [SNOT card](../cards/snot.md) is the short how-to: choose a support with side studs and seat parts on them with `on`. This guide adds worked references and the reasoning behind them. For studs that turn around, face both ways or shift by less than a stud, see the `directions` and `offsets` families of [advanced techniques](advanced-techniques.md).
 
 Start with the [14-piece parrot head](../../../examples/parrot/README.md). Its seven stages expose a small SNOT core, sideways eyes, jumper offsets and a shaped beak. The [complete parrot](../../../examples/parrot/parrot.plan.json) supplies the surrounding body and articulated connections. Both use ordinary JSON plans and the existing builder.
 

@@ -34,16 +34,20 @@ Orientation: `at` accepts one of `yaw` (degrees about +Y), `orient` or a proper 
 
 | Field | Meaning |
 |---|---|
-| `to` | an earlier placement in this section, or a path such as `module/part` to a part inside a placed module |
+| `to` | an earlier placement in this section, or a path such as `module/part` to a part inside a placed module. Parts of an imported section go by their line in it: `tower/@0` is the first |
 | `face`, `stud` | the support's stud: the face in the support part's own frame (default `-Y`, the top) and its index on that face, in the order `part` lists them (default 0) |
 | `socket`, `socket_face` | the placed part's socket and an optional face filter (default: the first of the outermost sockets) |
 | `socket_at`, `socket_axis` | for a placed section: the point of the section that sits on the stud, and the direction its underside faces (default `+Y`) |
-| `roll` | degrees about the seated socket's axis, right-handed like `yaw`; omitted, the quarter turn that covers the most studs of the support |
+| `roll` | degrees about the seated socket's axis, right-handed like `yaw`; omitted, the quarter turn that covers the most studs of the support, square to the grid or to a support at an angle |
 | `orient` (beside `on`) | an explicit orientation instead of `roll`; it must make the socket face the stud |
 
 `on` with Technic ports takes `hole` and `pin` port IDs (as `part` lists them under `technic_ports`; each belongs to whichever part has it). By default the two port centres coincide. Along the shared axis, use one of `slide` (LDU along the support port's axis), `end` with `past` (that end of the pin or axle stands `past` LDU beyond the face of the holed part; 0 is flush) or `next_to` with `side` (a holed part sits flush against that neighbour on that side, along the axle). `side` on a pin or axle names the direction the rest of it extends; `flip` turns a holed part end for end; `roll` turns about the axis, and for an axle in a cross hole the builder tries the 45° alternative when `roll` is omitted. The seat must pass the Technic fit rules; a failure names the rule and lists both parts' ports.
 
-`mirror` (`x`, `y` or `z`) on a section placement places a mirrored copy of the section, `NAME-mirror-x.ldr`, built once however often it is placed. LDraw forbids reflected matrices, so each part is placed as its own mirror image: the reflected pose composed with a plane of symmetry of the part (found from its geometry; for shock absorbers and cylinders, from their ports), or its Left/Right partner. A part with a real handedness, such as a worm gear, stops the build. Paths into the copy use the original IDs.
+`mirror` (`x`, `y` or `z`) on a section placement places a mirrored copy of the section, `NAME-mirror-x.ldr`, built once however often it is placed. LDraw forbids reflected matrices, so each part is placed as its own mirror image: the reflected pose composed with a plane of symmetry of the part (found from its geometry; for shock absorbers and cylinders, from their ports), or its Left/Right partner. A part with a real handedness, such as a worm gear, stops the build.
+
+`recolour` on a section placement places a copy in other colours, `NAME-recolour-14-15-25-71.ldr`: `{"14": 15, "25": 71}` turns yellow parts white and orange ones light grey, also in the sections inside it. The new colour 16 takes the placement's own `colour`. A colour the section does not have stops the build, which then lists those it has. `recolour` is applied before `mirror`.
+
+Both copies keep the original's author, licence and history, say in their title what was changed, and use the original IDs in paths. A section with a generated hose or chain cannot be copied: place that route outside the module.
 
 `join` lays a part or a section on an earlier part. `holes` maps holes of `to` to holes of the placed object (`PART/hole-N` inside a section); `side` is the direction from `to` in which the placed object lies, along the hole axis. Two matched pairs fix the turn; with one pair, `roll` sets it. One connector per pair is inserted, named `ID-pin-0`, `ID-pin-1`…: `pins` chooses it (default `2780.dat`; `3673.dat` for a pivot; an axle-pin such as `43093.dat` for an axle hole; `false` for none) and `pin_colour` its colour. `flip` turns the placed object over. `under` mirrors the stud seat: `socket`/`socket_face` pick the support's socket (default `+Y`, its underside) and `stud`/`face` the placed part's stud (default `-Y`, its top); `stud_at`/`stud_axis` seat a section, and `roll` turns about the socket's axis.
 
@@ -118,7 +122,7 @@ The builder solves `T_moving = T_support × A_support × T_offset × inverse(A_m
 
 A main plan can use `"includes": ["buildings.plan.json"]`; that plan can include `details.plan.json`. Paths resolve relative to the file declaring them, each file loads once, cycles fail, and duplicate section names fail. The first section of the root plan remains the MPD main. Each module retains its own author/licence unless it explicitly supplies section-level values.
 
-Use `"assets": ["assets/clock.mpd"]` to embed an extracted MPD's definitions. Assets resolve relative to their declaring plan and retain original headers. Names must not collide with generated sections, other assets, or the official library. Final validation checks the combined source and inherited colours. Imported assets use inspected `at` placements; named anchors are currently declared on generated JSON sections.
+Use `"assets": ["assets/clock.mpd"]` to embed an extracted MPD's definitions. Assets resolve relative to their declaring plan and retain original headers. Names must not collide with generated sections, other assets, or the official library. Final validation checks the combined source and inherited colours. Place an asset's section like any module, with inspected `at` coordinates or `on` with `socket_at`; named anchors are currently declared on generated JSON sections. Only the sections that the model uses are built in; the rest of an asset, such as an exploded view, stays out.
 
 For a regular row:
 

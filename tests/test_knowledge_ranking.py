@@ -46,6 +46,41 @@ def test_golden_query_has_an_acceptable_answer_in_the_top_three(query, acceptabl
     assert acceptable & set(top), (query, top)
 
 
+# Building techniques, searched as the guide says: brick.camp entries that really answer the question.
+TECHNIQUES = [
+    ('angled wall', '0106 0112 0224'),
+    ('round tower', '0057 0250'),
+    ('hexagonal base', '0048 0052 0192'),
+    ('star shape', '0082'),
+    ('side studs inside a brick wall', '0011'),
+    ('turn studs upside down', '0020 0062'),
+    ('studs on both sides', '0004 0020 0077'),
+    ('move a sideways face by one LDU', '0038'),
+    ('sliding door track', '0195'),
+    ('join two baseplates', '0206'),
+    ('hold a hinge at a fixed angle', '0107'),
+    ('octagon frame', '0120 0134 0239'),
+    ('diamond window', '0007'),
+    ('ship hull corner', '0120'),
+    ('cube that accepts studs on every face', '0028'),
+    ('seven sided ring', '0032'),
+    ('diagonal floor tiles', '0113 0190'),
+    ('rounded pillar', '0057 0126'),
+    ('moorish arch', '0234'),
+    ('planet', '0108 0155 0168'),
+    ('clock mechanism', '0200 0210'),
+    ('geodesic ball', '0155 0182'),
+    ('rainbow', '0092'),
+    ('wheel rim', '0051 0059 0101'),
+]
+
+
+@pytest.mark.parametrize('query,acceptable', TECHNIQUES)
+def test_a_technique_is_found_by_the_words_of_someone_who_does_not_know_it(query, acceptable):
+    top = [r['id'].removeprefix('technique-') for r in search(query, family='technique', limit=3)['results']]
+    assert set(acceptable.split()) & set(top), (query, top)
+
+
 def test_dimensions_match_however_they_are_written():
     ids = [{r['id'] for r in search(q, limit=5)['results']} for q in ('brick 1x1 with headlight', 'brick 1 x 1 with headlight',
                                                                       'brick 1×1 with headlight')]

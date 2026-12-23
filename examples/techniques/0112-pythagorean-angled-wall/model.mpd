@@ -1,0 +1,100 @@
+0 FILE 0112.ldr
+0 Angled wall on 3-4-5 Pythagorean stud positions: 7 objects side by side
+0 Name: 0112.ldr
+0 Author: Tobias Buckdahn [brick.camp]
+0 !LDRAW_ORG Unofficial_Model
+0 !LICENSE Licensed under CC BY 4.0 : see https://brick.camp/legal
+0 !HISTORY 2026-12-23 [ldraw-nova] Named section of https://brick.camp/entry/pythagoras-twist/, parts unchanged, old part numbers updated
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 0112 - pythagorean-angled-wall.ldr
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 0112 - jumper-diagonal.ldr
+0 /* wall-baseplate: Baseplate under the wall and the diagonal. */
+0 // Baseplate  8 x 16 (light_bluish_grey)
+1 71 -35 -48 0 1 0 0 0 1 0 -0 0 1 3865.dat
+0 /* hinge-baseplate: Baseplate under the single hinge diagonal. */
+0 // Baseplate  8 x 16 (light_bluish_grey)
+1 71 -35 -48 -160 1 0 0 0 1 0 -0 0 1 3865.dat
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 0112 - hinge-wall-single-diagonal.ldr
+0 /* corner-baseplate: Baseplate under the hinge corner. */
+0 // Baseplate  8 x 16 (light_bluish_grey)
+1 71 -35 -48 -320 1 0 0 0 1 0 -0 0 1 3865.dat
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 0112 - hinge-wall-triangle-corner.ldr
+0 STEP
+0 FILE 0112 - pythagorean-angled-wall.ldr
+0 A 1 x 6 brick at 36.9 degrees on two 1 x 1 plates, 3 studs across and 4 along.
+0 Name: 0112 - pythagorean-angled-wall.ldr
+0 Author: Tobias Buckdahn [brick.camp]
+0 !LICENSE Licensed under CC BY 4.0 : see https://brick.camp/legal
+0 !HISTORY 2026-12-23 [ldraw-nova] Named section of https://brick.camp/entry/pythagoras-twist/, parts unchanged, old part numbers updated
+0 // Brick  1 x  6 (yellow)
+1 14 -115 -80 -10 0.601815 0 0.798635 0 1 0 -0.798635 0 0.601815 3009.dat
+0 // Plate  1 x  1 (red)
+1 4 -85 -56 -50 0.999999 0 -0 0 1 0 0 0 0.999999 3024.dat
+0 // Plate  1 x  1 (red)
+1 4 -145 -56 30 0.999999 0 -0 0 1 0 0 0 0.999999 3024.dat
+0 STEP
+0 FILE 0112 - jumper-diagonal.ldr
+0 1 x 1 bricks stepping half a stud sideways per row on jumpers, a 26.6 degree diagonal.
+0 Name: 0112 - jumper-diagonal.ldr
+0 Author: Tobias Buckdahn [brick.camp]
+0 !LICENSE Licensed under CC BY 4.0 : see https://brick.camp/legal
+0 !HISTORY 2026-12-23 [ldraw-nova] Named section of https://brick.camp/entry/pythagoras-twist/, parts unchanged, old part numbers updated
+0 /* jumpers and 1 x 1 plates */
+0 // Plate  1 x  2 with Groove with 1 Centre Stud (red)
+1 4 45 -56 -30 0.999999 0 -0 0 1 0 0 0 0.999999 3794b.dat
+0 // Plate  1 x  2 with Groove with 1 Centre Stud (red)
+1 4 25 -56 10 0.999999 0 -0 0 1 0 0 0 0.999999 3794b.dat
+0 // Plate  1 x  1 (red)
+1 4 15 -56 30 0.999999 0 -0 0 1 0 0 0 0.999999 3024.dat
+0 // Plate  1 x  1 (red)
+1 4 35 -56 -10 0.999999 0 -0 0 1 0 0 0 0.999999 3024.dat
+0 // Plate  1 x  1 (red)
+1 4 55 -56 -50 0.999999 0 -0 0 1 0 0 0 0.999999 3024.dat
+0 /* 1 x 1 bricks */
+0 // Brick  1 x  1 (yellow)
+1 14 15 -80 30 0.999999 0 -0 0 1 0 0 0 0.999999 3005.dat
+0 // Brick  1 x  1 (yellow)
+1 14 25 -80 10 0.999999 0 -0 0 1 0 0 0 0.999999 3005.dat
+0 // Brick  1 x  1 (yellow)
+1 14 35 -80 -10 0.999999 0 -0 0 1 0 0 0 0.999999 3005.dat
+0 // Brick  1 x  1 (yellow)
+1 14 55 -80 -50 0.999999 0 -0 0 1 0 0 0 0.999999 3005.dat
+0 // Brick  1 x  1 (yellow)
+1 14 45 -80 -30 0.999999 0 -0 0 1 0 0 0 0.999999 3005.dat
+0 STEP
+0 FILE 0112 - hinge-wall-single-diagonal.ldr
+0 Two hinge bricks with pivots 80 by 60 LDU apart, so both turn 36.9 degrees and face each other.
+0 Name: 0112 - hinge-wall-single-diagonal.ldr
+0 Author: Tobias Buckdahn [brick.camp]
+0 !LICENSE Licensed under CC BY 4.0 : see https://brick.camp/legal
+0 !HISTORY 2026-12-23 [ldraw-nova] Named section of https://brick.camp/entry/pythagoras-twist/, parts unchanged, old part numbers updated
+0 /* two hinge brick pairs */
+0 // Hinge Brick  1 x  4 Base (red)
+1 4 -135 -72 -200 -0.799684 0 0.60042 0 1 0 -0.60042 0 -0.799684 3831.dat
+0 // Hinge Brick  1 x  4 Top (red)
+1 4 -135 -72 -200 -0.999999 0 0 0 1 0 0 0 -0.999999 3830.dat
+0 // Hinge Brick  1 x  4 Base (red)
+1 4 -55 -56 -140 0 0 0.999999 0 1 0 -0.999999 0 0 3831.dat
+0 // Hinge Brick  1 x  4 Top (red)
+1 4 -55 -56 -140 -0.799684 -0 0.60042 -0 1 -0 -0.60042 -0 -0.799684 3830.dat
+0 /* 1 x 1 brick marking the diagonal */
+0 // Brick  1 x  1 (yellow)
+1 14 -89 -80 -178 0.60042 0 0.799684 0 1 0 -0.799684 0 0.60042 3005.dat
+0 STEP
+0 FILE 0112 - hinge-wall-triangle-corner.ldr
+0 Hinge pivots 100 LDU apart, turned 36.9 and 53.1 degrees, so the two walls meet at a right angle.
+0 Name: 0112 - hinge-wall-triangle-corner.ldr
+0 Author: Tobias Buckdahn [brick.camp]
+0 !LICENSE Licensed under CC BY 4.0 : see https://brick.camp/legal
+0 !HISTORY 2026-12-23 [ldraw-nova] Named section of https://brick.camp/entry/pythagoras-twist/, parts unchanged, old part numbers updated
+0 /* two hinge brick pairs */
+0 // Hinge Brick  1 x  4 Base (red)
+1 4 -135 -72 -320 -0.799684 0 0.60042 0 1 0 -0.60042 0 -0.799684 3831.dat
+0 // Hinge Brick  1 x  4 Top (red)
+1 4 -135 -72 -320 -0.999999 0 0 0 1 0 0 0 -0.999999 3830.dat
+0 // Hinge Brick  1 x  4 Base (red)
+1 4 -35 -56 -320 -0.999999 0 0 0 1 0 -0 0 -0.999999 3831.dat
+0 // Hinge Brick  1 x  4 Top (red)
+1 4 -35 -56 -320 -0.60042 -0 -0.799684 -0 1 -0 0.799684 0 -0.60042 3830.dat
+0 /* 1 x 2 brick marking the corner */
+0 // Brick  1 x  2 (yellow)
+1 14 -81 -56 -292 0.799684 0 -0.60042 -0 1 0 0.60042 0 0.799684 3004.dat

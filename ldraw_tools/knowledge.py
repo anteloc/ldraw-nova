@@ -7,7 +7,8 @@ changed source cannot leave a stale on-disk search result.
 from __future__ import annotations
 
 import hashlib
-from collections import Counter
+from collections import Counter, defaultdict
+from functools import lru_cache
 from itertools import zip_longest
 import html
 import json
@@ -382,7 +383,7 @@ def brief(row, root=None):
     if 'anchor' in row:
         result['open'] = f"{relative(row['guide'], root)}:{row['line']}"
     else:
-        for key in ('plan', 'generator', 'model', 'guide'):
+        for key in ('guide',) if row.get('kind') == 'technique' else ('plan', 'generator', 'model', 'guide'):
             if row.get(key):
                 result['open'] = relative(row[key], root)
                 break
@@ -396,6 +397,9 @@ def detail(row, root=None):
     if row.get('kind') in ('guide', 'guide-section'):
         return dict(id=row['id'], title=row['title'], open=f"{relative(row['guide'], root)}:{row['line']}",
                     text=row['lesson'])
+    if row.get('kind') == 'technique':
+        page = _METADATA.sub('', Path(row['guide']).read_text(encoding='utf-8')).strip()
+        return dict(id=row['id'], open=relative(row['guide'], root), image=relative(row['preview'], root), text=page)
     keep = ('id', 'title', 'scope', 'kind', 'lesson', 'limits', 'families', 'subjects', 'techniques', 'scale',
             'export_blocker')
     result = {k: row[k] for k in keep if row.get(k) not in (None, [], '')}
@@ -403,3 +407,14 @@ def detail(row, root=None):
     if files:
         result['files'] = files
     return result
+
+
+@lru_cache
+def techniques_by_part():
+    """Part code -> 'ID: title' of the techniques in which it does a key job, those with the fewest key parts first."""
+    found = defaultdict(list)
+    for path in (ROOT / 'examples/techniques').glob('*/README.md'):
+        for row in json.loads(_METADATA.search(path.read_text(encoding='utf-8')).group(1)):
+            for code in row['key_parts']:
+                found[code].append((len(row['key_parts']), row['id'], row['title']))
+    return {code: [f'{identity}: {title}' for _, identity, title in sorted(rows)] for code, rows in found.items()}

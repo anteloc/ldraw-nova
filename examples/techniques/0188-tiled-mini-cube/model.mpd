@@ -1,0 +1,61 @@
+0 FILE 0188.ldr
+0 Small cube tiled smooth on all six faces: 2 objects side by side
+0 Name: 0188.ldr
+0 Author: Tobias Buckdahn [brick.camp]
+0 !LDRAW_ORG Unofficial_Model
+0 !LICENSE Licensed under CC BY 4.0 : see https://brick.camp/legal
+0 !HISTORY 2026-12-23 [ldraw-nova] Named section of https://brick.camp/entry/snot-cube-tiled/, parts unchanged, old part numbers updated
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 0188 - opened-cube.ldr
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 0188 - tiled-cube.ldr
+0 STEP
+0 FILE 0188 - opened-cube.ldr
+0 The cube with three tiles left off to show the four-brick core.
+0 Name: 0188 - opened-cube.ldr
+0 Author: Tobias Buckdahn [brick.camp]
+0 !LICENSE Licensed under CC BY 4.0 : see https://brick.camp/legal
+0 !HISTORY 2026-12-23 [ldraw-nova] Named section of https://brick.camp/entry/snot-cube-tiled/, parts unchanged, old part numbers updated
+0 /* core bricks */
+0 // Brick  1 x  1 with Studs on Four Sides (black)
+1 0 10 0 75 1 0 0 0 1 0 0 0 1 4733.dat
+0 // Brick  1 x  1 with Studs on Four Sides (black)
+1 0 -10 0 55 1 0 0 0 1 0 0 0 1 4733.dat
+0 // Brick  1 x  1 with Studs on Four Sides (black)
+1 0 10 40 55 1 0 0 0 -1 0 0 0 -1 4733.dat
+0 // Brick  1 x  1 with Studs on Four Sides (black)
+1 0 -10 40 75 1 0 0 0 -1 0 0 0 -1 4733.dat
+0 /* bottom, back and left tiles */
+0 // Tile  2 x  2 with Groove (yellow)
+1 14 0 48 65 1 0 0 0 -1 0 0 0 -1 3068b.dat
+0 // Tile  2 x  2 with Groove (yellow)
+1 14 0 20 93 1 0 0 0 0 1 0 -1 0 3068b.dat
+0 // Tile  2 x  2 with Groove (yellow)
+1 14 -28 20 65 0 1 0 0 0 -1 -1 0 0 3068b.dat
+0 STEP
+0 FILE 0188 - tiled-cube.ldr
+0 Finished cube with all six faces tiled.
+0 Name: 0188 - tiled-cube.ldr
+0 Author: Tobias Buckdahn [brick.camp]
+0 !LICENSE Licensed under CC BY 4.0 : see https://brick.camp/legal
+0 !HISTORY 2026-12-23 [ldraw-nova] Named section of https://brick.camp/entry/snot-cube-tiled/, parts unchanged, old part numbers updated
+0 /* core of four bricks, two upright and two inverted */
+0 // Brick  1 x  1 with Studs on Four Sides (black)
+1 0 -49 -1 16 1 0 0 0 1 0 0 0 1 4733.dat
+0 // Brick  1 x  1 with Studs on Four Sides (black)
+1 0 -69 -1 -4 1 0 0 0 1 0 0 0 1 4733.dat
+0 // Brick  1 x  1 with Studs on Four Sides (black)
+1 0 -49 39 -4 1 0 0 0 -1 0 0 0 -1 4733.dat
+0 // Brick  1 x  1 with Studs on Four Sides (black)
+1 0 -69 39 16 1 0 0 0 -1 0 0 0 -1 4733.dat
+0 /* six face tiles */
+0 // Tile  2 x  2 with Groove (yellow)
+1 14 -59 47 6 1 0 0 0 -1 0 0 0 -1 3068b.dat
+0 // Tile  2 x  2 with Groove (yellow)
+1 14 -59 -9 6 1 0 0 0 1 0 0 0 1 3068b.dat
+0 // Tile  2 x  2 with Groove (yellow)
+1 14 -59 19 34 1 0 0 0 0 1 0 -1 0 3068b.dat
+0 // Tile  2 x  2 with Groove (yellow)
+1 14 -59 19 -22 1 0 0 0 0 -1 0 1 0 3068b.dat
+0 // Tile  2 x  2 with Groove (yellow)
+1 14 -31 19 6 0 -1 0 0 0 1 -1 0 0 3068b.dat
+0 // Tile  2 x  2 with Groove (yellow)
+1 14 -87 19 6 0 1 0 0 0 -1 -1 0 0 3068b.dat

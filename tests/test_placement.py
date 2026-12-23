@@ -169,6 +169,25 @@ def test_default_roll_covers_the_most_studs_and_face_defaults_to_top(official):
     assert seats['cap']['mated'] == 4 and seats['cap']['stud_face'] == '-Y'
 
 
+def test_default_roll_follows_a_support_that_stands_at_an_angle(official):
+    """Without a roll, a brick on an angled wall lies along that wall; on a single stud it stays square to the grid."""
+    plan = dict(version=1, author='Test', sections=[dict(name='a.ldr', description='A', steps=[[
+        dict(id='wall', ref='3009.dat', colour=71, at=[0, 0, 0], yaw=36.87),
+        dict(id='post', ref='3005.dat', colour=71, at=[200, 0, 0], yaw=36.87)], [
+        dict(id='course', ref='3009.dat', colour=15, on=dict(to='wall')),
+        dict(id='tile', ref='3710.dat', colour=15, on=dict(to='post')),
+        dict(id='below', ref='3009.dat', colour=15, under=dict(to='wall'))]])])
+    context = {}
+    _, model, diagnostics = build_plan(plan, official, context=context)
+    assert not [d for d in diagnostics if d['severity'] == 'error']
+    wall, _, course, tile, below = model.pieces
+    assert [s['mated'] for s in context['seats']] == [6, 1, 6]
+    for piece in course, below:
+        assert np.allclose(piece.matrix.rows, wall.matrix.rows, atol=1e-6)
+        assert np.allclose([piece.position.x, piece.position.z], [0, 0], atol=1e-6)
+    assert np.allclose(tile.matrix.rows, np.eye(3), atol=1e-9)
+
+
 def test_roll_on_a_top_stud_matches_yaw_for_the_cat_ear(official):
     source = load_plan(ROOT / 'examples/cat/head.plan.json')
     ear = placement(source, 'left-ear')

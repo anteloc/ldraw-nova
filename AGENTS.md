@@ -85,6 +85,7 @@ Use these only when the brief needs them:
 | Subject | Guide |
 |---|---|
 | Vehicles, spacecraft, buildings, animals | [Design models](docs/agent/guides/design-models.md) |
+| Angled walls, round towers, rings, balls, patterns | [Advanced techniques](docs/agent/guides/advanced-techniques.md) |
 | Aircraft | [Aircraft](docs/agent/guides/aircraft.md) |
 | Technic frames and mechanisms | [Technic card](docs/agent/cards/technic.md), then [Technic guide](docs/agent/guides/technic.md) for construction patterns |
 | Hoses, cables, chains and treads | [Flex authoring](docs/agent/guides/flex.md) |

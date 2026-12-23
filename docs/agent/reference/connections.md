@@ -59,10 +59,10 @@ Shadow data describes mating interfaces, not complete solid volumes. Inspection 
 
 | Result | Meaning |
 |---|---|
-| `rectangular_body_overlap` | Curated body envelopes penetrate beyond 0.00001 LDU. An assembly error; a matching connector never cancels it. |
+| `rectangular_body_overlap` | Curated body envelopes penetrate beyond 0.5 LDU, which is CAD rounding for `ldraw-mujoco` too. An assembly error; a matching connector never cancels it. |
 | `oriented_bounds_separated` | AABB overlap was eliminated by oriented boxes. |
 | `stud_zone_overlap_review_connections` | Body envelopes are separate; stud-inclusive bounds overlap. Check reported connection evidence. |
-| `review_oriented_bounds` / `review_aabb_only` | Remaining envelope overlap requires material review, particularly for hollow or irregular parts. |
+| `review_oriented_bounds` / `review_aabb_only` | Remaining envelope overlap requires material review, particularly for hollow or irregular parts, such as a plate standing at right angles in the underside of another. `review` measures the exact surfaces. |
 
 A snap's aggregate status is `blocked`, `review_required`, or `no_collision_found`. The last means no collision was found by these checks; `physical_validity` remains `not_proven`. General material intersection, containment, legal articulation, insertion clearance, strength and stability still require further review. Internal relationships of a rigidly moved module are unchanged during candidate checks; the CLI checks the full model before writing.
 

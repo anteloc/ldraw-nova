@@ -33,6 +33,8 @@ class PlanDependencies:
                         for ident, _ in repeat_offsets(entry):
                             entries[ident] = entry
                     self.mirrored |= 'mirror' in entry
+                    if 'recolour' in entry:
+                        self.blocked.setdefault(ref, 'recoloured_section')
                     if 'on' in entry or 'under' in entry:
                         mode = 'on' if 'on' in entry else 'under'
                         spec = entry[mode]

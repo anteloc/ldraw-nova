@@ -24,11 +24,12 @@ for i, name in enumerate(shown):
     x, y = 30 + wide * (i % columns), 280 - tall * (i // columns + 1)
     parts = submodels[name]
     low, high = b.bounds(parts)
-    plot.comment(name, id=name.removesuffix(".ldr"))
+    plot.comment(name.removesuffix(".ldr"))
     view = b.fit(plot, d.Frame(x + 2, y + 4, wide - 6, tall - 16), parts, "iso")
     view.draw(parts, fill=True)
     size = " x ".join(f"{(high[k] - low[k]) / 20:.3g}" for k in (0, 2))
-    plot.text((x + 2, y + tall - 3), f"{used[name]} x {name}", size=2.5)
+    title = f"{used[name]} x {name}"[: int((wide - 6) / 0.7 / 1.8)]  # Shrinks to 1.8 mm, then is cut
+    plot.text((x + 2, y + tall - 3), title, size=min(2.5, (wide - 6) / len(title) / 0.7))
     plot.text((x + 2, y + tall - 7), f"{len(parts)} parts, {size} studs, {view.ratio}", size=2)
 
 plot.comment("Title block", id="title-block")

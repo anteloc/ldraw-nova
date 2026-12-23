@@ -35,6 +35,13 @@ def test_broken_assembly(parts, body, code):
     assert code in codes(mpd(body), parts)
 
 
+def test_an_old_part_is_replaced_by_a_part_never_by_its_first_subfile(official):
+    """61409 is obsolete: the library names no successor, only the primitives it is drawn from."""
+    found = {d["message"].split()[0]: d.get("replacement") for body in ("3023.dat", "61409.dat")
+             for d in validate_text(mpd(ref(body)), official)[1] if d["code"] == "part.alias_or_internal"}
+    assert list(found.values()) == ["3023b.dat", None]
+
+
 def test_bom_and_encoding(parts):
     text=mpd(ref())
     assert "encoding.bom" in codes("\ufeff"+text, parts)

@@ -38,6 +38,10 @@ Model generation is validated by its own review artifacts and the benchmark, not
 .venv/bin/python scripts/parts_shelf_board.py    # docs/agent/reference/parts-shelf.md
 ```
 
+### Advanced techniques
+
+`examples/techniques` holds the models of [brick.camp](https://github.com/brickcamp/site), each with a page that search opens. Edit the pages by hand. `scripts/techniques.py` made them and says how to import a newer version of the site. The examples count as correct: check the larger model that uses one, not the example. `tests/test_techniques.py` checks the pages and `tests/jdd_techniques.py` the [guide](../agent/guides/advanced-techniques.md).
+
 ### Technic data
 
 The Technic tables are generated from the installed library, its LDCad shadow data and the official sets in `data/models-annotated`. After a library or shadow update, or a change to the port rules in `ldraw_tools/technic_ports.py`, regenerate them in this order:

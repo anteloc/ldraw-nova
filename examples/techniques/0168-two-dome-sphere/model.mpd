@@ -1,0 +1,50 @@
+0 FILE 0168.ldr
+0 Small smooth sphere from two 4x4 domes: 2 objects side by side
+0 Name: 0168.ldr
+0 Author: Tobias Buckdahn [brick.camp]
+0 !LDRAW_ORG Unofficial_Model
+0 !LICENSE Licensed under CC BY 4.0 : see https://brick.camp/legal
+0 !HISTORY 2026-12-23 [ldraw-nova] Named section of https://brick.camp/entry/dome-on-technic-beam-sphere/, parts unchanged, old part numbers updated
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 0168 - dome-ball.ldr
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 0168 - see-through-dome-ball.ldr
+0 STEP
+0 FILE 0168 - dome-ball.ldr
+0 The closed white ball with its inner spreader.
+0 Name: 0168 - dome-ball.ldr
+0 Author: Tobias Buckdahn [brick.camp]
+0 !LICENSE Licensed under CC BY 4.0 : see https://brick.camp/legal
+0 !HISTORY 2026-12-23 [ldraw-nova] Named section of https://brick.camp/entry/dome-on-technic-beam-sphere/, parts unchanged, old part numbers updated
+0 /* upper and lower domes */
+0 // Dome  4 x  4 Smooth (white)
+1 15 2 -6 11 1 0 0 0 1 0 0 0 1 86500.dat
+0 // Dome  4 x  4 Smooth (white)
+1 15 2 -6 11 1 0 0 0 -1 0 0 0 -1 86500.dat
+0 /* two facing plates */
+0 // Plate  1 x  3 (yellow)
+1 14 2 -1 6 1 0 0 0 1 0 0 0 1 3623.dat
+0 // Plate  1 x  3 (yellow)
+1 14 2 -11 6 1 0 0 0 -1 0 0 0 -1 3623.dat
+0 /* two angled beams */
+0 // Technic Beam  3 x  0.5 Liftarm (orange)
+1 25 -12.911 -6 -13.672 0.965926 0 -0.258819 0 1 0 0.258819 0 0.965926 6632.dat
+0 // Technic Beam  3 x  0.5 Liftarm (orange)
+1 25 16.912 -6 -13.672 0.965926 0 0.258819 0 1 0 -0.258819 0 0.965926 6632.dat
+0 STEP
+0 FILE 0168 - see-through-dome-ball.ldr
+0 The same ball with clear domes to show the inside.
+0 Name: 0168 - see-through-dome-ball.ldr
+0 Author: Tobias Buckdahn [brick.camp]
+0 !LICENSE Licensed under CC BY 4.0 : see https://brick.camp/legal
+0 !HISTORY 2026-12-23 [ldraw-nova] Named section of https://brick.camp/entry/dome-on-technic-beam-sphere/, parts unchanged, old part numbers updated
+0 // Dome  4 x  4 Smooth (trans_clear)
+1 47 -78 -6 -69 1 0 0 0 1 0 0 0 1 86500.dat
+0 // Dome  4 x  4 Smooth (trans_clear)
+1 47 -78 -6 -69 1 0 0 0 -1 0 0 0 -1 86500.dat
+0 // Plate  1 x  3 (yellow)
+1 14 -78 -1 -74 1 0 0 0 1 0 0 0 1 3623.dat
+0 // Plate  1 x  3 (yellow)
+1 14 -78 -11 -74 1 0 0 0 -1 0 0 0 -1 3623.dat
+0 // Technic Beam  3 x  0.5 Liftarm (orange)
+1 25 -92.911 -6 -93.672 0.965926 0 -0.258819 0 1 0 0.258819 0 0.965926 6632.dat
+0 // Technic Beam  3 x  0.5 Liftarm (orange)
+1 25 -63.088 -6 -93.672 0.965926 0 0.258819 0 1 0 -0.258819 0 0.965926 6632.dat

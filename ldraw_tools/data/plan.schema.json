@@ -269,7 +269,7 @@
               "properties": {
                 "to": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*$"
+                  "pattern": "^[A-Za-z0-9_-]+(/@?[A-Za-z0-9_-]+)*$"
                 },
                 "face": {
                   "enum": [
@@ -489,7 +489,7 @@
           "properties": {
             "to": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*$"
+              "pattern": "^[A-Za-z0-9_-]+(/@?[A-Za-z0-9_-]+)*$"
             },
             "socket": {
               "type": "integer",
@@ -545,7 +545,7 @@
           "properties": {
             "to": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*$"
+              "pattern": "^[A-Za-z0-9_-]+(/@?[A-Za-z0-9_-]+)*$"
             },
             "holes": {
               "type": "object",
@@ -586,6 +586,17 @@
             "flip": {
               "type": "boolean"
             }
+          }
+        },
+        "recolour": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^(0|[1-9][0-9]*)$"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
           }
         },
         "mirror": {
