@@ -26,6 +26,8 @@ def test_stacked_bricks_and_brick_under_arch_are_quiet(official):
     assert stacked['appearance']['deep_overlaps'] == 0 and not codes(stacked)
     arch = analyze_geometry(model(('3307.dat', 15, (0, 0, 0), None), ('3005.dat', 4, (0, 24, 0), None)), official)
     assert arch['appearance']['deep_overlaps'] == 0
+    fanlight = analyze_geometry(model(('15254.dat', 71, (0, 0, 0), None), ('20309.dat', 15, (0, 40, 0), None)), official)
+    assert fanlight['appearance']['deep_overlaps'] == 0
 
 
 def test_plate_inside_plate_is_reported_with_both_placements(official):

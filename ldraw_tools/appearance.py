@@ -39,6 +39,8 @@ WHEEL = re.compile(r'wheel|rim|hub', re.I)
 GLAZING = re.compile(r'glass|pane|windscreen|canopy', re.I)
 FRAME = re.compile(r'window|door|frame|windscreen|glass|shutter|canopy', re.I)
 DOOR = re.compile(r'door|frame|shutter|gate', re.I)
+ARCH = re.compile(r'\barch\b', re.I)
+WINDOW = re.compile(r'\bwindow\b', re.I)
 JOINT = re.compile(r'hinge|turntable|ball|socket|tow ball|clip|\bbar\b|holder|handle|lever', re.I)
 FOLIAGE = re.compile(r'plant|leaves|leaf|flower|petal|foliage|grass|bush|tree|palm|stem|vine|bamboo|seaweed', re.I)
 PANE = re.compile(r'glass|pane|window|windscreen|canopy|door', re.I)
@@ -68,6 +70,8 @@ def interlocked(a, b, clear):
     for pane, other, pane_item in ((da, db, a), (db, da, b)):
         if (transparent(pane_item, clear) or GLAZING.search(pane)) and FRAME.search(other):
             return True
+        if ARCH.search(pane) and WINDOW.search(other):
+            return True  # a half-round window fills the hollow of an arch
     return False
 
 
