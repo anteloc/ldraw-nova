@@ -44,7 +44,7 @@ Change the generator for reproducible structural edits; changing only the emitte
   {
     "id": "building-atlas/gatehouse",
     "title": "Greywatch Gatehouse",
-    "scope": "construction",
+    "scope": "hold",
     "kind": "assembly",
     "aliases": [
       "building:gatehouse"

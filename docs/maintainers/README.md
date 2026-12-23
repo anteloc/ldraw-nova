@@ -21,13 +21,22 @@ Work in `ldraw_tools/` with the related tests in `tests/`:
 .venv/bin/python scripts/cli_reference.py
 ```
 
-The card examples are built by `tests/test_cards.py`, and `tests/test_knowledge_ranking.py` holds golden queries that must keep an acceptable answer in the top three. `build` and `review` print summaries (`ldraw_tools/report.py`); complete reports go to `--report` files and review bundles. Regenerate the SNOT interface table after connector or library changes:
+The card examples are built by `tests/test_cards.py`, and `tests/test_knowledge_ranking.py` holds golden queries that must keep an acceptable answer in the top three. `build` and `review` print summaries (`ldraw_tools/report.py`); complete reports go to `--report` files and review bundles. `tests/jdd_*.py` check what a document means with Jev; run them with `.venv/bin/jdd` (network, `TYPESAFE_API_KEY`) after changing AGENTS.md. Regenerate the SNOT interface table after connector or library changes:
 
 ```sh
 .venv/bin/python scripts/snot_interfaces.py
 ```
 
 Model generation is validated by its own review artifacts and the benchmark, not by rerunning the software test suite.
+
+### Parts shelf
+
+`search parts` ranks parts by `ldraw_tools/data/parts-shelf.json`: what the official sets use and how those parts connect there. After a library, shadow, `connection_adapter.py` or `placement.py` change, regenerate it and its pictures (about two minutes); `tests/test_parts_shelf.py` fails while it is stale:
+
+```sh
+.venv/bin/python scripts/parts_shelf.py          # shelf, reserve and kits; --gaps lists used parts that lack connector data
+.venv/bin/python scripts/parts_shelf_board.py    # docs/agent/reference/parts-shelf.md
+```
 
 ### Technic data
 

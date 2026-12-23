@@ -34,7 +34,8 @@ does not establish fit, strength, physical-part status or manufacturing availabi
 
 | Question | Source and method |
 |---|---|
-| Known filename or literal description fragments | `search parts`: SQL over `PARTS_DESCRIPTIONS` |
+| A part for a job, chosen by look | [The parts shelf](../reference/parts-shelf.md): 300 parts that official buildings use, pictured by job |
+| Name, size, what a part does, or a known filename | `search parts`: shelf parts first, then the reserve, then the rest |
 | Filename family or a text pattern | `rg` against the full TSV snapshot |
 | Keywords with lexical relevance ranking | `discover search parts --engine fts`: existing FTS5/BM25 index |
 | Purpose, appearance or semantic relevance | `discover search parts --engine jev`, or standalone `jev-rerank` |
@@ -59,7 +60,8 @@ requires every whitespace-separated literal term in either selected field.
 `exact` compares whole fields, accepting part codes with or without `.dat`;
 `like` uses SQLite `%` and `_` wildcards. Matching follows SQLite's ASCII
 case-insensitive text behavior. Literal mode treats wildcard characters literally.
-Exact filenames rank first; remaining ties use description length then filename.
+Exact filenames rank first, then exact sizes, then shelf, reserve, other and printed
+parts. `--all` adds geometry fragments, internal, renamed and Duplo parts.
 `--offset` is nonnegative and `--limit` is positive. Results retain distinct
 filenames with equal descriptions and report total counts, truncation and provenance.
 No installed-library check occurs during search.

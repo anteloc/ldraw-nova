@@ -12,10 +12,11 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import re
 import sqlite3
 from tempfile import NamedTemporaryFile
 
-from .common import CACHE, RESOURCE_DATA, database_path, normalized
+from .common import CACHE, DATA, RESOURCE_DATA, database_path, normalized
 
 CACHE_VERSION = 2
 
@@ -129,39 +130,119 @@ def validate_sizes(min_size=None, max_size=None):
         raise ValueError('Minimum dimensions must not exceed maximum dimensions')
 
 
+@lru_cache(maxsize=1)
+def parts_shelf():
+    """The ranked parts written by scripts/parts_shelf.py from official sets."""
+    return json.loads((DATA / 'parts-shelf.json').read_text())
+
+
+def shelf_functions(con):
+    """SQL functions over the shelf data: the rank of a part and its current filename."""
+    data = parts_shelf()
+    shelf, reserve, moved = data['shelf'], data['reserve'], data['moved']
+    fragments = set(data['fragments'])
+
+    def rank(part, description):
+        code = part.removesuffix('.dat')
+        text = description.casefold()
+        return (4 if '/' in code or code in fragments or text[:1] in set('~=_|') or 'duplo' in text
+                else 0 if code in shelf else 1 if code in reserve
+                else 3 if 'pattern' in text or text.startswith('sticker') else 2)
+
+    con.create_function('part_rank', 2, rank, deterministic=True)
+    con.create_function('part_now', 1, lambda part: (moved.get(part.removesuffix('.dat')) or part.removesuffix('.dat')) + '.dat',
+                        deterministic=True)
+
+
+def word_filter(query, columns):
+    """Every word must occur in a searched column or in what the shelf says the part does.
+    A short number is a dimension, so it must be a whole number of the description."""
+    words = query.casefold().split()
+    sizes = [re.compile(rf'(?<![\d.]){w}(?![\d.])') for w in words if w.isdigit() and len(w) < 3 and 'description' in columns]
+    words = [w for w in words if not (w.isdigit() and len(w) < 3 and 'description' in columns)]
+
+    def fits(part, description):
+        text = ' '.join([*(part if c == 'part' else description for c in columns), *_does(part)]).casefold()
+        return all(w in text for w in words) and all(s.search(description) for s in sizes)
+    return fits
+
+
+def size_order(query):
+    """0 for the queried size, 1 for a size that starts with it, 2 for any other."""
+    size = re.search(r'\d[\d.]*(?: x \d[\d.]*)+', ' '.join(query.casefold().split()))
+    pattern = size and re.compile(rf'(?<![\d.x])(?<!x ){re.escape(size[0])}(?![\d.])( x \d)?')
+
+    def order(description):
+        found = pattern and pattern.search(' '.join(description.split()))
+        return 0 if not size else 2 if not found else 1 if found[1] else 0
+    return order
+
+
+def _does(part):
+    """Words for what a part does and its job on the shelf."""
+    data, code = parts_shelf(), part.removesuffix('.dat')
+    entry = data['shelf'].get(code)
+    return [*entry.get('does', []), entry['job']] if entry else data['reserve'].get(code, [])
+
+
+def shelf_facts(code):
+    """What the shelf records about one part, for a search result."""
+    data = parts_shelf()
+    code = code.removesuffix('.dat')
+    if code in data['shelf']:
+        entry = data['shelf'][code]
+        return dict(tier='shelf', **{k: entry[k] for k in ('job', 'seat', 'does', 'kit') if k in entry})
+    if code in data['reserve']:
+        return dict(tier='reserve', **({'does': data['reserve'][code]} if data['reserve'][code] else {}))
+    return {}
+
+
 def search_parts(query, *, path=None, field='both', match='terms', limit=10, offset=0,
-                 dimensions=False, min_size=None, max_size=None):
+                 dimensions=False, min_size=None, max_size=None, everything=False):
+    """Current bricks first: the shelf, the reserve, then the rest. ``everything`` adds fragments,
+    internal parts, renamed codes and Duplo. An exact filename is always answered."""
     if field not in {'part', 'description', 'both'} or match not in {'terms', 'exact', 'like'}:
         raise ValueError('Choose field part/description/both and match terms/exact/like')
     if limit < 1 or offset < 0 or not query.strip():
         raise ValueError('Query must be nonblank, limit positive and offset nonnegative')
     validate_sizes(min_size, max_size)
     columns = ['part', 'description'] if field == 'both' else [field]
-    params, clauses = [], []
-    terms = query.casefold().split() if match == 'terms' else [query]
-    for term in terms:
-        alternatives = []
-        for column in columns:
-            if match == 'exact':
-                # Stored filenames are lowercase; equality uses the primary-key index.
-                alternatives.append(f'{column} = ?' if column == 'part' else f'{column} = ? COLLATE NOCASE')
-                params.append(filename(term) if column == 'part' else term)
-            else:
-                alternatives.append(f"{column} LIKE ? ESCAPE '\\'")
-                literal = term.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_')
-                params.append('%' + literal + '%' if match == 'terms' else term)
-        clauses.append('(' + ' OR '.join(alternatives) + ')')
-    where = ' AND '.join(clauses)
-    order = ' ORDER BY CASE WHEN part = ? THEN 0 ELSE 1 END, length(description), part'
+    if match == 'terms':
+        where, params = 'part_fits(part, description)', []
+    elif match == 'exact':
+        # Stored filenames are lowercase; equality uses the primary-key index.
+        where = '(' + ' OR '.join('part = ?' if c == 'part' else 'description = ? COLLATE NOCASE' for c in columns) + ')'
+        params = [filename(query) if c == 'part' else query for c in columns]
+    else:
+        where = '(' + ' OR '.join(f"{c} LIKE ? ESCAPE '\\'" for c in columns) + ')'
+        params = [query] * len(columns)
+    if not everything:
+        # A renamed code shows only while the database lacks its current one, and then under that name.
+        # A bare word such as stud is a question, not the name of the fragment stud.dat.
+        where += (' AND (part = ? OR (part_rank(part, description) < 4 AND (part_now(part) = part OR NOT EXISTS '
+                  '(SELECT 1 FROM PARTS_DESCRIPTIONS AS current WHERE current.part = part_now(PARTS_DESCRIPTIONS.part)))))')
+        params.append(filename(query) if re.search(r'\d', query) else '')
+    order = ' ORDER BY CASE WHEN part = ? THEN 0 ELSE 1 END, part_size(description), part_rank(part_now(part), description), length(description), part'
     filtered = min_size is not None or max_size is not None
     with database(path) as con:
+        shelf_functions(con)
+        con.create_function('part_fits', 2, word_filter(query, columns), deterministic=True)
+        con.create_function('part_size', 1, size_order(query), deterministic=True)
         total = con.execute('SELECT count(*) FROM PARTS_DESCRIPTIONS WHERE ' + where, params).fetchone()[0]
-        sql = 'SELECT part AS code, description FROM PARTS_DESCRIPTIONS WHERE ' + where + order
+        sql = 'SELECT part AS code, description, part_now(part) AS now FROM PARTS_DESCRIPTIONS WHERE ' + where + order
         args = [*params, filename(query)]
         if not filtered:
             sql += ' LIMIT ? OFFSET ?'
             args += [limit, offset]
         rows = [dict(r) for r in con.execute(sql, args)]
+        known = {r['now'] for r in rows if con.execute('SELECT 1 FROM PARTS_DESCRIPTIONS WHERE part = ?', (r['now'],)).fetchone()}
+    for row in rows:
+        now = row.pop('now')
+        if now != row['code'] and now in known:
+            row['moved_to'] = now
+        elif now != row['code']:
+            row['code'] = now
+        row.update(shelf_facts(row['code']))
     if dimensions or filtered:
         details = dimension_records([r['code'] for r in rows], path=path)['results']
         for row, detail in zip(rows, details):
@@ -174,7 +255,8 @@ def search_parts(query, *, path=None, field='both', match='terms', limit=10, off
             rows = rows[offset:offset + limit]
     return dict(source=str(database_path(path)), table='PARTS_DESCRIPTIONS', field=field, match=match,
                 query=query, total=total, offset=offset, truncated=offset + len(rows) < total, results=rows,
-                note='Descriptions are database metadata. Duplicate descriptions retain distinct filenames; installed availability and fit are unverified.')
+                note='tier shelf: parts official buildings use most; reserve: parts official sets connect by a stud. '
+                     'seat kit: place it in the listed frame at that pose; seat at: no stud holds it. Descriptions are database metadata.')
 
 
 def export_descriptions(*, path=None, output=None, force=False):

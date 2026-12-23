@@ -23,7 +23,7 @@ The [SNOT interface table](../reference/snot-interfaces.md) covers 43 parts with
 ```
 
 - `face` and `stud` pick the support's stud. Faces are the support part's own faces as `part` lists them, so they stay correct however the support is turned. Without `face`, the part goes on top.
-- `socket` picks the new part's socket (default 0). The tool turns the new part so that socket faces the stud.
+- `socket` picks the new part's socket (default: the first of its outermost ones). The tool turns the new part so that socket faces the stud.
 - By default it uses the quarter turn that covers the most studs; `"roll": 90` overrides that. The full report (`--report`) lists each seat with `mated`, the number of studs it covers.
 
 ## 3. Build surfaces as modules

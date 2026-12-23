@@ -10,7 +10,7 @@ import numpy as np
 from .collision import collision_pairs
 from .common import jsonable
 from .connection_adapter import query_frames
-from .contact_index import FrameIndex, StudEntryFilter, contact_order, feature_cells, paired_contacts
+from .contact_index import FrameIndex, StudEntryFilter, contact_order, feature_cells, paired_contacts, recessed_seats
 from .technic import managed
 from .geometry import components
 
@@ -72,9 +72,10 @@ class LintSceneIndex:
 
         filters = {i: StudEntryFilter(item) for i, item in new.items()}
         original = self.frames.filters
-        return sorted((c for a, b in sorted(pairs)
-                       for c in paired_contacts(filters.get(a, original[a]), filters.get(b, original[b]))),
-                      key=contact_order)
+        found = [c for a, b in sorted(pairs)
+                 for c in paired_contacts(filters.get(a, original[a]), filters.get(b, original[b]))]
+        near = [new.get(i) or self.frames.items[i] for i in sorted({i for pair in pairs for i in pair})]
+        return sorted((*found, *recessed_seats(near, found, only=new.keys())), key=contact_order)
 
     @cached_property
     def bounds(self):

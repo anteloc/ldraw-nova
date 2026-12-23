@@ -40,6 +40,57 @@ def test_part_facts_group_studs_and_sockets_by_face(official):
     assert side['origin'] == 'at the body top, centred' and side['body']['size'] == [20.0, 24.0, 20.0]
 
 
+def test_round_plate_has_its_stud_and_socket(official):
+    # 6141's shadow data puts the stud on a step and makes the socket 5 LDU deep.
+    data = facts(official, '6141')
+    assert data['studs'] == {'-Y': [[0, 0, 0]]}
+    assert data['sockets'] == {'+Y': [[0, 8, 0]]}
+    assert 'pin_hole female' not in data.get('other_connectors', {})
+
+
+@pytest.mark.parametrize('code, sockets', [('60593', 3), ('59900', 1), ('4032a', 5), ('3062b', 1), ('3001', 11)])
+def test_parts_with_deep_sockets_can_be_seated(official, code, sockets):
+    assert len(facts(official, code)['sockets']['+Y']) == sockets
+
+
+def test_the_hole_in_an_open_stud_is_not_a_socket(official):
+    assert not facts(official, '24201')['sockets']  # Slope Brick Curved 2 x 1 Inverted: smooth underneath
+    assert list(facts(official, '3062b')['sockets']) == ['+Y']
+
+
+@pytest.mark.parametrize('code,rise', [('15068', 0), ('6005', 0), ('11477', 0)])
+def test_the_default_socket_is_the_outermost(official, code, rise):
+    """A curved slope or an arch also has sockets higher up inside; it stands on its lowest ones."""
+    def seated(**choice):
+        plan = dict(version=1, author='Test', sections=[dict(name='seat.ldr', description='Seat', steps=[[
+            dict(id='base', ref='3031.dat', colour=4, at=[0, 0, 0]),
+            dict(id='part', ref=f'{code}.dat', colour=15, on=dict(to='base', stud=5, **choice))]])])
+        _, model, diagnostics = build_plan(plan, official)
+        assert not [d for d in diagnostics if d['severity'] == 'error']
+        return list(model.iter_occurrences())[-1].position.y
+    height = max(s[1] for s in facts(official, code)['sockets']['+Y'])
+    assert seated() == -height + rise
+    assert seated(socket=0) > seated()  # An explicit index still means the listed order.
+
+
+def test_technic_pin_holes_are_not_sockets(official):
+    data = facts(official, '3701')
+    assert set(data['sockets']) == {'+Y'}
+    assert any('pin_hole' in run for run in data['technic_ports'].values())
+
+
+def test_a_stack_of_round_plates_seats_and_connects(official):
+    from ldraw_tools.geometry import analyze_geometry
+    plan = dict(version=1, author='Test', sections=[dict(name='a.ldr', description='A', steps=[[
+        dict(id='base', ref='3024.dat', colour=4, at=[0, 0, 0])], [
+        dict(id='low', ref='6141.dat', colour=4, on=dict(to='base'))], [
+        dict(id='high', ref='6141.dat', colour=4, on=dict(to='low'))]])])
+    _, model, diagnostics = build_plan(plan, official)
+    assert not diagnostics
+    assert [[p.position.x, p.position.y, p.position.z] for p in model.pieces] == [[0, 0, 0], [0, -8, 0], [0, -16, 0]]
+    assert analyze_geometry(model, official, contacts='all')['optimistic_component_count'] == 1
+
+
 def test_connector_seats_reproduce_hand_derived_parrot_snot(official):
     source = load_plan(ROOT / 'examples/parrot/head.plan.json')
     expected, _, _ = build_plan(source, official)

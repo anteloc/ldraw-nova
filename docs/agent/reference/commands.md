@@ -261,6 +261,7 @@ Search database part descriptions or annotated models
 - `--field {part,description,both}` (default both): Parts only: fields to match
 - `--match {terms,exact,like}` (default terms): Parts only: literal AND terms, equality, or SQL LIKE
 - `--dimensions`: Parts only: include cached dimensions
+- `--all`: Parts only: include geometry fragments, internal and renamed parts, and Duplo
 - `--min-size MIN_SIZE`: Parts only: minimum cached local extents in LDU
 - `--max-size MAX_SIZE`: Parts only: maximum cached local extents in LDU
 

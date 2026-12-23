@@ -63,11 +63,11 @@ def test_vehicle_plans_resolve_without_body_collisions_or_wheel_intrusions(offic
         assert all(report['family_parts'].values())
     assert report['physical_validity'] == 'not_proven'
     assert all(np.linalg.det(np.array(o.matrix.rows)) == pytest.approx(1) for o in model.iter_occurrences())
-    # Wheel-pin and round lamp metadata is incomplete; the actual studded
+    # Wheel-pin metadata is incomplete; the actual studded
     # structure must nevertheless be one connected group, with bonded seams.
     occurrences=list(model.iter_occurrences())
     if profile!='motorcycle':  # Dedicated frame/fairing snap metadata is absent.
-        structural={i for i,o in enumerate(occurrences) if o.part_code not in {'6014b','6015','6141'}}
+        structural={i for i,o in enumerate(occurrences) if o.part_code not in {'6014b','6015'}}
         assert any(structural <= set(group) for group in geometry['optimistic_components'])
 
 
@@ -206,7 +206,7 @@ def test_vehicle_fitting_interfaces_resolve_and_are_connected(official, name):
     geometry=analyze_geometry(model,official,detail='full')
     assert not errors(diagnostics+geometry['diagnostics'])
     assert geometry['complete'] and geometry['contacts_checked']
-    assert geometry['optimistic_component_count']==(3 if name=='navigation-lights' else 1)
+    assert geometry['optimistic_component_count']==1
     if name=='driver-cockpit':
         refs={o.part_code for o in model.iter_occurrences()}
         assert {'4079','3829c01','3069bp25'} <= refs

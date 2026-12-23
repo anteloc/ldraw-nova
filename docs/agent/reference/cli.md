@@ -222,8 +222,12 @@ existing geometry/connector tools and renderers.
 library. `--field part|description|both` defaults to both; `--match terms|exact|like`
 defaults to literal AND terms. Exact mode accepts filenames with or without `.dat`;
 LIKE exposes SQL `%`/`_`, while terms mode escapes them. Matching uses SQLite's
-ASCII case-insensitive text behavior. Exact codes rank first, then description
-length and filename. Duplicate descriptions retain distinct references. `--limit`
+ASCII case-insensitive text behavior. Numbers match as whole sizes, and terms also
+match what a [shelf](parts-shelf.md) or reserve part does (`side studs`, `smooth top`).
+Exact codes rank first, then exact sizes, then `tier`: `shelf`, `reserve`, other
+parts, prints. `seat` says how a shelf part is placed: `on`, `kit` (in the listed
+frame at the listed pose) or `at` (no stud holds it). Geometry fragments, internal,
+renamed and Duplo parts appear only with `--all` or by exact code. `--limit`
 and `--offset` provide bounded pagination with total/truncation and provenance.
 
 `--dimensions` enriches results with cached evidence. `--min-size X Y Z` and

@@ -48,7 +48,7 @@ Change the generator for reproducible structural edits; changing only the emitte
   {
     "id": "building-atlas/workshop",
     "title": "Copperworks Repair Yard",
-    "scope": "construction",
+    "scope": "hold",
     "kind": "assembly",
     "aliases": [
       "building:workshop"

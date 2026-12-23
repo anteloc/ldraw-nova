@@ -50,7 +50,7 @@ Change the generator for reproducible structural edits; changing only the emitte
   {
     "id": "building-atlas/moon-base",
     "title": "Selene Research Outpost",
-    "scope": "construction",
+    "scope": "hold",
     "kind": "assembly",
     "aliases": [
       "building:moon-base"

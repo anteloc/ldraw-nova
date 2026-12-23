@@ -46,7 +46,7 @@ Change the generator for reproducible structural edits; changing only the emitte
   {
     "id": "building-atlas/winter-lodge",
     "title": "Snowbell Alpine Lodge",
-    "scope": "construction",
+    "scope": "hold",
     "kind": "assembly",
     "aliases": [
       "building:winter-lodge"

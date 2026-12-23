@@ -355,6 +355,7 @@ def parser():
     c.add_argument('--field', choices=['part', 'description', 'both'], default='both', help='Parts only: fields to match')
     c.add_argument('--match', choices=['terms', 'exact', 'like'], default='terms', help='Parts only: literal AND terms, equality, or SQL LIKE')
     c.add_argument('--dimensions', action='store_true', help='Parts only: include cached dimensions')
+    c.add_argument('--all', action='store_true', help='Parts only: include geometry fragments, internal and renamed parts, and Duplo')
     c.add_argument('--min-size', type=float, nargs=3, metavar=('X','Y','Z'), help='Parts only: minimum cached local extents in LDU')
     c.add_argument('--max-size', type=float, nargs=3, metavar=('X','Y','Z'), help='Parts only: maximum cached local extents in LDU')
     c = commands.add_parser('dimensions', help='Look up cached dimensions for identified parts, without geometry loading')
@@ -569,9 +570,9 @@ def run(args):
             from .part_metadata import search_parts
             return search_parts(args.query, field=args.field, match=args.match, limit=args.limit,
                                 offset=args.offset, dimensions=args.dimensions,
-                                min_size=args.min_size, max_size=args.max_size), 0
-        if args.field != 'both' or args.match != 'terms' or args.dimensions or args.min_size or args.max_size:
-            raise ValueError('--field, --match, --dimensions and size filters apply only to search parts')
+                                min_size=args.min_size, max_size=args.max_size, everything=args.all), 0
+        if args.field != 'both' or args.match != 'terms' or args.dimensions or args.all or args.min_size or args.max_size:
+            raise ValueError('--field, --match, --dimensions, --all and size filters apply only to search parts')
         return search_models(args.query, limit=args.limit, submodels=args.kind == "submodels", offset=args.offset), 0
     if args.command == 'catalog' and args.kind != 'colours' and not args.measure:
         from .catalog import search_catalog

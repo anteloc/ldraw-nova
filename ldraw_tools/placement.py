@@ -133,7 +133,9 @@ def interfaces(parts, code):
     shape = body(item)
     bounds = item.local.bounds
     studs, sockets = collect('stud', 'male'), collect('stud_receptacle', 'female')
-    listed = {(r['face'], *r['at']) for r in studs + sockets}
+    sockets = [s for s in sockets if not any(inside(s, stud) for stud in studs)]
+    # One connector can carry two readings (a socket is also a pin hole that faces inward); list it once.
+    listed = {tuple(np.round(r['at'], 3)) for r in studs + sockets}
     technic = [dict(id=f.feature_id.removeprefix('technic:'), kind=f.kind.value,
                     at=clean([f.position.x, f.position.y, f.position.z], 3),
                     axis=clean([f.axis.x, f.axis.y, f.axis.z], 6), length=clean_number(f.length, 3))
@@ -144,7 +146,7 @@ def interfaces(parts, code):
             continue
         axis = np.round([feature.axis.x, feature.axis.y, feature.axis.z], 6) + 0.0
         position = clean([feature.position.x, feature.position.y, feature.position.z], 3)
-        if (face_name(axis), *position) in listed:
+        if tuple(position) in listed:
             continue
         rows = other.setdefault(f'{feature.kind.value} {feature.role.value}', {}).setdefault(face_name(axis), [])
         if position not in rows and len(rows) < 16:
@@ -158,11 +160,25 @@ def interfaces(parts, code):
     return result
 
 
+def inside(socket, stud):
+    """Is this socket reading only the hole in an open stud, or the cavity right under it?"""
+    offset, axis = np.subtract(socket['at'], stud['at']), np.array(stud['axis'])
+    along = offset @ axis
+    return socket['face'] == stud['face'] and abs(along) < 10 and np.linalg.norm(offset - along * axis) < 0.5
+
+
 def by_face(rows):
     faces = {}
     for row in rows:
         faces.setdefault(row['face'], []).append(row['at'])
     return faces
+
+
+def outermost(rows, face=None):
+    """Index of the first socket at the part's very edge: an arch or a curved slope has others higher up inside."""
+    chosen = [r for r in rows if face is None or r['face'] == face]
+    depth = [np.dot(r['at'], r['axis']) if r['face'] == chosen[0]['face'] else -np.inf for r in chosen]
+    return next((i for i, d in enumerate(depth) if d > max(depth) - 0.5), 0)
 
 
 def select(rows, face, index, what, part):
@@ -267,7 +283,9 @@ def seat(support_frame, support_code, moving_code, options, parts, orientation=N
         if not moving_code.casefold().endswith('.dat'):
             raise ValueError('Seating a section needs on.socket_at: the point of the section that sits on the stud')
         moving = interfaces(parts, moving_code)
-        socket = select(moving['sockets'], options.get('socket_face'), options.get('socket', 0), 'sockets', moving['code'])
+        face = options.get('socket_face')
+        index = options['socket'] if 'socket' in options else outermost(moving['sockets'], face)
+        socket = select(moving['sockets'], face, index, 'sockets', moving['code'])
         socket_at, socket_axis = np.array(socket['at']), np.array(socket['axis'])
     roll = options.get('roll')
     if orientation is None:
@@ -319,8 +337,9 @@ def hang(support_frame, support_code, moving_code, options, parts, orientation=N
     """
     rotation, translation = support_frame
     support = interfaces(parts, support_code)
-    socket = select(support['sockets'], options.get('socket_face', '+Y'), options.get('socket', 0), 'sockets',
-                    support['code'])
+    face = options.get('socket_face', '+Y')
+    index = options['socket'] if 'socket' in options else outermost(support['sockets'], face)
+    socket = select(support['sockets'], face, index, 'sockets', support['code'])
     target = rotation @ np.array(socket['at']) + translation
     socket_axis = rotation @ np.array(socket['axis'])
     if 'stud_at' in options:

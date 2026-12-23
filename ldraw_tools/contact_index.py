@@ -2,7 +2,7 @@
 from collections import defaultdict
 from dataclasses import replace
 from functools import cached_property
-from itertools import combinations, product
+from itertools import chain, combinations, product
 from math import floor
 
 import numpy as np
@@ -69,6 +69,44 @@ def paired_contacts(a, b):
 
 def contact_order(c):
     return c.first_occurrence.index, c.second_occurrence.index, c.first.feature_id or '', c.second.feature_id or ''
+
+
+def recessed_seats(items, known, *, only=None):
+    """Contacts where a stud stands exactly in a socket that the matcher rejected.
+
+    pyldraw 1.7 accepts a stud only at the face of the other part's bounding box.
+    A bracket's flange, a clip or a curved slope's lip reaches past the sockets, so
+    correctly seated parts looked loose (201 of 4,729 stud joints in eight official
+    sets). A stud and an opposed socket at the same point need no such test.
+    ``only`` limits the result to contacts that touch these occurrences.
+    """
+    kinds = inspection.ConnectionKind
+    taken = {(o.index, f.feature_id, peer.index) for c in known
+             for o, f, peer in ((c.first_occurrence, c.first, c.second_occurrence),
+                                (c.second_occurrence, c.second, c.first_occurrence)) if f.kind is kinds.STUD}
+    studs = defaultdict(list)
+    for item in items:
+        for feature in item.connections:
+            if feature.kind is kinds.STUD:
+                studs[tuple(map(round, jsonable(feature.position)))].append((item, feature))
+    for item in items:
+        for socket in item.connections:
+            if socket.kind is not kinds.STUD_RECEPTACLE:
+                continue
+            point = jsonable(socket.position)
+            cells = product(*({round(v - 0.25), round(v + 0.25)} for v in point))
+            for owner, stud in chain.from_iterable(studs.get(cell, ()) for cell in cells):
+                key = owner.index, stud.feature_id, item.index
+                if (owner.index == item.index or key in taken or stud.axis.dot(socket.axis) > -0.9994
+                        or (only is not None and owner.index not in only and item.index not in only)
+                        or max(abs(a - b) for a, b in zip(jsonable(stud.position), point)) > 0.25):
+                    continue
+                taken.add(key)
+                first, second = ((owner, stud), (item, socket)) if owner.index < item.index else ((item, socket), (owner, stud))
+                yield inspection.ConnectionContact(
+                    first_occurrence=first[0], second_occurrence=second[0], first=first[1], second=second[1],
+                    residual=inspection.connection_residual(first[1], second[1]),
+                    status=inspection._contact_status(first[1], second[1]))
 
 
 class FrameIndex:

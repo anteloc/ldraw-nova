@@ -212,6 +212,8 @@ def test_changed_contact_on_same_peer_is_rejected(tmp_path, official, monkeypatc
             next(found, None)
         yield from found
     monkeypatch.setattr(inspection, '_paired_contacts', contacts)
+    for module in ('lint_scene', 'connection_adapter'):  # This pass would find the dropped site again.
+        monkeypatch.setattr(f'ldraw_tools.{module}.recessed_seats', lambda *args, **options: ())
     candidate = cap(lint(plan_file(tmp_path/'deck.json', deck()), official, reference=reference))
     assert candidate['status'] == 'rejected' and candidate['reason'] == 'occupied_sites_changed'
     assert candidate['evidence'][0]['lost_sites'] == 1

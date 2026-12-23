@@ -44,31 +44,34 @@ def test_deep_socket_snap_in_rigid_orientations(official, code, height, axis, de
     assert official.connections(code) == original  # Native metadata is not rewritten.
 
 
-@pytest.mark.parametrize('change', ['unknown_part','open','centered','radius','length','flexible','axle'])
-def test_deep_socket_projection_does_not_generalize_to_other_holes(official, change):
-    model = Model.from_pieces([Piece.place('67329',colour=15)], name='socket.ldr')
-    inspection = inspect_connections(model,official)
+def one_socket(official, **change):
+    """67329's authored round socket, alone in an inspection, with one property changed."""
+    inspection = inspect_connections(Model.from_pieces([Piece.place('67329',colour=15)], name='socket.ldr'),official)
     item = inspection.occurrences[0]
     feature = next(f for f in item.connections if f.kind is ConnectionKind.PIN_HOLE)
-    profile = feature.profile
-    section = profile.sections[0]
-    if change == 'unknown_part':
-        occurrence = replace(item.occurrence,reference='3001.dat',part_code='3001')
-        item = replace(item,attribution=replace(item.attribution,occurrence=occurrence))
-    elif change == 'open':
-        profile = replace(profile,caps=CylindricalCaps.NONE)
-    elif change == 'centered':
-        profile = replace(profile,centered=True)
-    elif change == 'radius':
-        section = replace(section,radius=4)
-    elif change == 'length':
-        section = replace(section,length=20)
-    elif change == 'flexible':
-        section = replace(section,flexible=True)
-    elif change == 'axle':
-        section = replace(section,shape=SectionShape.AXLE)
-    feature = replace(feature,profile=replace(profile,sections=(section,)))
-    inspection = replace(inspection,occurrences=(replace(item,connections=(feature,)),))
+    section = replace(feature.profile.sections[0],**{k:v for k,v in change.items() if k in {'radius','length','flexible','shape'}})
+    profile = replace(feature.profile,sections=(section,),**{k:v for k,v in change.items() if k in {'caps','centered'}})
+    feature = replace(feature,profile=profile)
+    return feature, replace(inspection,occurrences=(replace(item,connections=(feature,)),))
+
+
+@pytest.mark.parametrize('change', [{}, dict(length=4.0), dict(length=5.0), dict(length=20.0),
+                                    dict(caps=CylindricalCaps.NONE)])
+def test_a_stud_sized_opening_is_a_socket_at_any_depth(official, change):
+    feature, inspection = one_socket(official,**change)
+    found = query_frames(inspection).occurrences[0].connections
+    assert found[0] == feature  # The authored hole stays, so pins still mate it.
+    socket, = found[1:]
+    assert socket.kind is ConnectionKind.STUD_RECEPTACLE
+    assert abs(socket.position-feature.position) < 1e-9
+    assert socket.axis.dot(feature.axis) < -.999999  # Outward, as the stud contact test expects.
+    assert socket.feature_id == feature.feature_id  # Plans select connectors by this ID.
+
+
+@pytest.mark.parametrize('change', [dict(radius=4.0), dict(radius=8.0), dict(length=3.0), dict(flexible=True),
+                                    dict(shape=SectionShape.AXLE), dict(centered=True)])
+def test_other_openings_are_not_sockets(official, change):
+    feature, inspection = one_socket(official,**change)
     assert query_frames(inspection).occurrences[0].connections == (feature,)
 
 

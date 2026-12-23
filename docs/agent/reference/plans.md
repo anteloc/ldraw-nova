@@ -36,7 +36,7 @@ Orientation: `at` accepts one of `yaw` (degrees about +Y), `orient` or a proper 
 |---|---|
 | `to` | an earlier placement in this section, or a path such as `module/part` to a part inside a placed module |
 | `face`, `stud` | the support's stud: the face in the support part's own frame (default `-Y`, the top) and its index on that face, in the order `part` lists them (default 0) |
-| `socket`, `socket_face` | the placed part's socket and an optional face filter (default socket 0) |
+| `socket`, `socket_face` | the placed part's socket and an optional face filter (default: the first of the outermost sockets) |
 | `socket_at`, `socket_axis` | for a placed section: the point of the section that sits on the stud, and the direction its underside faces (default `+Y`) |
 | `roll` | degrees about the seated socket's axis, right-handed like `yaw`; omitted, the quarter turn that covers the most studs of the support |
 | `orient` (beside `on`) | an explicit orientation instead of `roll`; it must make the socket face the stud |

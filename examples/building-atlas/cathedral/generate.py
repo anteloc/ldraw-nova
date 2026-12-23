@@ -197,16 +197,16 @@ def facade():
     m = Module('cathedral-west-front', 'Deep pointed entrance and recessed rose window between the towers')
     holes = [(0, 6, 0, 5), (0, 8, 10, 15), (0, 12, 17, 18)]
     wall(m, -8, 16, -.5, 0, 19, holes=holes)
-    m.add('35565', STONE, 0, 144, -.5, purpose='Jev-ranked full pointed doorway panel')
+    m.add('35565', STONE, 0, 144, 0, purpose='Jev-ranked full pointed doorway panel')
     for row in range(5):
         if row == 2:
-            m.add('11211', DARK, 0, 24*(row+1), 1)
+            m.add('11211', DARK, 0, 24*(row+1), 1.5)
             for x in [-1.5, 1.5]:
-                m.add('3005', DARK, x, 24*(row+1), 1)
+                m.add('3005', DARK, x, 24*(row+1), 1.5)
         else:
-            line(m, -2, 1, 4, 24*(row+1), DARK)
+            line(m, -2, 1.5, 4, 24*(row+1), DARK)
     for x in [-.5, .5]:
-        m.add('6141', GOLD, x, 62, .1, matrix=FACE)
+        m.add('6141', GOLD, x, 62, .6, matrix=FACE)
     for x in [-2.5, 2.5]:
         for row in range(5):
             m.add('3005', TRIM, x, 24*(row+1), -2.5)

@@ -54,7 +54,8 @@ def test_literal_modes_and_pagination(sources):
     assert metadata.search_parts("' OR 1=1 --", match='exact')['total'] == 0
     first = metadata.search_parts('shield', limit=1)
     second = metadata.search_parts('shield', limit=1, offset=1)
-    assert first['truncated'] and first['total'] == 3
+    assert first['truncated'] and first['total'] == 2  # The internal subpart is hidden.
+    assert metadata.search_parts('shield', everything=True)['total'] == 3
     assert first['results'][0]['code'] != second['results'][0]['code']
     assert metadata.search_parts('a', limit=1)['results'][0]['code'] == 'a.dat'
     with pytest.raises(ValueError):

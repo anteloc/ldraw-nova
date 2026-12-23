@@ -234,7 +234,7 @@ wheels = [
 [[package]]
 name = "jdd"
 version = "0.1.0"
-source = { git = "ssh://git@github.com/anteloc/jdd#4f9e6cd1ec4e5404558ba0082fc2309c36fe44d4" }
+source = { git = "https://github.com/anteloc/jdd#4f9e6cd1ec4e5404558ba0082fc2309c36fe44d4" }
 dependencies = [
     { name = "markdown-it-py", extra = ["plugins"] },
     { name = "pytest" },
@@ -302,7 +302,7 @@ requires-dist = [
 provides-extras = ["test"]
 
 [package.metadata.requires-dev]
-dev = [{ name = "jdd", git = "ssh://git@github.com/anteloc/jdd" }]
+dev = [{ name = "jdd", git = "https://github.com/anteloc/jdd" }]
 
 [[package]]
 name = "ldraw-xray"

@@ -97,14 +97,14 @@ OWN_PACKAGES={'cottage','conservatory','skyline'}
 MIGRATED_DETAILS={'bench','tree','lamppost','fountain','market-stall'}
 
 
-def test_atlas_owns_and_admits_its_generated_buildings():
+def test_atlas_owns_its_generated_buildings_and_holds_them_for_regrading():
     from ldraw_tools.knowledge import resolve
     for key in set(atlas.DESIGNS)-OWN_PACKAGES:
         row=resolve(key, family='building')
-        assert Path(row['model']).parent==ATLAS/key and row['scope']=='construction', key
+        assert Path(row['model']).parent==ATLAS/key and row['scope']=='hold', key
     for key in MIGRATED_DETAILS:
         row=resolve(key, family='building')
-        assert Path(row['model']).parent==ATLAS/'details'/key and row['scope']=='construction', key
+        assert Path(row['model']).parent==ATLAS/'details'/key and row['scope']=='hold', key
 
 
 def test_catalog_covers_each_family_and_only_current_artifacts():
@@ -121,8 +121,8 @@ def test_catalog_covers_each_family_and_only_current_artifacts():
 
 
 def test_bounded_example_selection_and_scale():
-    r=search_examples('farmstead',limit=2, family='building')
-    assert r['total'] and r['results'][0]['key']=='farmstead'
+    assert not search_examples('farmstead', family='building')['total']  # Held until regraded.
+    assert search_examples('farmstead', family='building', scope='hold')['results'][0]['key']=='farmstead'
     r=search_examples(scale='microscale', family='building');assert [v['key'] for v in r['results']]==['skyline']
     assert search_examples('porch',details=True)['total']
     assert len(search_examples(limit=2)['results'])==2

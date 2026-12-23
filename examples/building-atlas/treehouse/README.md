@@ -47,7 +47,7 @@ Change the generator for reproducible structural edits; changing only the emitte
   {
     "id": "building-atlas/treehouse",
     "title": "Canopy Field Station",
-    "scope": "construction",
+    "scope": "hold",
     "kind": "assembly",
     "aliases": [
       "building:treehouse"

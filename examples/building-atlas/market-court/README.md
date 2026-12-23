@@ -48,7 +48,7 @@ Change the generator for reproducible structural edits; changing only the emitte
   {
     "id": "building-atlas/market-court",
     "title": "Marigold Market Court",
-    "scope": "construction",
+    "scope": "hold",
     "kind": "assembly",
     "aliases": [
       "building:market-court"

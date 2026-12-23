@@ -288,3 +288,17 @@ def test_supplied_snap_plan(official):
     report = analyze_geometry(m, official)
     assert report['occurrence_count']==3 and report['optimistic_component_count']==1
     assert not report['diagnostics']
+
+
+@pytest.mark.parametrize('code', ['99781', '44728', '11476', '61252'])
+def test_a_part_that_reaches_below_its_sockets_is_still_connected(official, code):
+    """pyldraw only accepts a stud at the face of the part's box; a bracket's flange moves that face."""
+    from ldraw_tools.placement import interfaces
+    socket = interfaces(official, code)['sockets'][0]['at']
+    def groups(dx=0, dy=0):
+        plate = Piece.place('3024', colour=4)
+        part = Piece.place(code, colour=15, position=Vector(-socket[0] + dx, -socket[1] + dy, -socket[2]))
+        return analyze_geometry(Model.from_pieces([plate, part], name='seat.ldr'), official,
+                                contacts='all')['optimistic_component_count']
+    assert groups() == 1
+    assert groups(dx=1) == groups(dy=-1) == 2

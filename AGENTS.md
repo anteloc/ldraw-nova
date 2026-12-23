@@ -55,6 +55,7 @@ Plans, generators, logs, manifests, BOMs, check reports and review bundles are i
 
 ## LDraw facts
 
+- The front of a model faces -Z: put the entrance, the face or the nose on its lowest-Z side. The `front` view shows that side, `back` shows +Z and `right` shows +X.
 - -Y is up. A stud is 20 LDU wide; a brick body is 24 LDU tall and a plate body 8.
 - Most parts have their origin at the top of the body, centred. `./ldraw-agent part CODE` states where it is and lists the studs and sockets on each face.
 - Stack by body height, never by bounding box: bounds include the studs.
@@ -66,7 +67,7 @@ Plans, generators, logs, manifests, BOMs, check reports and review bundles are i
 | Command | Use |
 |---|---|
 | `knowledge search QUERY`, `knowledge show ID` | find and read construction lessons and guide sections |
-| `search parts 'slope 45 2 x 2'` | find part numbers by description |
+| `search parts 'slope 45 2 x 2'` | find parts by name, size or what they do (`side studs`, `smooth top`, `clip`). Choose results marked `shelf` first, then `reserve`; [the parts shelf](docs/agent/reference/parts-shelf.md) pictures the shelf by job |
 | `part CODE` | origin, body size, studs and sockets by face |
 | `build PLAN` | build and check; `--quiet` prints one line, `--report FILE` saves the complete report |
 | `lint PLAN` | inspect suggested part savings, seams and per-copy evidence |

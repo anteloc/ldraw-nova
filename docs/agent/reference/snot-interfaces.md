@@ -19,7 +19,7 @@ sockets; check those seats in a render.
 | 22885 | Brick 1 x 2 x 1.667 with Studs on 1 Side | at the body top, centred | -Y 2: (-10,0,0) (10,0,0); -Z 4: (-10,10,-10) (-10,30,-10) (10,10,-10) (10,30,-10) | +Y 3 | heuristic, ldcad_shadow |
 | 67329 | Brick 1 x 2 x 1.667 with 8 Studs on 3 Sides | at the body top, centred | +X 2: (20,10,0) (20,30,0); -X 2: (-20,10,0) (-20,30,0); -Y 2: (-10,0,0) (10,0,0); -Z 4: (-10,10,-10) (-10,30,-10) (10,10,-10) (10,30,-10) | +Y 3 | heuristic, ldcad_shadow |
 | 32952 | Brick 1 x 1 x 1.667 with Studs on 1 Side | at the body top, centred | -Y 1: (0,0,0); -Z 2: (0,10,-10) (0,30,-10) | +Y 1 | heuristic, ldcad_shadow |
-| 4733 | Brick 1 x 1 with Studs on Four Sides | at the body top, centred | +X 1: (10,10,0); +Z 1: (0,10,10); -X 1: (-10,10,0); -Y 1: (0,0,0); -Z 1: (0,10,-10) | — | ldcad_shadow |
+| 4733 | Brick 1 x 1 with Studs on Four Sides | at the body top, centred | +X 1: (10,10,0); +Z 1: (0,10,10); -X 1: (-10,10,0); -Y 1: (0,0,0); -Z 1: (0,10,-10) | +Y 1 | heuristic, ldcad_shadow |
 | 26604 | Brick 1 x 1 with Studs on Two Adjacent Sides | at the body top, centred | +X 1: (10,10,0); -Y 1: (0,0,0); -Z 1: (0,10,-10) | +Y 1 | heuristic, ldcad_shadow |
 | 47905 | Brick 1 x 1 with Studs on Two Opposite Sides | at the body top, centred | +Z 1: (0,10,10); -Y 1: (0,0,0); -Z 1: (0,10,-10) | +Y 1 | heuristic, ldcad_shadow |
 
@@ -68,6 +68,6 @@ sockets; check those seats in a render.
 | 11477 | Slope Brick Curved 2 x 1 | at the body bottom, centred | — | +Y 2 | ldcad_shadow |
 | 85984 | Slope Brick 31 1 x 2 x 0.667 | at the body bottom, centred | — | +Y 2 | ldcad_shadow |
 | 54200 | Slope Brick 31 1 x 1 x 0.667 | at the body bottom, centred | — | +Y 1 | ldcad_shadow |
-| 4589 | Cone 1 x 1 | -9.5 below the body top, centred | -Y 1: (0,0,0) | — | ldcad_shadow |
+| 4589 | Cone 1 x 1 | -9.5 below the body top, centred | -Y 1: (0,0,0) | +Y 1 | heuristic, ldcad_shadow |
 
 Not in the installed library: 4085d.

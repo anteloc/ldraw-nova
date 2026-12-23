@@ -5,25 +5,55 @@ import subprocess
 import math
 import csv
 import hashlib
+from itertools import product
 import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import numpy as np
+
 from .common import tool_path
 
 
-def view_camera(bounds, view):
-    """Frame the complete assembly with a stable margin in every build step."""
-    low, high = bounds.min, bounds.max
-    center = [(getattr(low, axis) + getattr(high, axis)) / 2 for axis in 'xyz']
-    radius = max(1.0, math.sqrt(sum((getattr(high, axis)-getattr(low, axis))**2 for axis in 'xyz')) / 2)
-    direction = {'home':(1,-1,-1), 'front':(0,0,-1), 'back':(0,0,1),
-                 'left':(-1,0,0), 'right':(1,0,0), 'top':(0,-1,0), 'bottom':(0,1,0)}[view]
-    distance = radius / math.sin(math.radians(15)) * 1.15
-    norm = math.sqrt(sum(v*v for v in direction))
-    camera = [c + v / norm * distance for c,v in zip(center,direction)]
-    up = (0,0,1) if view == 'top' else (0,0,-1) if view == 'bottom' else (0,-1,0)
-    return ['--fov', '30', '--camera-position-ldraw', *map(str, (*camera, *center, *up))]
+RENDER_SIZE = (1600, 1200)
+# The side views look 5 degrees down: LeoCAD hides seams on a wall seen exactly head-on.
+TILT = 0.09
+VIEW_DIRECTIONS = {'home': (1, -1, -1), 'front': (0, -TILT, -1), 'back': (0, -TILT, 1),
+                   'left': (-1, -TILT, 0), 'right': (1, -TILT, 0), 'top': (0, -1, 0), 'bottom': (0, 1, 0)}
+
+
+def view_camera(bounds, view, size=RENDER_SIZE, *, fov=30, margin=1.06):
+    """LeoCAD arguments that fit the box of ``bounds`` to an image of ``size`` pixels.
+
+    The box is that of the whole model, so the frame stays the same in every build step.
+    """
+    low, high = (np.array([getattr(corner, axis) for axis in 'xyz'], float) for corner in (bounds.min, bounds.max))
+    corners = np.array(list(product(*zip(low, high)))) - (low + high) / 2
+    toward = np.array(VIEW_DIRECTIONS[view], float)
+    toward /= np.linalg.norm(toward)
+    up = np.array({'top': (0, 0, 1), 'bottom': (0, 0, -1)}.get(view, (0, -1, 0)), float)
+    right = np.cross(-toward, up)
+    right /= np.linalg.norm(right)
+    slope = math.tan(math.radians(fov / 2)) / margin  # LeoCAD's field of view is the vertical one.
+    target, distance = (low + high) / 2, 1.0
+    for axis, limit in ((right, slope * size[0] / size[1]), (np.cross(right, -toward), slope)):
+        # Nearer corners look larger. These are the two corner rays that bound the box on this axis.
+        depth = corners @ toward * limit
+        one, other = max(corners @ axis + depth), max(depth - corners @ axis)
+        target = target + axis * (one - other) / 2
+        distance = max(distance, (one + other) / 2 / limit)
+    return ['--fov', str(fov), '--camera-position-ldraw', *map(str, (*(target + toward * distance), *target, *up))]
+
+
+def view_size(bounds, view, longest=RENDER_SIZE[0]):
+    """An image shape that suits the model in this view, no narrower than 1:2."""
+    x, y, z = (getattr(bounds.max, axis) - getattr(bounds.min, axis) for axis in 'xyz')
+    if view == 'home':
+        across, tall = (x + z) / math.sqrt(2), y * math.sqrt(2 / 3) + (x + z) / math.sqrt(6)
+    else:
+        across, tall = {'top': (x, z), 'bottom': (x, z), 'left': (z, y), 'right': (z, y)}.get(view, (x, y))
+    shape = min(2.0, max(0.5, across / max(tall, 1e-6)))
+    return (longest, round(longest / shape)) if shape >= 1 else (round(longest * shape), longest)
 
 
 def render_steps(path, library, outdir, *, steps, views=("home", "back"), timeout=90, bounds=None):
@@ -44,7 +74,7 @@ def render_steps(path, library, outdir, *, steps, views=("home", "back"), timeou
         prepared, lib, _ = cad_source(path, library, temp)
         for view in views:
             target = Path(temp)/f'{view}.png'
-            camera = view_camera(bounds, view) if bounds is not None else ['--viewpoint',view]
+            camera = view_camera(bounds, view, (1000, 750)) if bounds is not None else ['--viewpoint',view]
             result = subprocess.run([tool_path('leocad') or 'leocad', '-l', str(lib), '-i', str(target),
                 '--from', str(min(steps)), '--to', str(max(steps)), *camera,
                 '-w', '1000', '-h', '750', '--aa-samples', '4', '--shading', 'full',
@@ -212,6 +242,23 @@ def prepare_glb(path, library, output, parts, *, timeout=180):
 RENDER_JOBS = 4  # independent LeoCAD processes; each writes its own temporary file
 
 
+def flat_camera(target, toward, up, height):
+    """LeoCAD arguments for a picture without perspective, ``height`` LDU tall and centred on ``target``."""
+    eye = np.asarray(target, float) + np.asarray(toward, float) * height / 2 / math.tan(math.radians(5))
+    return ['--orthographic', '--fov', '10', '--camera-position-ldraw', *map(str, (*eye, *target, *up))]
+
+
+def leocad_image(source, library, target, size, camera, *, timeout=90, samples=4, shading='full', line_width=1):
+    """One LeoCAD picture of a prepared source, in nova's look."""
+    result = subprocess.run([tool_path("leocad") or "leocad", "-l", str(library), "-i", str(target), "-w", str(size[0]),
+                             "-h", str(size[1]), "--aa-samples", str(samples), "--shading", shading, "--line-width", str(line_width),
+                             "--no-highlight", "--no-fade-steps", str(source), *camera],
+                            capture_output=True, text=True, timeout=timeout)
+    if result.returncode or not Path(target).exists():
+        raise ValueError(f"LeoCAD render failed: {result.stdout}\n{result.stderr}")
+    return target
+
+
 def render(path, library, outdir, *, views=("home", "top", "front"), timeout=90, bounds=None):
     from concurrent.futures import ThreadPoolExecutor
     outdir = Path(outdir).resolve()
@@ -225,14 +272,9 @@ def render(path, library, outdir, *, views=("home", "top", "front"), timeout=90,
 
         def image(view):
             target = Path(temp) / f"{view}.png"
-            command = [tool_path("leocad") or "leocad", "-l", str(library), "-i", str(target), "-w", "1000", "-h", "800",
-                       "--aa-samples", "4", "--shading", "full", "--line-width", "1",
-                       "--no-highlight", "--no-fade-steps", source]
-            command += ["--viewpoint", view] if bounds is None else view_camera(bounds, view)
-            result = subprocess.run(command, capture_output=True, text=True, timeout=timeout)
-            if result.returncode or not target.exists():
-                raise ValueError(f"LeoCAD render failed: {result.stdout}\n{result.stderr}")
-            return target
+            size = RENDER_SIZE if bounds is None else view_size(bounds, view)
+            camera = ["--viewpoint", view] if bounds is None else view_camera(bounds, view, size)
+            return leocad_image(source, library, target, size, camera, timeout=timeout)
 
         def parts_list():
             bom = Path(temp) / "leocad-bom.csv"

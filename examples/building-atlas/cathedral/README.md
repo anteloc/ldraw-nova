@@ -21,7 +21,7 @@ The [LEGO example](https://www.lego.com/en-us/product/notre-dame-de-paris-21061)
   {
     "id": "building-atlas/cathedral",
     "title": "Aurelia Cathedral",
-    "scope": "construction",
+    "scope": "hold",
     "kind": "assembly",
     "aliases": [
       "building:cathedral"
@@ -33,7 +33,7 @@ The [LEGO example](https://www.lego.com/en-us/product/notre-dame-de-paris-21061)
       "examples"
     ],
     "lesson": "Twin bell towers frame a ribbed blue rose window and a deep pointed portal; a long slate nave, six flying buttresses and projecting transepts carry the silhouette. Place details: Keep the west front as the focal elevation; repeat lancet bays along the nave and let buttresses step down outside the aisles. Avoid: Do not present it as a replica of a real cathedral or as a physically proven build; the interior is compressed.",
-    "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Six door-infill parts sit half a stud off the stud lattice. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
+    "limits": "Static visual evidence only unless the linked package records specific further checks. Search eligibility does not certify fit, motion or strength. Original 2026-09 teaching model, returned from the archive on 2026-12-22 for re-evaluation: it may be replaced, improved or removed.",
     "scale": "minifigure",
     "techniques": [],
     "subjects": [
@@ -45,7 +45,7 @@ The [LEGO example](https://www.lego.com/en-us/product/notre-dame-de-paris-21061)
     "generator": "examples/building-atlas/cathedral/generate.py",
     "preview": "examples/building-atlas/cathedral/home.png",
     "visual_review": "examples/building-atlas/cathedral/visual-review.json",
-    "model_sha256": "a2a437ef1e4e9a4de5ea9f748c0e426711bf4f21fc61e180c57fcbc98f830643"
+    "model_sha256": "24e35b7fcb20f9a7e24b0f45b2dcea498449e9b1e83663182ec8b1abea36f31d"
   }
 ]
 ```

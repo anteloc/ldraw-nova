@@ -14,13 +14,47 @@ from ldraw import Matrix, Vector
 from ldraw.connection_types import (ConnectionKind, ConnectionSource, ConnectionRole,
                                     CylindricalProfile, CylindricalCaps, SectionShape)
 
+from .contact_index import contact_order, recessed_seats
+
 LDCAD = {ConnectionSource.LDCAD_SHADOW, ConnectionSource.LDCAD_INLINE}
 REVERSE_AXIS = Matrix([[1, 0, 0], [0, -1, 0], [0, 0, 1]])
 
-# Inspected closed underside cavities; pyldraw 1.7 labels R 6 cylinders
-# longer than a stud as pin holes. Keep this separate from generic pin mating.
-# 67329 inherits its underside from 22885. See the parrot SNOT reference.
-DEEP_STUD_SOCKETS = {'22885': 36, '67329': 36, '47457': 12}
+STUD_RADIUS, STUD_LENGTH = 6.0, 4.0
+
+
+def _stud_reading(feature):
+    """The stud or stud socket that an authored LDCad cylinder also is, or None.
+
+    pyldraw 1.7 calls a cylinder stud-shaped only when it is a single section
+    4 LDU long. LDCad also authors sockets as deep as the cavity (6141, 60593),
+    sockets that narrow into an axle hole (4589), and a stud on a step (6141).
+    A stud only needs a stud-sized opening, so read the sections from there.
+    ldraw-mujoco reads sockets by the same rule. The ID stays the authored one:
+    snap placements and saved evidence select connectors by it.
+    """
+    profile = feature.profile
+    if (feature.source not in LDCAD or not isinstance(profile, CylindricalProfile)
+            or profile.centered or not profile.sections):
+        return None
+    if feature.kind in {ConnectionKind.PIN_HOLE, ConnectionKind.AXLE_HOLE}:
+        kind, section, caps, base = ConnectionKind.STUD_RECEPTACLE, profile.sections[0], CylindricalCaps.ONE, 0
+    elif (feature.kind is ConnectionKind.PIN and len(profile.sections) == 2
+            and profile.sections[0].radius > STUD_RADIUS and profile.sections[1].length == STUD_LENGTH):
+        kind, section, caps, base = ConnectionKind.STUD, profile.sections[1], profile.caps, profile.sections[0].length
+    else:
+        return None
+    if (section.shape is SectionShape.AXLE or section.flexible or section.length < STUD_LENGTH
+            or abs(section.radius - STUD_RADIUS) > 1e-6):
+        return None
+    section = replace(section, shape=SectionShape.ROUND, length=STUD_LENGTH)
+    return replace(feature, kind=kind, position=feature.position + feature.axis * base,
+                   profile=replace(profile, sections=(section,), caps=caps),
+                   source=ConnectionSource.HEURISTIC, confidence=min(feature.confidence, 0.8),
+                   provenance=(*feature.provenance, 'nova:stud-sized-opening'))
+
+
+def _point(feature):
+    return tuple(round(v, 3) for v in (feature.position.x, feature.position.y, feature.position.z))
 
 
 def query_frames(inspection, *, snapping=False):
@@ -42,38 +76,39 @@ def query_frames(inspection, *, snapping=False):
                               provenance=(*feature.provenance, 'nova:6014-local-Z-wheel-axis'))
         authored = feature.source in LDCAD
         profile = feature.profile
-        deep_stud_socket = (
-            item.occurrence.part_code.casefold() in DEEP_STUD_SOCKETS
-            and feature.kind is ConnectionKind.PIN_HOLE
-            and isinstance(profile, CylindricalProfile)
-            and len(profile.sections) == 1
-            and profile.sections[0].shape is SectionShape.ROUND
-            and abs(profile.length - DEEP_STUD_SOCKETS[item.occurrence.part_code.casefold()]) < 1e-6
-        )
         # LDCad uses closed S 6 cavities for ordinary 1-wide brick/slope
         # undersides. pyldraw 1.7 classifies long ones as pin holes and rejects
-        # round/square profile pairs. The inspected deep round sockets above
-        # have the same classification problem. Both projections remain
-        # potential evidence; other round/axle/pin interfaces are unchanged.
+        # round/square profile pairs. The projection remains potential evidence.
         if (authored and feature.role is ConnectionRole.FEMALE
                 and isinstance(profile, CylindricalProfile) and not profile.centered
                 and profile.caps in {CylindricalCaps.ONE, CylindricalCaps.B}
                 and profile.length >= 4 and profile.sections
-                and all((s.shape is SectionShape.SQUARE or deep_stud_socket) and abs(s.radius-6) < 1e-6
+                and all(s.shape is SectionShape.SQUARE and abs(s.radius-6) < 1e-6
                         and not s.flexible for s in profile.sections)):
             feature = replace(feature, kind=ConnectionKind.STUD_RECEPTACLE,
                               source=ConnectionSource.HEURISTIC, confidence=min(feature.confidence, 0.8),
                               profile=replace(profile, sections=tuple(replace(s, shape=SectionShape.ROUND)
                                                                      for s in profile.sections)),
-                              provenance=(*feature.provenance,
-                                          'nova:deep-stud-socket' if deep_stud_socket
-                                          else 'nova:inscribed-stud-in-square-socket'))
+                              provenance=(*feature.provenance, 'nova:inscribed-stud-in-square-socket'))
         if feature.kind is ConnectionKind.STUD_RECEPTACLE and (authored != snapping):
             feature = replace(feature, frame=feature.frame * REVERSE_AXIS)
         return feature
+
+    def features(item):
+        """The adapted features, then each stud or socket that pyldraw read only as a pin or hole."""
+        adapted = [adapt(f, item) for f in item.connections]
+        known = {(f.kind, *_point(f)) for f in adapted}
+        for feature in item.connections:
+            extra = _stud_reading(feature)
+            if extra is None or (extra.kind, *_point(extra)) in known:
+                continue
+            known.add((extra.kind, *_point(extra)))
+            if extra.kind is ConnectionKind.STUD_RECEPTACLE and not snapping:
+                extra = replace(extra, frame=extra.frame * REVERSE_AXIS)
+            adapted.append(extra)
+        return tuple(adapted)
     return replace(inspection, occurrences=tuple(
-        replace(item, connections=tuple(adapt(f, item) for f in item.connections))
-        for item in inspection.occurrences))
+        replace(item, connections=features(item)) for item in inspection.occurrences))
 
 
 def connection_contacts(inspection, *, frames=None, generic_contacts=None):
@@ -87,6 +122,7 @@ def connection_contacts(inspection, *, frames=None, generic_contacts=None):
     if frames is None:
         frames = query_frames(inspection)
     generic = frames.connection_contacts() if generic_contacts is None else generic_contacts()
+    generic = sorted((*generic, *recessed_seats(frames.occurrences, generic)), key=contact_order)
     if not any(managed(f) for o in inspection.occurrences for f in o.connections):
         return (*generic, *contacts(inspection))
     mixed = [c for c in generic

@@ -50,7 +50,7 @@ Change the generator for reproducible structural edits; changing only the emitte
   {
     "id": "building-atlas/frontier",
     "title": "Mesa Crossing Trading Post",
-    "scope": "construction",
+    "scope": "hold",
     "kind": "assembly",
     "aliases": [
       "building:frontier"

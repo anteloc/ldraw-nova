@@ -20,8 +20,9 @@ REFERENCE = ROOT / 'examples/cat'
 
 
 # The tail's axles (32062, 2736) sit in the axle holes of a System elbow (25214). Technic ports used to
-# pair only with other ports, which left the tail as two loose groups; they now mate with it.
-@pytest.mark.parametrize('name,count,groups', [('head',16,1), ('leg',3,1), ('cat',55,2)])
+# pair only with other ports, which left the tail as two loose groups; they now mate with it. The face
+# hangs on a bracket (99781) whose sockets are recessed behind its own edge.
+@pytest.mark.parametrize('name,count,groups', [('head',16,1), ('leg',3,1), ('cat',55,1)])
 def test_cat_examples_reproduce_reviewed_models(official, name, count, groups):
     text, model, diagnostics = build_plan(load_plan(REFERENCE/f'{name}.plan.json'),official)
     assert not diagnostics
@@ -106,7 +107,9 @@ def test_cat_joints_and_supplemental_connection_evidence(official):
                 assert abs(stud.position-socket.position) < 1e-7
                 assert stud.axis.dot(socket.axis) < -.999999
         else:
-            axle,hole = fa[interface['axle']],fb[interface['hole']]
+            axle = fa[interface['axle']]
+            # The hole's opening is also a stud socket with the same ID.
+            hole = next(f for f in b.connections if f.feature_id==interface['hole'] and f.kind is Kind.AXLE_HOLE)
             assert abs(axle.position-hole.position) < 1e-7
             residual = connection_residual(axle,hole)
             assert residual.alignment > .999999

@@ -41,7 +41,7 @@ Change the generator for reproducible structural edits; changing only the emitte
   {
     "id": "building-atlas/desert-sanctuary",
     "title": "Sunwell Desert Sanctuary",
-    "scope": "construction",
+    "scope": "hold",
     "kind": "assembly",
     "aliases": [
       "building:desert-sanctuary"

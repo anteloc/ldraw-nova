@@ -47,7 +47,7 @@ Change the generator for reproducible structural edits; changing only the emitte
   {
     "id": "building-atlas/wizard-tower",
     "title": "Moonflower Observatory",
-    "scope": "construction",
+    "scope": "hold",
     "kind": "assembly",
     "aliases": [
       "building:wizard-tower"

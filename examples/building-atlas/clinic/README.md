@@ -50,7 +50,7 @@ Change the generator for reproducible structural edits; changing only the emitte
   {
     "id": "building-atlas/clinic",
     "title": "Seabreeze Community Clinic",
-    "scope": "construction",
+    "scope": "hold",
     "kind": "assembly",
     "aliases": [
       "building:clinic"

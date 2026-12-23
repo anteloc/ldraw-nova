@@ -23,3 +23,9 @@ def test_technic_parts_reference_is_current():
     result = subprocess.run([sys.executable, 'scripts/technic_parts_reference.py', '--check'], cwd=ROOT,
                             capture_output=True, text=True)
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_parts_shelf_page_is_current():
+    result = subprocess.run([sys.executable, 'scripts/parts_shelf_board.py', '--check'], cwd=ROOT,
+                            capture_output=True, text=True)
+    assert result.returncode == 0, result.stdout + result.stderr
