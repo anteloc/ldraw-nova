@@ -60,13 +60,17 @@ Before you add a Technic check or change a threshold, measure it on the official
 
 An error must fire less than once per 1,000 official placements; anything noisier ships as a warning. The command writes its rates and examples to `bench/technic-corpus.json`; [the November 2026 record](../../bench/2026-11-technic.md) explains those rates and the causes fixed so far. The mutation test in `tests/test_technic_checks.py` and the Walker1 cross-check in `tests/test_mechanism_crosscheck.py` must keep passing. The cross-check reads `../LegoTechnicSimulation` and skips when that checkout is absent.
 
+### Schematics
+
+`ldraw_tools/data/schematics/*.py` are the sheets that `schematics` starts every model with. They are ordinary x2cad scripts with three placeholders. After changing one or the x2cad pin, draw a tall model, a wide one and one with thousands of parts, and open the images; `tests/test_schematics.py` only proves that they draw. `tests/jdd_schematics.py` checks what the documents say about them.
+
 ### Design lint
 
 `ldraw_tools/design_lint.py` uses a fast contact path only for the pinned pyldraw3; after a dependency change, `tests/test_design_lint_differential.py` must still match the full-scene reference on its six repository models. The [design plan](../../bench/design-lint/design-linter.md), evaluation reports and the evidence read by `bench/design_lint*.py` live in `bench/design-lint/`.
 
 ## Learn from output/
 
-`output/` is the agents' work directory: one folder per task with plans, generators, `metrics.md` timings, review bundles, notes and, when `LDRAW_AGENT_TRACE` is set, a JSONL trace of every CLI call. It is the source for forensics: which lessons and references agents actually used, how they used them, what worked and what failed. It is never an example source; agents are told not to search it, and nothing in `ldraw_tools` indexes it. Promote a construction from `output/` only through a package registration with its own review (for aircraft, the atlas `--install` gates).
+`output/` is the agents' work directory: one folder per task with plans, generators, `metrics.md` timings, review bundles, notes and, when `LDRAW_AGENT_TRACE` is set, a JSONL trace of every CLI call. It is the source for forensics: which lessons and references agents actually used, how they used them, what worked and what failed. It is never an example source; agents are told not to search it (they may study one model there, when the brief [names it as the starting point](../agent/guides/change-models.md)), and nothing in `ldraw_tools` indexes it. Promote a construction from `output/` only through a package registration with its own review (for aircraft, the atlas `--install` gates).
 
 ## Change the knowledge base
 

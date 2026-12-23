@@ -18,7 +18,7 @@ front = d.View(plot, origin=(50, 215), scale=1)  # Model (0, 0) at sheet (50, 21
 front.linear((0, -8), (240, -13), -41, axis="x")  # Writes 240, the model distance
 ```
 
-Run `uv run x2cad draw out/name/name.py`, with the script in its own folder under `out/`. Check the previews, and fix the summary's drawing warnings: text crossed by lines, overlapping text, crossing leaders or dimension lines, and text under 1.8 mm. See the [x2cad-dsl skill](../x2cad-dsl/SKILL.md#the-loop). Drawings to follow, if the project has any, are in `examples/<name>/` folders. Never take the contents of `out/` or `gallery/` as examples to follow.
+Run `uv run x2cad draw out/name/name.py`, with the script in its own folder under `out/`. Check the previews, and fix the summary's drawing warnings: text crossed by lines, overlapping text, crossing leaders or dimension lines, and text under 1.8 mm. See the [x2cad-dsl skill](../x2cad-dsl/SKILL.md#the-loop). If the user wants an image, see [Deliver a PNG image](../x2cad-dsl/SKILL.md#deliver-a-png-image). Drawings to follow, if the project has any, are in `examples/<name>/` folders. Never take the contents of `out/` or `gallery/` as examples to follow.
 
 ## Units and conventions of the API
 

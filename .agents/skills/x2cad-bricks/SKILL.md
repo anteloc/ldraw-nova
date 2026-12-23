@@ -175,6 +175,7 @@ Start each view, layer and set of dimensions with `plot.comment("Text", id="..."
    - every view shows the same build, and views that should line up do;
    - numbers, labels and dimensions are readable and point to the right part.
 3. Change the design, not the views: each view follows. Draw again, and read the list of changed sections. If a section changed that should not have, look at it.
+4. If the user wants an image, see [Deliver a PNG image](../x2cad-dsl/SKILL.md#deliver-a-png-image).
 
 To have a sub-agent inspect a drawing, give it this brief with the paths filled in:
 

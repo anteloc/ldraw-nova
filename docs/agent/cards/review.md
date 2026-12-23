@@ -37,13 +37,24 @@ Checks cannot tell whether a model looks right; the images can. Neither checks n
 
 ## Deliver
 
-For **each model**, give the user only these three deliverables under `output/TASK/`, with direct links in the final response:
+For **each model**, give the user only these four deliverables under `output/TASK/`, with direct links in the final response:
 
 1. **Metrics** in `metrics.md`: total generation wall time and a breakdown for every stage, as specified below, each duration in seconds and `hh:mm:ss`.
 2. **Visual evidence**: every `xray/<board>/mosaic.png`, plus stills and previews showing different perspectives. Include every board produced during research, construction and review; label reference studies and intermediate revisions so they cannot be mistaken for the final model. Include final home, front, back, left, right, top and bottom views, and close-ups of hidden joins. Preview PNGs can serve as stills; duplicate files are unnecessary.
 3. **`ai-NAME.mpd`**, named after the model: `ai-` plus the model's name in lowercase words joined by hyphens, such as `ai-wanderer.mpd`, `ai-ford-mustang.mpd` or `ai-mecha-invader.mpd`. It carries the metadata below in every AI-generated model/submodel section. Never use the generic `ai-generated.mpd`; `finalize` refuses it and any name without the prefix. Use a separate task/model directory for each model.
+4. **Schematics** in `schematics/`: every drawing script (`*.py`) and its image (`*.png`), as [described below](#schematics). The `.hgl` files beside them are x2cad's working files.
 
 Keep plans, generators, review reports, BOMs, xray recipes/manifests and working notes internally for reproducibility. Do not attach or package them, or produce `.blend`, `.glb`, videos or other extra deliverables, unless explicitly requested. The tool's internal `review/model.mpd` is not the user-facing filename. Briefly state unresolved warnings or skipped checks in the final response; do not add a README deliverable.
+
+### Schematics
+
+Draw them last, from the finalized and reviewed MPD, and again whenever it changes:
+
+```sh
+./ldraw-agent schematics output/TASK/ai-NAME.mpd
+```
+
+The first run writes and draws `overview.py`, `cuts.py`, `plans.py` and `submodels.py`. Open every image. In `cuts.py` and `plans.py`, move the cuts to where they show how the model is built, such as through a stair, a joint or a mechanism, and rerun; the command keeps your edits and also draws any script you add. Use `--section NAME.ldr` for a submodel worth its own sheet.
 
 ### Timing
 

@@ -396,6 +396,11 @@ def parser():
     c = commands.add_parser("finalize", help="Add the licence comment and AI keywords to a built MPD and check its delivery metadata")
     c.add_argument("model", help="Built MPD named after the model, ai-<model-name>.mpd (e.g. ai-ford-mustang.mpd); finalized in place unless --output is given")
     c.add_argument("--output", help="Write the finalized MPD here instead")
+    c = commands.add_parser("schematics", help="Draw a built model as schematics: x2cad scripts and PNG sheets in its schematics/ folder")
+    c.add_argument("model", help="Built .mpd or .ldr; the scripts read their parts from it")
+    c.add_argument("--section", dest="sections", action="append", default=[], metavar="NAME", help="Add a sheet of this submodel instead of the standard sheets; repeatable")
+    c.add_argument("--outdir", help="Folder of the scripts and images (default: schematics/ beside the model)")
+    c.add_argument("--timeout", type=positive, default=600, help="Seconds allowed per sheet")
     c = commands.add_parser("lint", help="Suggest fewer parts using rectangular and slope runs with seam and connection evidence")
     c.add_argument("file", help="Nova plan, MPD or LDR to inspect read-only")
     c.add_argument("--max-candidates", type=positive, help="Limit assessed proposals (default: all)")
@@ -540,7 +545,7 @@ def run(args):
                       library=str(library), library_present=(library / "parts").is_dir(),
                       models=str(models_path()), database=str(database_path()), pdf=str(ROOT / "docs/ldraw-specs.pdf"),
                       shadow_sources=jsonable(shadow_paths([] if args.no_shadow else args.shadow)),
-                      tools={t: tool_path(t) for t in ["leocad", "jev-rerank", "ldraw-xray", "ldraw-annotator", "lsynth", "mpd2glb.sh", "pdftotext"]},
+                      tools={t: tool_path(t) for t in ["leocad", "jev-rerank", "ldraw-xray", "ldraw-annotator", "lsynth", "x2cad", "mpd2glb.sh", "pdftotext"]},
                       notes=dict(leocad="user-installed renderer, found through LEOCAD, PATH or /Applications; also opens the generated models",
                                  pdftotext="optional: the specification text is committed in docs/ldraw-specs.pages.json"))
         report["synthesis"] = {"lsynth-nova": availability()}
@@ -550,6 +555,9 @@ def run(args):
         from .finalize import finalize
         report = finalize(args.model, args.output)
         return report, 0 if report['checks_passed'] else 1
+    if args.command == "schematics":
+        from .schematics import schematics
+        return schematics(args.model, library_path(args.library), outdir=args.outdir, sections=args.sections, timeout=args.timeout)
     if args.command == "spec":
         return search_spec(args.query, args.page, args.limit), 0
     if args.command == "sections":

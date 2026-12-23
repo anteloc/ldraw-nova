@@ -1,5 +1,6 @@
 """Exercise the local installer without network access or global tool writes."""
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -51,18 +52,19 @@ esac
     subprocess.run(command, cwd=tmp_path, env=env, check=True, capture_output=True)
     assert (project / 'data/ldraw/parts/3001.dat').exists()
     installs = (tmp_path / 'install.log').read_text().splitlines()
-    assert len(installs) == 5
+    assert len(installs) == 6
     for row in installs:
         assert row.startswith('|'.join(str(project / p) for p in
                               ['bin/uv-tools', 'bin', '.cache/uv', 'bin/python']) + '|')
-        assert 'tool install --python 3.13 --reinstall https://' in row
+        assert 'tool install --python 3.13 --reinstall ' in row and 'https://github.com/anteloc/' in row
     assert 'ldraw_xray-0.5.0' in installs[0]
     assert 'jev_rerank-0.5.0' in installs[1]
     assert 'ldraw_annotator_nova-0.5.0' in installs[2]
     assert 'lsynth_nova-0.5.0' in installs[3]
     assert 'ldraw_mujoco-0.5.0' in installs[4]
+    assert re.search(r'x2cad\[preview,bricks\] @ https://\S+/x2cad/archive/[0-9a-f]{40}\.tar\.gz$', installs[5])
     subprocess.run(command, cwd=tmp_path, env=env, check=True, capture_output=True)
-    assert len((tmp_path / 'install.log').read_text().splitlines()) == 10
+    assert len((tmp_path / 'install.log').read_text().splitlines()) == 12
     # Pinned bun and mpd2glb land in bin/ and are not downloaded again while they match.
     assert os.access(project / 'bin/bun', os.X_OK)
     assert (project / 'bin/mpd2glb.mjs').read_text() == '// bundle\n'

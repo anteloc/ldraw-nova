@@ -292,6 +292,15 @@ Add the licence comment and AI keywords to a built MPD and check its delivery me
 - `MODEL`: Built MPD named after the model, ai-<model-name>.mpd (e.g. ai-ford-mustang.mpd); finalized in place unless --output is given
 - `--output`: Write the finalized MPD here instead
 
+### `schematics`
+
+Draw a built model as schematics: x2cad scripts and PNG sheets in its schematics/ folder
+
+- `MODEL`: Built .mpd or .ldr; the scripts read their parts from it
+- `--section` (default []): Add a sheet of this submodel instead of the standard sheets; repeatable
+- `--outdir`: Folder of the scripts and images (default: schematics/ beside the model)
+- `--timeout` (default 600): Seconds allowed per sheet
+
 ### `lint`
 
 Suggest fewer parts using rectangular and slope runs with seam and connection evidence

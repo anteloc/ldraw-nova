@@ -55,6 +55,7 @@ then run `./setup.sh --check`, which repeats the test render without reinstallin
 | ldraw-annotator-nova | 0.5.0 | `bin/ldraw-annotator` |
 | lsynth-nova | 0.5.0 | `bin/lsynth` and the Python integration in `.venv/` |
 | ldraw-mujoco | 0.5.0 | `bin/ldraw-mujoco` |
+| x2cad, with its `preview` and `bricks` extras | commit `f7e6477` | `bin/x2cad` |
 | bun | 1.4.4 | `bin/bun` |
 | mpd2glb | 0.9.1 | `bin/mpd2glb.mjs`, run through `scripts/mpd2glb.sh` |
 | Model selector viewer | ldraworg-library `a38efc7` | `bin/ldbi-viewer/` |
@@ -72,7 +73,7 @@ and the official LDraw library. uv provisions Python 3.13 when needed. Poppler (
 the specification text is committed in `docs/ldraw-specs.pages.json` and `pdftotext` is only a fallback if the PDF changes.
 On headless Linux, provide a display for LeoCAD such as Xvfb; on WSL, use WSLg.
 
-Setup reinstalls the five tools from uv's cache, reuses matching uv, bun, mpd2glb and an
+Setup reinstalls the six tools from uv's cache, reuses matching uv, bun, mpd2glb and an
 existing complete library, syncs Nova with `--locked`, then runs Nova doctor,
 index, a PDF extraction check, xray doctor, and the model selector index. A failed prerequisite stops
 setup; fix it and rerun. Inspect xray's `renders` and `errors` fields before
@@ -103,7 +104,7 @@ export LDRAW_ANNOTATOR_DB="$PWD/data/ldraw-info.db"
 ```
 
 Do not add all of `bin/` to PATH: its uv should not shadow your own. Invoke tools
-as `bin/ldraw-xray`, `bin/jev-rerank`, `bin/ldraw-annotator` and `bin/lsynth`. Nova resolves
+as `bin/ldraw-xray`, `bin/jev-rerank`, `bin/ldraw-annotator`, `bin/lsynth` and `bin/x2cad`. Nova resolves
 external tools from its own `bin/` first, then PATH. LeoCAD is your system install, never
 a copy in `bin/`: `LEOCAD` first, then `leocad` on PATH, then
 `/Applications/LeoCAD.app/Contents/MacOS/LeoCAD`, the same order ldraw-xray uses.
@@ -126,7 +127,8 @@ Change tool versions in `scripts/setup-tools.sh`. The selector viewer pin is
 in `scripts/setup-viewer.sh`; a changed pin or missing core assets triggers a
 fresh download, staged before replacing the installed viewer. For xray and LSynth also update
 `pyproject.toml` and regenerate `uv.lock`, keeping the CLI and Nova environment
-on the same version. To remove installed files, remove `bin/` contents except
+on the same version. x2cad has no releases yet, so its pin is a commit; when you change
+it, update the `x2cad-*` skills in `.agents/skills/` and `skills-lock.json` to the same commit. To remove installed files, remove `bin/` contents except
 `.gitkeep`, `.venv`, `data/ldraw`, `.cache/uv` and `.cache/ldraw-xray`. Preserve
 other project data and any evidence you need.
 

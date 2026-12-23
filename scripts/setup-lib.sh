@@ -123,12 +123,13 @@ EOT
   row "ldraw-annotator $(ver LDRAW_ANNOTATOR_VERSION)" "bin/ldraw-annotator"
   row "lsynth-nova $(ver LSYNTH_NOVA_VERSION)" "bin/lsynth"
   row "ldraw-mujoco $(ver LDRAW_MUJOCO_VERSION)" "bin/ldraw-mujoco"
+  row "x2cad $(ver X2CAD_VERSION | cut -c1-7)" "bin/x2cad"
   row "bun $(ver BUN_VERSION), mpd2glb $(ver MPD2GLB_VERSION)" "bin/bun, bin/mpd2glb.mjs (GLB export)"
   row "Model selector viewer" "bin/ldbi-viewer/"
   row "LDraw parts library" "data/ldraw (current complete.zip)"
   cat <<EOT
 
-About 1.5 GB in total. Nothing is installed anywhere else: no sudo, no package
+About 1.7 GB in total. Nothing is installed anywhere else: no sudo, no package
 manager, and your shell profile is not edited. Items already at these versions
 are skipped. LeoCAD is not part of this: you install it yourself.
 

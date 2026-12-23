@@ -29,7 +29,7 @@ Always honour these when coding, documenting and, in general, on everything you 
    ./ldraw-agent knowledge show ID
    ```
 
-   Adapt a lesson's principle to your subject; do not copy a whole example. Look up parts for specific needs, not to design piece by piece. Never take examples from `output/`: it holds other tasks' unfinished work.
+   Adapt a lesson's principle to your subject; do not copy a whole example. Look up parts for specific needs, not to design piece by piece. Never take examples from `output/`: it holds other tasks' unfinished work. The one exception is a model the brief names to improve or vary: [change that model](docs/agent/guides/change-models.md).
 3. **Write the plan** in `output/TASK/model.plan.json`, or a `generate.py` that writes it. Read the [plan card](docs/agent/cards/plan.md). Build sideways (SNOT) by default: read the [SNOT card](docs/agent/cards/snot.md). For a Technic brief (beams, pins, axles, gears or mechanisms) read the [Technic card](docs/agent/cards/technic.md) instead. A construction preference stated in the brief overrides this default.
 4. **Build and fix:**
 
@@ -43,13 +43,14 @@ Always honour these when coding, documenting and, in general, on everything you 
    Every geometry iteration uses `review PLAN --no-render` for fast MuJoCo interference checks. After mounting a section, check its parent as well. For stability doubts use `review PLAN --mujoco`. On a failed hold, open the reported xray mosaic and close-ups to locate the moving copies, then repair the plan and rerun.
    Each successful build estimates part savings. After structural changes and before finalizing, check coverage and read `lint.optimization.recommended` in `build --report FILE`. Review the selected runs, their seam visibility and per-copy caveats. Apply worthwhile edits to the plan or generator, rebuild and compare renders. Repeat while useful. Keep intentional seams, strength, assembly order and motion. Note retained placements and reasons. A finished model can retain findings.
 6. **Soften vehicle silhouettes (mandatory for every vehicle: car, truck, plane, spacecraft, ship…).** Inspect the outline; where the subject is rounded, replace blocky straight-edged bricks with curves mounted by SNOT: [silhouette pass](docs/agent/guides/design-models.md#soften-blocky-vehicle-silhouettes).
-7. **Finalize and deliver.** Run `finalize`, then `review output/TASK/ai-NAME.mpd --final`. Require a passing whole-model hold, open all seven final views and deliver only the three mandatory items below for each model. Follow the [review card](docs/agent/cards/review.md#deliver) to finalize metadata, check the exact delivered bytes and link every required artifact.
+7. **Finalize and deliver.** Run `finalize`, `review output/TASK/ai-NAME.mpd --final`, then `schematics output/TASK/ai-NAME.mpd`. Require a passing whole-model hold, open all seven final views and every schematic, and deliver only the four mandatory items below for each model. Follow the [review card](docs/agent/cards/review.md#deliver) to finalize metadata, check the exact delivered bytes and link every required artifact.
 
 ## Mandatory model deliverables
 
 - **Metrics:** total generation time and timing for every stage, including planning, research, authoring, tooling execution, validation, repair, rendering, visual review and finalization. Give every duration in seconds and as `hh:mm:ss`, e.g. `4523 s (01:15:23)`. Include agent/model thinking time where telemetry exposes it; explicitly mark unavailable measurements and never invent them.
 - **Visual evidence:** every xray board's `xray/<board>/mosaic.png`, plus stills and previews from different perspectives. Open the images before delivery.
 - **Generated model:** `ai-NAME.mpd`, named after the model with the `ai-` prefix (`ai-wanderer.mpd`, `ai-ford-mustang.mpd`, `ai-mecha-invader.mpd`); `finalize` refuses other names. Prefix the internal main-model title (the root section's `description`) with `[AI-GENERATED] ` exactly once. In the main model and every AI-generated submodel's header, include `0 Author:` with the name and version of every contributing agent/model, `0 !LICENSE CC-BY-NC`, immediately followed by `0 Allows sharing and adapting for noncommercial purposes only, with attribution to the AI that authored the current model.`, and `0 !KEYWORDS AI, AI-generated`. Preserve attribution and licences in imported third-party sections.
+- **Schematics:** every drawing script in `schematics/` and its PNG image, drawn from the finalized model. They let a later agent study, improve or vary it.
 
 Plans, generators, logs, manifests, BOMs, check reports and review bundles are internal working files, not additional user deliverables. Do not produce extra exports or deliverables unless the user requests them: no `.blend`, `.glb`, videos, source packages or README handoffs by default. Each model gets its own directory.
 
@@ -72,6 +73,7 @@ Plans, generators, logs, manifests, BOMs, check reports and review bundles are i
 | `build PLAN` | build and check; `--quiet` prints one line, `--report FILE` saves the complete report |
 | `lint PLAN` | inspect suggested part savings, seams and per-copy evidence |
 | `review PLAN --outdir DIR` | build, check, render previews and compare BOMs; `--draft` renders a failing model |
+| `schematics MODEL` | draw a built model's views, cuts and submodels: x2cad scripts and PNG images |
 | `colours QUERY` | colour codes by name |
 
 Never read library `.dat` files; `part`, `search parts` and `dimensions` answer part questions.
@@ -86,6 +88,7 @@ Use these only when the brief needs them:
 | Aircraft | [Aircraft](docs/agent/guides/aircraft.md) |
 | Technic frames and mechanisms | [Technic card](docs/agent/cards/technic.md), then [Technic guide](docs/agent/guides/technic.md) for construction patterns |
 | Hoses, cables, chains and treads | [Flex authoring](docs/agent/guides/flex.md) |
+| Improving or varying an existing model | [Change a model](docs/agent/guides/change-models.md) |
 | Large models in modules | [Compose modules](docs/agent/guides/compose-modules.md) |
 | Parts by role or appearance | [Part information](docs/agent/guides/part-information.md) |
 | Learning from real sets | [Find references](docs/agent/guides/find-references.md), [xray](docs/agent/guides/xray.md) |

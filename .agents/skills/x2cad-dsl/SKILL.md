@@ -1,6 +1,6 @@
 ---
 name: x2cad-dsl
-description: 'Draw pictures as HP-GL/2 plotter files by writing Python with the x2cad Plot DSL, then render, inspect and fix them in a loop. Use when asked to draw, plot, sketch or illustrate something as HPGL, HP-GL/2 or for a pen plotter, or to change a drawing script that assigns a Plot to `plot`. Covers the draw command, millimeter coordinates (origin bottom left, Y up), every Plot method and the HPGL it emits, the summary warnings, the grid preview, and fixing one named section at a time with stable ids (sections list, show, render, extract, replace, diff).'
+description: 'Draw pictures as HP-GL/2 plotter files or PNG images by writing Python with the x2cad Plot DSL, then render, inspect and fix them in a loop. Use when asked to draw, plot, sketch or illustrate something as HPGL, HP-GL/2, a PNG image or for a pen plotter, or to change a drawing script that assigns a Plot to `plot`. Covers the draw command, millimeter coordinates (origin bottom left, Y up), every Plot method and the HPGL it emits, the summary warnings, the grid preview, PNG images of any size or scale with to-img, and fixing one named section at a time with stable ids (sections list, show, render, extract, replace, diff).'
 ---
 
 # Draw HP-GL/2 with Python
@@ -49,6 +49,32 @@ WARNING: 28 texts in data-table are below 1.8 mm high (smallest 1.5 mm)
 | Text below 1.8 mm | Make it 1.8 mm or larger, the smallest lettering that ISO 3098 allows on A4 and A3. |
 
 Fix the warnings that matter, then draw again. Dimension text above its own dimension line, numbers inside their balloons, and table text inside its cells do not warn. After 20 warnings, the rest are only counted.
+
+## Deliver a PNG image
+
+The PNGs of `draw` are 150 DPI previews for you to inspect. When the user wants an image, finish the drawing, then convert its `.hgl`:
+
+```sh
+uv run x2cad to-img out/name/name.hgl -o out/name/name.png --page-size-mm 120 80
+```
+
+Give `--page-size-mm` the size of the `Plot`, which the summary prints, to keep the margins. Without it, the image is cropped to the ink. This replaces the preview `name.png`, and the next `draw` replaces it back, so convert again after a fix.
+
+| Option | Image size |
+| --- | --- |
+| None | The longer side is 3000 pixels, whatever the size of the drawing |
+| `--width-px 1600` or `--height-px 900` | That side in pixels. The other follows. |
+| `--width-px 1920 --height-px 1080` | Exactly that, with the drawing centered on white |
+| `--scale 1:50 --dpi 300` | For printing at that scale. `--scale 1:1` is true size. |
+
+- View the image before you deliver it. If small text is hard to read, make the image larger. Text needs about 10 pixels of height: on a 420 mm wide sheet, 1.8 mm text gets 13 at the default size, but only 5 at `--width-px 1200`.
+- `to-img` also converts `.svg` and `.dxf` files. SVG needs the native Cairo library.
+
+Then decide whether to keep the `.hgl` file:
+
+- **Keep it** if the user mentioned HPGL, a plotter, CAD or later changes, if you edited it by hand, or if no script can draw it again. When in doubt, keep it.
+- **Delete it**, with `name-grid.png`, if the user only wanted a picture. Keep the script, because `draw` rebuilds the rest from it.
+- Never delete an `.hgl` file that you did not generate. Tell the user which files are left.
 
 ## Coordinates
 
@@ -167,7 +193,7 @@ uv add "x2cad[preview] @ git+https://github.com/anteloc/x2cad"
 
 | Extra | Needed for |
 | --- | --- |
-| `preview` | The PNGs of `draw` and `sections render`, so for every drawing you inspect |
+| `preview` | The PNGs of `draw`, `sections render` and `to-img`, so for every drawing you inspect |
 | `sculpt` | The [x2cad-sculpt skill](../x2cad-sculpt/SKILL.md) |
 | `bricks` | The [x2cad-bricks skill](../x2cad-bricks/SKILL.md) |
 | `cad` | Views of 3D models in the [x2cad-drafting skill](../x2cad-drafting/SKILL.md). A large download. |

@@ -6,6 +6,7 @@ Some of the things you get when the building process finishes:
 
 - **Metrics:** timings for each stage, including planning, tool execution and thinking where exposed by the runtime.
 - **Visual evidence:** xray mosaic(s), stills and previews from different perspectives.
+- **Schematics:** drawings of the finished model (views, cuts, floor plans, submodels).
 - **[LDraw](https://www.ldraw.org/) model:** a single `ai-NAME.mpd` file with...
 	- **📐** [**Model's physics**](#physics-validation) validated by the agent via [MuJoCo](https://github.com/google-deepmind/mujoco)
 	- Agent-related **metainfo** and **licensing** like e.g.

@@ -9,6 +9,7 @@ JEV_RERANK_VERSION=0.5.0
 LDRAW_ANNOTATOR_VERSION=0.5.0
 LSYNTH_NOVA_VERSION=0.5.0
 LDRAW_MUJOCO_VERSION=0.5.0
+X2CAD_VERSION=f7e6477add6c5842f2d454057cab90aba81c2508 # a commit: x2cad has no releases yet
 BUN_VERSION=1.4.4
 MPD2GLB_VERSION=0.9.1
 export UV_CACHE_DIR="$root/.cache/uv"
@@ -26,7 +27,7 @@ case "$(uname -s)-$(uname -m)" in
   Linux-aarch64) platform=aarch64-unknown-linux-gnu; bun_platform=linux-aarch64 ;;
   *) echo 'Supported systems: macOS or Linux (including WSL), arm64 or x86_64.' >&2; exit 2 ;;
 esac
-printf 'Installing uv %s and xray/jev-rerank/annotator/lsynth/mujoco %s/%s/%s/%s/%s, bun %s and mpd2glb %s under %s/bin\n' "$UV_VERSION" "$LDRAW_XRAY_VERSION" "$JEV_RERANK_VERSION" "$LDRAW_ANNOTATOR_VERSION" "$LSYNTH_NOVA_VERSION" "$LDRAW_MUJOCO_VERSION" "$BUN_VERSION" "$MPD2GLB_VERSION" "$root"
+printf 'Installing uv %s and xray/jev-rerank/annotator/lsynth/mujoco/x2cad %s/%s/%s/%s/%s/%.7s, bun %s and mpd2glb %s under %s/bin\n' "$UV_VERSION" "$LDRAW_XRAY_VERSION" "$JEV_RERANK_VERSION" "$LDRAW_ANNOTATOR_VERSION" "$LSYNTH_NOVA_VERSION" "$LDRAW_MUJOCO_VERSION" "$X2CAD_VERSION" "$BUN_VERSION" "$MPD2GLB_VERSION" "$root"
 printf 'Official LDraw library: %s/data/ldraw (existing complete library is reused)\n' "$root"
 mkdir -p bin .cache data
 tmp=$(mktemp -d "$root/.cache/setup.XXXXXX")
@@ -44,6 +45,7 @@ bin/uv tool install --python 3.13 --reinstall "https://github.com/anteloc/jev-re
 bin/uv tool install --python 3.13 --reinstall "https://github.com/anteloc/ldraw-annotator-nova/releases/download/v$LDRAW_ANNOTATOR_VERSION/ldraw_annotator_nova-$LDRAW_ANNOTATOR_VERSION-py3-none-any.whl"
 bin/uv tool install --python 3.13 --reinstall "https://github.com/anteloc/lsynth-nova/releases/download/v$LSYNTH_NOVA_VERSION/lsynth_nova-$LSYNTH_NOVA_VERSION-py3-none-any.whl"
 bin/uv tool install --python 3.13 --reinstall "https://github.com/anteloc/ldraw-mujoco/releases/download/v$LDRAW_MUJOCO_VERSION/ldraw_mujoco-$LDRAW_MUJOCO_VERSION-py3-none-any.whl"
+bin/uv tool install --python 3.13 --reinstall "x2cad[preview,bricks] @ https://github.com/anteloc/x2cad/archive/$X2CAD_VERSION.tar.gz"
 # GLB export: bun runs the single-file mpd2glb bundle; scripts/mpd2glb.sh uses only these two.
 if [ "$(bin/bun --version 2>/dev/null || true)" != "$BUN_VERSION" ]; then
   fetch "https://github.com/oven-sh/bun/releases/download/bun-v$BUN_VERSION/bun-$bun_platform.zip" "$tmp/bun.zip"
