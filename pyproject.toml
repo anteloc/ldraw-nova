@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest==9.1.1"]
+test = ["pytest==9.1.1", "pytest-xdist==3.9.0"]
 
 [project.scripts]
 ldraw-agent = "ldraw_tools.cli:main"
@@ -29,7 +29,8 @@ ldraw_tools = ["data/*.json", "data/*.html", "data/schematics/*.py", "data/schem
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-m 'not exhaustive'"
+# Up to six test files run side by side, each in one process; -n 0 runs them one after another.
+addopts = "-m 'not exhaustive' -n auto --maxprocesses 6 --dist loadfile"
 markers = ["exhaustive: compares generated data with a full recalculation; run after changing connector data or pyldraw3"]
 verbosity_subtests = 0  # name the items of a test only when they fail
 

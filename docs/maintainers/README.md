@@ -12,11 +12,11 @@ Work in `ldraw_tools/` with the related tests in `tests/`:
 
 ```sh
 .venv/bin/python -m pytest tests/test_<area>.py -q
-.venv/bin/python -m pytest -q                  # broad changes; about 3 minutes
+.venv/bin/python -m pytest -q                  # broad changes; about 2 minutes
 .venv/bin/python -m pytest -q -m exhaustive    # after changing connector data or pyldraw3; about 4 minutes
 ```
 
-The `exhaustive` tests compare generated data with a full recalculation; the normal run leaves them out.
+Up to six test files run side by side, so a test must not depend on another file or write to a shared path; `-n 0` runs them one after another. The `exhaustive` tests compare generated data with a full recalculation; the normal run leaves them out.
 
 Keep the suite small, at most 410 tests:
 
