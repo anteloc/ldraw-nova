@@ -5,6 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from ldraw_tools.catalog import find_colours
 from ldraw_tools.report import one_line, summarize, text
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,7 +27,7 @@ def build_report():
 def test_a_summary_names_every_error_and_groups_the_warnings():
     summary = summarize(build_report())
     assert summary['errors'] == [dict(code='assembly.body_overlap', message='Bodies overlap',
-                                      at=['wall/brick-1', 'wall/brick-2'], separation=[0, -8, 0])]
+                                      at=['wall/brick-1', 'wall/brick-2'], parts=['3001.dat', '3001.dat'], separation=[0, -8, 0])]
     assert summary['warnings']['part.alias_or_internal']['count'] == 19
     assert summary['warnings']['part.alias_or_internal']['at'] == ['deck-0', 'deck-1', 'deck-2']
     assert summary['geometry']['main_group'] == 499 and 'source_map' not in summary
@@ -59,6 +60,12 @@ def test_cli_commands_print_json_and_append_a_trace(tmp_path_factory, subtests):
             assert row['argv'] == arguments and row['exit'] == 0 and row['stdout_bytes'] == len(result.stdout.encode())
 
 
+def test_colours_are_found_by_their_words(official):
+    for query, code in (('dark red', 320), ('light bluish gray', 71), ('Dark_Bluish_Grey', 72), ('320', 320)):
+        assert find_colours(query, official)[0]['code'] == code, query
+    assert not find_colours('no such colour', official)
+
+
 def test_part_prints_compact_faces(official):
     result = subprocess.run([sys.executable, '-m', 'ldraw_tools.cli', 'part', '87087'], cwd=ROOT, capture_output=True, text=True)
     facts = json.loads(result.stdout)
@@ -66,3 +73,5 @@ def test_part_prints_compact_faces(official):
     full = subprocess.run([sys.executable, '-m', 'ldraw_tools.cli', 'part', '87087', '--full'], cwd=ROOT,
                           capture_output=True, text=True)
     assert 'connectors' in json.loads(full.stdout)
+    several = subprocess.run([sys.executable, '-m', 'ldraw_tools.cli', 'part', '3001', '87087'], cwd=ROOT, capture_output=True, text=True)
+    assert several.returncode == 0 and len(several.stdout) < 600 and 'Brick 2 x 4' in several.stdout

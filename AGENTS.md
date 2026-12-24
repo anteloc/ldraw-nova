@@ -29,7 +29,7 @@ Always honour these when coding, documenting and, in general, on everything you 
    ./ldraw-agent knowledge show ID
    ```
 
-   Adapt a lesson's principle to your subject; do not copy a whole example. Look up parts for specific needs, not to design piece by piece. Never take examples from `output/`: it holds other tasks' unfinished work. The one exception is a model the brief names to improve or vary: [change that model](docs/agent/guides/change-models.md).
+   Adapt a lesson's principle to your subject; do not copy a whole example. For a building, use the finished [building pieces](examples/pieces/README.md) too. Look up parts for specific needs, not to design piece by piece. Never take examples from `output/`: it holds other tasks' unfinished work. The one exception is a model the brief names to improve or vary: [change that model](docs/agent/guides/change-models.md).
 3. **Write the plan** in `output/TASK/model.plan.json`, or a `generate.py` that writes it. Read the [plan card](docs/agent/cards/plan.md). Build sideways (SNOT) by default: read the [SNOT card](docs/agent/cards/snot.md). For a Technic brief (beams, pins, axles, gears or mechanisms) read the [Technic card](docs/agent/cards/technic.md) instead. A construction preference stated in the brief overrides this default.
 4. **Build and fix:**
 
@@ -38,7 +38,7 @@ Always honour these when coding, documenting and, in general, on everything you 
    ./ldraw-agent review output/TASK/model.plan.json --outdir output/TASK/review --draft
    ```
 
-   `build` prints a short summary: errors with the placements they concern, warnings grouped by code, and the next step. `ai-NAME.mpd` names the model after its subject: `ai-` plus lowercase words joined by hyphens, e.g. `ai-ford-mustang.mpd`. A failing build leaves `ai-NAME.draft.mpd`; `review --draft` renders it so you can see the problem. For a failed build, fix the first error using the [checks card](docs/agent/cards/checks.md) and rebuild.
+   `ai-NAME.mpd` names the model after its subject: `ai-` plus lowercase words joined by hyphens, e.g. `ai-ford-mustang.mpd`. A failing build leaves `ai-NAME.draft.mpd`; `review --draft` renders it so you can see the problem. For a failed build, fix the first error using the [checks card](docs/agent/cards/checks.md) and rebuild.
 5. **Review** with the same command once `build` passes; `--draft` only matters while checks fail. Open the previews and compare them with the brief, and look closely at every placement a warning names. The [review card](docs/agent/cards/review.md) explains how.
    Every geometry iteration uses `review PLAN --no-render` for fast MuJoCo interference checks. After mounting a section, check its parent as well. For stability doubts use `review PLAN --mujoco`. On a failed hold, open the reported xray mosaic and close-ups to locate the moving copies, then repair the plan and rerun.
    Each successful build estimates part savings. After structural changes and before finalizing, check coverage and read `lint.optimization.recommended` in `build --report FILE`. Review the selected runs, their seam visibility and per-copy caveats. Apply worthwhile edits to the plan or generator, rebuild and compare renders. Repeat while useful. Keep intentional seams, strength, assembly order and motion. Note retained placements and reasons. A finished model can retain findings.
@@ -58,7 +58,7 @@ Plans, generators, logs, manifests, BOMs, check reports and review bundles are i
 
 - The front of a model faces -Z: put the entrance, the face or the nose on its lowest-Z side. The `front` view shows that side, `back` shows +Z and `right` shows +X.
 - -Y is up. A stud is 20 LDU wide; a brick body is 24 LDU tall and a plate body 8.
-- Most parts have their origin at the top of the body, centred. `./ldraw-agent part CODE` states where it is and lists the studs and sockets on each face.
+- Most parts have their origin at the top of the body, centred; `part CODE` states where it is.
 - Stack by body height, never by bounding box: bounds include the studs.
 - Use proper rotations only; never scale or mirror a part. `orient` and `on` produce rotations for you.
 - Colour 16 takes the colour of the placement above it, so an ancestor must set a real colour. Colour 24 is for edges only.
@@ -69,7 +69,7 @@ Plans, generators, logs, manifests, BOMs, check reports and review bundles are i
 |---|---|
 | `knowledge search QUERY`, `knowledge show ID` | find and read construction lessons and guide sections |
 | `search parts 'slope 45 2 x 2'` | find parts by name, size or what they do (`side studs`, `smooth top`, `clip`). Choose results marked `shelf` first, then `reserve`; [the parts shelf](docs/agent/reference/parts-shelf.md) pictures the shelf by job |
-| `part CODE` | origin, body size, studs and sockets by face |
+| `part CODE` | origin, body size, studs and sockets by face; several codes give one line each |
 | `build PLAN` | build and check; `--quiet` prints one line, `--report FILE` saves the complete report |
 | `lint PLAN` | inspect suggested part savings, seams and per-copy evidence |
 | `review PLAN --outdir DIR` | build, check, render previews and compare BOMs; `--draft` renders a failing model |

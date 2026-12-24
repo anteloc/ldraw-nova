@@ -28,6 +28,37 @@ def _part(part):
     return f"{part['section']} line {part['line']} ({part.get('comment') or part['reference']}, instance {part['id']})"
 
 
+def _name(part):
+    """The section and placement to edit: 'roof.ldr p12'."""
+    identity, found, _ = (part.get('comment') or '').partition(':')
+    return f"{part['section']} {identity}" if found else f"{part['section']} line {part['line']}"
+
+
+def _clashes(pairs):
+    """One error per pair of part codes, the deepest first, so that one mistake made 26 times reads as one."""
+    kinds = {}
+    for pair in sorted(pairs, key=lambda p: -p['depth_ldu']):
+        kinds.setdefault(tuple(sorted(p['reference'] for p in pair['parts'])), []).append(pair)
+    for same in kinds.values():
+        a, b = same[0]['parts']
+        more = f" ({len(same)} such pairs, this is the deepest)" if len(same) > 1 else ''
+        yield dict(code='mujoco.interference', severity='error', count=len(same),
+                   message=f"{a['reference']} and {b['reference']} overlap by {same[0]['depth_ldu']} LDU{more}; "
+                           f"moving the first by {same[0]['push_ldu']} LDU clears it.",
+                   placements=[dict(path=_name(p), part=p['reference']) for p in (a, b)])
+
+
+def _loose(support):
+    """One error per group of parts that nothing holds, with the move that seats it when one is known."""
+    for group in support['clusters']:
+        if group['status'] in ('main', 'grounded'):
+            continue
+        seat = f"; move it by {group['move_ldu']} LDU onto {_name(group['seat_on'])}" if group.get('seat_on') else ''
+        yield dict(code='mujoco.support', severity='error',
+                   message=f"{group['status']}: no stud, pin or hinge joins this group of {group['size']} to the model{seat}.",
+                   placements=[dict(path=_name(group['edit']), part=group['edit']['reference'])])
+
+
 def _hold_diagnostic(hold):
     if type(hold['holds']) is not bool or not isinstance(hold['moved_parts'], list):
         raise ValueError('Missing hold verdict')
@@ -78,22 +109,19 @@ def run_check(model, library, shadows, *, full, timeout, tool):
             raise ValueError('Unexpected source or pairs in MuJoCo report')
         failed = 'interference' if pairs else None
         summary['clashes'] = len(pairs)
-        for pair in pairs[:3]:
-            a, b = pair['parts']
-            diagnostics.append(dict(code='mujoco.interference', severity='error',
-                message=f"{pair['depth_ldu']} LDU overlap between {_part(a)} and {_part(b)}."))
+        diagnostics.extend(_clashes(pairs))
         if full:
             support = stages['support']
             if type(support['passed']) is not bool:
                 raise ValueError('Missing support verdict')
             if not support['passed']:
                 failed = failed or 'support'
-                diagnostics.append(dict(code='mujoco.support', severity='error', message=f"Support clusters: {support['statuses']}"))
+                summary['groups'] = support['statuses']
+                diagnostics[:0] = _loose(support)  # first: a group out of place also causes clashes
             fixes = data['fixes']
             if fixes:
-                fix = fixes[0]
-                summary['first_fix'] = fix
-                diagnostics[0]['message'] += f" First fix: {fix['action']} {_part(fix['edit'])} by {fix['move_ldu']} LDU."
+                summary['fixes'] = [f"{fix['action']} {_name(fix['edit'])} ({fix['edit']['reference']}) by {fix['move_ldu']} LDU"
+                                    for fix in fixes[:12]]
             if not failed:
                 hold = stages['hold']
                 diagnostic = _hold_diagnostic(hold)

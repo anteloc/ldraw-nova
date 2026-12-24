@@ -36,6 +36,11 @@ GOLDEN = [
     ('bevel gear corner', {'recipe-technic-bevel-corner'}),
     ('inverted slope under plate', {'recipe-inverted-nose', 'docs/agent/cards/snot.md#4-hang-parts-underneath'}),
     ('centre a detail half stud', {'recipe-jumper-centre'}),
+    # Finished building pieces: an agent asks for the thing, not for a piece.
+    ('arched window', {'piece-arched-window'}),
+    ('shop window', {'piece-shop-window'}),
+    ('bay window', {'piece-bay-window'}),
+    ('cornice', {'piece-cornice'}),
 ]
 
 

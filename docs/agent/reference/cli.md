@@ -206,8 +206,9 @@ existing geometry/connector tools and renderers.
 ./ldraw-agent search parts 'brick 2 x 4' --limit 8
 ./ldraw-agent search parts '3001' --limit 1
 ./ldraw-agent part 3001
+./ldraw-agent part 3001 3020 87087  # one line for each
 ./ldraw-agent part 3001 --full --limit 30
-./ldraw-agent colours 'blue'
+./ldraw-agent colours 'dark red'  # the closest name first
 ./ldraw-agent colours '148'
 ./ldraw-agent profiles
 ./ldraw-agent spec --page 65

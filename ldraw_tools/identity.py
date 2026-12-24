@@ -26,6 +26,19 @@ def repeat_offsets(entry):
     return [(f"{entry['id']}-{i}-{j}", first * i + second * j) for i in range(count[0]) for j in range(count[1])]
 
 
+def expanded(entry):
+    """The single placements of a plan entry: ``repeat`` and ``fill`` written out."""
+    if 'repeat' in entry:
+        single = {k: v for k, v in entry.items() if k != 'repeat'}
+        for name, offset in repeat_offsets(entry):
+            yield from expanded(dict(single, id=name, at=(np.array(entry['at']) + offset).tolist()))
+    elif 'fill' in entry:
+        from .fill import fill_entries
+        yield from fill_entries(entry)
+    else:
+        yield entry
+
+
 class Plan(dict):
     """An ordinary JSON dictionary with out-of-band source provenance."""
 
@@ -58,7 +71,10 @@ class Identity:
             for ti, step in enumerate(section['steps']):
                 for pi, entry in enumerate(step):
                     where = dict(origin, pointer=f"{origin['pointer']}/steps/{ti}/{pi}")
-                    ids = [name for name, _ in repeat_offsets(entry)] if 'repeat' in entry else [entry['id']]
+                    try:
+                        ids = [e['id'] for e in expanded(entry)]
+                    except ValueError as exc:
+                        raise BuildError(str(exc), section=section['name'], placement=entry['id'], **where) from exc
                     if 'join' in entry and entry['join'].get('pins', True) is not False:
                         # A join inserts one pin per matched hole pair: ID-pin-0, ID-pin-1, ...
                         ids += [f"{entry['id']}-pin-{n}" for n in range(len(entry['join'].get('holes', {})))]

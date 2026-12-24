@@ -86,6 +86,18 @@ def resolve_colour(symbol, parts):
     return entry['code']
 
 
+def find_colours(query, parts):
+    """Colours whose code or name holds every word of the query, the closest name first: 'dark bluish grey'."""
+    plain = lambda text: text.casefold().replace('_', ' ').replace('gray', 'grey')
+    words = plain(query).split()
+    rows = []
+    for code, colour in sorted(parts.colours_by_code.items()):
+        name = plain(colour.name or '')
+        if all(word in name or word == str(code) for word in words):
+            rows.append((name != ' '.join(words), len(name), dict(code=code, name=colour.name, rgb=colour.rgb, alpha=colour.alpha)))
+    return [row for *_, row in sorted(rows, key=lambda r: r[:2])]
+
+
 def resolve_plan(plan, parts):
     """Leave the editable symbolic plan intact; resolve only the build copy."""
     result=copy.deepcopy(plan)

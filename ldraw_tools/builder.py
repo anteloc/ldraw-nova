@@ -15,7 +15,7 @@ from ldraw.lines import Comment
 from .common import DATA, normalized, jsonable
 from .geometry import profiles
 from .validation import validate_text
-from .identity import BuildError, Identity, Plan, repeat_offsets
+from .identity import BuildError, Identity, Plan, expanded
 
 
 def check_schema(plan):
@@ -139,16 +139,6 @@ def select_plan(plan, section, *, colour=None):
     result = Plan(copy.deepcopy(plan), sources=copy.deepcopy(getattr(plan, 'sources', {})))
     result.update(sections=selected, assets=assets)
     return result
-
-
-def repeated(entries):
-    for entry in entries:
-        if "repeat" not in entry:
-            yield entry
-            continue
-        for name, offset in repeat_offsets(entry):
-            yield {**{k:v for k,v in entry.items() if k != "repeat"}, "id": name,
-                   "at": (np.array(entry["at"]) + offset).tolist()}
 
 
 def rotation(axis="y", degrees=0):
@@ -382,7 +372,7 @@ def build_plan(plan, parts, *, instance_limit=100000, asset_reports=None, contex
         for step_index, step in enumerate(section["steps"]):
             if step_index:
                 model.add_step()
-            for entry in repeated(step):
+            for entry in (single for authored in step for single in expanded(authored)):
                 try:
                     if len(placed) >= instance_limit:
                         raise ValueError(f"More than {instance_limit} direct placements in a section")

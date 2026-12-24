@@ -23,6 +23,7 @@ Refs can be numeric filenames (`3003.dat`), module names (`pillar.ldr`) or categ
 | `on` (Technic) | A pin or axle in a hole, or a holed part on a pin or axle | `"on": {"to": "beam", "hole": "hole-1", "pin": "grip-0", "side": "+X"}` |
 | `join` | A Technic part or section laid on another by matching holes, with its pins inserted | `"join": {"to": "rail", "holes": {"hole-0": "hole-0", "hole-1": "hole-1"}, "side": "+X"}` |
 | `under` | Hanging any part by a stud in a socket of the part above | `"under": {"to": "deck", "socket": 0}` |
+| `fill` with `at` | Only gaps that no technique or finished piece covers: plain bricks, plates or tiles | `"at": [0, 0, 0], "fill": {"with": "bricks", "size": [12, 9, 2]}` |
 | `attach` | Aligning authored module anchors | `"attach": {"to": "lower", "anchor": "seat", "using": "base"}` |
 | `snap` | Searching actual connector evidence on a part/submodel | `"snap": {"to": "base", "near": [0, -8, 0]}` |
 
@@ -58,6 +59,32 @@ The builder computes the origin `stud - R * socket` from connector data (radius-
 `snap` moves the whole selected part/submodel and checks candidate collisions. It supports explicit leaf/feature selectors and a candidate index; see the [snapping guide](connections.md). Missing metadata or eligible candidates fail explicitly rather than inventing a connection.
 
 With `at`, `repeat: {"count": 8, "step": [40,0,0]}` repeats in the containing section's axes; IDs become `id-0`, `id-1`, and so on. `"count": [n, m]` with two step vectors makes a grid with IDs `id-i-j` at `i * step[0] + j * step[1]`. For conditional patterns, use Python loops instead.
+
+## Fill a gap
+
+`fill` lays plain bricks, plates or tiles. Use it last, only for gaps that no [technique](../guides/advanced-techniques.md), SNOT construction or finished [piece](../../../examples/pieces/README.md) covers, and leave holes for those. Here a corner with its own brickwork and a window are left open, and plates close the floor under its tiles:
+
+```json
+{"id": "wall-gap", "colour": 320, "at": [0, 0, 0], "fill": {
+  "with": "bricks", "size": [20, 10, 2],
+  "holes": [{"at": [0, 0, 0], "size": [2, 9, 2]}, {"at": [6, 1, 0], "size": [6, 7, 2]}]}},
+{"id": "floor-gap", "colour": 70, "at": [0, -240, 0], "fill": {
+  "with": "plates", "size": [20, 2, 12], "holes": [{"at": [2, 0, 6], "size": [6, 2, 4]}]}}
+```
+
+| Field | Meaning |
+|---|---|
+| `with` | `bricks` (layers of 24 LDU, up to 2 x 8), `plates` (8 LDU, up to 4 x 12) or `tiles` (8 LDU, up to 2 x 6) |
+| `size` | `[wide, high, deep]` in studs, layers, studs |
+| `walls` | keep only the outline, this many studs thick; without it the area is solid |
+| `add` | more boxes `{"at": [x, layer, z], "size": [wide, high, deep]}`, for inner walls or an L-shaped plan; they may lie outside `size` |
+| `holes` | boxes of the same form, taken out last; a hole that meets nothing stops the build |
+
+- **Corner:** the placement's `at` is the lower left front corner of the fill, in LDU; it grows toward +X, up and +Z. Boxes count studs and layers from there. A [building piece](../../../examples/pieces/README.md) for a hole at `[x, y, 0]` in a brick wall goes at `[20 * x, -24 * y, 0]` from the corner.
+- **Turning:** `yaw`, `orient`, `matrix` and `repeat` turn or copy the whole fill about its corner. With `"orient": {"up": "-Z"}` the layers grow toward the front, for a skin on side studs: the third number of `size` then counts upward.
+- **Strength:** the builder keeps seams apart and ties the parts together. It needs something to work with: two layers for a floor of plates, a full layer above an opening, plates below tiles.
+- **Stacking:** a fill on another of the same shape and material, in the same section, continues its bond.
+- **Names:** `fill` replaces `ref`; the parts are `ID-LAYER-NUMBER`, from layer 0 at the bottom, so `"on": {"to": "wall-gap-9-0"}` works.
 
 ## Grow the model when needed
 
@@ -131,7 +158,7 @@ For a regular row:
  "at":[-140,-24,-130], "repeat":{"count":8,"step":[40,0,0]}}
 ```
 
-This expands to IDs `roof-slope-0` through `roof-slope-7`. `step` is a translation in the containing section's axes, in LDU; it does not rotate with `yaw`. Repetition is supported with `at` only. Use an included submodel for a repeated multi-part construction. Use a small Python generator for conditional openings, different floor counts, brick bonds and parameterized patterns; serialize through `build_plan`, not a handwritten LDraw parser.
+This expands to IDs `roof-slope-0` through `roof-slope-7`. `step` is a translation in the containing section's axes, in LDU; it does not rotate with `yaw`. Repetition is supported with `at` only. Use an included submodel for a repeated multi-part construction. Use a small Python generator for conditional openings, different floor counts, and parameterized patterns; serialize through `build_plan`, not a handwritten LDraw parser.
 
 ## Snap in a plan
 

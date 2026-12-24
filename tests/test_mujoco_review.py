@@ -126,9 +126,9 @@ def test_interference_to_full_gear_drive_repair(tmp_path, official):
     assert status == 1 and fast['mujoco']['clashes'] == 2 and 'held_s' not in fast['mujoco']
     full, status = review(path, official, library_path(), mujoco=True, renders=False)
     assert status == 1 and full['mujoco']['failed_stage'] == 'interference'
-    fix = full['mujoco']['first_fix']
-    assert fix['edit']['comment'].startswith('base:') and fix['move_ldu'] == [0, 0, 10]
-    section = next(s for s in plan['sections'] if s['name'] == fix['edit']['section'])
+    name, _, move = full['mujoco']['fixes'][0].removeprefix('move ').partition(' base (')
+    assert move.endswith('by [0, 0, 10] LDU')
+    section = next(s for s in plan['sections'] if s['name'] == name)
     base = next(p for step in section['steps'] for p in step if p['id'] == 'base')
     base['at'][2] += 10
     path.write_text(json.dumps(plan))

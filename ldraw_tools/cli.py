@@ -486,6 +486,22 @@ def mechanism_catalog_command(args, parts=None):
             'truncated': report['selected'] > args.limit, 'output': str(target) if target else None}
 
 
+def one_line_part(facts):
+    """One part of several on one line: name, body, number of studs and sockets by face, Technic ports."""
+    if 'error' in facts:
+        return f"{facts['part']}: {facts['error']}"
+    line = [f"{facts['part']} {facts['description']}"]
+    if body := facts.get('body'):
+        line.append(', '.join(f"{axis} {low:g}..{high:g}" for axis, low, high in zip('xyz', body['min'], body['max'])))
+    for kind in ('studs', 'sockets'):
+        if facts.get(kind):
+            line.append(f"{kind} " + ', '.join(f'{len(at)} on {face}' for face, at in facts[kind].items()))
+    line += [f'{port}: {what}' for port, what in facts.get('technic_ports', {}).items()]
+    if 'moved_to' in facts:
+        line.append(f"now {facts['moved_to']}")
+    return ' | '.join(line)
+
+
 def run(args):
     if args.command == "flex" and args.flex_command == "types":
         from .flex import definitions
@@ -891,8 +907,8 @@ def run(args):
     if args.command == "index":
         return dict(parts=len(parts.by_code), library=str(library), index=str(parts.path)), 0
     if args.command == "colours":
-        return [jsonable(c) for k, c in sorted(parts.colours_by_code.items())
-                if args.query.casefold() in (str(k) + " " + (c.name or "")).casefold()], 0
+        from .catalog import find_colours
+        return find_colours(args.query, parts), 0
     if args.command == "part" and len(args.code) > 1:
         if args.full:
             raise ValueError('--full describes one part; ask for several without it')
@@ -902,11 +918,10 @@ def run(args):
                 result, code_status = run(argparse.Namespace(**{**vars(args), 'code': [one]}))
             except (ValueError, PartError) as exc:
                 result, code_status = dict(part=one, error=str(exc)), 1
-            result.pop('note', None)
-            rows.append(result)
+            rows.append(one_line_part(result))
             status = max(status, code_status)
-        return dict(parts=rows, note='Local LDU, -Y up. Stud seats: on: {to, face, stud, socket}. '
-                                     'Technic seats: on: {to, hole, pin} and join: {to, holes, side}.'), status
+        return dict(parts=rows, note='Local LDU, -Y up; x, y and z give the body without studs. '
+                                     'Ask for one part to see where each stud and socket is.'), status
     if args.command == "part":
         from .catalog import resolve_part
         args.code = args.code[0]

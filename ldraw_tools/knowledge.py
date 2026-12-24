@@ -383,7 +383,7 @@ def brief(row, root=None):
     if 'anchor' in row:
         result['open'] = f"{relative(row['guide'], root)}:{row['line']}"
     else:
-        for key in ('guide',) if row.get('kind') == 'technique' else ('plan', 'generator', 'model', 'guide'):
+        for key in ('guide',) if row.get('kind') in ('technique', 'piece') else ('plan', 'generator', 'model', 'guide'):
             if row.get(key):
                 result['open'] = relative(row[key], root)
                 break
@@ -397,7 +397,7 @@ def detail(row, root=None):
     if row.get('kind') in ('guide', 'guide-section'):
         return dict(id=row['id'], title=row['title'], open=f"{relative(row['guide'], root)}:{row['line']}",
                     text=row['lesson'])
-    if row.get('kind') == 'technique':
+    if row.get('kind') in ('technique', 'piece'):
         page = _METADATA.sub('', Path(row['guide']).read_text(encoding='utf-8')).strip()
         return dict(id=row['id'], open=relative(row['guide'], root), image=relative(row['preview'], root), text=page)
     keep = ('id', 'title', 'scope', 'kind', 'lesson', 'limits', 'families', 'subjects', 'techniques', 'scale',

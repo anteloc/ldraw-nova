@@ -18,6 +18,7 @@ ERRORS = 12
 EXAMPLES = 3
 BULKY = {'source_map', 'geometry', 'diagnostics', 'flex', 'structure', 'mechanism', 'artifacts', 'source_dependencies',
          'flex_interactions', 'sources'}
+BOOKKEEPING = {'tool', 'model_sha256', 'line_source', 'source_lines'}  # stays in the report file
 DETAILS = ('pointer', 'file', 'action', 'separation', 'gap', 'depth', 'penetration', 'count', 'group_size',
            'replacement', 'facing', 'side', 'connector_data', 'component_count', 'main_group',
            'required_contacts', 'observed_contacts', 'section', 'line_number', 'example', 'stage')
@@ -41,6 +42,8 @@ def compact(diagnostic):
     places = where(diagnostic)
     if places:
         row['at'] = places
+        if codes := [p['part'] for p in diagnostic['placements'] if p.get('path') and p.get('part')][:len(places)]:
+            row['parts'] = codes
     for key in DETAILS:
         if diagnostic.get(key) not in (None, [], {}):
             row[key] = diagnostic[key]
@@ -145,7 +148,7 @@ def summarize(report):
             out[key] = short(out[key])
     for key in ('stages', 'coverage', 'mujoco'):
         if isinstance(report.get(key), dict):
-            out[key] = report[key]
+            out[key] = {k: v for k, v in report[key].items() if k not in BOOKKEEPING}
     if isinstance(report.get('source'), dict):
         out['source'] = {k: short(report['source'][k]) for k in ('path', 'section') if report['source'].get(k)}
     geometry = geometry_summary(report.get('geometry'))
@@ -199,11 +202,13 @@ def one_line(report):
 
 def _inline(value):
     if isinstance(value, list):
+        if any(isinstance(v, str) for v in value) and len(json.dumps(value)) > 160:
+            return False
         return all(not isinstance(v, (dict, list)) for v in value) or \
             all(isinstance(v, list) and all(not isinstance(x, (dict, list)) for x in v) for v in value)
     if isinstance(value, dict):
-        return len(value) <= 4 and all(not isinstance(v, (dict, list)) or (isinstance(v, list) and _inline(v))
-                                       for v in value.values()) and len(json.dumps(value)) <= 100
+        return len(value) <= 6 and all(not isinstance(v, (dict, list)) or (isinstance(v, list) and _inline(v))
+                                       for v in value.values()) and len(json.dumps(value)) <= 160
     return True
 
 
@@ -227,6 +232,7 @@ EXAMPLE = {
     'repeat': '"repeat": {"count": 4, "step": [40, 0, 0]}', 'orient': '"orient": {"up": "-Z"}',
     'under': '"under": {"to": "deck", "socket": 0}',
     'join': '"join": {"to": "rail", "holes": {"hole-0": "hole-0", "hole-1": "hole-1"}, "side": "+X"}',
+    'fill': '"at": [0, 0, 0], "fill": {"with": "bricks", "size": [26, 9, 24], "walls": 1}',
     'id': '"id": "wall-left"', 'steps': '"steps": [[{"id": "base", "ref": "3001.dat", "colour": 4, "at": [0, 0, 0]}]]',
 }
 
@@ -234,6 +240,10 @@ EXAMPLE = {
 def explain_placement(entry):
     """Plain reason for a placement that matches none of the position modes."""
     if not isinstance(entry, dict):
+        return None, None
+    if 'fill' in entry:
+        if 'at' not in entry or entry.keys() - {'id', 'colour', 'purpose', 'fill', 'at', 'yaw', 'orient', 'matrix', 'repeat'}:
+            return 'A fill chooses its own parts. Give it id, colour, at (its lower left front corner) and fill, and no ref or other position.', 'fill'
         return None, None
     present = [m for m in MODES if m in entry]
     if not present:

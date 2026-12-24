@@ -605,6 +605,54 @@
             "y",
             "z"
           ]
+        },
+        "fill": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "with",
+            "size"
+          ],
+          "properties": {
+            "with": {
+              "enum": [
+                "bricks",
+                "plates",
+                "tiles"
+              ]
+            },
+            "size": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 500
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "walls": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "add": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 200,
+              "items": {
+                "$ref": "#/$defs/studs_box"
+              }
+            },
+            "holes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 200,
+              "items": {
+                "$ref": "#/$defs/studs_box"
+              }
+            }
+          }
         }
       },
       "oneOf": [
@@ -648,6 +696,11 @@
               {
                 "required": [
                   "join"
+                ]
+              },
+              {
+                "required": [
+                  "fill"
                 ]
               }
             ]
@@ -693,6 +746,11 @@
               {
                 "required": [
                   "join"
+                ]
+              },
+              {
+                "required": [
+                  "fill"
                 ]
               }
             ]
@@ -759,6 +817,11 @@
                 "required": [
                   "join"
                 ]
+              },
+              {
+                "required": [
+                  "fill"
+                ]
               }
             ]
           }
@@ -813,6 +876,11 @@
               {
                 "required": [
                   "join"
+                ]
+              },
+              {
+                "required": [
+                  "fill"
                 ]
               }
             ]
@@ -883,6 +951,11 @@
                 "required": [
                   "join"
                 ]
+              },
+              {
+                "required": [
+                  "fill"
+                ]
               }
             ]
           }
@@ -942,6 +1015,11 @@
               {
                 "required": [
                   "join"
+                ]
+              },
+              {
+                "required": [
+                  "fill"
                 ]
               }
             ]
@@ -1007,6 +1085,71 @@
               {
                 "required": [
                   "orient"
+                ]
+              },
+              {
+                "required": [
+                  "fill"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "fill",
+            "at"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "ref"
+                ]
+              },
+              {
+                "required": [
+                  "on"
+                ]
+              },
+              {
+                "required": [
+                  "attach"
+                ]
+              },
+              {
+                "required": [
+                  "offset_studs"
+                ]
+              },
+              {
+                "required": [
+                  "snap"
+                ]
+              },
+              {
+                "required": [
+                  "flex"
+                ]
+              },
+              {
+                "required": [
+                  "under"
+                ]
+              },
+              {
+                "required": [
+                  "join"
+                ]
+              },
+              {
+                "required": [
+                  "recolour"
+                ]
+              },
+              {
+                "required": [
+                  "mirror"
                 ]
               }
             ]
@@ -1494,6 +1637,36 @@
           "$ref": "#/$defs/vector"
         }
       ]
+    },
+    "studs_box": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "at",
+        "size"
+      ],
+      "properties": {
+        "at": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": -500,
+            "maximum": 500
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
     }
   }
 }

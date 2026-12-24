@@ -15,7 +15,11 @@ Search roles, compare different constructions and inspect actual part dimensions
 
 Use architecture-specific motifs only for buildings. Record massing, storey heights, entrance hierarchy, roof shapes, recessed glazing, supported projections and a legible street/landscape relationship. Keep quieter walls beside focal details. The [Copper Lane brief](../../../examples/copper-lane/design-brief.json) and [review](../../../examples/copper-lane/visual-review.md) are one worked example, not a universal design.
 
-For angled walls, round towers, domes, shingles and brick patterns, start from [advanced techniques](advanced-techniques.md).
+Choose the construction of walls, floors and roofs in this order:
+
+1. **Techniques** for whatever gives the building its character: [advanced techniques](advanced-techniques.md) for angled walls, round towers, domes, shingles, brick patterns and patterned floors, [SNOT](../cards/snot.md) for smooth and layered surfaces, and `knowledge search` for each role.
+2. **Finished [building pieces](../../../examples/pieces/README.md)** for windows, doors, bay window, shop front, cornice and pediment.
+3. **[`fill`](../reference/plans.md#fill-a-gap)** only for the gaps that remain, such as plain wall between the features or the plates under a floor. A front that is mostly `fill` still needs its design.
 
 `design details` exports editable architectural fittings. The legacy key `flower-planter` describes a tree on a plinth with flower accents, not a low planter. Reserve openings and remove conflicting core geometry before adding fittings. Exact symbol syntax belongs in the [plan reference](../reference/plans.md).
 
