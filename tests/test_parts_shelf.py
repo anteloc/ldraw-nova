@@ -25,42 +25,38 @@ def test_search_offers_shelf_then_reserve_then_other_bricks():
     assert tiers == sorted(tiers) and set(tiers) == {0, 1, 2}
 
 
-@pytest.mark.parametrize('query', ['cone 4 x 4', 'cylinder', 'edge', 'stud'])
-def test_search_hides_fragments_internal_renamed_and_duplo_parts(query):
-    hidden = set(DATASET['fragments']) | set(DATASET['moved'])
-    for row in search_parts(query, limit=5000)['results']:
-        code = row['code'].removesuffix('.dat')
-        assert '/' not in code and code not in hidden and row['description'][0] not in '~=_|'
-        assert 'duplo' not in row['description'].casefold()
+def test_search_hides_fragments_internal_renamed_and_duplo_parts(subtests):
+    for query in ['cone 4 x 4', 'cylinder', 'edge', 'stud']:
+        with subtests.test(query):
+            hidden = set(DATASET['fragments']) | set(DATASET['moved'])
+            for row in search_parts(query, limit=5000)['results']:
+                code = row['code'].removesuffix('.dat')
+                assert '/' not in code and code not in hidden and row['description'][0] not in '~=_|'
+                assert 'duplo' not in row['description'].casefold()
 
 
 def test_every_shelf_and_reserve_part_can_be_found():
     assert set(SHELF) | set(RESERVE) <= set(codes('.dat', limit=50000))
 
 
-def test_a_size_is_matched_as_a_size():
+def test_search_understands_sizes_and_what_a_part_does():
     assert codes('plate 1 x 2', limit=1) == ['3023b'] and codes('cone 4 x 4', limit=1)[0] in {'3943b', '4742'}
     assert '11212' not in codes('plate 1 x 2', limit=5000)  # Plate 3 x 3
     assert codes('window 1 x 2 x 2', limit=1)[0] in {'60592', '60601'}
-
-
-def test_search_understands_what_a_part_does():
     assert '87087' in codes('brick side studs', limit=20)
     assert '3069b' in codes('smooth top 1 x 2', limit=20)
     assert all('side studs' in r['does'] for r in search_parts('side studs')['results'])
 
 
-def test_an_exact_code_is_always_answered():
+def test_an_exact_code_is_always_answered_and_a_fitted_part_names_its_frame():
     renamed = search_parts('3023')['results'][0]
     assert renamed['code'] == '3023.dat' and renamed['moved_to'] == '3023b.dat'
     assert codes('4-4edge') == ['4-4edge'] and 'stud4' in codes('stud4', everything=True)
-
-
-def test_a_fitted_part_names_its_frame():
     glass = search_parts('60602')['results'][0]
     assert glass['seat'] == 'kit' and glass['kit'][0]['frame'] == '60593' and glass['kit'][0]['at'] == [0, 0, 0]
 
 
+@pytest.mark.exhaustive
 def test_the_shelf_matches_the_installed_connectors(official):
     """Fails when parts-shelf.json is stale; run scripts/parts_shelf.py."""
     for code, entry in SHELF.items():

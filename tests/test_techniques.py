@@ -4,8 +4,6 @@ import json
 from pathlib import Path
 import re
 
-import pytest
-
 from ldraw_tools import cli, knowledge
 from ldraw_tools.builder import build_plan, load_plan
 from ldraw_tools.common import moved_to
@@ -75,23 +73,23 @@ def test_listing_numbers_every_part_and_names_what_is_joined(official, tmp_path)
     assert 'Joined: 0-1' in text and 'stud' in text
 
 
-def test_a_complete_note_has_no_problems(official, tmp_path):
+def test_problems_are_named(official, tmp_path, tmp_path_factory, subtests):
     assert techniques.problems(note(), prepared(tmp_path, BOARD), official) == []
-
-
-@pytest.mark.parametrize('changes, message', [
-    (dict(objects=note()['objects'][1:]), 'lines 0-1 are in no object'),
-    (dict(objects=[*note()['objects'], dict(name='again', role='variant', section='0007.ldr', lines='2', description='Twice.')]), 'line 2 is in two objects'),
-    (dict(key_parts={'3024': 'not used'}), '3024 is not in the model'),
-    (dict(family='stacks'), 'family'),
-    (dict(name='Plate Stack'), 'name'),
-    (dict(how=''), 'how is empty'),
-    (dict(objects=[dict(o, role='variant') for o in note()['objects']]), 'no object has the role result'),
-    (dict(objects=[dict(note()['objects'][0], lines='0'), dict(note()['objects'][0], name='upper', lines='1'), *note()['objects'][1:]]), 'lines 0 and 1 are joined'),
-])
-def test_problems_are_named(changes, message, official, tmp_path):
-    found = techniques.problems(note(**changes), prepared(tmp_path, BOARD), official)
-    assert any(message in p for p in found), found
+    cases = [
+        (dict(objects=note()['objects'][1:]), 'lines 0-1 are in no object'),
+        (dict(objects=[*note()['objects'], dict(name='again', role='variant', section='0007.ldr', lines='2', description='Twice.')]), 'line 2 is in two objects'),
+        (dict(key_parts={'3024': 'not used'}), '3024 is not in the model'),
+        (dict(family='stacks'), 'family'),
+        (dict(name='Plate Stack'), 'name'),
+        (dict(how=''), 'how is empty'),
+        (dict(objects=[dict(o, role='variant') for o in note()['objects']]), 'no object has the role result'),
+        (dict(objects=[dict(note()['objects'][0], lines='0'), dict(note()['objects'][0], name='upper', lines='1'), *note()['objects'][1:]]), 'lines 0 and 1 are joined'),
+    ]
+    for changes, message in cases:
+        with subtests.test(message):
+            tmp_path = tmp_path_factory.mktemp('case')
+            found = techniques.problems(note(**changes), prepared(tmp_path, BOARD), official)
+            assert any(message in p for p in found), found
 
 
 def test_things_on_a_shared_baseplate_are_separate_objects(official, tmp_path):
@@ -123,50 +121,25 @@ def model(folder, *lines):
     return prepared(folder, '\n'.join(['0 Sample', '0 Name: x', '0 Author: Tests', *lines]) + '\n')
 
 
-def test_mount_seats_a_turned_foot_on_the_grid_of_the_host(official, tmp_path):
-    turned = '0.866025 0 0.5 0 1 0 -0.5 0 0.866025'
-    path = model(tmp_path, f'1 4 100 -8 50 {turned} 3020.dat', f'1 4 100 -16 50 {turned} 3020.dat')
-    facts = techniques.mount(path, '0007.ldr', official)
-    assert (facts['way'], facts['fits']) == ('on', 8) and 'clear' not in facts and 'past' not in facts
-    assert joined(tmp_path, path, facts, official) == 8
-
-
-def test_mount_asks_for_a_clear_host_when_the_foot_leaves_the_grid(official, tmp_path):
-    turned = '0.707107 0 0.707107 0 1 0 -0.707107 0 0.707107'
-    facts = techniques.mount(model(tmp_path, f'1 4 0 0 0 {UPRIGHT} 3024.dat', f'1 4 60 0 0 {turned} 3021.dat'), '0007.ldr', official)
-    assert (facts['fits'], facts['roll']) == (6, 45), 'it stands on the larger foot'
-    assert facts['clear']['x'][0] < -40, 'the area to keep clear reaches under the post'
-
-
-def test_mount_finds_undersides_that_open_sideways(official, tmp_path):
-    path = model(tmp_path, '1 4 0 0 0 1 0 0 0 0 1 0 -1 0 3020.dat')
-    facts = techniques.mount(path, '0007.ldr', official)
-    assert facts['axis'] in ('+Z', '-Z') and joined(tmp_path, path, facts, official) == facts['fits'] == 8
-
-
-def test_mount_hangs_a_build_with_studs_on_every_side(official, tmp_path):
-    """Two plates back to back: no underside is free, so the host goes on top of its studs."""
-    path = model(tmp_path, f'1 4 0 0 0 {UPRIGHT} 3020.dat', '1 4 0 16 0 1 0 0 0 -1 0 0 0 -1 3020.dat')
-    facts = techniques.mount(path, '0007.ldr', official)
-    assert facts['way'] == 'under' and joined(tmp_path, path, facts, official) == facts['fits'] == 8
-
-
-def test_mount_skips_an_underside_that_no_host_can_reach(official, tmp_path):
-    """The plate's underside is open, but a tile lies 8 LDU below it: only its studs are left."""
-    path = model(tmp_path, f'1 4 0 0 0 {UPRIGHT} 3022.dat', f'1 4 0 16 0 {UPRIGHT} 3068b.dat', f'1 4 0 24 0 {UPRIGHT} 3068b.dat')
-    assert techniques.mount(path, '0007.ldr', official)['at'][1] == 32, 'the lowest tile is the foot'
-
-
-def test_mount_takes_the_outer_one_of_a_socket_listed_twice(official, tmp_path):
-    """The library lists each socket of this hinge brick twice, 0.4 LDU apart."""
-    facts = techniques.mount(model(tmp_path, f'1 4 0 0 0 {UPRIGHT} 30386.dat'), '0007.ldr', official)
-    assert (facts['at'][1], facts['fits']) == (24, 2)
-
-
-def test_mount_asks_for_a_clear_host_when_a_stud_beside_the_foot_is_in_the_way(official, tmp_path):
-    """A tile on edge beside the foot is only 8 LDU wide, but the host's next stud reaches into it."""
-    path = model(tmp_path, f'1 4 0 0 0 {UPRIGHT} 3022.dat', '1 4 20 -2 0 0 1 0 0 0 1 1 0 0 3069b.dat')
-    assert 'clear' in techniques.mount(path, '0007.ldr', official)
+def test_mount_finds_where_a_host_can_hold_a_technique(official, tmp_path_factory, subtests):
+    turned, post = '0.866025 0 0.5 0 1 0 -0.5 0 0.866025', '0.707107 0 0.707107 0 1 0 -0.707107 0 0.707107'
+    cases = {  # placements, what the page must say, and whether it is built onto a host
+        'a turned foot': ([f'1 4 100 -8 50 {turned} 3020.dat', f'1 4 100 -16 50 {turned} 3020.dat'], dict(way='on', fits=8, clear=False), True),
+        'a foot off the grid': ([f'1 4 0 0 0 {UPRIGHT} 3024.dat', f'1 4 60 0 0 {post} 3021.dat'], dict(fits=6, roll=45, clear=True), False),
+        'undersides that open sideways': (['1 4 0 0 0 1 0 0 0 0 1 0 -1 0 3020.dat'], dict(fits=8), True),
+        'studs on every side, hung from a host': ([f'1 4 0 0 0 {UPRIGHT} 3020.dat', '1 4 0 16 0 1 0 0 0 -1 0 0 0 -1 3020.dat'], dict(way='under', fits=8), True),
+        'an underside no host can reach': ([f'1 4 0 0 0 {UPRIGHT} 3022.dat', f'1 4 0 16 0 {UPRIGHT} 3068b.dat', f'1 4 0 24 0 {UPRIGHT} 3068b.dat'], dict(y=32), False),
+        'a socket the library lists twice': ([f'1 4 0 0 0 {UPRIGHT} 30386.dat'], dict(y=24, fits=2), False),
+        'a tile beside the foot, over a stud': ([f'1 4 0 0 0 {UPRIGHT} 3022.dat', '1 4 20 -2 0 0 1 0 0 0 1 1 0 0 3069b.dat'], dict(clear=True), False),
+    }
+    for name, (lines, expected, built) in cases.items():
+        with subtests.test(name):
+            folder = tmp_path_factory.mktemp('case')
+            path = model(folder, *lines)
+            facts = techniques.mount(path, '0007.ldr', official)
+            seen = dict(way=facts['way'], fits=facts['fits'], roll=facts.get('roll'), y=facts['at'][1], clear='clear' in facts)
+            assert {key: seen[key] for key in expected} == expected
+            assert not built or joined(folder, path, facts, official) == facts['fits']
 
 
 def test_risers_lift_deep_parts_over_the_studs_of_the_host(official, tmp_path):
@@ -187,22 +160,20 @@ def entry(page):
     return techniques.metadata(page.read_text())
 
 
-def test_every_brick_camp_model_has_a_page():
+def test_pages_are_complete_and_their_models_kept_every_part(official, subtests):
     assert len(PAGES) == techniques.ENTRIES
-
-
-@pytest.mark.parametrize('page', PAGES, ids=lambda p: p.parent.name)
-def test_page_is_complete_and_its_model_kept_every_part(page, official):
-    row, text = entry(page), page.read_text()
-    model = parse_source(page.parent / 'model.mpd')
-    for heading in ('**Need:**', '**How it works:**', '**Numbers:**', '**Key parts:**', '**Adapt:**', '## Place it', 'CC BY 4.0'):
-        assert heading in text, heading
-    assert row['kind'] == 'technique' and row['source'].startswith('https://brick.camp/entry/') and row['source'] in text
-    names = {s.name for s in techniques.section_table(model).values()} | {p.reference for s in techniques.section_table(model).values() for p in s.pieces}
-    assert row['section'] in names and row['section'] in text
-    assert techniques.digest(model) == row['parts_digest'], 'a part was lost, moved or recoloured'
-    assert (page.parent / 'image.png').stat().st_size > 1000
-    assert not [c for c in row['key_parts'] if moved_to(official.part(code=c))], 'name the code the library uses now'
+    for page in PAGES:
+        with subtests.test(page.parent.name):
+            row, text = entry(page), page.read_text()
+            model = parse_source(page.parent / 'model.mpd')
+            for heading in ('**Need:**', '**How it works:**', '**Numbers:**', '**Key parts:**', '**Adapt:**', '## Place it', 'CC BY 4.0'):
+                assert heading in text, heading
+            assert row['kind'] == 'technique' and row['source'].startswith('https://brick.camp/entry/') and row['source'] in text
+            names = {s.name for s in techniques.section_table(model).values()} | {p.reference for s in techniques.section_table(model).values() for p in s.pieces}
+            assert row['section'] in names and row['section'] in text
+            assert techniques.digest(model) == row['parts_digest'], 'a part was lost, moved or recoloured'
+            assert (page.parent / 'image.png').stat().st_size > 1000
+            assert not [c for c in row['key_parts'] if moved_to(official.part(code=c))], 'name the code the library uses now'
 
 
 def test_search_opens_the_page_and_show_prints_it():
@@ -224,20 +195,21 @@ def test_part_names_techniques_that_rely_on_it():
     assert old['moved_to'] == '3023b.dat' and old['techniques'] == now['techniques']
 
 
-@pytest.mark.parametrize('half', (0, 1))
-def test_every_technique_builds_into_a_plan_with_its_credit(half, official, tmp_path):
+def test_every_technique_builds_into_a_plan_with_its_credit(official, tmp_path, subtests):
     """Half of them in one model (a plan lists at most 200 assets): nothing collides or breaks, author and licence stay."""
-    rows = [entry(p) for p in PAGES[half::2]]
-    plan = tmp_path / 'all.plan.json'
-    plan.write_text(json.dumps(dict(version=1, author='Tests', assets=[str(ROOT / r['model']) for r in rows], sections=[dict(
-        name='all.ldr', description='Every technique', steps=[[
-            dict(id=r['id'], ref=r['section'], colour=15, at=[2000 * (n % 16), 0, 2000 * (n // 16)]) for n, r in enumerate(rows)]])])))
-    text, _, diagnostics = build_plan(load_plan(plan), official)
-    assert not [d for d in diagnostics if d['severity'] == 'error' or d.get('replacement')]
-    sections = text.replace('\r', '').split('0 FILE ')[1:]
-    for row in (r for r in rows if not r['section'].endswith('.dat')):  # some techniques are a single library part
-        section = next(s for s in sections if s.startswith(row['section'] + '\n'))
-        assert 'brick.camp' in section and '0 !LICENSE Licensed under CC BY 4.0' in section, row['id']
+    for half in (0, 1):
+        with subtests.test(half=half):
+            rows = [entry(p) for p in PAGES[half::2]]
+            plan = tmp_path / 'all.plan.json'
+            plan.write_text(json.dumps(dict(version=1, author='Tests', assets=[str(ROOT / r['model']) for r in rows], sections=[dict(
+                name='all.ldr', description='Every technique', steps=[[
+                    dict(id=r['id'], ref=r['section'], colour=15, at=[2000 * (n % 16), 0, 2000 * (n // 16)]) for n, r in enumerate(rows)]])])))
+            text, _, diagnostics = build_plan(load_plan(plan), official)
+            assert not [d for d in diagnostics if d['severity'] == 'error' or d.get('replacement')]
+            sections = text.replace('\r', '').split('0 FILE ')[1:]
+            for row in (r for r in rows if not r['section'].endswith('.dat')):  # some techniques are a single library part
+                section = next(s for s in sections if s.startswith(row['section'] + '\n'))
+                assert 'brick.camp' in section and '0 !LICENSE Licensed under CC BY 4.0' in section, row['id']
 
 
 def test_guide_is_short_names_real_techniques_and_its_example_builds(official):

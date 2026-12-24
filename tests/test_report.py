@@ -5,8 +5,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-import pytest
-
 from ldraw_tools.report import one_line, summarize, text
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,7 +23,7 @@ def build_report():
                                     replacement='3023b.dat', placements=[placement(f'deck-{i}')]) for i in range(19)]])
 
 
-def test_summary_keeps_every_error_names_placements_and_groups_warnings():
+def test_a_summary_names_every_error_and_groups_the_warnings():
     summary = summarize(build_report())
     assert summary['errors'] == [dict(code='assembly.body_overlap', message='Bodies overlap',
                                       at=['wall/brick-1', 'wall/brick-2'], separation=[0, -8, 0])]
@@ -34,9 +32,6 @@ def test_summary_keeps_every_error_names_placements_and_groups_warnings():
     assert summary['geometry']['main_group'] == 499 and 'source_map' not in summary
     assert summary['next'].startswith('Fix assembly.body_overlap at wall/brick-1')
     assert len(text(summary)) < 2000 < len(text(build_report()))
-
-
-def test_one_line_reports_verdict_counts_and_first_error():
     row = one_line(build_report())
     assert row['checks_passed'] is False and row['errors'] == 1 and row['warnings'] == 19
     assert row['first_error']['at'] == ['wall/brick-1'] or row['first_error']['at'][0] == 'wall/brick-1'
@@ -49,16 +44,19 @@ def test_text_puts_vectors_and_matrices_on_one_line():
     assert json.loads(rendered)['nested']['a'] == {'b': [1, 2]}
 
 
-@pytest.mark.parametrize('arguments', [['colours', 'red'], ['matrix', 'y', '90'], ['profiles'],
-                                       ['knowledge', 'search', 'side stud', '--limit', '2']])
-def test_cli_commands_print_json_and_append_a_trace(arguments, tmp_path):
-    trace = tmp_path / 'trace.jsonl'
-    result = subprocess.run([sys.executable, '-m', 'ldraw_tools.cli', *arguments], cwd=ROOT, capture_output=True,
-                            text=True, env=dict(os.environ, LDRAW_AGENT_TRACE=str(trace)))
-    assert result.returncode == 0, result.stderr
-    json.loads(result.stdout)
-    row = json.loads(trace.read_text().splitlines()[-1])
-    assert row['argv'] == arguments and row['exit'] == 0 and row['stdout_bytes'] == len(result.stdout.encode())
+def test_cli_commands_print_json_and_append_a_trace(tmp_path_factory, subtests):
+    cases = [['colours', 'red'], ['matrix', 'y', '90'], ['profiles'],
+                                           ['knowledge', 'search', 'side stud', '--limit', '2']]
+    for arguments in cases:
+        with subtests.test(' '.join(arguments)):
+            tmp_path = tmp_path_factory.mktemp('case')
+            trace = tmp_path / 'trace.jsonl'
+            result = subprocess.run([sys.executable, '-m', 'ldraw_tools.cli', *arguments], cwd=ROOT, capture_output=True,
+                                    text=True, env=dict(os.environ, LDRAW_AGENT_TRACE=str(trace)))
+            assert result.returncode == 0, result.stderr
+            json.loads(result.stdout)
+            row = json.loads(trace.read_text().splitlines()[-1])
+            assert row['argv'] == arguments and row['exit'] == 0 and row['stdout_bytes'] == len(result.stdout.encode())
 
 
 def test_part_prints_compact_faces(official):

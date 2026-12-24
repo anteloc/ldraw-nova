@@ -103,10 +103,7 @@ def test_unrendered_and_refreshed_studies_do_not_keep_current_review(tmp_path, p
     assert not (folder/'visual-review.json').exists()
     with pytest.raises(ValueError, match='overwrite its source'):
         prepare_manual(folder/'source.mpd',manual['source_root'],folder,parts,colour=4,force=True)
-
-
-def test_artifact_paths_and_source_edits_are_checked(tmp_path, parts, monkeypatch):
-    _, folder, manual = study_fixture(tmp_path, parts, monkeypatch)
+    # A manual names only files inside its own folder.
     manual['artifact_hashes']['../source file.mpd']=sha(tmp_path/'source file.mpd')
     (folder/'manual.json').write_text(json.dumps(manual))
     with pytest.raises(ValueError):
@@ -132,17 +129,16 @@ def test_renderer_uses_exact_step_numbers_and_cannot_reuse_stale_images(tmp_path
     monkeypatch.setattr('ldraw_tools.external.subprocess.run',lambda *a,**k:SimpleNamespace(returncode=0,stdout='',stderr=''))
     with pytest.raises(ValueError,match='every requested'):
         render_steps(source,parts.path.parent,tmp_path/'renders',steps=[1,3],views=['home'])
-
-
-def test_single_step_renderer_and_mechanism_discovery(tmp_path, parts, monkeypatch):
-    from ldraw_tools.external import render_steps
-    from ldraw_tools.discovery import mechanism_candidate,structural_candidate
-    source=tmp_path/'single.mpd'; source.write_text(mpd(ref()))
+    # LeoCAD does not number the image of a single step.
     def cad(command,**kwargs):
         Path(command[command.index('-i')+1]).write_bytes(b'single frame')
         return SimpleNamespace(returncode=0,stdout='',stderr='')
     monkeypatch.setattr('ldraw_tools.external.subprocess.run',cad)
     assert render_steps(source,parts.path.parent,tmp_path/'images',steps=[1],views=['top'])[0]['step']==1
+
+
+def test_mechanisms_are_recognized_by_their_parts():
+    from ldraw_tools.discovery import mechanism_candidate,structural_candidate
     row=dict(kind='submodels',description='Worm gear drive',theme='Technic',parent_description='A tree')
     assert mechanism_candidate(row,{'bom':[{'description':'Technic Worm Gear'}]})
     assert not structural_candidate(row)

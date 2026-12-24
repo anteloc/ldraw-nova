@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from ldraw_tools.architecture import Module, room, porch, gable, attach_roof, slab
+from ldraw_tools.architecture import Module, room, gable, attach_roof
 from ldraw_tools.builder import build_plan, load_plan
 from ldraw_tools.common import ROOT
 from ldraw_tools.geometry import analyze_geometry, profiles
@@ -65,31 +65,33 @@ def test_named_roof_anchor_uses_body_plane(official):
     assert g['complete'] and not errors(g['diagnostics'])
 
 
-@pytest.mark.parametrize('key',list(atlas.DESIGNS))
-def test_each_building_is_reproducible_resolved_and_on_its_site_grid(official,key):
-    from ldraw_tools.knowledge import resolve
-    folder=Path(resolve(key, family='building')['model']).parent
-    assert 'archive' not in folder.parts
-    generated=atlas.DESIGNS[key]['factory']().plan()
-    saved=json.loads((folder/'scene.plan.json').read_text())
-    assert generated==saved
-    text,model,ds=build_plan(load_plan(folder/'scene.plan.json'),official)
-    assert not errors(ds) and text.encode()==(folder/(key+'.mpd')).read_bytes()
-    g=analyze_geometry(model,official,detail='summary',contacts='none')
-    assert g['complete'] and not errors(g['diagnostics'])
-    assert g['occurrence_count']>=200
-    # These particular examples intentionally use one standard site lattice.
-    # Do not impose this restriction on arbitrary SNOT/hinged LDraw models.
-    regular=profiles()
-    for o in model.iter_occurrences():
-        p=regular.get(o.part_code)
-        if not p or abs(o.matrix.rows[1][1]-1)>1e-6:continue
-        a=o.matrix.rows
-        wx=abs(a[0][0])*p['x_studs']+abs(a[0][2])*p['z_studs']
-        wz=abs(a[2][0])*p['x_studs']+abs(a[2][2])*p['z_studs']
-        for position,width in [(o.position.x,wx),(o.position.z,wz)]:
-            phase=position/20-width/2
-            assert abs(phase-round(phase))<1e-6,(key,o.reference,o.position)
+@pytest.mark.exhaustive
+def test_each_building_is_reproducible_resolved_and_on_its_site_grid(official, subtests):
+    for key in list(atlas.DESIGNS):
+        with subtests.test(key):
+            from ldraw_tools.knowledge import resolve
+            folder=Path(resolve(key, family='building')['model']).parent
+            assert 'archive' not in folder.parts
+            generated=atlas.DESIGNS[key]['factory']().plan()
+            saved=json.loads((folder/'scene.plan.json').read_text())
+            assert generated==saved
+            text,model,ds=build_plan(load_plan(folder/'scene.plan.json'),official)
+            assert not errors(ds) and text.encode()==(folder/(key+'.mpd')).read_bytes()
+            g=analyze_geometry(model,official,detail='summary',contacts='none')
+            assert g['complete'] and not errors(g['diagnostics'])
+            assert g['occurrence_count']>=200
+            # These particular examples intentionally use one standard site lattice.
+            # Do not impose this restriction on arbitrary SNOT/hinged LDraw models.
+            regular=profiles()
+            for o in model.iter_occurrences():
+                p=regular.get(o.part_code)
+                if not p or abs(o.matrix.rows[1][1]-1)>1e-6:continue
+                a=o.matrix.rows
+                wx=abs(a[0][0])*p['x_studs']+abs(a[0][2])*p['z_studs']
+                wz=abs(a[2][0])*p['x_studs']+abs(a[2][2])*p['z_studs']
+                for position,width in [(o.position.x,wx),(o.position.z,wz)]:
+                    phase=position/20-width/2
+                    assert abs(phase-round(phase))<1e-6,(key,o.reference,o.position)
 
 
 # These designs became their own top-level packages; the atlas owns every other one.
@@ -105,9 +107,6 @@ def test_atlas_owns_its_generated_buildings_and_holds_them_for_regrading():
     for key in MIGRATED_DETAILS:
         row=resolve(key, family='building')
         assert Path(row['model']).parent==ATLAS/'details'/key and row['scope']=='hold', key
-
-
-def test_catalog_covers_each_family_and_only_current_artifacts():
     manifest=json.loads((ATLAS/'catalog.json').read_text())
     assert {r['key'] for r in manifest['examples']}==set(atlas.DESIGNS)
     assert all(r['scope'] in {'construction', 'hold'} for r in manifest['examples'])

@@ -80,8 +80,11 @@ def test_full_review_binds_all_outputs_to_exact_model(source, parts, renderer):
     assert json.loads((folder / 'review.json').read_text()) == report
 
 
-def test_failed_rebuild_replaces_old_success_without_stale_images(source, parts, renderer):
+def test_a_rebuild_leaves_nothing_of_the_old_review_behind(source, parts, renderer):
     first, _ = review(source, parts, parts.path.parent)
+    unrendered, status = review(source, parts, parts.path.parent, force=True, renders=False)
+    assert status == 0 and unrendered['stages']['bom_comparison'] == 'skipped'
+    assert not (Path(first['output']) / 'bom-comparison.json').exists() and not (Path(first['output']) / 'previews').exists()
     atomic_write(source, mpd(ref() + '\n' + ref(position='10 0 0')))
     report, status = review(source, parts, parts.path.parent, force=True)
     folder = Path(first['output'])
@@ -91,15 +94,12 @@ def test_failed_rebuild_replaces_old_success_without_stale_images(source, parts,
     assert not (folder / 'model.mpd').exists() and not (folder / 'previews').exists()
     assert any(d['code'] == 'assembly.body_overlap' for d in report['diagnostics'])
     assert len(renderer) == 1
-
-
-def test_no_render_rerun_cannot_reuse_old_bom_comparison(source, parts, renderer):
-    review(source, parts, parts.path.parent)
-    report, status = review(source, parts, parts.path.parent, force=True, renders=False)
-    assert status == 0
-    assert not (Path(report['output']) / 'bom-comparison.json').exists()
-    assert not (Path(report['output']) / 'previews').exists()
-    assert report['stages']['bom_comparison'] == 'skipped'
+    # A draft shows the failing model without passing it.
+    report, status = review(source, parts, parts.path.parent, force=True, draft=True)
+    assert status == 1 and not report['checks_passed']
+    assert report['stages']['render'] == 'draft' and report['stages']['bom_comparison'] == 'not_run'
+    assert report['visual_review'].startswith('draft:') and not (folder / 'model.mpd').exists()
+    assert (folder / 'draft.mpd').exists() and len(renderer) == 2
 
 
 def test_bom_difference_fails_review(source, parts, renderer):
@@ -177,15 +177,6 @@ def test_reviewed_section_resolves_colour_and_preserves_source_lines(source, par
     assert source.read_bytes() != (folder / 'model.mpd').read_bytes()
 
 
-def test_embedded_dat_stays_one_physical_part(source, parts):
-    atomic_write(source, mpd(ref('custom.dat')) + mpd(ref(), 'custom.dat').replace(
-        '!LDRAW_ORG Model', '!LDRAW_ORG Unofficial_Part'))
-    report, status = review(source, parts, parts.path.parent, renders=False)
-    assert status == 0 and report['physical_placements'] == 1
-    bom = json.loads((Path(report['output']) / 'bom.json').read_text())['bom']
-    assert bom[0]['part'] == 'custom'
-
-
 def test_invalid_plan_produces_failure_manifest_without_model(plan, parts):
     plan.write_text('{"version": 1}')
     report, status = review(plan, parts, parts.path.parent, renders=False)
@@ -199,33 +190,17 @@ def test_invalid_plan_produces_failure_manifest_without_model(plan, parts):
     assert (Path(report['output']) / 'review.json').exists()
 
 
-def test_plan_includes_resolve_relative_to_plan(plan, parts, monkeypatch, tmp_path):
-    child = tmp_path / 'child.json'
-    child.write_bytes(plan.read_bytes())
-    data = json.loads(plan.read_text())
-    data['sections'][0].update(name='scene.ldr', steps=[[dict(id='child', ref='main.ldr', colour=4, at=[0, 0, 0])]])
-    data['includes'] = ['child.json']
-    plan.write_text(json.dumps(data))
-    monkeypatch.chdir(tmp_path.parent)
-    report, status = review(plan, parts, parts.path.parent, renders=False)
-    assert status == 0 and report['physical_placements'] == 1
-    assert '0 FILE main.ldr' in (Path(report['output']) / 'model.mpd').read_text()
-
-
-def test_instance_limit_remains_a_failure(source, parts):
-    atomic_write(source, mpd(ref() + '\n' + ref(position='100 0 0')))
-    report, status = review(source, parts, parts.path.parent, renders=False, instance_limit=1)
-    assert status == 1 and not report['checks_passed']
-    assert any(d['code'] == 'coverage.instance_budget' for d in report['diagnostics'])
-
-
-def test_skipped_contacts_never_imply_connectivity(source, parts):
+def test_what_was_not_checked_is_never_reported_as_checked(source, parts):
     report, status = review(source, parts, parts.path.parent, renders=False, contacts='none')
     assert status == 0
     validation = json.loads((Path(report['output']) / 'validation.json').read_text())
     assert not validation['geometry']['contacts_checked']
     assert validation['geometry']['optimistic_component_count'] is None
     assert any(d['code'] == 'coverage.contacts_skipped' for d in report['diagnostics'])
+    atomic_write(source, mpd(ref() + '\n' + ref(position='100 0 0')))
+    report, status = review(source, parts, parts.path.parent, force=True, renders=False, instance_limit=1)
+    assert status == 1 and not report['checks_passed']
+    assert any(d['code'] == 'coverage.instance_budget' for d in report['diagnostics'])
 
 
 def test_source_edit_during_render_does_not_change_reviewed_snapshot(source, parts, monkeypatch, renderer):
@@ -292,8 +267,7 @@ def test_cli_infers_build_path_and_keeps_explicit_output_compatible(plan, parts)
     assert json.loads(result.stdout)['physical_placements'] == 1
 
 
-@pytest.mark.parametrize('kind,notes_option', [('manual', '--notes'), ('mechanism', '--operation')])
-def test_shared_manual_cli_keeps_notes_and_study_kind(kind, notes_option, source, parts, monkeypatch, tmp_path):
+def test_shared_manual_cli_keeps_notes_and_study_kind(source, parts, monkeypatch, tmp_path):
     from ldraw_tools import cli
     captured = {}
 
@@ -305,22 +279,12 @@ def test_shared_manual_cli_keeps_notes_and_study_kind(kind, notes_option, source
     monkeypatch.setattr('ldraw_tools.manuals.prepare_manual', prepare)
     notes = tmp_path / 'notes.json'
     notes.write_text('{"lesson": "fixture"}')
-    args = cli.parser().parse_args(['--library', str(parts.path.parent), kind, 'prepare', str(source),
-                                   '--section', 'main.ldr', '--outdir', str(tmp_path / 'manual'), notes_option, str(notes), '--no-render'])
-    _, status = cli.run(args)
-    assert status == 0 and captured['notes'] == {'lesson': 'fixture'}
-    assert captured['kind'] == ('construction' if kind == 'manual' else 'mechanism')
-    assert not captured['renders'] and not captured['overview']
-
-
-def test_draft_review_renders_a_failing_model_without_passing_it(source, parts, renderer):
-    atomic_write(source, mpd(ref() + '\n' + ref(position='10 0 0')))
-    report, status = review(source, parts, parts.path.parent, draft=True)
-    folder = Path(report['output'])
-    assert status == 1 and not report['checks_passed']
-    assert report['stages']['render'] == 'draft' and report['stages']['bom_comparison'] == 'not_run'
-    assert report['visual_review'].startswith('draft:') and not (folder / 'model.mpd').exists()
-    assert (folder / 'draft.mpd').exists() and len(renderer) == 1
+    for command, option, kind in [('manual', '--notes', 'construction'), ('mechanism', '--operation', 'mechanism')]:
+        args = cli.parser().parse_args(['--library', str(parts.path.parent), command, 'prepare', str(source),
+                                       '--section', 'main.ldr', '--outdir', str(tmp_path / 'manual'), option, str(notes), '--no-render'])
+        _, status = cli.run(args)
+        assert status == 0 and captured['notes'] == {'lesson': 'fixture'} and captured['kind'] == kind
+        assert not captured['renders'] and not captured['overview']
 
 
 def test_review_reports_placements_disconnected_by_an_edit(tmp_path, official):

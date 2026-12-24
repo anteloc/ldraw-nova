@@ -63,11 +63,14 @@ def test_mismatched_mover_is_not_rendered(tmp_path):
         _flatten(model, dict(reference_aliases={}, occurrences=[]), {'3/0': {}})
 
 
-@pytest.mark.parametrize('bad_options', [dict(section='beam.ldr'), dict(draft=True),
-                                         dict(renders=False), dict(views=['home'])])
-def test_final_requires_full_delivery_scope(tmp_path, parts, bad_options):
-    with pytest.raises(ValueError, match='--final requires'):
-        review(fixture_model(tmp_path), parts, parts.path.parent, final=True, **bad_options)
+def test_final_requires_full_delivery_scope(tmp_path_factory, parts, subtests):
+    cases = [dict(section='beam.ldr'), dict(draft=True),
+                                             dict(renders=False), dict(views=['home'])]
+    for bad_options in cases:
+        with subtests.test(str(bad_options)):
+            tmp_path = tmp_path_factory.mktemp('case')
+            with pytest.raises(ValueError, match='--final requires'):
+                review(fixture_model(tmp_path), parts, parts.path.parent, final=True, **bad_options)
 
 
 def test_failed_final_cannot_reuse_success(tmp_path, official, monkeypatch):
@@ -95,18 +98,21 @@ def test_failed_final_cannot_reuse_success(tmp_path, official, monkeypatch):
     assert not (tmp_path / 'final-review/previews').exists()
 
 
-@pytest.mark.parametrize('payload,code', [(None, 1), ('{}', 0),
-    ('{"source":"ai-stands.mpd","pairs":[]}', 1)])
-def test_bad_checker_output_is_execution_failure(tmp_path, monkeypatch, payload, code):
-    model = fixture_model(tmp_path)
-    def execute(args, cwd, **kw):
-        assert '--shadow' not in args and args[1] == 'interference'
-        if payload is not None:
-            (cwd / 'mujoco/interference.json').write_text(payload)
-        return subprocess.CompletedProcess(args, code, '', 'test stderr')
-    monkeypatch.setattr(subprocess, 'run', execute)
-    with pytest.raises(ValueError):
-        mujoco_review.run_check(model, tmp_path, [], full=False, timeout=1, tool=dict(path='/fake'))
+def test_bad_checker_output_is_execution_failure(tmp_path_factory, monkeypatch, subtests):
+    cases = [(None, 1), ('{}', 0),
+        ('{"source":"ai-stands.mpd","pairs":[]}', 1)]
+    for payload, code in cases:
+        with subtests.test(str(payload)):
+            tmp_path = tmp_path_factory.mktemp('case')
+            model = fixture_model(tmp_path)
+            def execute(args, cwd, **kw):
+                assert '--shadow' not in args and args[1] == 'interference'
+                if payload is not None:
+                    (cwd / 'mujoco/interference.json').write_text(payload)
+                return subprocess.CompletedProcess(args, code, '', 'test stderr')
+            monkeypatch.setattr(subprocess, 'run', execute)
+            with pytest.raises(ValueError):
+                mujoco_review.run_check(model, tmp_path, [], full=False, timeout=1, tool=dict(path='/fake'))
 
 
 def test_interference_to_full_gear_drive_repair(tmp_path, official):

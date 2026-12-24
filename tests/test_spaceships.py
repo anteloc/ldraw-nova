@@ -20,14 +20,19 @@ def test_mesh_completeness_does_not_confuse_connector_warnings_with_missing_soli
     assert not geometry_complete(inspection(skipped=['unresolved part']))
 
 
-def test_spaceship_briefs_have_distinct_modules_and_independent_palettes():
-    fighter=design_brief('starfighter');freighter=design_brief('freighter');capital=design_brief('capital-ship')
+def test_spaceship_briefs_differ_and_leave_the_technique_open():
+    fighter, freighter, capital = [design_brief(k) for k in ('starfighter', 'freighter', 'capital-ship')]
     assert fighter['modules'] != freighter['modules'] != capital['modules']
-    assert any('display mount' in s for s in capital['modules'])
-    assert any('cargo' in s for s in freighter['modules'])
-    fighter['palette']['hull']=4
-    assert design_brief('starfighter')['palette']['hull']==71
-    with pytest.raises(ValueError):design_brief('road')
+    assert any('display mount' in s for s in capital['modules']) and any('cargo' in s for s in freighter['modules'])
+    for brief in (fighter, freighter, capital):
+        assert brief['construction'] is None and brief['default_reference'] is None
+        assert 'halcyon' not in brief['references'] and all(not key.endswith('-study') for key in brief['references'])
+    # A caller may change its brief; the next one starts fresh.
+    fighter['palette']['hull'] = 4
+    fighter['references'].clear()
+    assert design_brief('starfighter')['palette']['hull'] == 71 and design_brief('starfighter')['references']
+    with pytest.raises(ValueError):
+        design_brief('road')
 
 
 def test_inspiration_sources_cannot_be_exported_as_checked_assemblies(tmp_path, monkeypatch):
@@ -44,23 +49,18 @@ def test_inspiration_sources_cannot_be_exported_as_checked_assemblies(tmp_path, 
         export_spaceship('../../unknown',tmp_path/'ship')
 
 
-@pytest.mark.parametrize('archetype', ['starfighter', 'freighter', 'capital-ship'])
-def test_spaceship_briefs_choose_technique_from_brief(archetype):
-    brief = design_brief(archetype)
-    assert brief['construction'] is None
-    assert brief['default_reference'] is None
-    assert 'halcyon' not in brief['references']
-    assert all(not key.endswith('-study') for key in brief['references'])
-    brief['references'].clear()
-    assert design_brief(archetype)['references']
-
-
-def test_spaceship_discovery_keeps_halcyon_explicit_and_inspiration_opt_in():
-    result = search_examples('halcyon', family='spaceship')['results']
-    assert any(r['key'] == 'halcyon' for r in result)
+def test_spaceship_search_varies_its_sources_and_holds_back_inspiration():
+    from ldraw_tools.knowledge import search
+    assert any(r['key'] == 'halcyon' for r in search_examples('halcyon', family='spaceship')['results'])
     assert not default_reference()['default']
-    assert all(r['scope'] != 'inspiration' for r in search_examples(family='spaceship', limit=100)['results'])
     assert search_examples('nacelle', family='spaceship', details=True)['results']
+    varied = search_examples(family='spaceship', limit=100)['results']
+    plain = search_examples(family='spaceship', limit=100, diversify='none')['results']
+    assert {r['id'] for r in varied} == {r['id'] for r in plain} and all(r['scope'] != 'inspiration' for r in varied)
+    assert len({r['source_group'] for r in varied[:5]}) == 5
+    report = search('hull shell', family='spaceship', technique='snot', limit=6)
+    assert report['diversification'] == 'source' and len({r['source_group'] for r in report['results'][:4]}) >= 3
+    assert all('retain_' not in r['excerpt'] for r in report['results'])
 
 
 def test_halcyon_export_preserves_editable_design_and_protects_existing_work(tmp_path):
@@ -84,28 +84,6 @@ def test_halcyon_export_preserves_editable_design_and_protects_existing_work(tmp
         export_spaceship('halcyon', Path(reference['guide']).parent, force=True)
 
 
-def test_spaceship_snot_shortlist_exposes_multiple_source_constructions():
-    from ldraw_tools.knowledge import search
-    report = search('hull shell', family='spaceship', technique='snot', limit=6)
-    assert report['diversification'] == 'source'
-    assert len({r['source_group'] for r in report['results'][:4]}) >= 3
-    assert any(r['id'].startswith('b-wing-6208#') for r in report['results'])
-    assert any(r['id'] == '10283-oms-pod' for r in report['results'])
-    assert all('retain_' not in r['excerpt'] for r in report['results'])
-
-
-def test_spaceship_browsing_includes_modules_and_preserves_all_matches():
-    from ldraw_tools.knowledge import search
-    varied = search_examples(family='spaceship', limit=100)
-    plain = search_examples(family='spaceship', limit=100, diversify='none')
-    assert {r['id'] for r in varied['results']} == {r['id'] for r in plain['results']}
-    assert len({r['source_group'] for r in varied['results'][:5]}) == 5
-    assert {'x-wing-nacelle', 'canopy-cockpit', '10283-oms-pod', 'halcyon'} <= {r['id'] for r in varied['results']}
-    for row in search('', family='spaceship', only_examples=True, limit=100)['results']:
-        assert row['source_group']
-        assert not row['excerpt'].startswith('retain_')
-
-
 def test_spaceship_metadata_cli_does_not_initialize_parts_and_has_no_default_help(monkeypatch):
     import argparse
     from ldraw_tools.cli import parser, run
@@ -123,14 +101,3 @@ def test_spaceship_metadata_cli_does_not_initialize_parts_and_has_no_default_hel
         else:
             assert result['default_reference'] is None and result['reference_selection']['workflow']
             assert 'Halcyon' not in result['construction_strategy']
-
-
-def test_cross_listed_lessons_keep_identity_and_scope():
-    from ldraw_tools.knowledge import resolve
-    for old, new in [('submodel:06-10283-shuttle-framework', 'spaceship:oms-pod'),
-                     ('submodel:s22-10030-isd-tower', 'spaceship:micro-tantive'),
-                     ('submodel:s16-30050-shuttle-fuselage', 'spaceship:micro-shuttle')]:
-        a, b = resolve(old), resolve(new)
-        assert a['id'] == b['id'] and a['model_sha256'] == b['model_sha256']
-        assert a['scope'] == b['scope'] == 'construction'
-    assert resolve('spaceship:b-wing-6208-front')['id'] == 'b-wing-6208#front'

@@ -1,8 +1,8 @@
 """Previews fill their frame: every corner is inside, and little of the image is empty."""
+from itertools import product
 from types import SimpleNamespace
 
 import numpy as np
-import pytest
 
 from ldraw_tools.external import RENDER_SIZE, view_camera, view_size
 
@@ -34,21 +34,20 @@ def projected(shape, view, size):
     return np.stack([ray @ right / depth / half / (size[0] / size[1]), ray @ above / depth / half], axis=1)
 
 
-@pytest.mark.parametrize('view', VIEWS)
-@pytest.mark.parametrize('shape', SHAPES)
-@pytest.mark.parametrize('size', [RENDER_SIZE, (1000, 750)])
-def test_the_model_fills_the_frame_and_stays_inside(shape, view, size):
-    reach = np.abs(projected(shape, view, size)).max()
-    assert 0.85 <= reach <= 0.98
+def test_the_model_fills_the_frame_and_stays_inside(subtests):
+    for size, shape, view in product([RENDER_SIZE, (1000, 750)], SHAPES, VIEWS):
+        with subtests.test(f'{shape}, {view}, {size}'):
+            reach = np.abs(projected(shape, view, size)).max()
+            assert 0.85 <= reach <= 0.98
 
 
-@pytest.mark.parametrize('view', VIEWS)
-@pytest.mark.parametrize('shape', SHAPES)
-def test_the_image_takes_the_shape_of_the_model(shape, view):
-    size = view_size(box(shape), view)
-    assert max(size) == RENDER_SIZE[0] and min(size) >= RENDER_SIZE[0] / 2
-    if 2 * min(size) > max(size) + 2:  # Not at the 1:2 limit, so both directions are used.
-        assert (np.abs(projected(shape, view, size)).max(axis=0) > 0.7).all()
+def test_the_image_takes_the_shape_of_the_model(subtests):
+    for shape, view in product(SHAPES, VIEWS):
+        with subtests.test(f'{shape}, {view}'):
+            size = view_size(box(shape), view)
+            assert max(size) == RENDER_SIZE[0] and min(size) >= RENDER_SIZE[0] / 2
+            if 2 * min(size) > max(size) + 2:  # Not at the 1:2 limit, so both directions are used.
+                assert (np.abs(projected(shape, view, size)).max(axis=0) > 0.7).all()
 
 
 def test_the_front_view_looks_from_minus_z():

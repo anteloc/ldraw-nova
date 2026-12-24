@@ -8,7 +8,7 @@ import pytest
 from conftest import mpd, ref
 from ldraw_tools.common import atomic_write
 from ldraw_tools.discovery import DiscoveryIndex, confined, decode_description, record_id, search, part_suggestions
-from ldraw_tools.document import extract_section, parse_source, selected_source
+from ldraw_tools.document import extract_section, selected_source
 from ldraw_tools.resources import model_sections, search_models
 from ldraw_tools.validation import validate_text
 
@@ -46,23 +46,20 @@ def test_source_identity_does_not_depend_on_view_row_order(index):
     assert index.database.read_bytes()==before
     assert decode_description('parts','3001.dat|Brick | rectangular')['description']=='Brick | rectangular'
     with pytest.raises(ValueError):decode_description('submodels','missing|section')
-
-
-@pytest.mark.parametrize('name',['../escape.mpd','/absolute.mpd','C:\\outside.mpd','..\\escape.mpd'])
-def test_source_root_is_enforced(tmp_path,name):
-    with pytest.raises(ValueError):confined(tmp_path,name)
-
-
-def test_source_headers_correct_the_local_index_without_mutating_database(index):
+    # The headers of a source correct the local index, never the database.
     row=next(r for r in index.rows('models') if r['model']=='single.mpd')
-    assert row['description']=='Descriptive tugboat hull'
+    assert row['description']=='Descriptive tugboat hull' and row['description_corrected']
     assert row['indexed_description']=='Name: tugboat.ldr'
-    assert row['description_corrected']
-    with sqlite3.connect(index.database) as c:
-        assert c.execute('SELECT description FROM MODELS_DESCRIPTIONS WHERE model="single.mpd"').fetchone()[0]=='Name: tugboat.ldr'
+    assert index.database.read_bytes()==before
 
 
-def test_single_section_can_be_extracted_and_selected(index,parts):
+def test_source_root_is_enforced(tmp_path, subtests):
+    for name in ['../escape.mpd','/absolute.mpd','C:\\outside.mpd','..\\escape.mpd']:
+        with subtests.test(name):
+            with pytest.raises(ValueError):confined(tmp_path,name)
+
+
+def test_single_section_can_be_extracted_and_selected(index,parts,tmp_path):
     path=index.root/'single.mpd';before=path.read_bytes()
     rows=model_sections(path)['sections'];assert not rows[0]['has_file']
     copied,manifest=extract_section(path,rows[0]['name'],namespace='single')
@@ -73,9 +70,7 @@ def test_single_section_can_be_extracted_and_selected(index,parts):
     assert path.read_bytes()==before
     _,line_map=selected_source(path,rows[0]['name'])
     assert 4 in line_map.values()
-
-
-def test_whitespace_source_section_resolves_without_losing_original_lines(parts,tmp_path):
+    # A name that ends in a space still finds its section.
     path=tmp_path/'spaces.mpd'
     atomic_write(path,mpd(ref(),'cab.ldr '))
     copied,manifest=extract_section(path,'cab.ldr ',namespace='spaces')
@@ -144,9 +139,7 @@ def test_content_filter_and_translation_invariant_diversity(index):
     assert report['results'][0]['inventory']['physical_placements']==2
     assert not any(r['part']=='s/internal.dat' for r in search(index,'parts','Brick',engine='fts',pool=10,limit=5,candidates=10)['results'])
     assert len(part_suggestions(report['results'])['results'])==2
-
-
-def test_cached_inventory_rejects_changed_source(index):
+    # A cached inventory does not outlive a change of its source.
     row=next(r for r in index.rows('submodels') if r['model']=='a.mpd')
     index.inventory(row)
     path=Path(row['path']);path.write_text(path.read_text()+'\n0 // changed\n')
@@ -213,21 +206,22 @@ def test_curated_atlas_has_rebuildable_attributed_plans_and_matching_boms(offici
             if attribution.get('author'):assert attribution['author'] in text
 
 
-@pytest.mark.parametrize('name',['arcade-bay','street-lantern'])
-def test_parameterized_recipes_change_real_brick_courses_and_remain_connected(official,name):
-    from ldraw_tools.reference_recipes import recipe_plan
-    from ldraw_tools.builder import build_plan
-    from ldraw_tools.geometry import analyze_geometry
-    reports=[]
-    for height in [2,7]:
-        _,model,diagnostics=build_plan(recipe_plan(name,height=height),official)
-        geometry=analyze_geometry(model,official,detail='summary',contacts='all')
-        assert not [d for d in diagnostics+geometry['diagnostics'] if d['severity']=='error']
-        assert geometry['optimistic_component_count']==1
-        reports.append(geometry)
-    assert reports[1]['bounds']['min'][1]==reports[0]['bounds']['min'][1]-120
-    assert reports[1]['occurrence_count']>reports[0]['occurrence_count']
-    with pytest.raises(ValueError):recipe_plan(name,height=0)
+def test_parameterized_recipes_change_real_brick_courses_and_remain_connected(official, subtests):
+    for name in ['arcade-bay','street-lantern']:
+        with subtests.test(name):
+            from ldraw_tools.reference_recipes import recipe_plan
+            from ldraw_tools.builder import build_plan
+            from ldraw_tools.geometry import analyze_geometry
+            reports=[]
+            for height in [2,7]:
+                _,model,diagnostics=build_plan(recipe_plan(name,height=height),official)
+                geometry=analyze_geometry(model,official,detail='summary',contacts='all')
+                assert not [d for d in diagnostics+geometry['diagnostics'] if d['severity']=='error']
+                assert geometry['optimistic_component_count']==1
+                reports.append(geometry)
+            assert reports[1]['bounds']['min'][1]==reports[0]['bounds']['min'][1]-120
+            assert reports[1]['occurrence_count']>reports[0]['occurrence_count']
+            with pytest.raises(ValueError):recipe_plan(name,height=0)
 
 
 def test_recipe_regeneration_clears_stale_previews_and_visual_review(official,tmp_path,monkeypatch):

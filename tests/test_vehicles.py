@@ -35,55 +35,50 @@ def road_fixture():
     return root.plan()
 
 
-def test_road_fixture_passes_the_road_review(official):
-    _,model,diagnostics=build_plan(road_fixture(),official)
-    report=review_vehicle(model,official)
-    assert not errors(diagnostics)
-    assert report['checks_passed'] and report['wheel_count']==4 and report['axle_count']==2
+def test_vehicle_plans_resolve_without_body_collisions_or_wheel_intrusions(official, subtests):
+    for name in DESIGNS:
+        with subtests.test(name):
+            plan = vehicle_plan(name)
+            before = copy.deepcopy(plan)
+            _, model, diagnostics = build_plan(plan, official)
+            geometry = analyze_geometry(model, official, detail='full', output_limit=500)
+            profile = DESIGNS[name].get('profile','road')
+            report = review_vehicle(model, official, profile=profile, recipe=name if name in RECIPES else None)
+            assert plan == before
+            assert not errors(diagnostics+geometry['diagnostics']+report['diagnostics'])
+            assert geometry['complete'] and geometry['contacts_checked']
+            if profile in {'road','motorcycle'}:
+                assert report['wheel_count'] == (4 if profile=='road' else 2) and report['axle_count'] == 2
+                assert report['wheelbase_ldu'] == (DESIGNS[name]['wheelbase']*20 if profile=='road' else 107)
+                assert not report['wheel_space_candidates']
+                assert not report['unreviewed_wheels']
+            else:
+                assert report['coverage']['wheel_review']=='not_applicable'
+                assert all(report['family_parts'].values())
+            assert report['physical_validity'] == 'not_proven'
+            assert all(np.linalg.det(np.array(o.matrix.rows)) == pytest.approx(1) for o in model.iter_occurrences())
+            # Wheel-pin metadata is incomplete; the actual studded
+            # structure must nevertheless be one connected group, with bonded seams.
+            occurrences=list(model.iter_occurrences())
+            if profile!='motorcycle':  # Dedicated frame/fairing snap metadata is absent.
+                structural={i for i,o in enumerate(occurrences) if o.part_code not in {'6014b','6015'}}
+                assert any(structural <= set(group) for group in geometry['optimistic_components'])
 
 
-@pytest.mark.parametrize('name', DESIGNS)
-def test_vehicle_plans_resolve_without_body_collisions_or_wheel_intrusions(official, name):
-    plan = vehicle_plan(name)
-    before = copy.deepcopy(plan)
-    _, model, diagnostics = build_plan(plan, official)
-    geometry = analyze_geometry(model, official, detail='full', output_limit=500)
-    profile = DESIGNS[name].get('profile','road')
-    report = review_vehicle(model, official, profile=profile, recipe=name if name in RECIPES else None)
-    assert plan == before
-    assert not errors(diagnostics+geometry['diagnostics']+report['diagnostics'])
-    assert geometry['complete'] and geometry['contacts_checked']
-    if profile in {'road','motorcycle'}:
-        assert report['wheel_count'] == (4 if profile=='road' else 2) and report['axle_count'] == 2
-        assert report['wheelbase_ldu'] == (DESIGNS[name]['wheelbase']*20 if profile=='road' else 107)
-        assert not report['wheel_space_candidates']
-        assert not report['unreviewed_wheels']
-    else:
-        assert report['coverage']['wheel_review']=='not_applicable'
-        assert all(report['family_parts'].values())
-    assert report['physical_validity'] == 'not_proven'
-    assert all(np.linalg.det(np.array(o.matrix.rows)) == pytest.approx(1) for o in model.iter_occurrences())
-    # Wheel-pin metadata is incomplete; the actual studded
-    # structure must nevertheless be one connected group, with bonded seams.
-    occurrences=list(model.iter_occurrences())
-    if profile!='motorcycle':  # Dedicated frame/fairing snap metadata is absent.
-        structural={i for i,o in enumerate(occurrences) if o.part_code not in {'6014b','6015'}}
-        assert any(structural <= set(group) for group in geometry['optimistic_components'])
-
-
-@pytest.mark.parametrize('name', WHEEL_PACKS)
-def test_wheel_recipes_match_official_shortcut_offsets_and_measured_road(official, name):
-    p = WHEEL_PACKS[name]
-    shortcut = official.part(code=p['source'].removesuffix('.dat'))
-    refs = {o.reference:o for o in shortcut.objects if isinstance(o, Piece)}
-    assert jsonable(refs[p['tyre']+'.dat'].position) == [0,0,p['tyre_offset']]
-    report = wheel_report(official, name)[name]
-    _, model, ds = build_plan(axle(name).plan(), official)
-    assert not errors(ds)
-    tyres = [o for o in inspect_model(model,official).occurrences if o.occurrence.part_code==p['tyre']]
-    assert len(tyres) == 2
-    assert all(t.bounds.max.y == pytest.approx(0, abs=.001) for t in tyres)
-    assert report['track_ldu'] == pytest.approx(abs(tyres[0].occurrence.position.x-tyres[1].occurrence.position.x))
+def test_wheel_recipes_match_official_shortcut_offsets_and_measured_road(official, subtests):
+    for name in WHEEL_PACKS:
+        with subtests.test(name):
+            p = WHEEL_PACKS[name]
+            shortcut = official.part(code=p['source'].removesuffix('.dat'))
+            refs = {o.reference:o for o in shortcut.objects if isinstance(o, Piece)}
+            assert jsonable(refs[p['tyre']+'.dat'].position) == [0,0,p['tyre_offset']]
+            report = wheel_report(official, name)[name]
+            _, model, ds = build_plan(axle(name).plan(), official)
+            assert not errors(ds)
+            tyres = [o for o in inspect_model(model,official).occurrences if o.occurrence.part_code==p['tyre']]
+            assert len(tyres) == 2
+            assert all(t.bounds.max.y == pytest.approx(0, abs=.001) for t in tyres)
+            assert report['track_ldu'] == pytest.approx(abs(tyres[0].occurrence.position.x-tyres[1].occurrence.position.x))
 
 
 def test_wide_rim_uses_its_hole_axis_without_mutating_geometry(official):
@@ -98,25 +93,33 @@ def test_wide_rim_uses_its_hole_axis_without_mutating_geometry(official):
     assert jsonable(inspection.occurrences[1].connections) == original
 
 
-@pytest.mark.parametrize('mutation,code', [
-    ('axis','vehicle.wheel_axis'), ('lift','vehicle.ground_contact'),
-    ('axle','vehicle.axle_pair'), ('rim','vehicle.rim_fit'),
-    ('asymmetry','vehicle.axle_symmetry'),
-])
-def test_vehicle_review_catches_actual_wheel_failures(official, mutation, code):
-    plan = road_fixture()
-    wheel = next(s for s in plan['sections'] if s['name']=='axle-touring.ldr')['steps'][0]
-    tyre = next(p for p in wheel if p['id']=='left-tyre')
-    if mutation=='axis':
-        tyre.pop('yaw');tyre['matrix']=jsonable(rotation('x',90))
-    elif mutation=='lift':tyre['at'][1]-=8
-    elif mutation=='axle':tyre['at'][2]+=20
-    elif mutation=='rim':next(p for p in wheel if p['id']=='left-rim')['at'][0]-=8
-    else:tyre['at'][0]-=8
-    _, model, _ = build_plan(plan, official)
-    report = review_vehicle(model, official)
-    assert not report['checks_passed']
-    assert code in {d['code'] for d in report['diagnostics']}
+def test_vehicle_review_catches_actual_wheel_failures(official, subtests):
+    from ldraw_tools.architecture import Module
+    report = review_vehicle(build_plan(road_fixture(), official)[1], official)
+    assert report['checks_passed'] and report['wheel_count']==4 and report['axle_count']==2
+    box = Module('box', 'Not a vehicle')
+    box.add('3001', 4, h=24)
+    assert not review_vehicle(build_plan(box.plan(), official)[1], official)['checks_passed']
+    cases = [
+        ('axis','vehicle.wheel_axis'), ('lift','vehicle.ground_contact'),
+        ('axle','vehicle.axle_pair'), ('rim','vehicle.rim_fit'),
+        ('asymmetry','vehicle.axle_symmetry'),
+    ]
+    for mutation, code in cases:
+        with subtests.test(mutation):
+            plan = road_fixture()
+            wheel = next(s for s in plan['sections'] if s['name']=='axle-touring.ldr')['steps'][0]
+            tyre = next(p for p in wheel if p['id']=='left-tyre')
+            if mutation=='axis':
+                tyre.pop('yaw');tyre['matrix']=jsonable(rotation('x',90))
+            elif mutation=='lift':tyre['at'][1]-=8
+            elif mutation=='axle':tyre['at'][2]+=20
+            elif mutation=='rim':next(p for p in wheel if p['id']=='left-rim')['at'][0]-=8
+            else:tyre['at'][0]-=8
+            _, model, _ = build_plan(plan, official)
+            report = review_vehicle(model, official)
+            assert not report['checks_passed']
+            assert code in {d['code'] for d in report['diagnostics']}
 
 
 def test_wheel_space_is_a_review_candidate_and_reports_are_bounded(official):
@@ -131,13 +134,6 @@ def test_wheel_space_is_a_review_candidate_and_reports_are_bounded(official):
         review_vehicle(model, official, instance_limit=1)
     with pytest.raises(ValueError, match='finite'):
         review_vehicle(model, official, ground_y=float('nan'))
-
-
-def test_no_wheels_is_not_a_successful_vehicle_review(official):
-    from ldraw_tools.architecture import Module
-    m=Module('box','Not a vehicle');m.add('3001',4,h=24)
-    _,model,_=build_plan(m.plan(),official)
-    assert not review_vehicle(model,official)['checks_passed']
 
 
 def test_vehicle_palette_and_family_errors_are_explicit():
@@ -200,43 +196,46 @@ def test_saved_examples_are_reproducible_and_reports_match_current_revision(offi
     assert search_examples('cockpit',family='vehicle',details=True)['total']==2
 
 
-@pytest.mark.parametrize('name', DETAILS)
-def test_vehicle_fitting_interfaces_resolve_and_are_connected(official, name):
-    _,model,diagnostics=build_plan(detail_plan(name),official)
-    geometry=analyze_geometry(model,official,detail='full')
-    assert not errors(diagnostics+geometry['diagnostics'])
-    assert geometry['complete'] and geometry['contacts_checked']
-    assert geometry['optimistic_component_count']==1
-    if name=='driver-cockpit':
-        refs={o.part_code for o in model.iter_occurrences()}
-        assert {'4079','3829c01','3069bp25'} <= refs
-    if name=='jet-engine-pod':
-        bounds=inspect_model(model,official).bounds
-        assert bounds.min.y==pytest.approx(-4)
-        assert bounds.max.y==pytest.approx(46)
+def test_vehicle_fitting_interfaces_resolve_and_are_connected(official, subtests):
+    for name in DETAILS:
+        with subtests.test(name):
+            _,model,diagnostics=build_plan(detail_plan(name),official)
+            geometry=analyze_geometry(model,official,detail='full')
+            assert not errors(diagnostics+geometry['diagnostics'])
+            assert geometry['complete'] and geometry['contacts_checked']
+            assert geometry['optimistic_component_count']==1
+            if name=='driver-cockpit':
+                refs={o.part_code for o in model.iter_occurrences()}
+                assert {'4079','3829c01','3069bp25'} <= refs
+            if name=='jet-engine-pod':
+                bounds=inspect_model(model,official).bounds
+                assert bounds.min.y==pytest.approx(-4)
+                assert bounds.max.y==pytest.approx(46)
 
 
-@pytest.mark.parametrize('name,part,delta,code', [
-    ('touring-motorcycle','85983.dat',[0,8,0],'vehicle.assembly_fit'),
-    ('touring-motorcycle','50861.dat',[20,0,0],'vehicle.motorcycle_wheel'),
-    ('harbour-launch','2551.dat',None,'vehicle.family_part'),
-])
-def test_family_review_detects_missing_and_misaligned_dedicated_parts(official,name,part,delta,code):
-    plan=vehicle_plan(name)
-    for section in plan['sections']:
-        found=False
-        for step in section['steps']:
-            placement=next((p for p in step if p['ref']==part),None)
-            if placement:
-                if delta is None:step.remove(placement)
-                else:placement['at']=[a+b for a,b in zip(placement['at'],delta)]
-                found=True
-                break
-        if found:break
-    _,model,_=build_plan(plan,official)
-    report=review_vehicle(model,official,profile=DESIGNS[name]['profile'],recipe=name)
-    assert not report['checks_passed']
-    assert code in {d['code'] for d in report['diagnostics']}
+def test_family_review_detects_missing_and_misaligned_dedicated_parts(official, subtests):
+    cases = [
+        ('touring-motorcycle','85983.dat',[0,8,0],'vehicle.assembly_fit'),
+        ('touring-motorcycle','50861.dat',[20,0,0],'vehicle.motorcycle_wheel'),
+        ('harbour-launch','2551.dat',None,'vehicle.family_part'),
+    ]
+    for name, part, delta, code in cases:
+        with subtests.test(f'{name}, {part}'):
+            plan=vehicle_plan(name)
+            for section in plan['sections']:
+                found=False
+                for step in section['steps']:
+                    placement=next((p for p in step if p['ref']==part),None)
+                    if placement:
+                        if delta is None:step.remove(placement)
+                        else:placement['at']=[a+b for a,b in zip(placement['at'],delta)]
+                        found=True
+                        break
+                if found:break
+            _,model,_=build_plan(plan,official)
+            report=review_vehicle(model,official,profile=DESIGNS[name]['profile'],recipe=name)
+            assert not report['checks_passed']
+            assert code in {d['code'] for d in report['diagnostics']}
 
 
 def test_cli_vehicle_details_and_profile_selection(official,tmp_path,monkeypatch):

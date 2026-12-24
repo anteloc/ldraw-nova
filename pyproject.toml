@@ -29,6 +29,9 @@ ldraw_tools = ["data/*.json", "data/*.html", "data/schematics/*.py", "data/schem
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-m 'not exhaustive'"
+markers = ["exhaustive: compares generated data with a full recalculation; run after changing connector data or pyldraw3"]
+verbosity_subtests = 0  # name the items of a test only when they fail
 
 [tool.uv.sources]
 jdd = { git = "https://github.com/anteloc/jdd" }

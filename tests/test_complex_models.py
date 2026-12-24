@@ -1,7 +1,6 @@
 """Regression coverage for MPD physical boundaries and modular construction."""
 import hashlib
 import json
-from pathlib import Path
 
 import numpy as np
 import pytest
@@ -10,8 +9,7 @@ from ldraw import inspect_model
 from conftest import mpd, ref
 from ldraw_tools.builder import build_plan, load_plan
 from ldraw_tools.common import ROOT, atomic_write, models_path
-from ldraw_tools.document import (assembly_view, dependency_closure, extract_section,
-                                  parse_source, physical_context, selected_source, study_model)
+from ldraw_tools.document import (assembly_view, dependency_closure, extract_section, parse_source, physical_context, selected_source)
 from ldraw_tools.geometry import analyze_geometry
 from ldraw_tools.validation import validate_file, validate_text
 
@@ -25,7 +23,7 @@ def errors(diags):
     return {d['code'] for d in diags if d['severity']=='error'}
 
 
-def test_embedded_dat_counts_once_but_expands_geometry(parts):
+def test_an_embedded_part_counts_once_and_belongs_to_its_document(parts):
     model,diags=validate_text(embedded(),parts)
     assert not errors(diags)
     physical,overlay=physical_context(model,parts)
@@ -36,9 +34,7 @@ def test_embedded_dat_counts_once_but_expands_geometry(parts):
     assert inspected.complete
     assert inspected.bounds.min.x==-80 and inspected.bounds.max.x==80
     assert 'custom' not in parts.by_code
-
-
-def test_document_namespaces_do_not_leak(parts):
+    # Another document may give the same name to a different part.
     a,_=validate_text(embedded(),parts)
     b,_=validate_text(embedded(ref(position='500 0 0')),parts)
     av,ap=physical_context(a,parts);bv,bp=physical_context(b,parts)
@@ -47,27 +43,17 @@ def test_document_namespaces_do_not_leak(parts):
     assert inspect_model(av,ap).bounds.min.x==-80
 
 
-def test_primitive_is_not_a_physical_placement(parts):
-    _,d=validate_text(embedded(org='Unofficial_Primitive'),parts)
-    assert 'assembly.library_internal' in errors(d)
-
-
-def test_embedded_missing_dependency_is_error(parts):
-    _,d=validate_text(embedded(ref('not-found.dat')),parts)
-    assert errors(d)
-
-
-@pytest.mark.parametrize('warp,valid',[(0.005,True),(0.2,False)])
-def test_part_quad_uses_spec_angular_tolerance(parts,warp,valid):
-    text=embedded(f'4 16 0 0 0 1 0 0 1 {warp} 1 0 0 1')
-    _,d=validate_text(text,parts)
-    assert ('geometry.nonplanar' not in errors(d)) is valid
-
-
-def test_physical_matrix_rules_still_apply(parts):
-    text=embedded().replace(ref('custom.dat'),ref('custom.dat',matrix='2 0 0 0 1 0 0 0 1'))
-    _,d=validate_text(text,parts)
-    assert 'assembly.nonrigid' in errors(d)
+def test_defects_of_embedded_parts_are_reported(parts,subtests):
+    quad='4 16 0 0 0 1 0 0 1 {} 1 0 0 1'
+    for text,code in [(embedded(org='Unofficial_Primitive'),'assembly.library_internal'),
+                      (embedded(ref('not-found.dat')),'model.unknown_part'),
+                      (embedded().replace(ref('custom.dat'),ref('custom.dat',matrix='2 0 0 0 1 0 0 0 1')),'assembly.nonrigid'),
+                      (mpd(ref('3001.DAT'))+mpd(ref('3003.dat'),'3001.DAT'),'mpd.library_shadow'),
+                      (embedded(quad.format(0.2)),'geometry.nonplanar')]:
+        with subtests.test(code):
+            assert code in errors(validate_text(text,parts)[1])
+    # The specification allows a small angle.
+    assert 'geometry.nonplanar' not in errors(validate_text(embedded(quad.format(0.005)),parts)[1])
 
 
 def test_extract_closure_and_explicit_bfc_repair(parts,tmp_path):
@@ -101,11 +87,6 @@ def test_rotation_repair_is_bounded_and_opt_in(parts,tmp_path):
     still_bad,manifest=extract_section(source,'main.ldr',namespace='bad',normalize_rotations=True)
     _,d=validate_text(still_bad,parts);assert 'assembly.nonrigid' in errors(d)
     assert not manifest['changes']
-
-
-def test_four_decimal_rotations_are_repaired_to_structural_tolerance(parts,tmp_path):
-    import numpy as np
-    source=tmp_path/'source.mpd'
     # A 3-degree pitch written with four decimals, as OMR authors do: off by about 6e-5.
     atomic_write(source,mpd(ref(matrix='1 0 0 0 0.9986 0.0523 0 -0.0523 0.9986')))
     fixed,manifest=extract_section(source,'main.ldr',namespace='fixed',normalize_rotations=True)
@@ -170,6 +151,11 @@ def test_includes_repeats_and_authorship(parts,tmp_path):
     assert not report['contacts_checked'] and report['optimistic_components'] is None
     child['includes']=['scene.json'];(tmp_path/'unit.json').write_text(json.dumps(child))
     with pytest.raises(ValueError,match='cycle'):load_plan(tmp_path/'scene.json')
+    # A licence of the scene does not relicense the modules it includes.
+    del child['includes'];root['license']='CC0'
+    (tmp_path/'unit.json').write_text(json.dumps(child));(tmp_path/'scene.json').write_text(json.dumps(root))
+    _,model,_=build_plan(load_plan(tmp_path/'scene.json'),parts)
+    assert model.license=='CC0' and model.submodels['unit.ldr'].license is None
 
 
 def test_asset_merge_retains_definitions_and_rejects_collisions(parts,tmp_path):
@@ -228,6 +214,12 @@ def test_renderer_materializes_embedded_parts(parts,tmp_path):
     assert (library/'parts'/'3001.dat').is_symlink()
     assert not (parts.path.parent/'parts'/code).exists()
     assert 'Author: Tests' in (library/'parts'/code).read_text()
+    # A file whose root is an embedded part renders too.
+    atomic_write(source,mpd(ref(),'custom.dat').replace('!LDRAW_ORG Model','!LDRAW_ORG Unofficial_Part'))
+    temporary=tmp_path/'render-part';temporary.mkdir()
+    ready,library,names=cad_source(source,parts.path.parent,temporary)
+    assert ready.read_text().startswith('0 FILE nova-cad-root.ldr')
+    assert next(iter(names)) in ready.read_text()
 
 
 def test_bom_comparison_does_not_hide_missing_embedded_parts(parts,tmp_path):
@@ -240,29 +232,3 @@ def test_bom_comparison_does_not_hide_missing_embedded_parts(parts,tmp_path):
     assert report['differences']==[dict(part='custom.dat',colour=4,python=1,leocad=0)]
     csv.write_text('Part ID,Color Code,Quantity\nCUSTOM.DAT,4,1\n')
     assert compare_bom(model,parts,csv)['matches']
-
-
-def test_case_insensitive_library_shadow_is_rejected(parts):
-    _,d=validate_text(mpd(ref('3001.DAT'))+mpd(ref('3003.dat'),'3001.DAT'),parts)
-    assert 'mpd.library_shadow' in errors(d)
-
-
-def test_embedded_part_can_be_selected_as_cad_root(parts,tmp_path):
-    from ldraw_tools.external import cad_source
-    source=tmp_path/'part.mpd'
-    atomic_write(source,mpd(ref(),'custom.dat').replace('!LDRAW_ORG Model','!LDRAW_ORG Unofficial_Part'))
-    temporary=tmp_path/'render';temporary.mkdir()
-    ready,library,names=cad_source(source,parts.path.parent,temporary)
-    assert ready.read_text().startswith('0 FILE nova-cad-root.ldr')
-    assert next(iter(names)) in ready.read_text()
-
-
-def test_root_license_does_not_relicense_included_modules(parts,tmp_path):
-    child=dict(version=1,author='Independent author',sections=[plan_section('child.ldr',[[placement('brick',at=[0,0,0])]])])
-    root=dict(version=1,author='Scene author',license='CC0',includes=['child.json'],sections=[plan_section('main.ldr',[[placement('child','child.ldr',at=[0,0,0])]])])
-    (tmp_path/'child.json').write_text(json.dumps(child));(tmp_path/'root.json').write_text(json.dumps(root))
-    _,model,d=build_plan(load_plan(tmp_path/'root.json'),parts)
-    assert not errors(d)
-    assert model.license=='CC0'
-    assert model.submodels['child.ldr'].author=='Independent author'
-    assert model.submodels['child.ldr'].license is None

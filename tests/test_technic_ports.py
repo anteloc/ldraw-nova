@@ -4,7 +4,6 @@ The reviewed registry is the oracle for the derivation: every hand-measured
 port must come out of the shadow metadata at the same place, kind and length.
 """
 import json
-from pathlib import Path
 
 import numpy as np
 import pytest
@@ -16,7 +15,6 @@ from ldraw_tools.identity import BuildError, Plan
 from ldraw_tools.placement import facts, port_runs
 from ldraw_tools.technic import registry
 
-ROOT = Path(__file__).resolve().parents[1]
 RAIL = dict(id='rail', ref='32524.dat', colour=71, at=[0, 0, 0], orient=dict(up='+X', x='+Z'))
 
 
@@ -73,9 +71,7 @@ def test_reviewed_parts_override_and_new_parts_are_listed(official):
     described = facts(official, '40490')
     assert described['technic_ports'] == {
         'hole-0..hole-8': 'pin_hole axis +Y length 20.0, at [0.0, 0.0, -80.0] then every [0.0, 0.0, 20.0]'}
-
-
-def test_port_runs_keep_irregular_ports_apart():
+    # Irregular ports stay apart.
     ports = [dict(id='hole-0', kind='axle_hole', at=[0, 0, 0], axis=[0, 1, 0], length=20),
              *[dict(id=f'hole-{i}', kind='pin_hole', at=[0, 0, 20 * i], axis=[0, 1, 0], length=20) for i in (1, 2, 3)],
              dict(id='hole-4', kind='pin_hole', at=[20, 0, 60], axis=[0, 1, 0], length=20)]
@@ -124,20 +120,14 @@ def test_join_places_a_module_by_a_hole_of_one_of_its_parts(official):
     assert '1 4 20 -20 0 0 1 0 0 0 -1 -1 0 0 arm.ldr' in placed
 
 
-@pytest.mark.parametrize('join, message', [
-    (dict(to='rail', holes={'hole-0': 'hole-0'}, side='+Z'), 'must run along the hole axis: use -X or \\+X'),
-    (dict(to='rail', holes={'hole-0': 'hole-0', 'hole-2': 'hole-1'}, side='+X'), '40.0 LDU apart, but .* are 20.0'),
-    (dict(to='rail', holes={'hole-0': 'hole-9'}, side='+X'), 'has no port .hole-9.; ports: hole-0'),
-])
-def test_join_errors_name_the_fix(official, join, message):
-    with pytest.raises(BuildError, match=message):
-        build(official, [RAIL], [dict(id='lap', ref='32316.dat', colour=72, join=join)])
-
-
-def test_wrong_connector_for_an_axle_hole_is_explained(official):
-    with pytest.raises(BuildError, match='a pin needs a pin hole, an axle end an axle hole'):
-        build(official, [RAIL], [dict(id='ell', ref='32140.dat', colour=4,
-                                      join=dict(to='rail', holes={'hole-3': 'hole-0'}, side='-X'))])
+def test_join_errors_name_the_fix(official, subtests):
+    for part, join, message in [
+        ('32316', dict(holes={'hole-0': 'hole-0'}, side='+Z'), 'must run along the hole axis: use -X or \\+X'),
+        ('32316', dict(holes={'hole-0': 'hole-0', 'hole-2': 'hole-1'}, side='+X'), '40.0 LDU apart, but .* are 20.0'),
+        ('32316', dict(holes={'hole-0': 'hole-9'}, side='+X'), 'has no port .hole-9.; ports: hole-0'),
+        ('32140', dict(holes={'hole-3': 'hole-0'}, side='-X'), 'a pin needs a pin hole, an axle end an axle hole')]:
+        with subtests.test(message), pytest.raises(BuildError, match=message):
+            build(official, [RAIL], [dict(id='lap', ref=f'{part}.dat', colour=72, join=dict(to='rail', **join))])
 
 
 def test_fast_bounds_are_bit_identical_to_the_library_loop(official):

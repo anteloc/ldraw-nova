@@ -51,19 +51,21 @@ def test_every_sheet_gets_a_script_and_an_image(tmp_path, fake_x2cad):
     assert report['sheets'][0]['warnings'] == ['text overlaps']
 
 
-def test_a_model_without_submodels_has_no_submodel_sheet(tmp_path, fake_x2cad):
-    report, _ = schematics.schematics(model(tmp_path), '/library')
-    assert not (tmp_path / 'schematics/submodels.py').exists() and len(report['sheets']) == 3
-
-
 def test_edited_and_added_scripts_are_drawn_and_never_overwritten(tmp_path, fake_x2cad):
     path = model(tmp_path)
-    schematics.schematics(path, '/library')
+    report, _ = schematics.schematics(path, '/library')
+    assert not (tmp_path / 'schematics/submodels.py').exists() and len(report['sheets']) == 3  # It has no submodels
     (tmp_path / 'schematics/overview.py').write_text('# my own overview\n')
     (tmp_path / 'schematics/gate.py').write_text('# an extra sheet\n')
     report, _ = schematics.schematics(path, '/library')
     assert (tmp_path / 'schematics/overview.py').read_text() == '# my own overview\n'
     assert report['created'] == [] and (tmp_path / 'schematics/gate.png').exists()
+    # A broken script is named and the others are drawn.
+    (tmp_path / 'schematics/gate.py').write_text('broken\n')
+    report, status = schematics.schematics(path, '/library')
+    assert status == 1 and not report['checks_passed']
+    failed, = [sheet for sheet in report['sheets'] if 'error' in sheet]
+    assert failed['source'].endswith('gate.py') and 'NameError: broken' in failed['error']
 
 
 def test_a_section_gets_its_own_sheet(tmp_path, fake_x2cad):
@@ -73,16 +75,6 @@ def test_a_section_gets_its_own_sheet(tmp_path, fake_x2cad):
     assert 'build = b.model(MODEL, name="top.ldr")' in (tmp_path / 'study/top.py').read_text()
     with pytest.raises(ValueError, match='top.ldr'):
         schematics.schematics(path, '/library', sections=['missing.ldr'])
-
-
-def test_a_broken_script_is_named_and_the_others_are_drawn(tmp_path, fake_x2cad):
-    path = model(tmp_path)
-    schematics.schematics(path, '/library')
-    (tmp_path / 'schematics/gate.py').write_text('broken\n')
-    report, status = schematics.schematics(path, '/library')
-    assert status == 1 and not report['checks_passed']
-    failed, = [sheet for sheet in report['sheets'] if 'error' in sheet]
-    assert failed['source'].endswith('gate.py') and 'NameError: broken' in failed['error']
 
 
 def names(report):
@@ -95,16 +87,10 @@ def test_a_design_folder_starts_with_a_drawing_to_edit(tmp_path, fake_x2cad):
     assert status == 0 and names(report) == ['design.png', 'features.png']
     assert (folder / '_sheet.py').exists()  # Shared helpers, not a sheet
     assert 'compare' in report['next'] or 'design.py' in report['next']
-
-
-def test_a_building_starts_from_its_floor_plans(tmp_path, fake_x2cad):
-    report, _ = schematics.schematics(tmp_path / 'design', '/library', floors=True)
+    report, _ = schematics.schematics(tmp_path / 'building', '/library', floors=True)
     assert names(report) == ['design.png', 'features.png', 'floors.png']
-    assert 'OPENINGS' in (tmp_path / 'design/design.py').read_text()
-
-
-def test_a_design_is_redrawn_and_never_overwritten(tmp_path, fake_x2cad):
-    schematics.schematics(tmp_path / 'design', '/library')
+    assert 'OPENINGS' in (tmp_path / 'building/design.py').read_text()
+    # It is redrawn and never overwritten.
     (tmp_path / 'design/design.py').write_text('# my design\n')
     (tmp_path / 'design/detail.py').write_text('# one more sheet\n')
     report, _ = schematics.schematics(tmp_path / 'design', '/library')
@@ -134,27 +120,24 @@ def test_a_model_is_compared_with_the_design_beside_it(tmp_path, fake_x2cad):
     assert 'compare-floors.png' in names(report)
 
 
-@pytest.mark.parametrize('floors', [False, True])
-def test_real_designs_are_drawn_and_compared(tmp_path, floors):
+def test_a_real_design_is_drawn_and_compared(tmp_path):
     if not tool_path('x2cad'):
         pytest.skip('Requires x2cad from ./setup.sh')
-    report, status = schematics.schematics(tmp_path / 'design', library_path(), floors=floors)
+    report, status = schematics.schematics(tmp_path / 'design', library_path(), floors=True)
     assert status == 0, report
     assert not any(sheet['warnings'] for sheet in report['sheets']), report
     with (tmp_path / 'design/design.py').open('a') as design:
         design.write('PANELS["DETAIL A"] = next(iter(PANELS.values()))\n')
     report, status = schematics.schematics(model(tmp_path, 'top.ldr'), library_path())  # Too low for the upper floor
-    assert status == 0 and {'compare.png', *(['compare-floors.png'] if floors else [])} <= set(names(report)), report
+    assert status == 0 and {'compare.png', 'compare-floors.png'} <= set(names(report)), report
     assert 'DETAIL A' not in (tmp_path / 'schematics/compare.hgl').read_text(errors='ignore')  # Enlarged, so not over the model
-
 
 
 def test_a_mechanism_is_measured_in_studs_in_every_direction(tmp_path):
     if not tool_path('x2cad'):
         pytest.skip('Requires x2cad from ./setup.sh')
     folder = tmp_path / 'design'
-    schematics.schematics(folder, library_path())
-    assert 'BRICKS' in (folder / 'design.hgl').read_text(errors='ignore')
+    folder.mkdir()
     (folder / 'design.py').write_text("""import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))

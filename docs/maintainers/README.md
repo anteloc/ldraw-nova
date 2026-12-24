@@ -12,8 +12,17 @@ Work in `ldraw_tools/` with the related tests in `tests/`:
 
 ```sh
 .venv/bin/python -m pytest tests/test_<area>.py -q
-.venv/bin/python -m pytest -q          # broad changes; about 12 minutes
+.venv/bin/python -m pytest -q                  # broad changes; about 3 minutes
+.venv/bin/python -m pytest -q -m exhaustive    # after changing connector data or pyldraw3; about 4 minutes
 ```
+
+The `exhaustive` tests compare generated data with a full recalculation; the normal run leaves them out.
+
+Keep the suite small, at most 410 tests:
+
+- Write one test per rule, not one per item. Loop over the items with `subtests`, so that a failure names the item.
+- Add a test for a defect that happened or could plausibly happen. If an existing test already runs those lines, extend it.
+- Mark a test `exhaustive` when it takes longer than about 10 seconds to recheck generated data.
 
 `./setup.sh` installs test dependencies, including LSynth for flex tests. Keep CLI help, the [cards](../agent/cards/) and the `docs/agent/` references aligned with behaviour. After changing arguments, regenerate the command reference (`tests/test_cli_reference.py` fails while it is stale):
 
@@ -31,7 +40,7 @@ Model generation is validated by its own review artifacts and the benchmark, not
 
 ### Parts shelf
 
-`search parts` ranks parts by `ldraw_tools/data/parts-shelf.json`: what the official sets use and how those parts connect there. After a library, shadow, `connection_adapter.py` or `placement.py` change, regenerate it and its pictures (about two minutes); `tests/test_parts_shelf.py` fails while it is stale:
+`search parts` ranks parts by `ldraw_tools/data/parts-shelf.json`: what the official sets use and how those parts connect there. After a library, shadow, `connection_adapter.py` or `placement.py` change, regenerate it and its pictures (about two minutes); `pytest -m exhaustive tests/test_parts_shelf.py` fails while it is stale:
 
 ```sh
 .venv/bin/python scripts/parts_shelf.py          # shelf, reserve and kits; --gaps lists used parts that lack connector data

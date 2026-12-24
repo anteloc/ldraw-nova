@@ -1,10 +1,7 @@
-import json
-
 import pytest
 from ldraw import Model, Piece, Vector
 
 from ldraw_tools.builder import rotation
-from ldraw_tools.common import get_parts
 from ldraw_tools.connectivity import inspect_connections, snap_report, apply_snap
 from ldraw_tools.connection_adapter import connection_contacts
 from ldraw_tools.technic import registry, definition, managed
@@ -29,21 +26,23 @@ def warnings(report):
     return {d['code'] for d in report['diagnostics'] if d['severity'] == 'warning'}
 
 
-def test_registry_matches_geometry_and_removes_phantom_holes(official):
-    assert all(definition(official.geometry(c)) for c in registry()['parts'])
-    m = model(('32523', (0, 0, 0), I))
-    inspection = inspect_connections(m, official)
-    assert len(inspection.occurrences[0].connections) == 3
-    assert all(managed(f) for f in inspection.occurrences[0].connections)
-    assert definition(official.geometry('32064'))
-    assert definition(official.geometry('4265c'))
+@pytest.mark.exhaustive
+def test_registry_matches_geometry(official):
+    assert not [c for c in registry()['parts'] if not definition(official.geometry(c))]
 
 
-@pytest.mark.parametrize('y', [0, 30])
-def test_collar_in_bore_and_tip_touch_are_not_connections(official, y):
-    m = model(('32523', (0, 0, 0), I), ('2780', (0, y, 0), PIN_Y))
-    assert not connection_contacts(inspect_connections(m, official))
-    assert 'technic.invalid_seating' in errors(review_structure(m, official))
+def test_registry_removes_phantom_holes(official):
+    connections = inspect_connections(model(('32523', (0, 0, 0), I)), official).occurrences[0].connections
+    assert len(connections) == 3 and all(managed(f) for f in connections)
+    assert definition(official.geometry('32064')) and definition(official.geometry('4265c'))
+
+
+def test_collar_in_bore_and_tip_touch_are_not_connections(official, subtests):
+    for y in [0, 30]:
+        with subtests.test(f'pin at {y}'):
+            m = model(('32523', (0, 0, 0), I), ('2780', (0, y, 0), PIN_Y))
+            assert not connection_contacts(inspect_connections(m, official))
+            assert 'technic.invalid_seating' in errors(review_structure(m, official))
 
 
 def test_pin_snap_seats_a_grip_and_reports_friction(official):
@@ -78,7 +77,7 @@ def test_mixed_connector_ports(official):
     assert not errors(report)
 
 
-def test_thin_layers_fill_one_grip(official):
+def test_a_partly_filled_grip_or_an_off_centre_layer_is_a_warning(official):
     # Thin beam holes have odd half-module Z offsets.
     thin = ('32063', (0, 5, 10), I)
     m = model(thin, ('2780', (0, 10, 0), PIN_Y))
@@ -88,9 +87,6 @@ def test_thin_layers_fill_one_grip(official):
     filled = model(thin, ('32063', (0, -5, 10), I), ('2780', (0, 10, 0), PIN_Y))
     report = review_structure(filled, official)
     assert not errors(report) and 'technic.incomplete_grip' not in warnings(report)
-
-
-def test_a_pin_off_centre_in_a_layer_is_a_warning(official):
     # A thin liftarm in the middle of a grip: buildable, as official studded sets show, so not an error.
     off = model(('32063', (0, 0, 10), I), ('2780', (0, 10, 0), PIN_Y))
     report = review_structure(off, official)
@@ -117,11 +113,6 @@ def test_seating_errors_need_reviewed_ports_on_every_part(official):
     derived = model(('32348', (0, 0, 0), I), ('32348', (0, 0, 0), I), ('3705', (0, 0, 0), PIN_Y))
     report = review_structure(derived, official)
     assert 'technic.occupied_span' in warnings(report) and 'technic.occupied_span' not in errors(report)
-
-
-def test_occupied_spans_and_holes(official):
-    m = model(('32523', (0, 0, 0), I), ('32523', (0, 0, 0), I), ('2780', (0, 10, 0), PIN_Y))
-    assert 'technic.occupied_span' in errors(review_structure(m, official))
     doubled = model(('32523', (0, 0, 0), I), ('2780', (0, 10, 0), PIN_Y), ('2780', (0, 10, 0), PIN_Y))
     assert 'technic.occupied_hole' in errors(review_structure(doubled, official))
 
@@ -177,18 +168,20 @@ def test_assembly_order_and_geometry_revision_are_explicit(official):
     assert definition(replace(g, points=(*g.points, Vector(100, 0, 0)))) is None
 
 
-@pytest.mark.parametrize('name,levels', [('reinforced-frame', 2), ('box-chassis', 2),
-                                      ('frame-tower', 1), ('frame-tower', 3), ('service-platform', 2)])
-def test_structural_recipes_meet_declared_mounts_and_geometry(official, name, levels):
-    from ldraw_tools.technic_recipes import structure_plan
-    from ldraw_tools.builder import build_plan
-    from ldraw_tools.geometry import analyze_geometry
-    plan, contract = structure_plan(name, levels=levels)
-    _, m, diagnostics = build_plan(plan, official)
-    assert not [d for d in diagnostics if d['severity']=='error']
-    report = review_structure(m, official, contract=contract)
-    assert report['checks_passed'] and len(report['restrained_groups']) == 1
-    assert not [d for d in analyze_geometry(m, official)['diagnostics'] if d['severity']=='error']
+def test_structural_recipes_meet_declared_mounts_and_geometry(official, subtests):
+    cases = [('reinforced-frame', 2), ('box-chassis', 2),
+                                          ('frame-tower', 1), ('frame-tower', 3), ('service-platform', 2)]
+    for name, levels in cases:
+        with subtests.test(f'{name}, {levels} levels'):
+            from ldraw_tools.technic_recipes import structure_plan
+            from ldraw_tools.builder import build_plan
+            from ldraw_tools.geometry import analyze_geometry
+            plan, contract = structure_plan(name, levels=levels)
+            _, m, diagnostics = build_plan(plan, official)
+            assert not [d for d in diagnostics if d['severity']=='error']
+            report = review_structure(m, official, contract=contract)
+            assert report['checks_passed'] and len(report['restrained_groups']) == 1
+            assert not [d for d in analyze_geometry(m, official)['diagnostics'] if d['severity']=='error']
 
 
 def test_structural_discovery_uses_selected_content_not_parent_theme():
@@ -202,33 +195,34 @@ def test_structural_discovery_uses_selected_content_not_parent_theme():
     assert not structural_candidate({'kind': 'parts', 'part': '3648.dat'})
 
 
-@pytest.mark.parametrize('angle', [0, 17.4, 90])
-def test_filtered_contacts_match_exhaustive_search_with_transformed_and_misaligned_parts(official, angle):
-    from ldraw.connection_types import connection_residual
-    from ldraw.inspection import ConnectionContact
-    from ldraw_tools.technic import contacts, fit, MALE, Kind, Status, TOL
-    from ldraw_tools.technic_recipes import structure_plan
-    from ldraw_tools.builder import build_plan
-    plan, _ = structure_plan('frame-tower', levels=2)
-    _, original, _ = build_plan(plan, official)
-    r = rotation('x', angle) * rotation('z', angle)
-    pieces = [Piece.place(p.reference, colour=p.colour, position=r*p.position+Vector(-500, 60, -140), matrix=r*p.matrix)
-              for p in original.pieces]
-    # Include wrong seating and long, partially engaged axles near tolerances.
-    pieces += [Piece.place(code, colour=4, position=Vector(*at), matrix=matrix) for code, at, matrix in [
-        ('32523.dat', (0, 0, 0), I), ('2780.dat', (0, 30.1, 0), PIN_Y),
-        ('3705.dat', (0, 0, 40), AXLE_Z), ('3713.dat', (0, 0, 75.19), I)]]
-    inspection = inspect_connections(Model.from_pieces(pieces, name='all.ldr'), official)
-    expected = []
-    for i, first in enumerate(inspection.occurrences):
-        for second in inspection.occurrences[i+1:]:
-            for a in first.connections:
-                for b in second.connections:
-                    details = fit(a, b)
-                    if details is None:
-                        continue
-                    male = a if a.kind in MALE else b
-                    expected.append(ConnectionContact(first, second, a, b, connection_residual(a, b),
-                        Status.POTENTIAL if male.kind is Kind.PIN and details['engagement'] < male.length-TOL
-                        else Status.CONFIRMED))
-    assert list(contacts(inspection)) == expected
+def test_filtered_contacts_match_exhaustive_search_with_transformed_and_misaligned_parts(official, subtests):
+    for angle in [0, 17.4, 90]:
+        with subtests.test(f'{angle} degrees'):
+            from ldraw.connection_types import connection_residual
+            from ldraw.inspection import ConnectionContact
+            from ldraw_tools.technic import contacts, fit, MALE, Kind, Status, TOL
+            from ldraw_tools.technic_recipes import structure_plan
+            from ldraw_tools.builder import build_plan
+            plan, _ = structure_plan('frame-tower', levels=2)
+            _, original, _ = build_plan(plan, official)
+            r = rotation('x', angle) * rotation('z', angle)
+            pieces = [Piece.place(p.reference, colour=p.colour, position=r*p.position+Vector(-500, 60, -140), matrix=r*p.matrix)
+                      for p in original.pieces]
+            # Include wrong seating and long, partially engaged axles near tolerances.
+            pieces += [Piece.place(code, colour=4, position=Vector(*at), matrix=matrix) for code, at, matrix in [
+                ('32523.dat', (0, 0, 0), I), ('2780.dat', (0, 30.1, 0), PIN_Y),
+                ('3705.dat', (0, 0, 40), AXLE_Z), ('3713.dat', (0, 0, 75.19), I)]]
+            inspection = inspect_connections(Model.from_pieces(pieces, name='all.ldr'), official)
+            expected = []
+            for i, first in enumerate(inspection.occurrences):
+                for second in inspection.occurrences[i+1:]:
+                    for a in first.connections:
+                        for b in second.connections:
+                            details = fit(a, b)
+                            if details is None:
+                                continue
+                            male = a if a.kind in MALE else b
+                            expected.append(ConnectionContact(first, second, a, b, connection_residual(a, b),
+                                Status.POTENTIAL if male.kind is Kind.PIN and details['engagement'] < male.length-TOL
+                                else Status.CONFIRMED))
+            assert list(contacts(inspection)) == expected

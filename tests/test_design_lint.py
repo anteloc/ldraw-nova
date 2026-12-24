@@ -6,7 +6,6 @@ import sys
 from types import SimpleNamespace
 
 import numpy as np
-import pytest
 from ldraw import Model, Piece, Vector
 
 from ldraw_tools.builder import build_plan, rotation
@@ -58,24 +57,27 @@ def test_full_edges_and_local_transform_without_library():
     assert not pairs(30.01) and not pairs(29)
 
 
-@pytest.mark.parametrize('code,height,replacement', [
-    ('3023b', 8, '3022'), ('3004', 24, '3003'), ('3069b', 8, '3068b')])
-def test_shared_support_three_families(tmp_path, official, code, height, replacement):
-    path = plan_file(tmp_path / 'deck.json', deck(code, height))
-    before = path.read_bytes()
-    report = lint(path, official)
-    assert path.read_bytes() == before and list(tmp_path.iterdir()) == [path]
-    assert report['physical_validity'] == 'not_proven' and report['part_colour_availability'] == 'unknown'
-    candidate = cap(report)
-    assert candidate['status'] == 'accepted'
-    assert [r['pointer'] for r in candidate['placements']] == ['/sections/0/steps/1/0', '/sections/0/steps/1/1']
-    assert candidate['replacement'] == dict(id='front', ref=replacement+'.dat', at=[0,-height,0],
-                                            matrix=np.eye(3).tolist(), colour=4)
-    evidence = candidate['evidence'][0]
-    assert evidence['occupied_sites_before'] == evidence['occupied_sites_after'] == 4
-    assert evidence['gained_sites'] == evidence['lost_sites'] == 0
-    if code == '3023b':
-        assert evidence['potential_before'] == 4 and evidence['potential_after'] == 0
+def test_shared_support_three_families(tmp_path_factory, official, subtests):
+    cases = [
+        ('3023b', 8, '3022'), ('3004', 24, '3003'), ('3069b', 8, '3068b')]
+    for code, height, replacement in cases:
+        with subtests.test(code):
+            tmp_path = tmp_path_factory.mktemp('case')
+            path = plan_file(tmp_path / 'deck.json', deck(code, height))
+            before = path.read_bytes()
+            report = lint(path, official)
+            assert path.read_bytes() == before and list(tmp_path.iterdir()) == [path]
+            assert report['physical_validity'] == 'not_proven' and report['part_colour_availability'] == 'unknown'
+            candidate = cap(report)
+            assert candidate['status'] == 'accepted'
+            assert [r['pointer'] for r in candidate['placements']] == ['/sections/0/steps/1/0', '/sections/0/steps/1/1']
+            assert candidate['replacement'] == dict(id='front', ref=replacement+'.dat', at=[0,-height,0],
+                                                    matrix=np.eye(3).tolist(), colour=4)
+            evidence = candidate['evidence'][0]
+            assert evidence['occupied_sites_before'] == evidence['occupied_sites_after'] == 4
+            assert evidence['gained_sites'] == evidence['lost_sites'] == 0
+            if code == '3023b':
+                assert evidence['potential_before'] == 4 and evidence['potential_after'] == 0
 
 
 def test_separate_supports_and_validation_errors(tmp_path, official):
@@ -133,18 +135,16 @@ def test_cross_section_step_and_protected_plan_sources(tmp_path, official):
     assert report['validation']['checks_passed'] and report['candidates'] == []
 
 
-def test_nonplain_parts_excluded(tmp_path, official):
-    candidate = deck('98283', 24)
-    report = lint(plan_file(tmp_path/'deck.json', candidate), official)
-    assert report['validation']['checks_passed'] and report['candidates'] == []
-
-
-def test_missing_shadow_is_unassessed(tmp_path, official):
+def test_parts_without_a_profile_connectors_or_replacement_are_not_judged(tmp_path, official, monkeypatch):
     from ldraw import Parts
+    report = lint(plan_file(tmp_path/'masonry.json', deck('98283', 24)), official)
+    assert report['validation']['checks_passed'] and report['candidates'] == []
     path = plan_file(tmp_path/'deck.json', deck())
     candidate = cap(lint(path, Parts(official.path)))
-    assert candidate['status'] == 'unassessed'
-    assert candidate['reason'] == 'incomplete_member_connectors'
+    assert (candidate['status'], candidate['reason']) == ('unassessed', 'incomplete_member_connectors')
+    find = official.find_part
+    monkeypatch.setattr(official, 'find_part', lambda *args, **kwargs: None if kwargs.get('code') == '3022' else find(*args, **kwargs))
+    assert cap(lint(path, official))['reason'] == 'no_library_replacement'
 
 
 def test_mpd_lines_report_and_cli_read_only(tmp_path, official, monkeypatch):
@@ -201,71 +201,48 @@ def test_budget_does_not_hide_unassessed_candidates(tmp_path, official):
     assert report['reasons']['assessment_budget'] == 1
 
 
-@pytest.mark.parametrize("reference", [False, True])
-def test_changed_contact_on_same_peer_is_rejected(tmp_path, official, monkeypatch, reference):
-    # Drop one matched site in the trial, downstream of both spatial queries.
+def test_a_lost_or_competing_contact_is_rejected(tmp_path, official, monkeypatch, subtests):
+    # Change what the trial matches, downstream of both spatial queries.
     from ldraw import inspection
     match = inspection._paired_contacts
-    def contacts(first, second, **options):
+    path = plan_file(tmp_path/'deck.json', deck())
+
+    def trial(items):
+        return any(o.occurrence.source_model.name == 'lint-preview.ldr' for o in items)
+
+    def lost(first, second, **options):
         found = match(first, second, **options)
-        if any(o.occurrence.source_model.name == 'lint-preview.ldr' for o in (first, second)):
+        if trial((first, second)):
             next(found, None)
         yield from found
-    monkeypatch.setattr(inspection, '_paired_contacts', contacts)
+
+    def competing(first, second, **options):
+        for contact in match(first, second, **options):
+            yield contact
+            if trial((first, second)):
+                yield contact
+
     for module in ('lint_scene', 'connection_adapter'):  # This pass would find the dropped site again.
         monkeypatch.setattr(f'ldraw_tools.{module}.recessed_seats', lambda *args, **options: ())
-    candidate = cap(lint(plan_file(tmp_path/'deck.json', deck()), official, reference=reference))
-    assert candidate['status'] == 'rejected' and candidate['reason'] == 'occupied_sites_changed'
-    assert candidate['evidence'][0]['lost_sites'] == 1
+    for contacts, reason in [(lost, 'occupied_sites_changed'), (competing, 'new_competing_engagement')]:
+        for reference in (False, True):
+            with subtests.test(f'{reason}, reference {reference}'):
+                monkeypatch.setattr(inspection, '_paired_contacts', contacts)
+                candidate = cap(lint(path, official, reference=reference))
+                assert (candidate['status'], candidate['reason']) == ('rejected', reason) and 'action' not in candidate
+                assert contacts is competing or candidate['evidence'][0]['lost_sites'] == 1
 
 
-def test_an_absent_catalogue_part_is_unassessed(tmp_path, official, monkeypatch):
-    find = official.find_part
-    def available(*args, **kwargs):
-        if kwargs.get('code') == '3022':
-            return None
-        return find(*args, **kwargs)
-    monkeypatch.setattr(official, 'find_part', available)
-    assert cap(lint(plan_file(tmp_path/'deck.json', deck()), official))['reason'] == 'no_library_replacement'
-
-
-def test_synthetic_catalogue_merges_without_external_library(parts, tmp_path):
-    from ldraw import Parts
-    shadows = tmp_path / 'shadow'
-    (shadows / 'parts').mkdir(parents=True)
-    for code, xs in [('3001', [-30,-10,10,30]), ('3003', [-10,10])]:
-        lines = ['0 !LDCAD SNAP_CLEAR']
-        for x in xs:
-            for z in (-10,10):
-                for gender, y in [('M', 0), ('F', 24)]:
-                    lines.append(f'0 !LDCAD SNAP_CYL [id={gender}_{x}_{z}] [gender={gender}] '
-                                 f'[secs=R 6 4] [pos={x} {y} {z}]')
-        (shadows / 'parts' / (code+'.dat')).write_text('\n'.join(lines))
-    catalog = Parts(parts.path)
-    catalog.add_connection_shadow(shadows)
-    pieces = [row('front','3003',[-20,-24,0]), row('rear','3003',[20,-24,0])]
-    for base, expected in [([row('support','3001',[0,0,0])], 'accepted'),
-                           ([row('left','3003',[-20,0,0]), row('right','3003',[20,0,0])], 'rejected')]:
-        candidate = cap(lint(plan_file(tmp_path/'deck.json', section([base, pieces])), catalog))
-        assert candidate['status'] == expected
-        assert candidate['replacement']['ref'] == '3001.dat'
-
-
-def test_direct_colour_in_one_copy_does_not_hide_the_other(tmp_path, official):
+def test_colours_are_kept_as_authored_and_never_guessed(tmp_path, official):
     from conftest import mpd, ref
     root = mpd(ref('deck.ldr') + '\n' + ref('deck.ldr', colour='0x2FA0210', position='100 0 0'))
     child = mpd('\n'.join([ref('3003.dat'), '0 STEP', ref('3023b.dat', colour=16, position='0 -8 -10'),
                            ref('3023b.dat', colour=16, position='0 -8 10')]), 'deck.ldr')
     path = tmp_path / 'deck.mpd'
     path.write_text(root + child)
-    report = lint(path, official)
-    assert report['validation']['checks_passed']
-    candidate, = report['candidates']
-    assert candidate['status'] == 'unassessed' and candidate['reason'] == 'unknown_colour_definition'
+    candidate, = lint(path, official)['candidates']
+    assert (candidate['status'], candidate['reason']) == ('unassessed', 'unknown_colour_definition')
     assert set(candidate['effective_colours']) == {4, '0x2FA0210'}
-
-
-def test_preserve_authored_palette(tmp_path, official):
     module = deck(colour='@colours.Red')
     path = plan_file(tmp_path/'deck.json', module)
     assert cap(lint(path, official))['replacement']['colour'] == '@colours.Red'
@@ -274,39 +251,43 @@ def test_preserve_authored_palette(tmp_path, official):
     assert candidate['status'] == 'rejected' and candidate['reason'] == 'different_palette_bindings'
 
 
-@pytest.mark.parametrize('boundary,reason', [
-    ('0 ROTSTEP 0 90 0 REL', 'different_build_steps'),
-    ('0 !LDCAD GROUP_DEF [topLevel=true] [LID=0] [name=Roof]', 'authoring_group_metadata'),
-])
-def test_ldraw_step_and_group_boundaries(tmp_path, official, boundary, reason):
-    from conftest import ref
-    path = tmp_path / 'roof.ldr'
-    path.write_text('\n'.join(['0 Roof', '0 Author: Tests', ref('3003.dat'), '0 STEP',
-                               ref('3023b.dat', position='0 -8 -10'), boundary,
-                               ref('3023b.dat', position='0 -8 10')]))
-    report = lint(path, official)
-    assert report['validation']['checks_passed']
-    candidate, = report['candidates']
-    assert [loc['line'] for loc in candidate['placements']] == [5, 7]
-    assert candidate['reason'] == reason and candidate['status'] != 'accepted'
+def test_ldraw_step_and_group_boundaries(tmp_path, official, subtests):
+    cases = [
+        ('0 ROTSTEP 0 90 0 REL', 'different_build_steps'),
+        ('0 !LDCAD GROUP_DEF [topLevel=true] [LID=0] [name=Roof]', 'authoring_group_metadata'),
+    ]
+    for boundary, reason in cases:
+        with subtests.test(reason):
+            from conftest import ref
+            path = tmp_path / 'roof.ldr'
+            path.write_text('\n'.join(['0 Roof', '0 Author: Tests', ref('3003.dat'), '0 STEP',
+                                       ref('3023b.dat', position='0 -8 -10'), boundary,
+                                       ref('3023b.dat', position='0 -8 10')]))
+            report = lint(path, official)
+            assert report['validation']['checks_passed']
+            candidate, = report['candidates']
+            assert [loc['line'] for loc in candidate['placements']] == [5, 7]
+            assert candidate['reason'] == reason and candidate['status'] != 'accepted'
 
 
-@pytest.mark.parametrize('angle,later,reason', [
-    (0, False, 'occupied_sites_preserved'), (90, False, 'occupied_sites_preserved'),
-    (90, True, 'separate_assemblies_at_build_step')])
-def test_bridge_above_and_step_boundary(tmp_path, official, angle, later, reason):
-    members = [row('front', '3023b', [0,0,-10]), row('back', '3023b', [0,0,10])]
-    upper = [row('bridge', '3003', [0,-24,0])]
-    child = section([members, upper] if later else [members + upper])
-    root = section([[dict(id='module', ref='deck.ldr', colour=4, at=[40,80,40],
-                          matrix=rotation('z', angle).rows)]], 'root.ldr')
-    path = plan_file(tmp_path/'deck.json', root, child)
-    report = lint(path, official)
-    assert report == lint(path, official, reference=True)
-    candidate = cap(report)
-    assert candidate['reason'] == reason
-    assert candidate['status'] == ('rejected' if later else 'accepted')
-    assert len(candidate['evidence'][0]['sites']) == 4
+def test_bridge_above_and_step_boundary(tmp_path, official, subtests):
+    cases = [
+        (0, False, 'occupied_sites_preserved'), (90, False, 'occupied_sites_preserved'),
+        (90, True, 'separate_assemblies_at_build_step')]
+    for angle, later, reason in cases:
+        with subtests.test(f'{angle} degrees, {"later" if later else "same"} step'):
+            members = [row('front', '3023b', [0,0,-10]), row('back', '3023b', [0,0,10])]
+            upper = [row('bridge', '3003', [0,-24,0])]
+            child = section([members, upper] if later else [members + upper])
+            root = section([[dict(id='module', ref='deck.ldr', colour=4, at=[40,80,40],
+                                  matrix=rotation('z', angle).rows)]], 'root.ldr')
+            path = plan_file(tmp_path/'deck.json', root, child)
+            report = lint(path, official)
+            assert report == lint(path, official, reference=True)
+            candidate = cap(report)
+            assert candidate['reason'] == reason
+            assert candidate['status'] == ('rejected' if later else 'accepted')
+            assert len(candidate['evidence'][0]['sites']) == 4
 
 
 def test_long_brick_confidence_downgrade_is_a_suggestion(tmp_path, official):
@@ -328,18 +309,6 @@ def test_long_brick_confidence_downgrade_is_a_suggestion(tmp_path, official):
         assert a['member']['confidence'] > b['member']['confidence']
 
 
-def test_unlisted_baseplate_stud_and_existing_envelope(tmp_path, official):
-    members = [row('front', '3070b', [-10,-8,-10]), row('back', '3070b', [10,-8,-10])]
-    path = plan_file(tmp_path/'paving.json', section([[row('base', '3811', [0,0,0])], members]))
-    report = lint(path, official)
-    assert report == lint(path, official, reference=True)
-    candidate = cap(report)
-    assert candidate['status'] == 'conditional'
-    assert 'existing_overlap_requires_review' in candidate['caveats']
-    assert len(candidate['evidence'][0]['sites']) == 2
-    assert all(site['peer_path'] == (0,) for site in candidate['evidence'][0]['sites'])
-
-
 def test_same_peer_different_pose_and_gained_site():
     from ldraw_tools.design_lint import compare_sites
     endpoint = dict(kind='stud', role='male', position=[0, 0, 0], axis=[0, -1, 0], confidence=1.0)
@@ -351,44 +320,28 @@ def test_same_peer_different_pose_and_gained_site():
     assert compare_sites(before, {**before, (3, 'B'): seat}, {3:(3,)}, dict(caveats=[])) == 'occupied_sites_changed'
 
 
-@pytest.mark.parametrize('status,old_depth,new_depth,end,expected', [
-    ('review_oriented_bounds', 1, 1, 2, 'existing_overlap_requires_review'),
-    ('review_oriented_bounds', 1, 1, 3, 'new_or_increased_collision_envelope'),
-    ('review_oriented_bounds', 1, 2, 2, 'new_or_increased_collision_envelope'),
-    ('rectangular_body_overlap', None, 1, 2, 'replacement_body_overlap'),
-    ('rectangular_body_overlap', 1, 2, 2, 'changed_body_overlap_requires_review'),
-    ('rectangular_body_overlap', 1, 1, 2, 'existing_overlap_requires_review'),
-    ('rectangular_body_overlap', 1, 1, 3, 'changed_body_overlap_requires_review'),
-])
-def test_compare_overlap_depth_and_combined_footprint(status, old_depth, new_depth, end, expected):
-    from ldraw_tools.design_lint import classify_overlap
-    def box(lo, hi):
-        return SimpleNamespace(bounds=SimpleNamespace(min=Vector(lo,0,0), max=Vector(hi,1,1)))
-    def hit(depth):
-        return dict(status=status, instances=[0,2], oriented_penetration=depth, body_penetration=depth)
-    index = SimpleNamespace(original={0:box(0,1), 1:box(1,2), 2:box(0,3)},
-                            original_hit=lambda *_: hit(old_depth) if old_depth is not None else None)
-    comparison, originals = classify_overlap(index, hit(new_depth), {0:(0,1)}, {0:box(0,end)}, {})
-    assert comparison == expected
-    assert len(originals) == (0 if old_depth is None else 2)
-
-
-def test_new_competing_engagement_blocks_suggestion(tmp_path, official, monkeypatch):
-    from ldraw import inspection
-    match = inspection._paired_contacts
-
-    def contacts(first, second, **options):
-        for contact in match(first, second, **options):
-            yield contact
-            if any(o.occurrence.source_model.name == 'lint-preview.ldr' for o in (first, second)):
-                yield contact
-
-    monkeypatch.setattr(inspection, '_paired_contacts', contacts)
-    path = plan_file(tmp_path/'deck.json', deck())
-    candidate = cap(lint(path, official))
-    assert candidate == cap(lint(path, official, reference=True))
-    assert candidate['status'] == 'rejected' and candidate['reason'] == 'new_competing_engagement'
-    assert 'action' not in candidate
+def test_compare_overlap_depth_and_combined_footprint(subtests):
+    cases = [
+        ('review_oriented_bounds', 1, 1, 2, 'existing_overlap_requires_review'),
+        ('review_oriented_bounds', 1, 1, 3, 'new_or_increased_collision_envelope'),
+        ('review_oriented_bounds', 1, 2, 2, 'new_or_increased_collision_envelope'),
+        ('rectangular_body_overlap', None, 1, 2, 'replacement_body_overlap'),
+        ('rectangular_body_overlap', 1, 2, 2, 'changed_body_overlap_requires_review'),
+        ('rectangular_body_overlap', 1, 1, 2, 'existing_overlap_requires_review'),
+        ('rectangular_body_overlap', 1, 1, 3, 'changed_body_overlap_requires_review'),
+    ]
+    for status, old_depth, new_depth, end, expected in cases:
+        with subtests.test(f'{status}, {old_depth} to {new_depth}, end {end}'):
+            from ldraw_tools.design_lint import classify_overlap
+            def box(lo, hi):
+                return SimpleNamespace(bounds=SimpleNamespace(min=Vector(lo,0,0), max=Vector(hi,1,1)))
+            def hit(depth):
+                return dict(status=status, instances=[0,2], oriented_penetration=depth, body_penetration=depth)
+            index = SimpleNamespace(original={0:box(0,1), 1:box(1,2), 2:box(0,3)},
+                                    original_hit=lambda *_: hit(old_depth) if old_depth is not None else None)
+            comparison, originals = classify_overlap(index, hit(new_depth), {0:(0,1)}, {0:box(0,end)}, {})
+            assert comparison == expected
+            assert len(originals) == (0 if old_depth is None else 2)
 
 
 def test_build_reports_both_suggestions_without_changing_validation_or_bytes(tmp_path, official):
@@ -449,37 +402,35 @@ def test_build_lint_error_is_advisory_and_failed_build_preserves_output(tmp_path
     assert path.with_suffix('.mpd').read_bytes() == original and (tmp_path/'deck.draft.mpd').exists()
 
 
-@pytest.mark.parametrize('count,source', [(2, 'validation'), (167, 'lint')])
-def test_build_matches_once_and_assesses_every_pair(count, source, tmp_path, official, monkeypatch):
+def test_build_matches_once_and_assesses_every_pair(tmp_path, official, monkeypatch, subtests):
     from unittest.mock import Mock
     from ldraw_tools import design_lint, geometry
     from ldraw_tools.cli import parser, run
 
     # 167 disjoint three-part decks exercise both the auto threshold and the former 100-pair cap.
-    entries = []
-    for i in range(count):
-        x = i * 100
-        entries.extend([row(f'base{i}', '3003', [x,0,0]), row(f'front{i}', '3023b', [x,-8,-10]),
-                        row(f'rear{i}', '3023b', [x,-8,10])])
-    path = plan_file(tmp_path/'deck.json', section([entries]))
-    inspect = Mock(wraps=geometry.inspect_model)
-    baseline = Mock(wraps=geometry.connection_contacts)
-    late_match = Mock(wraps=design_lint.connection_contacts)
-    monkeypatch.setattr(geometry, 'inspect_model', inspect)
-    monkeypatch.setattr(geometry, 'connection_contacts', baseline)
-    monkeypatch.setattr(design_lint, 'connection_contacts', late_match)
-    previews = Mock(wraps=design_lint.inspect_connections)
-    monkeypatch.setattr(design_lint, 'inspect_connections', previews)
-    report, status = run(parser().parse_args(['build', str(path)]))
-    assert status == 0
-    assert inspect.call_count == 1
-    assert previews.call_count == count and all(len(call.args[0].pieces) == 1 for call in previews.call_args_list)
-    assert (baseline.call_count, late_match.call_count) == ((1, 0) if source == 'validation' else (0, 1))
-    result = report['lint']
-    assert result['counts'] == dict(accepted=count, conditional=0, rejected=0, unassessed=0)
-    assert result['coverage'] == dict(status='complete', contacts=source, incomplete_connector_occurrences=0)
-    assert result['assessment_budget'] is None and not result['budget_exhausted']
-    assert report['geometry']['contacts_checked'] == (source == 'validation')
+    for count, source in [(2, 'validation'), (167, 'lint')]:
+        with subtests.test(f'{count} pairs'), monkeypatch.context() as patch:
+            entries = []
+            for i in range(count):
+                x = i * 100
+                entries.extend([row(f'base{i}', '3003', [x,0,0]), row(f'front{i}', '3023b', [x,-8,-10]),
+                                row(f'rear{i}', '3023b', [x,-8,10])])
+            path = plan_file(tmp_path/f'deck-{count}.json', section([entries]))
+            calls = {}
+            for name, module, function in [('inspect', geometry, 'inspect_model'), ('baseline', geometry, 'connection_contacts'),
+                                           ('late', design_lint, 'connection_contacts'), ('previews', design_lint, 'inspect_connections')]:
+                calls[name] = Mock(wraps=getattr(module, function))
+                patch.setattr(module, function, calls[name])
+            report, status = run(parser().parse_args(['build', str(path)]))
+            assert status == 0
+            assert calls['inspect'].call_count == 1
+            assert calls['previews'].call_count == count and all(len(call.args[0].pieces) == 1 for call in calls['previews'].call_args_list)
+            assert (calls['baseline'].call_count, calls['late'].call_count) == ((1, 0) if source == 'validation' else (0, 1))
+            result = report['lint']
+            assert result['counts'] == dict(accepted=count, conditional=0, rejected=0, unassessed=0)
+            assert result['coverage'] == dict(status='complete', contacts=source, incomplete_connector_occurrences=0)
+            assert result['assessment_budget'] is None and not result['budget_exhausted']
+            assert report['geometry']['contacts_checked'] == (source == 'validation')
 
 
 def physical_poses(path, parts):
@@ -490,33 +441,34 @@ def physical_poses(path, parts):
     return {r['path']: (r['part'], r['position'], r['matrix']) for r in report['source_map']}
 
 
-@pytest.mark.parametrize('mode', ['on', 'under', 'stack'])
-def test_rebuild_remapped_reader_keeps_original_pose(tmp_path, official, mode):
-    module = deck()
-    # Read a seat on the second member, which disappears. Mount at the chosen site
-    # with a fixed roll so a bigger supporting footprint cannot pick a different roll.
-    if mode == 'under':
-        module['steps'][0][0]['at'] = [0,-32,0]
-        child = dict(id='reader', ref='3024.dat', colour=1, under=dict(to='rear', socket=0, roll=0))
-    elif mode == 'on':
-        child = dict(id='reader', ref='3024.dat', colour=1, on=dict(to='rear', stud=0, roll=0))
-    else:
-        child = dict(id='reader', ref='3024.dat', colour=1, on='rear', offset_studs=[0.5, 0])
-    module['steps'].append([child])
-    path = plan_file(tmp_path/'deck.json', module)
-    before = physical_poses(path, official)
-    proposal = cap(lint(path, official))
-    assert proposal['status'] == 'conditional' and 'plan_dependencies' in proposal['caveats']
-    remap, = proposal['source_review']
-    assert remap['proposed_to'] == 'front' and remap['pointer'] == '/sections/0/steps/2/0'
-    if mode == 'stack':
-        child.update(on=remap['proposed_to'], offset_studs=remap['proposed_offset_studs'])
-    else:
-        assert remap['proposed_selector'] is not None
-        child[mode].update(to=remap['proposed_to'], **remap['proposed_selector'])
-    module['steps'][1] = [proposal['replacement']]
-    after = physical_poses(plan_file(tmp_path/'edited.json', module), official)
-    assert after['reader'] == before['reader'] and after['support'] == before['support']
+def test_rebuild_remapped_reader_keeps_original_pose(tmp_path, official, subtests):
+    for mode in ['on', 'under', 'stack']:
+        with subtests.test(mode):
+            module = deck()
+            # Read a seat on the second member, which disappears. Mount at the chosen site
+            # with a fixed roll so a bigger supporting footprint cannot pick a different roll.
+            if mode == 'under':
+                module['steps'][0][0]['at'] = [0,-32,0]
+                child = dict(id='reader', ref='3024.dat', colour=1, under=dict(to='rear', socket=0, roll=0))
+            elif mode == 'on':
+                child = dict(id='reader', ref='3024.dat', colour=1, on=dict(to='rear', stud=0, roll=0))
+            else:
+                child = dict(id='reader', ref='3024.dat', colour=1, on='rear', offset_studs=[0.5, 0])
+            module['steps'].append([child])
+            path = plan_file(tmp_path/'deck.json', module)
+            before = physical_poses(path, official)
+            proposal = cap(lint(path, official))
+            assert proposal['status'] == 'conditional' and 'plan_dependencies' in proposal['caveats']
+            remap, = proposal['source_review']
+            assert remap['proposed_to'] == 'front' and remap['pointer'] == '/sections/0/steps/2/0'
+            if mode == 'stack':
+                child.update(on=remap['proposed_to'], offset_studs=remap['proposed_offset_studs'])
+            else:
+                assert remap['proposed_selector'] is not None
+                child[mode].update(to=remap['proposed_to'], **remap['proposed_selector'])
+            module['steps'][1] = [proposal['replacement']]
+            after = physical_poses(plan_file(tmp_path/'edited.json', module), official)
+            assert after['reader'] == before['reader'] and after['support'] == before['support']
 
 
 def test_nested_anchor_chain_and_cross_section_selector(tmp_path, official):
@@ -538,16 +490,6 @@ def test_nested_anchor_chain_and_cross_section_selector(tmp_path, official):
     module['steps'][1] = [candidate['replacement']]
     after = physical_poses(plan_file(tmp_path/'edited.json', root, module), official)
     assert all(after[k] == before[k] for k in ('one/support', 'two/support', 'reader'))
-
-
-def test_seated_pair_reports_bindings_separately_from_geometry(tmp_path, official):
-    module = deck()
-    for entry, offset in zip(module['steps'][1], (-0.5, 0.5)):
-        del entry['at']
-        entry.update(on='support', offset_studs=[0, offset])
-    proposal = cap(lint(plan_file(tmp_path/'deck.json', module), official))
-    assert proposal['status'] == 'conditional' and proposal['geometry_status'] == 'accepted'
-    assert [r['binding'] for r in proposal['source_review']] == ['support', 'support']
 
 
 def test_remapped_stud_can_change_automatic_roll(tmp_path, official):

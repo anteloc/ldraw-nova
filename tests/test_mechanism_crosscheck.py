@@ -8,10 +8,8 @@ angle connectors, where Walker1 puts each 6L axle 2 LDU off the pin hole: Nova
 seats a pin within 0.2 LDU, the other project within 3.
 """
 from collections import defaultdict
-from itertools import combinations
 from pathlib import Path
 
-import numpy as np
 import pytest
 
 from ldraw_tools.connection_adapter import connection_contacts

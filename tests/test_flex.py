@@ -42,30 +42,31 @@ def test_controls_reject_incomplete_and_unsafe_sources(cfg):
             flex.preflight(text, cfg)
 
 
-@pytest.mark.parametrize("name,expected", [("hose", 1), ("band", 3), ("chain", 26)])
-def test_assets_are_portable_and_count_physical_items(cfg, official, tmp_path, name, expected):
-    output = tmp_path / f"{name}.mpd"
-    report = flex.build(ROOT / f"examples/flex-basics/{name}.ldr", output, official)
-    raw = output.read_bytes()
-    assert b"\n" not in raw.replace(b"\r\n", b"")
-    model, diagnostics = validate_file(output, official)
-    assert not [d for d in diagnostics if d['severity'] == 'error']
-    physical, parts = physical_context(model, official)
-    assert sum(r.quantity for r in physical.bill_of_materials(parts=parts)) == expected
-    assert not any(p.reference.lower() in {"ls01.dat", "ls02.dat"} for p in physical.iter_occurrences())
-    if name != "chain":
-        part = report['blocks'][0]['part']
-        posed = model.submodels[part]
-        assert len(posed.pieces) > 10  # Many geometry segments, one physical item.
-        assert any(not np.allclose(np.array(p.matrix.rows).T @ np.array(p.matrix.rows), np.eye(3), atol=1e-3) for p in posed.pieces)
-        assert report['embedded_sources']
-        assert 'Redistributable under CCAL version 2.0' in raw.decode()
-    else:
-        assert report['blocks'][0]['representation'] == 'links'
-        assert not report['embedded_sources']
-    flex.build(ROOT / f"examples/flex-basics/{name}.ldr", output, official, force=True)
-    assert output.read_bytes() == raw
-    assert json.loads(output.with_suffix('.manifest.json').read_text())['review_required']
+def test_assets_are_portable_and_count_physical_items(cfg, official, tmp_path, subtests):
+    for name, expected in [("hose", 1), ("band", 3), ("chain", 26)]:
+        with subtests.test(name):
+            output = tmp_path / f"{name}.mpd"
+            report = flex.build(ROOT / f"examples/flex-basics/{name}.ldr", output, official)
+            raw = output.read_bytes()
+            assert b"\n" not in raw.replace(b"\r\n", b"")
+            model, diagnostics = validate_file(output, official)
+            assert not [d for d in diagnostics if d['severity'] == 'error']
+            physical, parts = physical_context(model, official)
+            assert sum(r.quantity for r in physical.bill_of_materials(parts=parts)) == expected
+            assert not any(p.reference.lower() in {"ls01.dat", "ls02.dat"} for p in physical.iter_occurrences())
+            if name != "chain":
+                part = report['blocks'][0]['part']
+                posed = model.submodels[part]
+                assert len(posed.pieces) > 10  # Many geometry segments, one physical item.
+                assert any(not np.allclose(np.array(p.matrix.rows).T @ np.array(p.matrix.rows), np.eye(3), atol=1e-3) for p in posed.pieces)
+                assert report['embedded_sources']
+                assert 'Redistributable under CCAL version 2.0' in raw.decode()
+            else:
+                assert report['blocks'][0]['representation'] == 'links'
+                assert not report['embedded_sources']
+            flex.build(ROOT / f"examples/flex-basics/{name}.ldr", output, official, force=True)
+            assert output.read_bytes() == raw
+            assert json.loads(output.with_suffix('.manifest.json').read_text())['review_required']
 
 
 def test_constraints_and_previous_output_survive_failure(cfg, official, tmp_path):

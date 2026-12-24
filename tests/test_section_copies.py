@@ -62,27 +62,22 @@ def test_recolour_changes_colours_and_nothing_else(official, tmp_path):
                                         ['2', '0', '-48', '0', 'roof-recolour-14-1-25-2.ldr'], ['4', '0', '24', '0', 'foot.ldr']]
     assert parts_of(sections['roof-recolour-14-1-25-2.ldr']) == [['1', '0', '0', '0', '3022.dat'], ['16', '0', '-8', '0', '3022.dat']]
     assert [p[4] for p in parts_of(sections['host.ldr'])] == [name, 'tower.ldr']
-
-
-def test_a_recoloured_copy_keeps_its_credit_and_says_it_was_changed(official, tmp_path):
+    # The copy keeps its credit and says that it was changed.
     sections, _ = build(tmp_path, official, tower(recolour={'14': 1}))
     head = [line for line in sections['tower-recolour-14-1.ldr'].splitlines() if not line.startswith('1 ')]
     assert head[:6] == ['tower-recolour-14-1.ldr', '0 A tower (recoloured)', '0 Name: tower-recolour-14-1.ldr', *HEADER.splitlines()]
-
-
-def test_recolour_to_16_takes_the_colour_of_the_placement(official, tmp_path):
+    # Colour 16 takes the colour of the placement.
     sections, _ = build(tmp_path, official, tower(recolour={'14': 16}))
     assert parts_of(sections['tower-recolour-14-16.ldr'])[0][0] == '16'
 
 
-def test_recolour_names_the_colours_a_section_has(official, tmp_path):
+def test_errors_name_what_the_section_has(official, tmp_path):
     with pytest.raises(BuildError, match=r'tower.ldr has no colour 5; its colours are 4 Red, 14 Yellow, 25 Orange, 71 '):
         build(tmp_path, official, tower(recolour={'5': 1}))
     with pytest.raises(BuildError, match='Unknown or unsuitable colour 24'):
         build(tmp_path, official, tower(recolour={'14': 24}))
-
-
-def test_recolour_needs_a_section(official):
+    with pytest.raises(BuildError, match="'tower/@9'.*@0 to @3"):
+        build(tmp_path, official, tower(), dict(id='chimney', ref='3005.dat', colour=4, on=dict(to='tower/@9', stud=0)))
     plan = dict(version=1, author='Tests', sections=[dict(name='host.ldr', description='Host', steps=[[
         dict(id='brick', ref='3001.dat', colour=4, at=[0, 0, 0], recolour={'4': 1})]])])
     check_schema(plan)
@@ -104,25 +99,28 @@ def test_placement_paths_and_anchors_reach_into_a_recoloured_section(official):
     assert parts_of(host)[1:] == [['2', '-30', '-8', '-10', '3024.dat'], ['15', '0', '-8', '0', 'lamp-recolour-4-2.ldr']]
 
 
-@pytest.mark.parametrize('recolour', [{}, {'recolour': {'14': 1}}])
-def test_a_mirrored_copy_has_one_header(recolour, official, tmp_path):
-    sections, _ = build(tmp_path, official, tower(mirror='x', **recolour))
-    name = 'tower-recolour-14-1-mirror-x.ldr' if recolour else 'tower-mirror-x.ldr'
-    text = sections[name]
-    assert [line for line in text.splitlines() if line.startswith('0 Name:')] == [f'0 Name: {name}']
-    assert text.count('0 Author:') == text.count('0 !LICENSE') == text.count('0 !HISTORY') == 1
-    assert 'mirrored in x' in text.splitlines()[1]
+def test_a_mirrored_copy_has_one_header(official, tmp_path_factory, subtests):
+    for recolour in [{}, {'recolour': {'14': 1}}]:
+        with subtests.test('recoloured and mirrored' if recolour else 'mirrored'):
+            tmp_path = tmp_path_factory.mktemp('case')
+            sections, _ = build(tmp_path, official, tower(mirror='x', **recolour))
+            name = 'tower-recolour-14-1-mirror-x.ldr' if recolour else 'tower-mirror-x.ldr'
+            text = sections[name]
+            assert [line for line in text.splitlines() if line.startswith('0 Name:')] == [f'0 Name: {name}']
+            assert text.count('0 Author:') == text.count('0 !LICENSE') == text.count('0 !HISTORY') == 1
+            assert 'mirrored in x' in text.splitlines()[1]
 
 
-@pytest.mark.parametrize('change', [dict(mirror='x'), dict(recolour={'7': 1})])
-def test_a_copy_does_not_lose_a_generated_chain(change, official):
-    module = dict(name='chain.ldr', description='Chain', steps=[[
-        dict(id='drive', ref='4019.dat', colour=7, at=[-60, 0, 0]), dict(id='idler', ref='4019.dat', colour=7, at=[60, 0, 0]),
-        dict(id='links', colour=14, flex=dict(method='TECHNIC_CHAIN_LINK', wheels=['drive', 'idler']))]])
-    plan = dict(version=1, author='Tests', sections=[dict(name='host.ldr', description='Host', steps=[[
-        dict(id='copy', ref='chain.ldr', colour=7, at=[0, 0, 0], **change)]]), module])
-    with pytest.raises(BuildError, match="chain.ldr holds the generated route 'links', which a copy would lose"):
-        build_plan(plan, official)
+def test_a_copy_does_not_lose_a_generated_chain(official, subtests):
+    for change in [dict(mirror='x'), dict(recolour={'7': 1})]:
+        with subtests.test(str(change)):
+            module = dict(name='chain.ldr', description='Chain', steps=[[
+                dict(id='drive', ref='4019.dat', colour=7, at=[-60, 0, 0]), dict(id='idler', ref='4019.dat', colour=7, at=[60, 0, 0]),
+                dict(id='links', colour=14, flex=dict(method='TECHNIC_CHAIN_LINK', wheels=['drive', 'idler']))]])
+            plan = dict(version=1, author='Tests', sections=[dict(name='host.ldr', description='Host', steps=[[
+                dict(id='copy', ref='chain.ldr', colour=7, at=[0, 0, 0], **change)]]), module])
+            with pytest.raises(BuildError, match="chain.ldr holds the generated route 'links', which a copy would lose"):
+                build_plan(plan, official)
 
 
 def test_lint_leaves_a_recoloured_section_alone(official):
@@ -138,19 +136,16 @@ def test_lint_leaves_a_recoloured_section_alone(official):
     assert limits.constraint('host.ldr', pair()) is None
 
 
-@pytest.mark.parametrize('change', [{}, dict(recolour={'14': 1}), dict(mirror='x')])
-def test_a_plan_can_build_on_a_part_of_an_imported_section(change, official, tmp_path):
+def test_a_plan_can_build_on_a_part_of_an_imported_section(official, tmp_path_factory, subtests):
     """Imported parts have no IDs, so they go by their line in the section, as reports name them: @0 is the first."""
-    sections, _ = build(tmp_path, official, tower(**change),
-                        dict(id='chimney', ref='3005.dat', colour=4, on=dict(to='tower/@2/@1', stud=0)),
-                        dict(id='shoe', ref='3005.dat', colour=4, under=dict(to='tower/@3/@0', socket=0)))
-    chimney, shoe = parts_of(sections['host.ldr'])[1:]
-    assert chimney[2] == '-80' and shoe[2] == '48'
-
-
-def test_an_unknown_line_of_an_imported_section_names_the_last_one(official, tmp_path):
-    with pytest.raises(BuildError, match="'tower/@9'.*@0 to @3"):
-        build(tmp_path, official, tower(), dict(id='chimney', ref='3005.dat', colour=4, on=dict(to='tower/@9', stud=0)))
+    for change in [{}, dict(recolour={'14': 1}), dict(mirror='x')]:
+        with subtests.test(str(change)):
+            tmp_path = tmp_path_factory.mktemp('case')
+            sections, _ = build(tmp_path, official, tower(**change),
+                                dict(id='chimney', ref='3005.dat', colour=4, on=dict(to='tower/@2/@1', stud=0)),
+                                dict(id='shoe', ref='3005.dat', colour=4, under=dict(to='tower/@3/@0', socket=0)))
+            chimney, shoe = parts_of(sections['host.ldr'])[1:]
+            assert chimney[2] == '-80' and shoe[2] == '48'
 
 
 def test_a_build_leaves_out_the_sections_of_an_asset_that_nothing_uses(official, tmp_path):

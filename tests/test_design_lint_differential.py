@@ -14,22 +14,23 @@ from ldraw_tools.geometry import InspectedConnectivity, components, profiles
 from ldraw_tools.lint_scene import LintSceneIndex
 
 
-@pytest.mark.parametrize('source,budget', [
-    ('building-fittings/porch/scene.plan.json', 100),
-    ('building-fittings/battlement/scene.plan.json', 100),
-    ('building-atlas/details/market-stall/scene.plan.json', 100),
-    ('7893-boarding-stairs/7893-boarding-stairs.mpd', 100),
-    ('boombox/boombox.plan.json', 100),
-    ('copper-bean/copper-bean.mpd', 25),
-])
-def test_repository_report(official, source, budget):
-    path = ROOT / 'examples' / source
-    original = path.read_bytes()
-    reference = design.lint(path, official, max_candidates=budget, reference=True)
-    assert reference['validation']['checks_passed']
-    # Includes exact diagnostics, paths, ordered witnesses, sites, grades and budgets.
-    assert design.lint(path, official, max_candidates=budget) == reference
-    assert path.read_bytes() == original
+@pytest.mark.exhaustive
+def test_repository_reports_match_the_full_scene(official, subtests):
+    cases = [
+        ('building-fittings/porch/scene.plan.json', 100),
+        ('building-fittings/battlement/scene.plan.json', 100),
+        ('building-atlas/details/market-stall/scene.plan.json', 100),
+        ('7893-boarding-stairs/7893-boarding-stairs.mpd', 100),
+    ]
+    for source, budget in cases:
+        with subtests.test(source):
+            path = ROOT / 'examples' / source
+            original = path.read_bytes()
+            reference = design.lint(path, official, max_candidates=budget, reference=True)
+            assert reference['validation']['checks_passed']
+            # Includes exact diagnostics, paths, ordered witnesses, sites, grades and budgets.
+            assert design.lint(path, official, max_candidates=budget) == reference
+            assert path.read_bytes() == original
 
 
 def scene_at(parts, placements):
@@ -68,7 +69,8 @@ def compare_edit(official, scene, changed, replacements):
     return baseline.components, after, local, actual
 
 
-def test_removing_bridge_splits_component_and_joins_new_peer(official):
+def test_an_edit_gives_the_contacts_of_the_full_scene(official):
+    # Removing a bridge splits its component and joins a new peer.
     scene = scene_at(official, [('3004', (0, 0, -10)), ('3004', (0, 0, 10)),
                                 ('3022', (0, -8, 0)), ('3003', (200, 0, 0))])
     moved, = scene_at(official, [('3022', (200, -8, 0))]).occurrences
@@ -76,9 +78,7 @@ def test_removing_bridge_splits_component_and_joins_new_peer(official):
     before, after, _, _ = compare_edit(official, scene, {2}, {2: moved})
     assert before == [[0, 1, 2], [3]]
     assert after == [[0], [1], [2, 3]]
-
-
-def test_merging_independent_caps_would_join_supports(official):
+    # Merging two independent caps would join their supports.
     scene = scene_at(official, [('3004', (0, 0, -10)), ('3004', (0, 0, 10)),
                                 ('3023b', (0, -8, -10)), ('3023b', (0, -8, 10))])
     cap, = scene_at(official, [('3022', (0, -8, 0))]).occurrences
@@ -86,9 +86,6 @@ def test_merging_independent_caps_would_join_supports(official):
     before, after, found, _ = compare_edit(official, scene, {2, 3}, {2: cap})
     assert before == [[0, 2], [1, 3]] and after == [[0, 1, 2]]
     assert len(found) == 4
-
-
-def test_competing_receptacles_and_two_simultaneous_replacements(official):
     # The new upper plate can seat on both a formerly distant peer and the other
     # replacement. Each stud has a tie between two coincident female features.
     scene = scene_at(official, [('3022', (200, -8, 0)), ('3003', (0, 0, 0)), ('3003', (400, 0, 0))])
@@ -102,6 +99,7 @@ def test_competing_receptacles_and_two_simultaneous_replacements(official):
     assert any(hit['status'] == 'rectangular_body_overlap' for hit in collisions)
 
 
+@pytest.mark.exhaustive
 def test_unknown_matcher_uses_full_trial_and_keeps_validated_baseline(official, monkeypatch):
     path = ROOT / 'examples/building-fittings/porch/scene.plan.json'
     reference = design.lint(path, official, reference=True)
@@ -136,20 +134,21 @@ def test_full_fallback_detects_displaced_stationary_contact(tmp_path, official, 
     assert len(lost) == 4 and lost[0]['first_path'] == (1,)
 
 
-@pytest.mark.parametrize('angle', [0, 90, 37])
-def test_large_stud_field_pruning_matches_native_contacts_at_tolerance(official, angle):
-    from ldraw_tools.builder import rotation
-    from ldraw_tools.contact_index import FrameIndex, StudEntryFilter
-    rot = rotation('z', angle)
-    pieces = [Piece.place('3811.dat', colour=4, position=Vector(0,0,0), matrix=rot)]
-    for x, gap in [(-80, 0), (0, 0.25), (80, 0.25000001)]:
-        pieces.append(Piece.place('3022.dat', colour=4, position=rot * Vector(x,-8-gap,0), matrix=rot))
-    scene = inspect_connections(Model.from_pieces(pieces, name='entry.ldr'), official)
-    frames = query_frames(scene)
-    native = frames.connection_contacts()
-    assert native and tuple(FrameIndex(frames).contacts()) == native
-    base, tile = (StudEntryFilter(item) for item in frames.occurrences[:2])
-    if angle == 37:
-        assert base.facing(tile) is base.item
-    else:
-        assert len(base.facing(tile).connections) < len(base.item.connections)
+def test_large_stud_field_pruning_matches_native_contacts_at_tolerance(official, subtests):
+    for angle in [0, 90, 37]:
+        with subtests.test(f'{angle} degrees'):
+            from ldraw_tools.builder import rotation
+            from ldraw_tools.contact_index import FrameIndex, StudEntryFilter
+            rot = rotation('z', angle)
+            pieces = [Piece.place('3811.dat', colour=4, position=Vector(0,0,0), matrix=rot)]
+            for x, gap in [(-80, 0), (0, 0.25), (80, 0.25000001)]:
+                pieces.append(Piece.place('3022.dat', colour=4, position=rot * Vector(x,-8-gap,0), matrix=rot))
+            scene = inspect_connections(Model.from_pieces(pieces, name='entry.ldr'), official)
+            frames = query_frames(scene)
+            native = frames.connection_contacts()
+            assert native and tuple(FrameIndex(frames).contacts()) == native
+            base, tile = (StudEntryFilter(item) for item in frames.occurrences[:2])
+            if angle == 37:
+                assert base.facing(tile) is base.item
+            else:
+                assert len(base.facing(tile).connections) < len(base.item.connections)

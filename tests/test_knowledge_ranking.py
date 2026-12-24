@@ -4,7 +4,6 @@ Each query is one an agent asks while building; an acceptable answer must
 appear in the top three. Update the expectations only when a better answer
 replaces a listed one, never to accommodate a worse ranking.
 """
-import pytest
 
 from ldraw_tools.knowledge import brief, detail, resolve, search
 
@@ -40,10 +39,11 @@ GOLDEN = [
 ]
 
 
-@pytest.mark.parametrize('query,acceptable', GOLDEN)
-def test_golden_query_has_an_acceptable_answer_in_the_top_three(query, acceptable):
-    top = [r['id'] for r in search(query, limit=3)['results']]
-    assert acceptable & set(top), (query, top)
+def test_golden_queries_have_an_acceptable_answer_in_the_top_three(subtests):
+    for query, acceptable in GOLDEN:
+        with subtests.test(query):
+            top = [r['id'] for r in search(query, limit=3)['results']]
+            assert acceptable & set(top), (query, top)
 
 
 # Building techniques, searched as the guide says: brick.camp entries that really answer the question.
@@ -75,10 +75,11 @@ TECHNIQUES = [
 ]
 
 
-@pytest.mark.parametrize('query,acceptable', TECHNIQUES)
-def test_a_technique_is_found_by_the_words_of_someone_who_does_not_know_it(query, acceptable):
-    top = [r['id'].removeprefix('technique-') for r in search(query, family='technique', limit=3)['results']]
-    assert set(acceptable.split()) & set(top), (query, top)
+def test_techniques_are_found_by_the_words_of_someone_who_does_not_know_them(subtests):
+    for query, acceptable in TECHNIQUES:
+        with subtests.test(query):
+            top = [r['id'].removeprefix('technique-') for r in search(query, family='technique', limit=3)['results']]
+            assert set(acceptable.split()) & set(top), (query, top)
 
 
 def test_dimensions_match_however_they_are_written():

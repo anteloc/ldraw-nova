@@ -7,7 +7,6 @@ produce a finding that names the part the mistake was made on.
 import copy
 
 import numpy as np
-import pytest
 
 from ldraw_tools.builder import check_schema
 from ldraw_tools.identity import Plan

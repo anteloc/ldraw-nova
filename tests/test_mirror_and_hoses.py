@@ -35,13 +35,10 @@ def test_mirrored_module_is_the_mirror_image_with_proper_rotations(official):
     assert text.count('0 FILE arm-mirror-x.ldr') == 1
 
 
-def test_a_worm_has_a_handedness_and_is_not_mirrored(official):
+def test_only_a_section_without_a_handed_part_can_be_mirrored(official):
     worm = dict(name='worm.ldr', description='worm', steps=[[dict(id='worm', ref='4716.dat', colour=7, at=[0, 0, 0])]])
     with pytest.raises(BuildError, match='no plane of symmetry'):
         build_plan(plan(dict(id='w', ref='worm.ldr', colour=16, at=[0, 0, 0], mirror='x'), module=worm), official)
-
-
-def test_mirror_needs_a_section(official):
     with pytest.raises(BuildError, match='mirror applies to a section'):
         build_plan(plan(dict(id='beam', ref='32524.dat', colour=71, at=[0, 0, 0], mirror='x')), official)
 
@@ -54,15 +51,12 @@ def test_every_pneumatic_part_has_named_nozzles(official):
     assert set(tee) == {'nozzle-0', 'nozzle-1', 'nozzle-2'} and tee['nozzle-2']['outward'] == [0.0, 1.0, 0.0]
 
 
-def test_pneumatic_hoses_have_floors_a_plan_cannot_lower():
+def test_pneumatic_hoses_have_floors_and_a_straight_lead(official):
     assert route_checks('TECHNIC_PNEUMATIC_HOSE_BEVELED', None) == dict(min_radius=15, min_separation=10)
     assert route_checks('TECHNIC_PNEUMATIC_HOSE_BEVELED', {'min_radius': 20})['min_radius'] == 20
     with pytest.raises(ValueError, match='below the 15 LDU pneumatic hose floor'):
         route_checks('TECHNIC_PNEUMATIC_HOSE_BEVELED', {'min_radius': 8})
     assert route_checks('STRING_BAND', {'min_radius': 2}) == {'min_radius': 2}
-
-
-def test_pneumatic_fittings_get_a_straight_lead_unless_the_plan_sets_one(official):
     assert default_lead('TECHNIC_PNEUMATIC_HOSE_BEVELED') == 22 and default_lead('STRING_BAND') == 0
 
     class Poses:

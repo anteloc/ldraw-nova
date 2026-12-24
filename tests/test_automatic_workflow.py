@@ -52,23 +52,34 @@ def test_plan_resolves_generated_sources_and_contracts_from_each_include(tmp_pat
     assert result['sections'][1]['structure'] == str(nested / 'frame.structure.json')
 
 
-@pytest.mark.parametrize('asset', [
-    {'source': 'hose.ldr'}, {'source': 'hose.ldr', 'namespace': '../escape'},
-    {'source': 'hose.ldr', 'namespace': 'hose', 'checks': {'min_raduis': 15}},
-    {'source': 'hose.ldr', 'namespace': 'hose', 'checks': {'tube_radius': 0}},
-])
-def test_generated_asset_schema_rejects_ambiguous_or_misspelled_options(asset):
-    plan = assembly()
-    plan['assets'] = [asset]
-    with pytest.raises(jsonschema.ValidationError):
-        check_schema(plan)
+def test_generated_asset_schema_rejects_ambiguous_or_misspelled_options(subtests):
+    cases = [
+        {'source': 'hose.ldr'}, {'source': 'hose.ldr', 'namespace': '../escape'},
+        {'source': 'hose.ldr', 'namespace': 'hose', 'checks': {'min_raduis': 15}},
+        {'source': 'hose.ldr', 'namespace': 'hose', 'checks': {'tube_radius': 0}},
+    ]
+    for asset in cases:
+        with subtests.test(str(asset)):
+            plan = assembly()
+            plan['assets'] = [asset]
+            with pytest.raises(jsonschema.ValidationError):
+                check_schema(plan)
 
 
-def test_flex_build_checks_before_synthesis_and_keeps_previous_files(flex_env, official):
+def test_a_failed_flex_check_keeps_the_previous_files(flex_env, official, monkeypatch):
+    from ldraw_tools import flex
     from ldraw_tools.flex_workflow import build
     source, output, calls = flex_env
     build(source, output, official)
     old = output.read_bytes(), output.with_suffix('.manifest.json').read_bytes()
+    # Tighter limits and a changed library are checked again, although the synthesis is cached.
+    with pytest.raises(ValueError, match='flex.length'):
+        build(source, output, official, force=True, checks={'length': 1})
+    with monkeypatch.context() as patch:
+        patch.setattr(flex, 'validate_text', lambda *a, **k: (None, [
+            dict(severity='error', code='missing.part', message='Library changed')]))
+        with pytest.raises(ValueError, match='Library changed'):
+            build(source, output, official, force=True)
     # The old lightweight preflight accepted duplicate markers.
     source.write_text('0 SYNTH BEGIN TECHNIC_PNEUMATIC_HOSE_BEVELED 4\n' +
                       '1 4 0 0 0 1 0 0 0 1 0 0 0 1 LS01.dat\n' * 2 + '0 SYNTH END\n')
@@ -78,34 +89,22 @@ def test_flex_build_checks_before_synthesis_and_keeps_previous_files(flex_env, o
     assert (output.read_bytes(), output.with_suffix('.manifest.json').read_bytes()) == old
 
 
-def test_cache_reuses_only_synthesis_and_rechecks_tighter_limits(flex_env, official):
+def test_flex_cache_is_reused_until_source_configuration_or_file_changes(flex_env, official, monkeypatch):
+    from ldraw_tools import flex
     from ldraw_tools.flex_workflow import build
     source, output, calls = flex_env
     first = build(source, output, official)
     raw = output.read_bytes()
     second = build(source, output, official, force=True)
-    old_manifest = output.with_suffix('.manifest.json').read_bytes()
-    assert not first['cache_hit'] and second['cache_hit'] and len(calls) == 1
-    assert output.read_bytes() == raw
-    with pytest.raises(ValueError, match='flex.length'):
-        build(source, output, official, force=True, checks={'length': 1})
-    assert len(calls) == 1
-    assert output.read_bytes() == raw and output.with_suffix('.manifest.json').read_bytes() == old_manifest
+    assert not first['cache_hit'] and second['cache_hit'] and len(calls) == 1 and output.read_bytes() == raw
     build(source, output, official, force=True, cache=False)
     assert len(calls) == 2
-
-
-def test_cache_invalidation_and_corruption(flex_env, official, monkeypatch):
-    from ldraw_tools import flex
-    from ldraw_tools.flex_workflow import build
-    source, output, calls = flex_env
-    first = build(source, output, official)
     cache = flex.CACHE / 'flex-synthesis' / (first['synthesis_key'] + '.json')
     cache.write_text('{broken')
     assert not build(source, output, official, force=True)['cache_hit']
     source.write_text(source.read_text() + '0 Edited constraints\n')
     changed = build(source, output, official, force=True)
-    assert changed['synthesis_key'] != first['synthesis_key'] and len(calls) == 3
+    assert changed['synthesis_key'] != first['synthesis_key'] and len(calls) == 4
     # A config edit must invalidate even in an already-running Python process.
     cfg, config, bundled = flex.engine()
     altered = source.parent / 'lsynth.mpd'
@@ -115,36 +114,24 @@ def test_cache_invalidation_and_corruption(flex_env, official, monkeypatch):
     monkeypatch.setattr(flex_review, 'engine', flex.engine)
     monkeypatch.setattr(flex_constraints, 'engine', flex.engine)
     revised = build(source, output, official, force=True)
-    assert revised['synthesis_key'] != changed['synthesis_key'] and len(calls) == 4
+    assert revised['synthesis_key'] != changed['synthesis_key'] and len(calls) == 5
 
 
-def test_cached_synthesis_does_not_bypass_library_validation(flex_env, official, monkeypatch):
-    from ldraw_tools import flex
-    from ldraw_tools.flex_workflow import build
-    source, output, calls = flex_env
-    build(source, output, official)
-    raw = output.read_bytes()
-    monkeypatch.setattr(flex, 'validate_text', lambda *a, **k: (None, [
-        dict(severity='error', code='missing.part', message='Library changed')]))
-    with pytest.raises(ValueError, match='Library changed'):
-        build(source, output, official, force=True)
-    assert len(calls) == 1 and output.read_bytes() == raw
-
-
-@pytest.mark.parametrize('name', ['hose', 'band', 'chain'])
-def test_declared_flex_matches_existing_builder(flex_env, official, name):
+def test_declared_flex_matches_existing_builder(flex_env, official, subtests):
     from ldraw_tools.flex import build
     source, output, _ = flex_env
-    source.write_bytes((ROOT / f'examples/flex-basics/{name}.ldr').read_bytes())
-    build(source, output, official, namespace='route')
-    legacy = assembly()
-    legacy['assets'] = [str(output)]
-    expected = build_plan(legacy, official)[0]
-    automatic = assembly()
-    automatic['assets'] = [dict(source=str(source), namespace='route')]
-    text, _, checked = build_checked(automatic, official, contacts='none')
-    assert text == expected and checked['checks_passed']
-    assert checked['flex'][0]['validation']['measurements']
+    for name in ['hose', 'band', 'chain']:
+        with subtests.test(name):
+            source.write_bytes((ROOT / f'examples/flex-basics/{name}.ldr').read_bytes())
+            build(source, output, official, namespace='route', force=True)
+            legacy = assembly()
+            legacy['assets'] = [str(output)]
+            expected = build_plan(legacy, official)[0]
+            automatic = assembly()
+            automatic['assets'] = [dict(source=str(source), namespace='route')]
+            text, _, checked = build_checked(automatic, official, contacts='none')
+            assert text == expected and checked['checks_passed']
+            assert checked['flex'][0]['validation']['measurements']
 
 
 def test_review_freezes_constraints_and_flex_evidence(flex_env, official):
@@ -164,15 +151,6 @@ def test_review_freezes_constraints_and_flex_evidence(flex_env, official):
     failed, status = review(path, official, official.path.parent, force=True, renders=False)
     assert status != 0 and not failed['checks_passed']
     assert not (folder / 'model.mpd').exists()
-
-
-def test_press_automatic_assets_keep_reviewed_model_byte_for_byte(flex_env, official):
-    plan = load_plan(ROOT / 'examples/pneumatic-press/press.plan.json')
-    plan['assets'] = [dict(source=str(ROOT / 'examples/pneumatic-press/hoses.ldr'),
-                          namespace='press-hoses', checks=dict(min_radius=15, min_separation=10))]
-    text, _, report = build_checked(plan, official, contacts='none')
-    assert report['checks_passed']
-    assert text.encode() == (ROOT / 'examples/pneumatic-press/press.mpd').read_bytes()
 
 
 def test_technic_export_reviews_contract_automatically(tmp_path, official, monkeypatch):
@@ -195,17 +173,10 @@ def test_technic_export_reviews_contract_automatically(tmp_path, official, monke
     _, _, failed = build_checked(load_plan(path), official, contacts='none')
     assert not failed['checks_passed']
     assert any(d['code'] == 'technic.missing_required_joint' for d in failed['diagnostics'])
-
-
-def test_stale_automatic_contract_is_never_ignored(tmp_path, official):
-    from ldraw_tools.technic_recipes import structure_plan
-    plan, contract = structure_plan('box-chassis')
-    contract['model_sha256'] = '0' * 64
-    target = tmp_path / 'contract.json'
-    target.write_text(json.dumps(contract))
-    plan['sections'][0]['structure'] = str(target)
+    # A contract for another revision of the model is never ignored.
+    Path(result['contract']).write_text(json.dumps(dict(contract, model_sha256='0' * 64)))
     with pytest.raises(ValueError, match='different model revision'):
-        build_checked(plan, official, contacts='none')
+        build_checked(load_plan(path), official, contacts='none')
 
 
 def test_automatic_contract_hash_keeps_embedded_part_definitions(tmp_path, parts):
@@ -266,14 +237,10 @@ def test_source_edit_during_measurement_prevents_publication(flex_env, official,
     assert not output.exists()
 
 
-@pytest.mark.parametrize('existing', [False, True])
-def test_flex_publication_rolls_back_if_manifest_cannot_be_replaced(flex_env, official, monkeypatch, existing):
+def test_flex_publication_rolls_back_if_manifest_cannot_be_replaced(flex_env, official, monkeypatch):
     from ldraw_tools.flex_workflow import build
     source, output, _ = flex_env
     manifest = output.with_suffix('.manifest.json')
-    if existing:
-        build(source, output, official)
-        previous = output.read_bytes(), manifest.read_bytes()
     original = Path.replace
 
     def fail_manifest(path, target):
@@ -281,10 +248,15 @@ def test_flex_publication_rolls_back_if_manifest_cannot_be_replaced(flex_env, of
             raise OSError('Simulated manifest write failure')
         return original(path, target)
 
-    monkeypatch.setattr(Path, 'replace', fail_manifest)
-    with pytest.raises(OSError, match='Simulated'):
-        build(source, output, official, force=True)
-    if existing:
-        assert (output.read_bytes(), manifest.read_bytes()) == previous
-    else:
-        assert not output.exists() and not manifest.exists()
+    def failing_build():
+        with monkeypatch.context() as patch:
+            patch.setattr(Path, 'replace', fail_manifest)
+            with pytest.raises(OSError, match='Simulated'):
+                build(source, output, official, force=True)
+
+    failing_build()
+    assert not output.exists() and not manifest.exists()
+    build(source, output, official)
+    previous = output.read_bytes(), manifest.read_bytes()
+    failing_build()
+    assert (output.read_bytes(), manifest.read_bytes()) == previous

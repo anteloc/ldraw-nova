@@ -96,6 +96,8 @@ def test_export_complete_quoted_immutable_and_refreshable(sources):
     assert metadata.export_descriptions()['reused']
     assert target.read_text() == 'existing snapshot\n'
     assert metadata.export_descriptions(force=True)['created']
+    # One part per line, so any line-oriented tool (grep, rg) can search it.
+    assert any(line.startswith('a.dat') and 'Minifig shield' in line for line in target.read_text(encoding='utf-8').splitlines())
 
 
 def test_failed_export_preserves_existing_file(sources, monkeypatch):
@@ -170,13 +172,21 @@ def test_parts_fts_uses_existing_index_and_stable_ids(sources):
         search(PartDiscoveryIndex(), 'parts', 'shield', engine='fts')
 
 
-def test_missing_and_invalid_database_do_not_scan(sources):
+def test_a_missing_or_malformed_database_is_named(sources):
+    database = sources / 'ldraw-info.db'
     with pytest.raises(ValueError, match='database missing'):
         metadata.search_parts('shield', path=sources / 'absent.db')
-    invalid = sources / 'invalid.db'
-    sqlite3.connect(invalid).close()
+    with sqlite3.connect(database) as con:
+        con.execute('DROP TABLE PART_BBOXES')
+    assert metadata.dimension_records(['a'])['results'][0]['selected_source'] == 'categories/dimensions.py'
+    with sqlite3.connect(database) as con:
+        con.execute('CREATE TABLE PART_BBOXES(wrong TEXT)')
+    with pytest.raises(ValueError, match='alias'):
+        metadata.dimension_records(['a'])
+    with sqlite3.connect(database) as con:
+        con.execute('ALTER TABLE PARTS_DESCRIPTIONS RENAME TO OLD_DESCRIPTIONS')
     with pytest.raises(ValueError, match='PARTS_DESCRIPTIONS'):
-        metadata.search_parts('shield', path=invalid)
+        metadata.search_parts('a')
 
 
 def test_selected_technic_inspection_does_not_read_other_parts(sources, parts, monkeypatch):
@@ -211,36 +221,6 @@ def test_jev_metadata_route_uses_filtered_snapshot_and_keeps_scores(sources, mon
     report, code = run(parser().parse_args(['discover', 'search', 'parts', 'a heraldic shield', '--engine', 'jev']))
     assert code == 0 and report['results'][0]['score'] == 0.91
     assert report['results'][0]['id'] == identity and len(calls) == 1
-
-
-def test_invalid_query_schema_and_dimension_gaps(sources):
-    with sqlite3.connect(sources / 'ldraw-info.db') as con:
-        con.execute('DROP TABLE PART_BBOXES')
-    assert metadata.dimension_records(['a'])['results'][0]['selected_source'] == 'categories/dimensions.py'
-    with sqlite3.connect(sources / 'ldraw-info.db') as con:
-        con.execute('ALTER TABLE PARTS_DESCRIPTIONS RENAME TO OLD_DESCRIPTIONS')
-    with pytest.raises(ValueError, match='PARTS_DESCRIPTIONS'):
-        metadata.search_parts('a')
-
-
-def test_regex_export_and_ignore_rule(sources):
-    import re
-    import subprocess
-    target = Path(metadata.export_descriptions()['path'])
-    # One part per line, so any line-oriented regex tool (grep, rg, re) can search it.
-    first = next(line for line in target.read_text(encoding='utf-8').splitlines() if re.match(r'a\.dat', line))
-    assert 'Minifig shield' in first
-    ignored = subprocess.run(['git', 'check-ignore', 'data/parts-descriptions-full.tsv'],
-                             cwd=common.ROOT, capture_output=True, text=True)
-    assert ignored.returncode == 0
-
-
-def test_malformed_bbox_schema_is_actionable(sources):
-    with sqlite3.connect(sources / 'ldraw-info.db') as con:
-        con.execute('DROP TABLE PART_BBOXES')
-        con.execute('CREATE TABLE PART_BBOXES(wrong TEXT)')
-    with pytest.raises(ValueError, match='alias'):
-        metadata.dimension_records(['a'])
 
 
 def test_part_index_refreshes_on_database_and_wal_changes(sources):

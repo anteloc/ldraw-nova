@@ -29,6 +29,11 @@ def test_parts_library_precedence_and_missing_configuration(monkeypatch, tmp_pat
     monkeypatch.delenv('LDRAWDIR')
     with pytest.raises(ValueError, match='LDRAWDIR'):
         common.library_path()
+    installed = tmp_path / 'data/ldraw'
+    (installed / 'parts').mkdir(parents=True)
+    assert common.library_path() == installed
+    monkeypatch.setenv('LDRAW_DIR', str(explicit))
+    assert common.library_path() == explicit
 
 
 def test_resources_are_project_local_from_other_working_directories(monkeypatch, tmp_path, parts):
@@ -58,27 +63,25 @@ def test_model_search_without_database_scans_project_sources(monkeypatch, tmp_pa
     assert result['results'][0]['source_exists']
 
 
-@pytest.mark.parametrize('mode,name', [('model', 'a model.mpd'), ('part', '3001.dat'), ('file', 'local model.mpd')])
-@pytest.mark.parametrize('primary', [None, '', 'primary parts'])
-def test_glb_wrapper_resolves_paths_with_spaces(tmp_path, mode, name, primary):
+def test_glb_wrapper_resolves_paths_with_spaces(tmp_path, subtests):
     project = tmp_path / 'project with spaces'
-    project.mkdir()
+    installed = project / 'data/ldraw'
+    (installed / 'parts').mkdir(parents=True)
     wrapper = project / 'prepare-glb.sh'
     wrapper.write_text((common.ROOT / 'prepare-glb.sh').read_text())
     launcher = project / 'ldraw-agent'
     launcher.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\n')
     launcher.chmod(0o755)
-    env = dict(os.environ, LDRAWDIR=str(tmp_path / 'fallback parts'), MODELS_DIR=str(tmp_path / 'old models'))
-    env.pop('LDRAW_DIR', None)
-    if primary is not None:
-        env['LDRAW_DIR'] = str(tmp_path / primary) if primary else ''
-    library = env.get('LDRAW_DIR') or env['LDRAWDIR']
-    output = str(tmp_path / 'export with spaces.glb')
-    result = subprocess.run(['sh', str(wrapper), '--' + mode, name, output],
-                            cwd=tmp_path, env=env, text=True, capture_output=True, check=True)
-    source = {'model': str(project / 'data/models-annotated' / name),
-              'part': str(Path(library) / 'parts' / name), 'file': name}[mode]
-    assert result.stdout.splitlines() == ['--library', library, 'glb', source, '--output', output]
+    primary, fallback, output = (str(tmp_path / name) for name in ('primary parts', 'fallback parts', 'export with spaces.glb'))
+    for libraries, library in [(dict(LDRAWDIR=fallback), fallback), (dict(LDRAWDIR=fallback, LDRAW_DIR=''), fallback),
+                               (dict(LDRAWDIR=fallback, LDRAW_DIR=primary), primary), ({}, str(installed))]:
+        env = {k: v for k, v in os.environ.items() if k not in ('LDRAW_DIR', 'LDRAWDIR')} | libraries
+        for mode, name, source in [('model', 'a model.mpd', project / 'data/models-annotated/a model.mpd'),
+                                   ('part', '3001.dat', Path(library) / 'parts/3001.dat'), ('file', 'local model.mpd', 'local model.mpd')]:
+            with subtests.test(f'{mode}, {libraries}'):
+                result = subprocess.run(['sh', str(wrapper), '--' + mode, name, output],
+                                        cwd=tmp_path, env=env, text=True, capture_output=True, check=True)
+                assert result.stdout.splitlines() == ['--library', library, 'glb', str(source), '--output', output]
 
 
 def test_glb_export_uses_project_converter(parts, tmp_path, monkeypatch):
@@ -99,18 +102,6 @@ def test_glb_export_uses_project_converter(parts, tmp_path, monkeypatch):
     prepare_glb(source, tmp_path / 'parts library', target, parts)
     assert calls[0][-1] == str(source)
     assert target.read_bytes() == b'test conversion'
-
-
-def test_library_uses_project_install_without_environment(monkeypatch, tmp_path):
-    monkeypatch.setattr(common, 'RESOURCE_DATA', tmp_path / 'data')
-    monkeypatch.delenv('LDRAW_DIR', raising=False)
-    monkeypatch.delenv('LDRAWDIR', raising=False)
-    library = tmp_path / 'data/ldraw'
-    (library / 'parts').mkdir(parents=True)
-    monkeypatch.chdir(tmp_path.parent)
-    assert common.library_path() == library
-    monkeypatch.setenv('LDRAW_DIR', str(tmp_path / 'explicit'))
-    assert common.library_path() == tmp_path / 'explicit'
 
 
 def test_tool_resolution_local_then_path_and_renderer_override(monkeypatch, tmp_path):
@@ -136,24 +127,6 @@ def test_tool_resolution_local_then_path_and_renderer_override(monkeypatch, tmp_
     assert common.tool_path('leocad') == '/custom path/LeoCAD'
 
 
-def test_glb_wrapper_uses_local_library_without_exports(tmp_path):
-    project = tmp_path / 'project with spaces'
-    (project / 'data/ldraw/parts').mkdir(parents=True)
-    wrapper = project / 'prepare-glb.sh'
-    wrapper.write_text((common.ROOT / 'prepare-glb.sh').read_text())
-    launcher = project / 'ldraw-agent'
-    launcher.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\n')
-    launcher.chmod(0o755)
-    env = dict(os.environ)
-    env.pop('LDRAW_DIR', None)
-    env.pop('LDRAWDIR', None)
-    result = subprocess.run(['sh', str(wrapper), '--part', '3001.dat'],
-                            cwd=tmp_path, env=env, capture_output=True, text=True, check=True)
-    assert result.stdout.splitlines()[:4] == [
-        '--library', str(project / 'data/ldraw'), 'glb',
-        str(project / 'data/ldraw/parts/3001.dat')]
-
-
 def _spec_fixture(tmp_path, monkeypatch, *, sidecar_text, pdftotext):
     import hashlib, json
     pdf = tmp_path / 'spec.pdf'
@@ -172,12 +145,10 @@ def _spec_fixture(tmp_path, monkeypatch, *, sidecar_text, pdftotext):
     return pdf
 
 
-def test_spec_text_comes_from_committed_sidecar_without_pdftotext(tmp_path, monkeypatch):
+def test_spec_text_comes_from_the_committed_sidecar_or_pdftotext(tmp_path, monkeypatch):
     pdf = _spec_fixture(tmp_path, monkeypatch, sidecar_text=True, pdftotext=False)
     assert resources.spec_pages(pdf)['pages'] == ['committed page']
-
-
-def test_stale_sidecar_falls_back_to_pdftotext_and_reports_when_missing(tmp_path, monkeypatch):
+    # A stale sidecar falls back to pdftotext, and says so when that is missing.
     pdf = _spec_fixture(tmp_path, monkeypatch, sidecar_text=False, pdftotext=True)
     assert resources.spec_pages(pdf)['pages'] == ['extracted page']
     (tmp_path / 'none').mkdir()

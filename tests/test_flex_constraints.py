@@ -10,7 +10,7 @@ pytest.importorskip('lsynth_nova', reason='Install the engine with ./setup.sh')
 from ldraw_tools import flex
 from ldraw_tools.cli import parser, run
 from ldraw_tools.common import ROOT
-from ldraw_tools.flex_authoring import Endpoint, Waypoint, band, document, hose, marker_matrix, placement
+from ldraw_tools.flex_authoring import Endpoint, band, document, hose, marker_matrix, placement
 from ldraw_tools.flex_constraints import check_text
 from ldraw_tools.flex_knowledge import family, guide
 from ldraw_tools.flex_review import check_asset, closest_segments, shape
@@ -52,12 +52,13 @@ def test_every_installed_method_and_product_has_specific_guidance():
         guide('PLI_TECHNIC_AXLE_FLEXIBLE_7_typo')
 
 
-@pytest.mark.parametrize('direction', [(1,0,0),(0,1,0),(0,0,-1),(1,2,3),(-4,1,2)])
-def test_marker_frames_are_proper_and_follow_negative_y(direction):
-    r = marker_matrix(direction)
-    assert np.allclose(r.T@r,np.eye(3))
-    assert np.linalg.det(r)==pytest.approx(1)
-    assert np.allclose(-r[:,1], np.array(direction)/np.linalg.norm(direction))
+def test_marker_frames_are_proper_and_follow_negative_y(subtests):
+    for direction in [(1,0,0),(0,1,0),(0,0,-1),(1,2,3),(-4,1,2)]:
+        with subtests.test(str(direction)):
+            r = marker_matrix(direction)
+            assert np.allclose(r.T@r,np.eye(3))
+            assert np.linalg.det(r)==pytest.approx(1)
+            assert np.allclose(-r[:,1], np.array(direction)/np.linalg.norm(direction))
 
 
 def test_roll_and_local_port_transform():
@@ -114,46 +115,45 @@ def test_band_plane_tangent_and_ownership():
     assert 'flex.no_tangent' in codes(check_text(band([a,'0 SYNTH OUTSIDE',placement('4185.dat',(40,0,0))])))
     assert 'flex.duplicate_wheel' in codes(check_text(band([a,placement('4185.dat',(120,0,0)),a])))
     assert check_text(band([a,placement('4185.dat',(120,0,0))],hide=True))['routes'][0]['hidden_wheels']
-
-
-def test_wheel_plane_respects_nonstandard_library_axes():
-    a=placement('2983.dat',(0,0,0))
+    a=placement('2983.dat',(0,0,0))  # this wheel's plane follows other library axes
     assert check_text(band([a,placement('2983.dat',(120,0,0))]))['checks_passed']
     assert 'flex.wheel_plane' in codes(check_text(band([a,placement('2983.dat',(120,1,0))])))
 
 
-@pytest.mark.parametrize('middle,tail,second,passes', [
-    (['0 SYNTH CROSS'],[],True,False),
-    ([],['0 SYNTH CROSS'],True,False),
-    ([],['0 SYNTH OUTSIDE'],True,False),
-    (['0 SYNTH CROSS','0 SYNTH CROSS'],[],True,True),
-    ([],[],False,False),
-])
-def test_band_control_checks_match_actual_engine(tmp_path,official,middle,tail,second,passes):
-    rows=[placement('4185.dat',(0,0,0)),*middle]
-    if second: rows.append(placement('4185.dat',(40,0,0)))
-    source=band([*rows,*tail])
-    report=check_text(source)
-    assert ('flex.no_tangent' not in codes(report)) == passes
-    if passes:
-        built(tmp_path,official,source)
-    else:
-        with pytest.raises(ValueError,match='no tangent'):
-            built(tmp_path,official,source)
+def test_band_control_checks_match_actual_engine(tmp_path_factory, official, subtests):
+    cases = [
+        (['0 SYNTH CROSS'],[],True,False),
+        ([],['0 SYNTH CROSS'],True,False),
+        ([],['0 SYNTH OUTSIDE'],True,False),
+        (['0 SYNTH CROSS','0 SYNTH CROSS'],[],True,True),
+        ([],[],False,False),
+    ]
+    for middle, tail, second, passes in cases:
+        with subtests.test(str((middle, tail, second))):
+            tmp_path = tmp_path_factory.mktemp('case')
+            rows=[placement('4185.dat',(0,0,0)),*middle]
+            if second: rows.append(placement('4185.dat',(40,0,0)))
+            source=band([*rows,*tail])
+            report=check_text(source)
+            assert ('flex.no_tangent' not in codes(report)) == passes
+            if passes:
+                built(tmp_path,official,source)
+            else:
+                with pytest.raises(ValueError,match='no tangent'):
+                    built(tmp_path,official,source)
 
 
-@pytest.mark.parametrize('a,b,d', [
-    ([(0,0,0),(10,0,0)],[(5,-5,0),(5,5,0)],0),
-    ([(0,0,0),(10,0,0)],[(5,-5,3),(5,5,3)],3),
-    ([(0,0,0),(10,0,0)],[(2,4,0),(8,4,0)],4),
-    ([(0,0,0),(10,0,0)],[(20,0,0),(30,0,0)],10),
-])
-def test_segment_distance_catches_crossings_between_samples(a,b,d):
-    assert closest_segments(a,b)[0]==pytest.approx(d)
-    assert closest_segments(b,a)[0]==pytest.approx(d)
-
-
-def test_self_crossing_and_curvature_measurements():
+def test_segment_distance_catches_crossings_and_measures_curves(subtests):
+    cases = [
+        ([(0,0,0),(10,0,0)],[(5,-5,0),(5,5,0)],0),
+        ([(0,0,0),(10,0,0)],[(5,-5,3),(5,5,3)],3),
+        ([(0,0,0),(10,0,0)],[(2,4,0),(8,4,0)],4),
+        ([(0,0,0),(10,0,0)],[(20,0,0),(30,0,0)],10),
+    ]
+    for a, b, d in cases:
+        with subtests.test(str((a, b))):
+            assert closest_segments(a,b)[0]==pytest.approx(d)
+            assert closest_segments(b,a)[0]==pytest.approx(d)
     p=[(-20,-20,0),(20,20,0),(-20,20,0),(20,-20,0)]
     assert closest_segments(p,p,self_gap=10)[0]==pytest.approx(0)
     theta=np.linspace(0,np.pi,100)
@@ -166,25 +166,26 @@ def test_actual_synthesis_and_stale_evidence(tmp_path,official):
     r=check_asset(src,dst,min_radius=15,tube_radius=5)
     assert r['checks_passed'],r['diagnostics']
     assert r['measurements'][0]['endpoint_check'].startswith('generated sleeves')
+    asset=dst.read_text()
+    dst.write_text(asset+'0 edited\n')
+    with pytest.raises(ValueError,match='model_sha256'):
+        check_asset(src,dst)
+    dst.write_text(asset)
     src.write_text(src.read_text()+'0 changed\n')
     with pytest.raises(ValueError,match='Stale'):
         check_asset(src,dst)
 
 
-@pytest.mark.parametrize('method',['ELECTRIC_CABLE','ELECTRIC_NXT_CABLE','TECHNIC_FLEX-SYSTEM_HOSE','TECHNIC_PNEUMATIC_HOSE'])
-def test_single_stretched_segment_is_a_valid_measurable_route(tmp_path,official,method):
-    source=hose(Endpoint((0,0,0),(1,0,0),up=(0,0,1)),Endpoint((400,0,0),(-1,0,0),up=(0,0,1)),method=method)
-    src,dst=built(tmp_path,official,source)
-    r=check_asset(src,dst,min_radius=15)
-    assert r['checks_passed']
-    assert r['measurements'][0]['polyline_length_ldu']==pytest.approx(400,abs=0.01)
-
-
-def test_asset_geometry_is_not_accepted_by_only_its_filename(tmp_path,official):
-    src,dst=built(tmp_path,official,straight())
-    dst.write_text(dst.read_text()+'0 edited\n')
-    with pytest.raises(ValueError,match='model_sha256'):
-        check_asset(src,dst)
+def test_single_stretched_segment_is_a_valid_measurable_route(tmp_path_factory, official, subtests):
+    cases = ['ELECTRIC_CABLE','ELECTRIC_NXT_CABLE','TECHNIC_FLEX-SYSTEM_HOSE','TECHNIC_PNEUMATIC_HOSE']
+    for method in cases:
+        with subtests.test(method):
+            tmp_path = tmp_path_factory.mktemp('case')
+            source=hose(Endpoint((0,0,0),(1,0,0),up=(0,0,1)),Endpoint((400,0,0),(-1,0,0),up=(0,0,1)),method=method)
+            src,dst=built(tmp_path,official,source)
+            r=check_asset(src,dst,min_radius=15)
+            assert r['checks_passed']
+            assert r['measurements'][0]['polyline_length_ldu']==pytest.approx(400,abs=0.01)
 
 
 def test_intersections_at_ends_are_not_exempted(tmp_path,official):
@@ -250,15 +251,6 @@ def test_repeated_geometry_checks_do_not_pollute_source_diagnostics(tmp_path,off
         check_asset(src,dst,source_report=source_report)
 
 
-def test_existing_press_is_a_geometry_regression(tmp_path,official):
-    s=ROOT/'examples/pneumatic-press/hoses.ldr'
-    dst=tmp_path/'press.mpd'
-    flex.build(s,dst,official)
-    r=check_asset(s,dst,min_radius=15,min_separation=10)
-    assert r['checks_passed'],r['diagnostics']
-    assert len(r['measurements'])==3
-
-
 def test_cli_authors_then_checks_without_requiring_a_parts_library(tmp_path,monkeypatch):
     monkeypatch.delenv('LDRAW_DIR',raising=False)
     monkeypatch.delenv('LDRAWDIR',raising=False)
@@ -272,43 +264,29 @@ def test_cli_authors_then_checks_without_requiring_a_parts_library(tmp_path,monk
         run(args)
 
 
-@pytest.mark.parametrize('method',[t['name'].lower() for t in guide()['methods']])
-def test_every_installed_method_synthesis_fixture(tmp_path,official,method):
-    source=dict(lab().family_cases())[method]
-    assert check_text(source)['checks_passed']
-    if method=='brick_arc':
-        # Preserve the strict rigid rule even when the upstream renderer emits a reflection.
-        with pytest.raises(ValueError,match='assembly.nonrigid'):
-            built(tmp_path,official,source)
-        return
-    src,dst=built(tmp_path,official,source)
-    report=check_asset(src,dst)
-    assert report['checks_passed'],report['diagnostics']
-    assert len(report['measurements'])==1
+@pytest.mark.exhaustive
+def test_every_installed_method_synthesizes(tmp_path_factory,official,subtests):
+    cases=dict(lab().family_cases())
+    for method in [t['name'].lower() for t in guide()['methods']]:
+        with subtests.test(method):
+            tmp_path=tmp_path_factory.mktemp('case')
+            assert check_text(cases[method])['checks_passed']
+            if method=='brick_arc':
+                # Preserve the strict rigid rule even when the upstream renderer emits a reflection.
+                with pytest.raises(ValueError,match='assembly.nonrigid'):
+                    built(tmp_path,official,cases[method])
+                continue
+            src,dst=built(tmp_path,official,cases[method])
+            report=check_asset(src,dst)
+            assert report['checks_passed'],report['diagnostics']
+            assert len(report['measurements'])==1
 
 
-@pytest.mark.parametrize('name',[n for n,_ in lab().cases()])
-def test_actual_constraint_patterns_and_a_known_failure(tmp_path,official,name):
-    src,dst=built(tmp_path,official,dict(lab().cases())[name])
-    r=check_asset(src,dst,min_radius=15,tube_radius=5)
-    assert r['checks_passed'] == (name!='corner-6'),r['diagnostics']
-    if name=='corner-6': assert 'flex.bend' in codes(r)
-
-
-def test_bend_evidence_survives_rigid_rotation_and_translation(tmp_path,official):
-    from ldraw_tools.builder import rotation
-    from lsynth_nova.config import parse_type1
-    source=lab().corner(32)
-    src,dst=built(tmp_path,official,source)
-    baseline=check_asset(src,dst,min_radius=15)['measurements'][0]
-    r=np.array(rotation('y',37).rows) @ np.array(rotation('z',23).rows)
-    shift=np.array([123,-87,234])
-    lines=[]
-    for line in source.splitlines():
-        p=parse_type1(line)
-        lines.append(placement(p.type,r@p.offset+shift,r@p.orient,4) if p else line)
-    moved=tmp_path/'moved';moved.mkdir()
-    src,dst=built(moved,official,'\n'.join(lines)+'\n')
-    report=check_asset(src,dst,min_radius=15)
-    assert report['checks_passed'],report['diagnostics']
-    assert report['measurements'][0]['minimum_sampled_radius_ldu']==pytest.approx(baseline['minimum_sampled_radius_ldu'],abs=.1)
+def test_actual_constraint_patterns_and_a_known_failure(tmp_path_factory, official, subtests):
+    for name in [n for n,_ in lab().cases()]:
+        with subtests.test(name):
+            tmp_path = tmp_path_factory.mktemp('case')
+            src,dst=built(tmp_path,official,dict(lab().cases())[name])
+            r=check_asset(src,dst,min_radius=15,tube_radius=5)
+            assert r['checks_passed'] == (name!='corner-6'),r['diagnostics']
+            if name=='corner-6': assert 'flex.bend' in codes(r)

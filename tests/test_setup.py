@@ -1,7 +1,6 @@
 """Exercise the local installer without network access or global tool writes."""
 import os
 import re
-from pathlib import Path
 import shutil
 import subprocess
 import zipfile
@@ -241,10 +240,8 @@ def test_linux_setup_checks_tools_and_offers_to_install_them(tmp_path):
     log.unlink()
     result = run_setup(project, env, 'scripts/setup-linux.sh', '--check')
     assert result.returncode == 2 and not log.exists()
-
-
-def test_linux_setup_warns_without_a_display_and_rejects_unknown_processors(tmp_path):
-    project, commands, env = platform_project(tmp_path, uname='Linux', machine='x86_64', osrelease='6.1.0-generic')
+    # It warns without a display and rejects an unknown processor.
+    project, commands, env = platform_project(tmp_path / 'tools', uname='Linux', machine='x86_64', osrelease='6.1.0-generic')
     result = run_setup(project, env, 'scripts/setup-linux.sh', '--check')
     assert 'no display found' in result.stderr and 'Xvfb' in result.stderr
     result = run_setup(project, dict(env, DISPLAY=':0'), 'scripts/setup-linux.sh', '--check')
@@ -303,11 +300,13 @@ def test_check_renders_one_brick_with_the_leocad_it_found(tmp_path):
     call, *content = log.read_text().splitlines()
     assert call == f'{commands / "leocad"}|--library {project / "data/ldraw"} cad-check {model} --timeout 120'
     assert content[-1].strip() == '1 4 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat' and not model.parent.exists()
-
-
-def test_render_check_is_skipped_before_install_and_without_leocad(tmp_path):
-    project, commands, env = platform_project(tmp_path)
-    log = tmp_path / 'render.log'
+    # An installation ends with the same render.
+    result = run_setup(project, env, 'setup.sh', '--yes')
+    assert result.returncode == 0 and 'CORE RAN' in result.stdout
+    assert result.stdout.index('CORE RAN') < result.stdout.index('test render') < result.stdout.index('Setup finished')
+    # Before the installation, or without LeoCAD, there is nothing to render.
+    project, commands, env = platform_project(tmp_path / 'fresh')
+    log = tmp_path / 'fresh.log'
     executable(commands / 'leocad', 'exit 0\n')
     executable(project / 'ldraw-agent', f'echo called >> "{log}"\n')
     result = run_setup(project, env, 'setup.sh', '--check')
@@ -336,11 +335,3 @@ def test_failed_render_is_reported_with_platform_hints_and_a_failing_status(tmp_
     installed(project, commands, tmp_path / 'wsl.log', exit_code=0, report='{"checks_passed": false}')
     result = run_setup(project, env, 'setup.sh', '--check')
     assert result.returncode == 1 and 'renders through WSLg' in result.stdout and 'wsl --update' in result.stdout
-
-
-def test_successful_install_ends_with_a_passing_render(tmp_path):
-    project, commands, env = platform_project(tmp_path)
-    installed(project, commands, tmp_path / 'render.log')
-    result = run_setup(project, env, 'setup.sh', '--yes')
-    assert result.returncode == 0 and 'CORE RAN' in result.stdout
-    assert result.stdout.index('CORE RAN') < result.stdout.index('test render') < result.stdout.index('Setup finished')

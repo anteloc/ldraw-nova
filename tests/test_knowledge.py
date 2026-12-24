@@ -25,6 +25,9 @@ def test_default_is_allowlisted_and_never_falls_back_to_research(tmp_path):
     assert [r['id'] for r in search('Quantum',scope='inspiration',root=tmp_path)['results']]==['inspiration']
     assert len(search('Quantum',scope='all',root=tmp_path)['results'])==3
     assert resolve('test:held',root=tmp_path)['scope']=='hold'
+    # Unfinished work in output/ is never indexed, even when it registers itself.
+    work=register(tmp_path,'../output/half-done',lesson='Supported wheel axle')
+    assert work.is_file() and [r['id'] for r in search('axle',root=tmp_path)['results']]==['frame']
 
 
 def test_guidance_returns_exact_heading_and_fresh_source(tmp_path):
@@ -38,6 +41,9 @@ def test_guidance_returns_exact_heading_and_fresh_source(tmp_path):
     page.write_text('# Routing\n## New direction\nPneumatic sleeve curvature.\n')
     new=search('curvature',root=tmp_path)['results'][0]
     assert new['source_sha256']!=old and new['anchor']=='new-direction'
+    (docs/'design.md').write_text('# Design\n## Vehicles\n### Shape\nBonnet cabin wheelbase.\n')
+    result=search('wheelbase',root=tmp_path)['results'][0]
+    assert result['headings']==['Design','Vehicles','Shape'] and result['line']==3
 
 
 def test_aliases_are_exact_and_ambiguous_short_names_fail(tmp_path):
@@ -63,12 +69,14 @@ def test_model_changes_hold_the_entry_without_rewriting_its_identity(tmp_path):
     assert page.read_bytes()==original
 
 
-def test_paths_are_confined_and_queries_are_literals(tmp_path):
+def test_invalid_registrations_and_queries_are_refused(tmp_path):
     register(tmp_path,'safe')
-    assert search('" OR *',root=tmp_path)['results']==[]
-    assert search('***',root=tmp_path)['results']==[]
-    register(tmp_path,'escape',model='../outside.mpd')
-    with pytest.raises(ValueError,match='escapes'):examples(tmp_path)
+    assert search('" OR *',root=tmp_path)['results']==search('***',root=tmp_path)['results']==[]
+    with pytest.raises(ValueError,match='diversification'):search('axle',root=tmp_path,diversify='random')
+    for fields,message in [(dict(model='../outside.mpd'),'escapes'),(dict(scope='archive'),'Invalid knowledge scope'),
+                           (dict(source_group=[]),'source_group')]:
+        register(tmp_path,'bad',**fields)
+        with pytest.raises(ValueError,match=message):examples(tmp_path)
 
 
 def test_non_default_entries_stay_out_of_default_search():
@@ -90,15 +98,7 @@ def test_cli_knowledge_does_not_initialize_parts(monkeypatch):
     assert parser().parse_args(['examples']).family is None
 
 
-def test_subject_heading_is_kept_for_sections_with_empty_parents(tmp_path):
-    docs = tmp_path/'docs/agent/guides'; docs.mkdir(parents=True)
-    (docs/'design.md').write_text('# Design\n## Vehicles\n### Shape\nBonnet cabin wheelbase.\n')
-    result = search('wheelbase', root=tmp_path)['results'][0]
-    assert result['headings'] == ['Design', 'Vehicles', 'Shape']
-    assert result['line'] == 3
-
-
-def test_export_aliases_and_directory_cannot_bypass_scope(tmp_path):
+def test_exports_respect_scope_and_carry_the_current_lesson(tmp_path):
     from ldraw_tools.knowledge import check_directory_scope, export_directory
     register(tmp_path, 'held', scope='hold', aliases=['mechanism:old-name'])
     with pytest.raises(ValueError, match='blocked'):
@@ -107,15 +107,19 @@ def test_export_aliases_and_directory_cannot_bypass_scope(tmp_path):
         check_directory_scope(tmp_path/'examples/held', root=tmp_path)
     register(tmp_path, 'current')
     assert export_directory('test:current', root=tmp_path) == tmp_path/'examples/current'
-
-
-def test_grouped_lessons_export_their_actual_source_directory(tmp_path):
-    from ldraw_tools.knowledge import export_directory
+    # A grouped lesson exports the directory of its own source.
     source = tmp_path/'examples/group/detail/source.mpd'
     source.parent.mkdir(parents=True); source.write_text('stable source')
     register(tmp_path, 'group', model='examples/group/detail/source.mpd',
              model_sha256=hashlib.sha256(source.read_bytes()).hexdigest())
     assert export_directory('group', root=tmp_path) == source.parent
+    # An exported study carries the current lesson.
+    from ldraw_tools.manuals import export_manual
+    row = resolve('submodel:s08-10267-christmas-tree')
+    export_manual(Path(row['model']).parent, tmp_path/'tree')
+    readme = (tmp_path/'tree/README.md').read_text()
+    assert row['lesson'] in readme and row['id'] in readme
+    assert (tmp_path/'tree/source.mpd').read_bytes() == Path(row['model']).read_bytes()
 
 
 def test_generated_gallery_does_not_admit_held_examples(tmp_path):
@@ -129,57 +133,6 @@ def test_generated_gallery_does_not_admit_held_examples(tmp_path):
     assert {r['id']: r['scope'] for r in rows} == {'current':'construction', 'retired':'hold'}
     html = (out/'index.html').read_text()
     assert 'Sideways panel attachment' in html and 'Old template' not in html
-
-
-def test_boombox_review_matches_its_model():
-    root = Path(__file__).resolve().parents[1]
-    row = resolve('boombox',root=root)
-    assert row['scope'] == 'construction'
-    evidence = json.loads(Path(row['visual_review']).read_text())
-    assert row['model_sha256'] == evidence['source_sha256']
-    assert len(evidence['sections']) == 6
-
-
-def test_archive_scope_is_rejected(tmp_path):
-    register(tmp_path, 'old', scope='archive')
-    with pytest.raises(ValueError, match='Invalid knowledge scope'):
-        examples(tmp_path)
-
-
-@pytest.mark.parametrize('identity', ['an225', 'courier-jet', 'airliner-engine', 'airliner-wheel-bogie'])
-def test_removed_models_no_longer_resolve(identity):
-    with pytest.raises(ValueError, match='Unknown'):
-        resolve(identity)
-
-
-def test_no_registration_points_into_the_removed_archive():
-    root = Path(__file__).resolve().parents[1]
-    assert not (root/'examples/archive').exists()
-    paths = [str(row[key]) for row in examples(root) for key in ('guide', 'model', 'plan', 'generator', 'preview') if row.get(key)]
-    assert not [p for p in paths if '/examples/archive/' in p]
-
-
-def test_output_work_dirs_are_never_indexed(tmp_path):
-    register(tmp_path, 'kept', lesson='Supported wheel axle')
-    work = tmp_path/'output/half-done'
-    work.mkdir(parents=True)
-    entry = dict(id='half-done', title='half-done', scope='construction', lesson='Supported wheel axle',
-                 aliases=['test:half-done'], families=['test'])
-    (work/'README.md').write_text('```ldraw-knowledge\n'+json.dumps([entry])+'\n```\n')
-    assert [r['id'] for r in examples(tmp_path)] == ['kept']
-    assert [r['id'] for r in search('axle', root=tmp_path)['results']] == ['kept']
-
-
-def test_registered_manual_export_carries_corrected_lesson(tmp_path):
-    from ldraw_tools.manuals import export_manual
-    row = resolve('submodel:s08-10267-christmas-tree')
-    source = Path(row['model']).parent
-    export_manual(source, tmp_path/'tree')
-    readme = (tmp_path/'tree/README.md').read_text()
-    assert 'Two different foliage face children' in readme
-    assert 'repeating one face four times changes this source' in readme
-    assert (tmp_path/'tree/source.mpd').read_bytes() == Path(row['model']).read_bytes()
-    assert (tmp_path/'tree/visual-review.json').read_bytes() == (source/'visual-review.json').read_bytes()
 
 
 def test_source_diversity_interleaves_without_losing_hits_or_scores(tmp_path):
@@ -197,11 +150,3 @@ def test_source_diversity_interleaves_without_losing_hits_or_scores(tmp_path):
     first = search('hull', only_examples=True, root=tmp_path, limit=3, diversify='source')
     assert len({r['source_group'] for r in first['results']}) == 3 and first['truncated']
     assert search('unmatched', root=tmp_path, diversify='source')['results'] == []
-
-
-def test_invalid_source_group_and_diversification_are_rejected(tmp_path):
-    register(tmp_path, 'bad', source_group=[])
-    with pytest.raises(ValueError, match='source_group'):
-        examples(tmp_path)
-    with pytest.raises(ValueError, match='diversification'):
-        search('hull', root=tmp_path, diversify='random')

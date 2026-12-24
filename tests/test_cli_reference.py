@@ -6,9 +6,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_command_reference_is_current():
-    result = subprocess.run([sys.executable, 'scripts/cli_reference.py', '--check'], cwd=ROOT, capture_output=True, text=True)
-    assert result.returncode == 0, result.stdout + result.stderr
+def test_generated_reference_pages_are_current(subtests):
+    for script in ('cli_reference', 'technic_parts_reference', 'parts_shelf_board'):
+        with subtests.test(script):
+            result = subprocess.run([sys.executable, f'scripts/{script}.py', '--check'], cwd=ROOT, capture_output=True, text=True)
+            assert result.returncode == 0, result.stdout + result.stderr
 
 
 def test_specialist_commands_are_hidden_from_help_but_still_run():
@@ -17,15 +19,3 @@ def test_specialist_commands_are_hidden_from_help_but_still_run():
     assert '    build ' in listed and '    review ' in listed and '    matrix ' not in listed
     result = subprocess.run([sys.executable, '-m', 'ldraw_tools.cli', 'matrix', 'y', '90'], cwd=ROOT, capture_output=True, text=True)
     assert result.returncode == 0
-
-
-def test_technic_parts_reference_is_current():
-    result = subprocess.run([sys.executable, 'scripts/technic_parts_reference.py', '--check'], cwd=ROOT,
-                            capture_output=True, text=True)
-    assert result.returncode == 0, result.stdout + result.stderr
-
-
-def test_parts_shelf_page_is_current():
-    result = subprocess.run([sys.executable, 'scripts/parts_shelf_board.py', '--check'], cwd=ROOT,
-                            capture_output=True, text=True)
-    assert result.returncode == 0, result.stdout + result.stderr

@@ -1,6 +1,5 @@
 """Small reproductions of the tiger's surface and the competing edits on a roof."""
 from collections import Counter
-import json
 
 import pytest
 from ldraw import Model, Piece, Vector
@@ -28,52 +27,55 @@ def selected(report):
     return candidates
 
 
-@pytest.mark.parametrize('name', SLOPES)
-def test_reviewed_profiles(official, name):
-    profile = SLOPES[name]
-    parts = [Piece.place(code+'.dat', colour=15, position=Vector(100*i,0,0))
-             for i, code in enumerate(profile.widths)]
-    scene = design.inspect_connections(Model.from_pieces(parts, name='profiles.ldr'), official)
-    assert len(scene.occurrences) == len(parts)
-    assert all(slope_matches(item) for item in scene.occurrences)
-    # A member's origin need not be at its geometric centre.
-    pair = [Piece.place(profile.widths[0]+'.dat', colour=15, position=Vector(x,0,0)) for x in (-10,10)]
-    items = design.inspect_connections(Model.from_pieces(pair, name='pair.ldr'), official)
-    run, = discover(dict(enumerate(items.occurrences)), design.profiles(), Counter())
-    assert run.target['ref'] == profile.widths[1]+'.dat'
-    assert run.target['at'] == [0,0,0]
+def test_reviewed_profiles(official, subtests):
+    for name in SLOPES:
+        with subtests.test(name):
+            profile = SLOPES[name]
+            parts = [Piece.place(code+'.dat', colour=15, position=Vector(100*i,0,0))
+                     for i, code in enumerate(profile.widths)]
+            scene = design.inspect_connections(Model.from_pieces(parts, name='profiles.ldr'), official)
+            assert len(scene.occurrences) == len(parts)
+            assert all(slope_matches(item) for item in scene.occurrences)
+            # A member's origin need not be at its geometric centre.
+            pair = [Piece.place(profile.widths[0]+'.dat', colour=15, position=Vector(x,0,0)) for x in (-10,10)]
+            items = design.inspect_connections(Model.from_pieces(pair, name='pair.ldr'), official)
+            run, = discover(dict(enumerate(items.occurrences)), design.profiles(), Counter())
+            assert run.target['ref'] == profile.widths[1]+'.dat'
+            assert run.target['at'] == [0,0,0]
 
 
-@pytest.mark.parametrize('n,savings', [(4,3), (13,9)])
-def test_tiger_run(tmp_path, official, n, savings):
-    path = plan_file(tmp_path/'tiger.json', strip(n))
-    original = path.read_bytes()
-    report = design.lint(path, official)
-    assert report['validation']['checks_passed']
-    assert Counter(len(c['placements']) for c in report['candidates']) == {2:n-1, 3:n-2, 4:n-3}
-    assert all(c['rule'] == SLOPE for c in report['candidates'])
-    if report['reasons'].get('incomplete_replacement_geometry_or_connectors'):
-        # Older shadow releases expose only 1x2 replacements.
-        assert all(c['status']=='unassessed' for c in report['candidates'] if len(c['placements'])>2)
-        assert report['optimization']['parts_saved'] == n//2
-        return
-    assert report['optimization']['parts_saved'] == savings
-    assert report['optimization']['resulting_parts'] == n+1-savings
-    assert report['optimization']['combined']['status'] == 'checked'
-    ids = [p['id'] for c in selected(report) for p in c['placements']]
-    assert len(ids) == len(set(ids)) == 4*(n//4)
-    for candidate in selected(report):
-        assert candidate['replacement']['ref'] == '7835.dat'
-        assert candidate['visual_impact'] == 'visible_seam'
-        ev, = candidate['evidence']
-        assert ev['occupied_sites_before'] == ev['occupied_sites_after'] == 4
-        assert ev['lost_sites'] == ev['gained_sites'] == 0
-        assert len(ev['seams']) == 3
-    if n == 4:
-        assert all(c['selected'] or c['alternative_to'] for c in report['candidates'])
-        assert report == design.lint(path, official, reference=True)
-    assert path.read_bytes() == original
-    assert lint_summary(report, quiet=True)['optimization']['parts_saved'] == savings
+def test_tiger_run(tmp_path_factory, official, subtests):
+    for n, savings in [(4,3), (13,9)]:
+        with subtests.test(f'{n} slopes'):
+            tmp_path = tmp_path_factory.mktemp('case')
+            path = plan_file(tmp_path/'tiger.json', strip(n))
+            original = path.read_bytes()
+            report = design.lint(path, official)
+            assert report['validation']['checks_passed']
+            assert Counter(len(c['placements']) for c in report['candidates']) == {2:n-1, 3:n-2, 4:n-3}
+            assert all(c['rule'] == SLOPE for c in report['candidates'])
+            if report['reasons'].get('incomplete_replacement_geometry_or_connectors'):
+                # Older shadow releases expose only 1x2 replacements.
+                assert all(c['status']=='unassessed' for c in report['candidates'] if len(c['placements'])>2)
+                assert report['optimization']['parts_saved'] == n//2
+                continue
+            assert report['optimization']['parts_saved'] == savings
+            assert report['optimization']['resulting_parts'] == n+1-savings
+            assert report['optimization']['combined']['status'] == 'checked'
+            ids = [p['id'] for c in selected(report) for p in c['placements']]
+            assert len(ids) == len(set(ids)) == 4*(n//4)
+            for candidate in selected(report):
+                assert candidate['replacement']['ref'] == '7835.dat'
+                assert candidate['visual_impact'] == 'visible_seam'
+                ev, = candidate['evidence']
+                assert ev['occupied_sites_before'] == ev['occupied_sites_after'] == 4
+                assert ev['lost_sites'] == ev['gained_sites'] == 0
+                assert len(ev['seams']) == 3
+            if n == 4:
+                assert all(c['selected'] or c['alternative_to'] for c in report['candidates'])
+                assert report == design.lint(path, official, reference=True)
+            assert path.read_bytes() == original
+            assert lint_summary(report, quiet=True)['optimization']['parts_saved'] == savings
 
 
 def test_roof_preserves_authored_seats(official):
@@ -104,16 +106,17 @@ def test_mixed_widths_and_rotated_copies(tmp_path, official):
         assert r['optimization']['combined']['occupied_sites'] == 8
 
 
-@pytest.mark.parametrize('change', [dict(yaw=180), dict(yaw=90), dict(at=[-10,-8,0]),
-                                    dict(at=[-30,0,20]), dict(at=[-9.99,0,0])])
-def test_slope_must_be_flush_and_parallel(tmp_path, official, change):
-    module = strip(2)
-    module['steps'][1][1].update(change)
-    r = design.lint(plan_file(tmp_path/'misaligned.json', module), official)
-    assert r['validation']['checks_passed'] and not r['candidates']
-
-
-def test_colour_and_step_at_end_of_run(tmp_path, official):
+def test_a_run_ends_at_a_shift_a_colour_or_a_step(tmp_path_factory, official, subtests):
+    cases = [dict(yaw=180), dict(yaw=90), dict(at=[-10,-8,0]),
+                                        dict(at=[-30,0,20]), dict(at=[-9.99,0,0])]
+    for change in cases:
+        with subtests.test(str(change)):
+            tmp_path = tmp_path_factory.mktemp('case')
+            module = strip(2)
+            module['steps'][1][1].update(change)
+            r = design.lint(plan_file(tmp_path/'misaligned.json', module), official)
+            assert r['validation']['checks_passed'] and not r['candidates']
+    tmp_path = tmp_path_factory.mktemp('ends')
     module = strip()
     module['steps'][1][-1]['colour'] = 1
     r = design.lint(plan_file(tmp_path/'colour.json', module), official)

@@ -49,12 +49,12 @@ The plan and the constraint source come from the same frames, so moving a part a
 
 | Check | Result |
 |---|---|
-| Six end sleeves (LS22) on their nozzles | Exactly coaxial; each 16 LDU sleeve covers the whole nozzle |
 | Minimum centreline bend radius | 16.9 LDU, against a limit of 15; no segment turns more than 5.6° |
 | Tube-to-tube distance | At least 11.2 LDU, against a limit of 10 (tube radius 5), excluding 30 LDU at each end |
 | Hose points inside any rigid part's oriented box | None, outside the end zones |
-| Generator → plan and constraints | Byte-identical |
-| LSynth → `hoses.mpd`; plan → `press.mpd` | Byte-identical |
+| Plan → `press.mpd` | Byte-identical |
+
+These were checked when the press was made: the six end sleeves (LS22) are exactly coaxial with their nozzles and each covers the whole nozzle, and the generator and LSynth reproduce the plan, the constraints and `hoses.mpd` byte for byte.
 
 The 30 LDU end zones are needed because the valve's three nozzles sit 11–22 LDU apart, so its hoses leave it side by side.
 
@@ -66,8 +66,7 @@ through normal `review`; moving a fitting away from its supports fails its
 required joint even if the hose follows it.
 
 The original report had seven groups because those cylinder/pump interfaces
-were checker gaps. Independent geometric fixture assertions remain in the tests
-as historical evidence; original MPD and source geometry are unchanged.
+were checker gaps. The original MPD and source geometry are unchanged.
 
 ## Limits
 

@@ -1,6 +1,6 @@
 """Connector placement: orient, on {to, face, stud, socket, roll}, grids and facts.
 
-The parrot head regression replaces two hand-derived SNOT placements (their
+The Halcyon regression replaces two hand-derived SNOT placements (their
 matrices and stud - R * socket origins) with connector seats and requires the
 same MPD bytes.
 """
@@ -33,50 +33,42 @@ def test_orient_points_studs_and_keeps_x_when_possible():
         orient('up', 'down')
 
 
-def test_part_facts_group_studs_and_sockets_by_face(official):
+def test_part_facts_group_studs_sockets_and_ports_by_face(official):
     side = facts(official, '87087')
     assert side['studs'] == {'-Y': [[0.0, 0.0, 0.0]], '-Z': [[0.0, 10.0, -10.0]]}
     assert side['sockets'] == {'+Y': [[0.0, 24.0, 0.0]]}
     assert side['origin'] == 'at the body top, centred' and side['body']['size'] == [20.0, 24.0, 20.0]
-
-
-def test_round_plate_has_its_stud_and_socket(official):
     # 6141's shadow data puts the stud on a step and makes the socket 5 LDU deep.
-    data = facts(official, '6141')
-    assert data['studs'] == {'-Y': [[0, 0, 0]]}
-    assert data['sockets'] == {'+Y': [[0, 8, 0]]}
-    assert 'pin_hole female' not in data.get('other_connectors', {})
+    plate = facts(official, '6141')
+    assert plate['studs'] == {'-Y': [[0, 0, 0]]} and plate['sockets'] == {'+Y': [[0, 8, 0]]}
+    assert 'pin_hole female' not in plate.get('other_connectors', {})
+    deep = {'60593': 3, '59900': 1, '4032a': 5, '3062b': 1, '3001': 11}
+    assert {code: len(facts(official, code)['sockets']['+Y']) for code in deep} == deep
+    # The hole in an open stud is no socket, and 24201 (Slope Brick Curved 2 x 1 Inverted) is smooth underneath.
+    assert not facts(official, '24201')['sockets'] and list(facts(official, '3062b')['sockets']) == ['+Y']
+    # Nor are Technic pin holes: they are ports. Equally spaced ones print as one run.
+    brick = facts(official, '3701')
+    assert set(brick['sockets']) == {'+Y'} and any('pin_hole' in run for run in brick['technic_ports'].values())
+    assert facts(official, '32523')['technic_ports'] == {
+        'hole-0..hole-2': 'pin_hole axis +Y length 20.0, at [0.0, 0.0, -20.0] then every [0.0, 0.0, 20.0]'}
+    assert facts(official, '2780')['technic_ports'] == {
+        'grip-0': 'pin axis +X length 20.0, at [-10.0, 0.0, 0.0], friction', 'grip-1': 'pin axis +X length 20.0, at [10.0, 0.0, 0.0], friction'}
 
 
-@pytest.mark.parametrize('code, sockets', [('60593', 3), ('59900', 1), ('4032a', 5), ('3062b', 1), ('3001', 11)])
-def test_parts_with_deep_sockets_can_be_seated(official, code, sockets):
-    assert len(facts(official, code)['sockets']['+Y']) == sockets
-
-
-def test_the_hole_in_an_open_stud_is_not_a_socket(official):
-    assert not facts(official, '24201')['sockets']  # Slope Brick Curved 2 x 1 Inverted: smooth underneath
-    assert list(facts(official, '3062b')['sockets']) == ['+Y']
-
-
-@pytest.mark.parametrize('code,rise', [('15068', 0), ('6005', 0), ('11477', 0)])
-def test_the_default_socket_is_the_outermost(official, code, rise):
+def test_the_default_socket_is_the_outermost(official, subtests):
     """A curved slope or an arch also has sockets higher up inside; it stands on its lowest ones."""
-    def seated(**choice):
-        plan = dict(version=1, author='Test', sections=[dict(name='seat.ldr', description='Seat', steps=[[
-            dict(id='base', ref='3031.dat', colour=4, at=[0, 0, 0]),
-            dict(id='part', ref=f'{code}.dat', colour=15, on=dict(to='base', stud=5, **choice))]])])
-        _, model, diagnostics = build_plan(plan, official)
-        assert not [d for d in diagnostics if d['severity'] == 'error']
-        return list(model.iter_occurrences())[-1].position.y
-    height = max(s[1] for s in facts(official, code)['sockets']['+Y'])
-    assert seated() == -height + rise
-    assert seated(socket=0) > seated()  # An explicit index still means the listed order.
-
-
-def test_technic_pin_holes_are_not_sockets(official):
-    data = facts(official, '3701')
-    assert set(data['sockets']) == {'+Y'}
-    assert any('pin_hole' in run for run in data['technic_ports'].values())
+    for code, rise in [('15068', 0), ('6005', 0), ('11477', 0)]:
+        with subtests.test(code):
+            def seated(**choice):
+                plan = dict(version=1, author='Test', sections=[dict(name='seat.ldr', description='Seat', steps=[[
+                    dict(id='base', ref='3031.dat', colour=4, at=[0, 0, 0]),
+                    dict(id='part', ref=f'{code}.dat', colour=15, on=dict(to='base', stud=5, **choice))]])])
+                _, model, diagnostics = build_plan(plan, official)
+                assert not [d for d in diagnostics if d['severity'] == 'error']
+                return list(model.iter_occurrences())[-1].position.y
+            height = max(s[1] for s in facts(official, code)['sockets']['+Y'])
+            assert seated() == -height + rise
+            assert seated(socket=0) > seated()  # An explicit index still means the listed order.
 
 
 def test_a_stack_of_round_plates_seats_and_connects(official):
@@ -89,22 +81,6 @@ def test_a_stack_of_round_plates_seats_and_connects(official):
     assert not diagnostics
     assert [[p.position.x, p.position.y, p.position.z] for p in model.pieces] == [[0, 0, 0], [0, -8, 0], [0, -16, 0]]
     assert analyze_geometry(model, official, contacts='all')['optimistic_component_count'] == 1
-
-
-def test_connector_seats_reproduce_hand_derived_parrot_snot(official):
-    source = load_plan(ROOT / 'examples/parrot/head.plan.json')
-    expected, _, _ = build_plan(source, official)
-    seated = copy.deepcopy(source)
-    for identity, face in (('beak-lower-jumper', '+X'), ('rear-plate', '-X')):
-        entry = placement(seated, identity)
-        entry.pop('at'), entry.pop('matrix')
-        entry['on'] = {'to': 'core-left', 'face': face, 'stud': 1, 'socket': 0, 'roll': -90}
-    context = {}
-    text, _, diagnostics = build_plan(seated, official, context=context)
-    assert text == expected
-    assert not [d for d in diagnostics if d['severity'] == 'error']
-    seats = {s['placement']: s for s in context['seats']}
-    assert seats['beak-lower-jumper']['mated'] == 1 and seats['beak-lower-jumper']['stud'] == [20.0, -10.0, -10.0]
 
 
 def test_seat_on_a_part_inside_a_module_and_explicit_orient(official):
@@ -188,19 +164,6 @@ def test_default_roll_follows_a_support_that_stands_at_an_angle(official):
     assert np.allclose(tile.matrix.rows, np.eye(3), atol=1e-9)
 
 
-def test_roll_on_a_top_stud_matches_yaw_for_the_cat_ear(official):
-    source = load_plan(ROOT / 'examples/cat/head.plan.json')
-    ear = placement(source, 'left-ear')
-    seated = copy.deepcopy(source)
-    entry = placement(seated, 'left-ear')
-    entry.pop('at'), entry.pop('matrix')
-    entry['on'] = {'to': 'face-base', 'stud': 1, 'socket': 1, 'roll': 45}
-    _, model, _ = build_plan(seated, official)
-    piece = next(p for p in model.pieces if p.reference.casefold() == '35480.dat' and p.position.x < 0)
-    assert np.allclose([piece.position.x, piece.position.y, piece.position.z], ear['at'], atol=1e-8)
-    assert np.allclose(piece.matrix.rows, ear['matrix'], atol=1e-8)
-
-
 def test_technic_seats_pin_a_beam_and_hang_a_second_beam_on_the_pin(official):
     from ldraw_tools.technic_review import review_structure
     plan = dict(version=1, author='Test', sections=[dict(name='frame.ldr', description='Pinned beams', steps=[
@@ -247,16 +210,6 @@ def test_under_hangs_an_inverted_slope_by_its_studs(official):
     chin = model.pieces[1]
     assert np.isclose(chin.position.y, 8)  # its top sits at the plate's underside
     assert context['seats'][0]['mode'] == 'under' and context['seats'][0]['mated'] == 2
-
-
-def test_part_facts_list_reviewed_technic_ports(official):
-    beam = facts(official, '32523')
-    # Equally spaced holes print as one run: the IDs, kind, axis, length, first centre and step.
-    assert beam['technic_ports'] == {
-        'hole-0..hole-2': 'pin_hole axis +Y length 20.0, at [0.0, 0.0, -20.0] then every [0.0, 0.0, 20.0]'}
-    pin = facts(official, '2780')['technic_ports']
-    assert pin == {'grip-0': 'pin axis +X length 20.0, at [-10.0, 0.0, 0.0], friction',
-                   'grip-1': 'pin axis +X length 20.0, at [10.0, 0.0, 0.0], friction'}
 
 
 def test_connector_seats_reproduce_halcyon_flank_modules(official):

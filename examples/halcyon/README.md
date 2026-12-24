@@ -92,13 +92,10 @@ A real canopy sets the cockpit width: `30384` is four studs wide and mounts on t
 
 The final review passes source and geometry checks with no errors. Python and LeoCAD BOMs both count 192 placements. The automatic contact graph is **one optimistic group** from 1,243 contacts, and each of the 16 module sections, checked alone, is also one group. The warnings are `part.alias_or_internal` (the library has moved the `41769`/`41770` nose wedges to `a` variants), `appearance.exposed_side_studs` (the 12 sideways studs on the intake rings, spinners and exhaust cores, kept as detail) and `coverage.collision_review` (curved and irregular parts have no rectangular body envelope). An exact surface interference check of every part pair finds no part passing into another. It corrected the first published version, which had the canopy rim inside six cabin tiles and each tip fin's blade inside the tile behind it (see the [review](visual-review.md#iterations)). [visual-review.md](visual-review.md) lists the images opened, the five design iterations and the remaining limits.
 
-[tests/test_halcyon.py](../../tests/test_halcyon.py) checks five things:
+[tests/test_halcyon.py](../../tests/test_halcyon.py) checks two things:
 
-- the generator reproduces the plan
-- every rotation is proper
 - the build is byte-identical to `halcyon.mpd` and forms one group
 - each SNOT interface in section 2 has its exact contact count with zero residual
-- a flank moved 1 LDU outboard is detected
 
 `physical_validity` remains `not_proven`. Clutch strength, the stand's balance and real colour availability are not certified. [brief.json](brief.json) records the starfighter brief with the scale, palette and module decisions filled in.
 

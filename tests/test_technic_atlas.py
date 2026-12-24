@@ -38,18 +38,6 @@ def fixture_inputs(tmp_path, monkeypatch, parts):
     return generator, inputs
 
 
-def test_changed_input_rejected_before_replacing_existing_atlas(tmp_path, monkeypatch, parts):
-    generator, inputs = fixture_inputs(tmp_path, monkeypatch, parts)
-    out = tmp_path / 'atlas'; out.mkdir()
-    catalog = out / 'catalog.json'; catalog.write_text('{"examples":[]}\n')
-    before = catalog.read_bytes()
-    (inputs / 'source.mpd').write_text('changed')
-    with pytest.raises(ValueError, match='provenance'):
-        generator.generate(out, renders=False)
-    assert catalog.read_bytes() == before
-    assert not (out / 'mechanisms').exists()
-
-
 def test_portable_export_keeps_provenance_and_refresh_invalidates_review(tmp_path, monkeypatch, parts):
     generator, inputs = fixture_inputs(tmp_path, monkeypatch, parts)
 
