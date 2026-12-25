@@ -183,6 +183,6 @@ The parts the official Technic sets use most, by role, with the ports that `on` 
 | `55981` | Wheel Rim 14 x 18 with Holes on Both Sides (Needs Work) | hole-0..hole-1 pin hole Z 20 at [0, 0, -10] step [0, 0, 20] | 58 |
 | `4266` | Wheel Rim 20 x 30 Smooth with 6 Pinholes | hole-0..hole-1 pin hole Z 20 at [-20, 0, -15] step [10, -17.32, 0]; hole-2 pin hole Z 20 at [-10, 17.32, -15]; hole-3 axle hole Z 20 at [0, 0, 1.75]; hole-4..hole-5 pin hole Z 20 at [10, -17.32, -15] step [0, 34.64, 0]; hole-6 pin hole Z 20 at [20, 0, -15] | 41 |
 | `15038` | Wheel Rim 34 x 56 with 6 Spokes and 6 Pegholes | hole-0 pin hole Z 20 at [0, -20, -3]; hole-1 axle hole Z 20 at [0, 0, -13]; hole-2 pin hole Z 20 at [0, 20, -3] | 38 |
+| `6580a` | Wheel Rim 23 x 22 Offroad with Axlehole | hole-0 axle hole Z 20 at [0, 0, 11] | 34 |
 | `57520` | Technic Sprocket Wheel 25.4 | hole-0 axle hole Z 20 at [0, 0, 0] | 28 |
 | `56908` | Wheel Rim 26 x 43 with 6 Spokes and 6 Pegholes | hole-0 pin hole Z 20 at [0, -20, 0]; hole-1 axle hole Z 20 at [0, 0, -10]; hole-2 pin hole Z 20 at [0, 20, 0] | 27 |
-| `57519` | Technic Sprocket Wheel 40.4 | hole-0..hole-1 pin hole Z 20 at [0, -20, 0] step [-17.32, 10, 0]; hole-2 pin hole Z 20 at [17.32, -10, 0]; hole-3 axle hole Z 20 at [0, 0, 0]; hole-4..hole-5 pin hole Z 20 at [-17.32, 10, 0] step [34.64, 0, 0]; hole-6 pin hole Z 20 at [0, 20, 0] | 24 |
