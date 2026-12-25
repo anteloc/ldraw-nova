@@ -43,11 +43,11 @@ def script(template, model, outdir, title, author, section=None):
             .replace('AI-CREDIT', plain(f'{model.name}, by {author}', 110)))
 
 
-def start_design(folder, floors):
-    """Write the missing scripts of a design: {file name: starting script}."""
-    wanted = {'_sheet.py': '_sheet.py', 'design.py': 'building.py' if floors else 'design.py', 'features.py': 'features.py'}
-    if floors:
-        wanted['floors.py'] = 'floors.py'
+def start_design(folder, floors, details):
+    """Write the missing scripts of a design: a sketch to agree on first and, once wanted, the sheets of its details."""
+    wanted = {'_sheet.py': '_sheet.py', 'design.py': 'building.py' if floors else 'design.py'}
+    if details:
+        wanted |= {name: name for name in ('features.py', *(['floors.py'] if floors else []))}
     folder.mkdir(parents=True, exist_ok=True)
     created = [folder / name for name in wanted if not (folder / name).exists()]
     for target in created:
@@ -84,7 +84,7 @@ def draw_folder(folder, library, timeout):
     return sheets, not any('error' in sheet for sheet in sheets)
 
 
-def schematics(source, library, *, outdir=None, sections=(), floors=False, timeout=600):
+def schematics(source, library, *, outdir=None, sections=(), floors=False, details=False, timeout=600):
     """Draw a design folder or a built model, after writing the scripts it lacks; (report, exit status)."""
     source = Path(source).expanduser().resolve()
     if source.is_dir() or not source.suffix:
@@ -92,12 +92,14 @@ def schematics(source, library, *, outdir=None, sections=(), floors=False, timeo
             raise ValueError(f'{source.name}/ holds a model: name the file ({models[0].name}) or a design folder of its own')
         if outdir or sections:
             raise ValueError('--outdir and --section are for models; a design is drawn in its own folder')
-        created = start_design(source, floors)
+        created = start_design(source, floors, details)
         sheets, passed = draw_folder(source, library, timeout)
         return dict(checks_passed=passed, output=str(source), created=created, sheets=sheets,
                     next='Fix the scripts named under error and rerun' if not passed
-                    else 'Replace the example in design.py with your subject and rerun' if created
-                    else 'Open every image, compare it with the brief and fix design.py'), 0 if passed else 1
+                    else 'Replace the example in design.py with a sketch of your subject and rerun' if str(source / 'design.py') in created
+                    else 'Open every image, compare it with the brief and fix design.py' if (source / 'features.py').exists()
+                    else 'Open the image. Once outline and main sizes are right, stop and show it; '
+                         'add details only after approval, with --details'), 0 if passed else 1
     model = source
     if model.suffix.lower() not in {'.mpd', '.ldr'}:
         raise ValueError('Schematics are drawn from a built .mpd or .ldr model, or from a design folder')

@@ -13,7 +13,7 @@ Search roles, compare different constructions and inspect actual part dimensions
 
 ## Architecture
 
-Use architecture-specific motifs only for buildings. Record massing, storey heights, entrance hierarchy, roof shapes, recessed glazing, supported projections and a legible street/landscape relationship. Keep quieter walls beside focal details. The [Copper Lane brief](../../../examples/copper-lane/design-brief.json) and [review](../../../examples/copper-lane/visual-review.md) are one worked example, not a universal design.
+Start a building with a [sketch of its rooms and outline](../cards/design.md), and show it before going on. Use architecture-specific motifs only for buildings. Record massing, storey heights, entrance hierarchy, roof shapes, recessed glazing, supported projections and a legible street/landscape relationship. Keep quieter walls beside focal details. The [Copper Lane brief](../../../examples/copper-lane/design-brief.json) and [review](../../../examples/copper-lane/visual-review.md) are one worked example, not a universal design.
 
 Choose the construction of walls, floors and roofs in this order:
 

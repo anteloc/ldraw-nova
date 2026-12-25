@@ -1,18 +1,19 @@
 # Design card
 
-A new model is first drawn as an ordinary CAD drawing, in studs, bricks and LDU but without parts, and then built from it.
+A new model is first sketched and shown, then detailed only as far as needed, and then built. Both drawings are ordinary CAD, in studs, bricks and LDU but without parts.
+
+## Architect: sketch first
 
 ```sh
 ./ldraw-agent schematics output/TASK/design            # add --floors for a building
 ```
 
-This writes `design.py`, a worked example, and draws it. Replace the example, rerun and open every image.
+This writes `design.py`, a short example on one sheet, and draws it. Replace the example, rerun and open the image.
 
-## Architect
-
+- **Draw early.** Settle only the scale and the main sizes before the first drawing, and judge the rest on the picture. Keep the script about as short as the example.
 - **Proportions first.** Look up the real length, width and height, choose one scale, and derive every main size from them in the script.
-- **Draw what makes the subject recognizable:** the outline as real curves, and each feature with its position, size, colour and depth. Add views until nothing is left to guess; call enlarged ones `DETAIL …`. Walls and openings stand on whole studs; trim may use steps of ½ stud and 1 plate (⅓ brick).
-- **Buildings: rooms first.** Rooms and furniture set the floor plans; walls and floors around them set the outside. Each door and window is one entry, so floor plan and facade agree. At figure scale:
+- **Only what makes the subject recognizable:** the outline as real curves, and its few main features as plain shapes in the right place and colour. Leave out small parts, trim, enlarged views and tables.
+- **Buildings: rooms first.** Rooms and stairs are plain boxes that set the floor plans; walls and floors around them set the outside. Draw doors and windows only on the sides that give the building its character, and no furniture. At figure scale:
 
   | Item | Size |
   |---|---|
@@ -23,9 +24,18 @@ This writes `design.py`, a worked example, and draws it. Replace the example, re
   | Stairs | 3–4 studs wide, about 1 stud forward per brick up, free floor at both ends |
   | Free floor to walk | 2 studs |
 
-- **Mechanisms:** draw shafts (`axis`), gear pitch circles, strokes and both end positions (`phantom`). Tabulate ratios and strokes. Put shafts and holes on the 20 LDU grid: `Panel(..., unit=STUD)`, `box(..., unit=STUD)`.
-- **Check** that the views agree, labels are readable, and doors, stairs and moving parts have room.
-- **Stop and show the images for approval,** unless told not to ask.
+- **Mechanisms:** shafts (`axis`), gear pitch circles and strokes. Put shafts and holes on the 20 LDU grid: `Panel(..., unit=STUD)`, `box(..., unit=STUD)`.
+- **Stop and show the image,** with the choices you want confirmed in a sentence or two. Correct the sketch until the user agrees. Go on without asking only if told to.
+
+## Architect: details after approval
+
+If the sketch already says enough, hand it to the Builder as it is. Otherwise add to the same `design.py` what the Builder cannot decide alone, and nothing else:
+
+- **Features** with a position, size, colour or depth that matters. Call enlarged views `DETAIL …`. Walls and openings stand on whole studs; trim may use steps of ½ stud and 1 plate (⅓ brick).
+- **Buildings:** every door and window as one entry, so that floor plan and facade agree, a section through the stairs, and the furniture that needs room. The [detailed shop](../../../ldraw_tools/data/schematics/design/building_details.py) shows how.
+- **Mechanisms:** both end positions (`phantom`), and a table of ratios and strokes.
+
+Then rerun the command with `--details`. It adds the feature table and, with `--floors`, a sheet for the floor plans and sections; leave those out of the sheet in `design.py`, as the last line of the shop does. Check that the views agree, labels are readable, and doors, stairs and moving parts have room. Show the images if the details change what was agreed.
 
 ## Builder
 

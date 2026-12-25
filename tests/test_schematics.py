@@ -81,15 +81,19 @@ def names(report):
     return [sheet['image'].rsplit('/', 1)[1] for sheet in report['sheets']]
 
 
-def test_a_design_folder_starts_with_a_drawing_to_edit(tmp_path, fake_x2cad):
+def test_a_design_starts_with_a_sketch_and_gets_its_details_on_request(tmp_path, fake_x2cad):
     folder = tmp_path / 'design'
     report, status = schematics.schematics(folder, '/library')
-    assert status == 0 and names(report) == ['design.png', 'features.png']
+    assert status == 0 and names(report) == ['design.png'] and 'sketch' in report['next']
     assert (folder / '_sheet.py').exists()  # Shared helpers, not a sheet
-    assert 'compare' in report['next'] or 'design.py' in report['next']
+    report, _ = schematics.schematics(folder, '/library')
+    assert 'stop and show it' in report['next']
+    report, _ = schematics.schematics(folder, '/library', details=True)
+    assert names(report) == ['design.png', 'features.png'] and 'every image' in report['next']
     report, _ = schematics.schematics(tmp_path / 'building', '/library', floors=True)
+    assert names(report) == ['design.png'] and '"STAIRS"' in (tmp_path / 'building/design.py').read_text()
+    report, _ = schematics.schematics(tmp_path / 'building', '/library', floors=True, details=True)
     assert names(report) == ['design.png', 'features.png', 'floors.png']
-    assert 'OPENINGS' in (tmp_path / 'building/design.py').read_text()
     # It is redrawn and never overwritten.
     (tmp_path / 'design/design.py').write_text('# my design\n')
     (tmp_path / 'design/detail.py').write_text('# one more sheet\n')
@@ -123,9 +127,12 @@ def test_a_model_is_compared_with_the_design_beside_it(tmp_path, fake_x2cad):
 def test_a_real_design_is_drawn_and_compared(tmp_path):
     if not tool_path('x2cad'):
         pytest.skip('Requires x2cad from ./setup.sh')
-    report, status = schematics.schematics(tmp_path / 'design', library_path(), floors=True)
-    assert status == 0, report
-    assert not any(sheet['warnings'] for sheet in report['sheets']), report
+    for details in False, True:  # The sketch, then the same shop with its details
+        if details:
+            example = schematics.TEMPLATES / 'design/building_details.py'
+            (tmp_path / 'design/design.py').write_text(example.read_text())
+        report, status = schematics.schematics(tmp_path / 'design', library_path(), floors=True, details=details)
+        assert status == 0 and not any(sheet['warnings'] for sheet in report['sheets']), report
     with (tmp_path / 'design/design.py').open('a') as design:
         design.write('PANELS["DETAIL A"] = next(iter(PANELS.values()))\n')
     report, status = schematics.schematics(model(tmp_path, 'top.ldr'), library_path())  # Too low for the upper floor
@@ -146,7 +153,7 @@ TITLE, CREDIT, PALETTE = "Engine", "", {"black": "#1B2A34"}
 PANELS = {"SIDE": Panel("front", [("BED", "black", box(0, 0, 8, 4, unit=STUD))], unit=STUD)}
 plot = sheet(TITLE, "OUTLINE", PANELS, PALETTE)
 """)
-    report, status = schematics.schematics(folder, library_path())
+    report, status = schematics.schematics(folder, library_path(), details=True)
     assert status == 0, report
     for name in ('design', 'features'):
         assert 'BRICKS' not in (folder / f'{name}.hgl').read_text(errors='ignore')

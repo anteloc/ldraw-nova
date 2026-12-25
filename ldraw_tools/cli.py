@@ -398,7 +398,8 @@ def parser():
     c.add_argument("--output", help="Write the finalized MPD here instead")
     c = commands.add_parser("schematics", help="Draw a design before it is built, or a built model, as schematics: x2cad scripts and PNG sheets")
     c.add_argument("source", metavar="DESIGN_OR_MODEL", help="A folder for the design of a new model, such as output/TASK/design, or a built .mpd or .ldr")
-    c.add_argument("--floors", action="store_true", help="Start the design of a building: rooms, floor plans and a section first")
+    c.add_argument("--floors", action="store_true", help="The design is a building: start from its rooms and floor plans")
+    c.add_argument("--details", action="store_true", help="After the sketch of a design is approved: add the feature table and, with --floors, a sheet for floor plans and sections")
     c.add_argument("--section", dest="sections", action="append", default=[], metavar="NAME", help="Add a sheet of this submodel instead of the standard sheets; repeatable")
     c.add_argument("--outdir", help="Folder of the scripts and images (default: schematics/ beside the model)")
     c.add_argument("--timeout", type=positive, default=600, help="Seconds allowed per sheet")
@@ -575,7 +576,7 @@ def run(args):
     if args.command == "schematics":
         from .schematics import schematics
         return schematics(args.source, library_path(args.library), outdir=args.outdir, sections=args.sections,
-                          floors=args.floors, timeout=args.timeout)
+                          floors=args.floors, details=args.details, timeout=args.timeout)
     if args.command == "spec":
         return search_spec(args.query, args.page, args.limit), 0
     if args.command == "sections":

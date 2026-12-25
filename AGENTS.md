@@ -21,7 +21,7 @@ Always honour these when coding, documenting and, in general, on everything you 
 
 ## Build a model
 
-1. **Brief and timing.** Start recording stage timings before planning (see [delivery requirements](docs/agent/cards/review.md#deliver)). Write down the subject, scale, silhouette, required features and palette. Run `./ldraw-agent doctor` once; if it reports missing tools, run `./setup.sh`.
+1. **Brief and timing.** Record [stage timings](docs/agent/cards/review.md#deliver) from the start. Write down the subject, scale, silhouette, required features and palette. For a building, or when a draft is wanted, [sketch it and show the sketch](docs/agent/cards/design.md) first. Run `./ldraw-agent doctor` once; if it reports missing tools, run `./setup.sh`.
 2. **Find a construction** for each role the brief needs, and read the best result:
 
    ```sh
