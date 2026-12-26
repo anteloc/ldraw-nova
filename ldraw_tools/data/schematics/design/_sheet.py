@@ -169,7 +169,7 @@ def _grid(view, panel, box):
 def _label(plot, spot, *lines):
     """Lines of text on a white ground, in the middle of a spot."""
     x, y, step = *spot, 2.8
-    width, height = CHARACTER * 1.8 * max(map(len, lines)) + 1, step * len(lines)
+    width, height = CHARACTER * 1.8 * max(map(len, lines)) + 2, step * len(lines)  # x2cad overlooks a tighter ground
     plot.fill_style("solid")
     plot.pen(91, color="white", width=0.1)
     plot.rect((x - width / 2, y - height / 2), (width, height), fill=True, outline=False)

@@ -7,11 +7,11 @@ description: 'Draw pictures as HP-GL/2 plotter files or PNG images by writing Py
 
 Write a Python script that builds a `Plot`. The `draw` command runs it, writes the HP-GL/2 program and renders two PNGs for you to inspect. Each `Plot` call emits one to three native HP-GL/2 commands, so the `.hgl` file is a readable trace of your code.
 
-For organic or artistic shapes such as hands, figures, trees or landscapes, use the [x2cad-sculpt skill](../x2cad-sculpt/SKILL.md). For engineering drawings with sheets, dimensions, sections and parts lists, use the [x2cad-drafting skill](../x2cad-drafting/SKILL.md). For LEGO builds, use the [x2cad-bricks skill](../x2cad-bricks/SKILL.md). All of them build on this `Plot`. If `uv run x2cad` is not found, see [Set up](#set-up).
+For engineering drawings with sheets, dimensions, sections and parts lists, use the [x2cad-drafting skill](../x2cad-drafting/SKILL.md). For LEGO builds, use the [x2cad-bricks skill](../x2cad-bricks/SKILL.md). To trace something in a photo, or to make a schematic from photos, use the [x2cad-photo skill](../x2cad-photo/SKILL.md). All of them build on this `Plot`. If `uv run x2cad` is not found, see [Set up](#set-up).
 
 ## The loop
 
-1. Write `out/name/name.py`, in a folder of its own under `out/`, which git should ignore. It must assign the drawing to a module-level variable named `plot`. `draw` writes the `.hgl` and both PNGs next to the script, so the folder holds the drawing and all its artifacts.
+1. Write `out/name/name.py`, in a folder of its own under `out/`, which git should ignore. It must assign the drawing to a module-level variable named `plot`. `draw` writes the `.hgl` and both PNGs next to the script, so the folder holds the drawing and all its artifacts. If two drawings share something, such as the outline of a car, put it in a module next to the scripts, such as `car.py`, and import it with `from car import ...`.
 2. Run it from the project's root:
    ```sh
    uv run x2cad draw out/name/name.py   # options: -o name.hgl, --dpi 150, --grid-mm 10
@@ -38,6 +38,7 @@ The summary also checks the drawing the way a reviewer would, and each warning n
 WARNING: text "M20" in detail-dims is crossed by lines of detail at x 114.2, y 95.0 mm
 WARNING: text "40" in frame-numbers overlaps "39" in frame-numbers at x 255.7, y 140.8 mm
 WARNING: leaders cross in front-balloons at x 50.0, y 45.0 mm
+WARNING: text "744" in side-dims is hard to read on the color under it at x 30.0, y 20.0 mm
 WARNING: 28 texts in data-table are below 1.8 mm high (smallest 1.5 mm)
 ```
 
@@ -46,6 +47,7 @@ WARNING: 28 texts in data-table are below 1.8 mm high (smallest 1.5 mm)
 | Text crossed by lines | Move the text, or the line, such as a center line or hatching, so no line runs through it. With the drafting module, offset the dimension or set `at=`. |
 | Text overlaps text | Move one of them, or make them smaller. |
 | Leaders or dimension lines cross | Reorder the balloons or targets, or move a dimension further out. |
+| Text hard to read on the color under it | Move the text to white paper, or give it a pen of a contrasting color. |
 | Text below 1.8 mm | Make it 1.8 mm or larger, the smallest lettering that ISO 3098 allows on A4 and A3. |
 
 Fix the warnings that matter, then draw again. Dimension text above its own dimension line, numbers inside their balloons, and table text inside its cells do not warn. After 20 warnings, the rest are only counted.
@@ -138,11 +140,12 @@ Drawings to follow, if the project has any, are in `examples/<name>/` folders. N
 
 ## Tips
 
+- Draw only what was asked. "A car" is the car alone on a white page: no person, ground, shadow or background, unless the request names them.
 - Start each part of the picture with `plot.comment(...)` saying what it is. The `.hgl` file then reads as named sections that the `sections` commands below can list, render and compare.
 - Use Python for structure: functions for repeated parts (`def tree(x, y, size): ...`), loops for rows and rings, `math` for angles and slopes.
 - Work out shared points with code, for example where a chimney meets a roof slope, instead of guessing. Then check them on the grid preview.
 - For a physical pen plotter, prefer `fill_style("hatch")` to solid fills, and keep the spacing at or above the pen width.
-- For the exact syntax and semantics of the HP-GL/2 commands, x2cad has a separate reference skill: `npx skills add anteloc/x2cad --skill hpgl2`.
+- For the exact syntax and semantics of the HP-GL/2 commands, x2cad has a separate reference skill, `hpgl2`, which the user can add.
 
 ## Fix one part at a time
 
@@ -185,20 +188,18 @@ uv run x2cad sections render name.hgl -s fe-lamps --isolate --dpi 300 -o lamps.p
 
 ## Set up
 
-x2cad needs Python 3.13 or later. Add it to the project with [uv](https://docs.astral.sh/uv/), with the extras that the drawing needs. In a folder without a `pyproject.toml`, run `uv init --bare` first.
+**Never install anything on your own.** If something is missing, tell the user what it is, why the drawing needs it and how large it is, and let them install it or tell you to.
 
-```sh
-uv add "x2cad[preview] @ git+https://github.com/anteloc/x2cad"
-```
+- **x2cad itself:** `uv run x2cad` is not found. The user finds the steps in the [README](https://github.com/anteloc/x2cad#install).
+- **An extra:** x2cad stops with an error that has the command to add it. The other extras stay.
+- **One of these skills:** they use each other, so the user should have all that start with `x2cad-`. The README has the command.
 
-| Extra | Needed for |
-| --- | --- |
-| `preview` | The PNGs of `draw`, `sections render` and `to-img`, so for every drawing you inspect |
-| `sculpt` | The [x2cad-sculpt skill](../x2cad-sculpt/SKILL.md) |
-| `bricks` | The [x2cad-bricks skill](../x2cad-bricks/SKILL.md) |
-| `cad` | Views of 3D models in the [x2cad-drafting skill](../x2cad-drafting/SKILL.md). A large download. |
+| Extra | Needed for | Size, about |
+| --- | --- | --- |
+| `preview` | The PNGs of `draw`, `sections render` and `to-img`, so for every drawing you inspect | 150 MB |
+| `bricks` | The [x2cad-bricks skill](../x2cad-bricks/SKILL.md) | 50 MB |
+| `photo` | The [x2cad-photo](../x2cad-photo/SKILL.md) and [x2cad-survey](../x2cad-survey/SKILL.md) skills | 1 GB to 6 GB, depending on the OS |
+| `cad` | Views of 3D models in the [x2cad-drafting skill](../x2cad-drafting/SKILL.md) | 600 MB |
 
-- To add an extra later, run the same command with it, such as `x2cad[bricks]`. The others stay.
-- Don't install `x2cad` from PyPI. This project isn't published there, so that name could belong to someone else's package.
-- These skills use each other. To install any that are missing: `npx skills add anteloc/x2cad --skill 'x2cad-*'`.
+- x2cad isn't on PyPI, so a package with that name there could belong to someone else. Warn the user if they try it.
 - In a checkout of x2cad itself, run `uv sync --all-extras` instead.

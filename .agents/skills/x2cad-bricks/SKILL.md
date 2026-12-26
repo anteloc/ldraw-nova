@@ -40,7 +40,13 @@ uv run x2cad draw out/name/name.py
 uv run x2cad parts technic beam 5      # Find parts: number, name, size, reach
 ```
 
-Two complete drawings to follow: [brick-townhouse.py](https://raw.githubusercontent.com/anteloc/x2cad/master/examples/brick-townhouse/brick-townhouse.py) (facade, side, floor plan, courses, a `wall()` helper with staggered joints, a tree sub-model placed twice) and [piston-engine.py](https://raw.githubusercontent.com/anteloc/x2cad/master/examples/piston-engine/piston-engine.py) (section along a crankshaft, gears with pitch circles, balloons).
+Two complete drawings to follow are in the `examples/` folder of this skill: `brick-townhouse.py` (facade, side, floor plan, courses, a `wall()` helper with staggered joints, a tree sub-model placed twice) and `piston-engine.py` (section along a crankshaft, gears with pitch circles, balloons).
+
+**A nice drawing first.** The goal is a clear, good-looking schematic, soon, and not a perfect build. Whoever builds it, in 3D or with bricks in hand, solves geometry and stability later. So unless the user asks for a build that must hold together:
+
+- Fix only what is obvious and easy, in one round: a part that visibly floats or overlaps, or a door above the floor. Name the rest to the user in a line or two.
+- Do not redesign to remove a collision, a weak joint or a gear that does not quite mesh.
+- Do not write LDraw files (`.ldr`, `.mpd`) unless the user asks.
 
 It needs the `preview` and `bricks` extras: see [Set up](../x2cad-dsl/SKILL.md#set-up). It also needs the LDraw parts library, found in `LDRAWDIR`, `~/ldraw` and other usual folders, including BrickLink Studio's. If there is none, the error says what to download.
 
@@ -87,7 +93,7 @@ front.linear((160, 0), (160, -48), 10, axis="y", text="{bricks} BRICKS = {} LDU"
 | `view.number(parts, build, y=None, x=None, balloons=False)` | Writes parts' item numbers in the list of `build` on the drawn parts. Kinds without room get a balloon on a rail at sheet `y` or `x`. With `balloons`, all kinds do. |
 | `view.pitch_circle(center, teeth)` | A gear's pitch circle |
 | `b.parts_list(plot, top_left, build, size=2.5, row=6)` | The table of parts to buy or pick: ITEM, QTY, PART, DESCRIPTION, COLOR |
-| `b.check(plot, build)` | Adds warnings for plain bricks, plates and tiles that overlap or rest on nothing, and for parts off the studs of the part below |
+| `b.check(plot, build)` | Adds hints to the warnings: plain bricks, plates and tiles that overlap or rest on nothing, and parts off the studs of the part below |
 | `b.bounds(parts)` | The lowest and highest (x, y, z) without studs, to place dimensions |
 
 - Parts are lists, so add them: `build = walls + roof`. Name the groups you will draw alone, such as courses.
@@ -145,6 +151,8 @@ Reach is from the part's origin, in LDU. Lengths run along x unless noted. Find 
 
 ## LEGO design basics
 
+For the first draft, so that it looks like real LEGO. It is not a checklist to fix the build by.
+
 - **Joints:** stagger them, so no joint sits right above another. Let walls pass each other at corners, in turn on each course.
 - **Openings:** a door frame is 6 bricks high and a window 2 or 3. Put a brick across the top that rests on both sides.
 - **Floors and roofs:** tie walls together with a layer of plates. Each row of 45 degree slopes stands one stud (20) further in than the row below, and one brick (24) up.
@@ -167,16 +175,14 @@ Reach is from the part's origin, in LDU. Lengths run along x unless noted. Find 
 
 Start each view, layer and set of dimensions with `plot.comment("Text", id="...")`. The id names it in warnings and lets you fix one part at a time.
 
-1. Draw, and fix the warnings. `b.check` finds overlapping, floating and misaligned bricks in the design. The other warnings are about the sheet.
+1. Draw, and fix the warnings about the sheet. Those of `b.check` (`overlaps`, `rests on nothing`, `is off the studs of`) are only hints about the build: fix the obvious and easy ones once, and leave the rest.
 2. Look at the PNG, or render one section with `x2cad sections render name.hgl -s facade -o facade.png`. Check that:
-   - it looks like what was asked, with sensible proportions, doors and windows at floor level, and nothing floating or upside down;
-   - joints are staggered, corners interlock and openings are bridged;
-   - gears touch at their pitch circles, and shafts run through holes on both sides;
+   - it looks like what was asked, with sensible proportions, doors at floor level, and nothing visibly floating or upside down;
    - every view shows the same build, and views that should line up do;
    - numbers, labels and dimensions are readable and point to the right part.
-3. Change the design, not the views: each view follows. Draw again, and read the list of changed sections. If a section changed that should not have, look at it.
+3. Make fixes in the design, not in the views: each view follows. Draw again, and read the list of changed sections. If a section changed that should not have, look at it.
 4. If the user wants an image, see [Deliver a PNG image](../x2cad-dsl/SKILL.md#deliver-a-png-image).
 
 To have a sub-agent inspect a drawing, give it this brief with the paths filled in:
 
-> Inspect the LEGO schematic `out/name/name.png`, and `name-grid.png` for sheet positions in mm. It should show: (what was asked). Units are LDU unless stated: stud 20, brick 24, plate 8, up is negative y. Its sections are listed by `uv run x2cad sections list out/name/name.hgl`; render one larger with `uv run x2cad sections render out/name/name.hgl -s ID -o out/name/ID.png`. Look for parts that float, overlap or face the wrong way, joints in line, openings without support, gears that do not mesh, views that disagree, and labels that are missing, wrong or hard to read. Do not change any file. Reply with one line per problem: section id, sheet position (x, y), what is wrong, and how to fix it in LDU. Reply "no problems" if there are none.
+> Inspect the LEGO schematic `out/name/name.png`, and `name-grid.png` for sheet positions in mm. It should show: (what was asked). Units are LDU unless stated: stud 20, brick 24, plate 8, up is negative y. Its sections are listed by `uv run x2cad sections list out/name/name.hgl`; render one larger with `uv run x2cad sections render out/name/name.hgl -s ID -o out/name/ID.png`. Look for what makes it a bad drawing: wrong proportions, parts that visibly float or face the wrong way, views that disagree, and labels that are missing, wrong or hard to read. Do not check if the build is stable or can be built. Do not change any file. Reply with one line per problem: section id, sheet position (x, y), what is wrong, and how to fix it in LDU. Reply "no problems" if there are none.

@@ -55,7 +55,7 @@ then run `./setup.sh --check`, which repeats the test render without reinstallin
 | ldraw-annotator-nova | 0.5.0 | `bin/ldraw-annotator` |
 | lsynth-nova | 0.5.0 | `bin/lsynth` and the Python integration in `.venv/` |
 | ldraw-mujoco | 0.5.0 | `bin/ldraw-mujoco` |
-| x2cad, with its `preview` and `bricks` extras | commit `f7e6477` | `bin/x2cad` |
+| x2cad, with its `preview` and `bricks` extras | commit `780083d` | `bin/x2cad` |
 | bun | 1.4.4 | `bin/bun` |
 | mpd2glb | 0.9.1 | `bin/mpd2glb.mjs`, run through `scripts/mpd2glb.sh` |
 | Model selector viewer | ldraworg-library `a38efc7` | `bin/ldbi-viewer/` |

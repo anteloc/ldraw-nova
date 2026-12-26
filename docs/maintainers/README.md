@@ -75,7 +75,7 @@ An error must fire less than once per 1,000 official placements; anything noisie
 
 ### Schematics
 
-`ldraw_tools/data/schematics/*.py` are the sheets that `schematics` starts every model with. They are ordinary x2cad scripts with three placeholders. After changing one or the x2cad pin, draw a tall model, a wide one and one with thousands of parts, and open the images; `tests/test_schematics.py` only proves that they draw. `tests/jdd_schematics.py` checks what the documents say about them.
+`ldraw_tools/data/schematics/*.py` are the sheets that `schematics` starts every model with. They are ordinary x2cad scripts with three placeholders. `tests/test_schematics.py` checks that they draw, and `tests/jdd_schematics.py` checks what the documents say about them.
 
 ### Design lint
 
