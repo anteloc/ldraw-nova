@@ -68,7 +68,7 @@ The default output is `NAME-review/` beside `NAME.plan.json`, `NAME.json`, `NAME
 |---|---|
 | `review.json` | Stage outcomes, diagnostics, physical count, source/model hashes, artifact hashes and the `inputs` fingerprint used for reuse |
 | `model.mpd` | Exact assembly reviewed; emitted only after source, geometry and declared checks pass |
-| `mujoco/interference.json` or `mujoco/check.json` | Exact-surface clash report or full interference, support and hold report on the frozen model |
+| `mujoco/interference.json` or `mujoco/check.json` | Exact-surface clash report or full interference, support and hold report on the frozen model; `mujoco/import.json` holds the parts and joints of the full one |
 | `draft.mpd` | With `--draft` only: the failing model that the previews show |
 | `connectivity.json` | Placements outside the main connected group, used to report `assembly.became_floating` on the next review |
 | `validation.json` | Assembly/geometry diagnostics; declared flex and structure checks, coverage and truncation flags |
@@ -81,7 +81,7 @@ These are internal tool artifacts, not the user delivery list. `deliver` makes t
 
 Open the images and record your visual observations beside the source. The generated directory is replaceable output. A rerun with the same inputs (source and dependency hashes, options, toolkit and parts library) returns the existing manifest with `reused: true`; `--force` recomputes it. A rerun with changed inputs replaces a verified generated bundle without `--force`. Extra files or edited artifacts stop the review in both cases; use another directory or move your work out first. Plans with inline flex routes are always recomputed. A rerun replaces the bundle as a unit, so old images and BOM comparisons cannot masquerade as new evidence. Validation, rendering or comparison failures publish the available reports and return nonzero; failed validation does not publish a model. Input/output preflight failures leave any existing bundle unchanged and report the error on stdout.
 
-Ordinary reviews run the project-local `ldraw-mujoco interference`. `--mujoco` requests a fresh full check and a diagnostic xray board if physics reports movement. `--final` requires finalized whole-model bytes, connector shadows, a fresh full check, and seven rendered views with BOM agreement. Its default output is `final-review/`. Use `final_review_passed` for the automatic delivery verdict. The `coverage` object describes the selected model scope. A reported defect exits 1. Tool or malformed-report errors exit 2. A failed board is recorded separately from the failed hold. The review summary lists persistent boards or headless replay commands.
+Ordinary reviews run the project-local `ldraw-mujoco interference`. `--mujoco` requests a fresh full check, the [buildability](../cards/review.md#buildability) count in `buildability` of `review.json`, and a diagnostic xray board if physics reports movement. `--final` requires finalized whole-model bytes, connector shadows, a fresh full check, and seven rendered views with BOM agreement. Its default output is `final-review/`. Use `final_review_passed` for the automatic delivery verdict. The `coverage` object describes the selected model scope. A reported defect exits 1. Tool or malformed-report errors exit 2. A failed board is recorded separately from the failed hold. The review summary lists persistent boards or headless replay commands.
 
 Useful variations:
 

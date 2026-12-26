@@ -2,6 +2,7 @@
 import csv
 import hashlib
 import json
+import os
 
 import pymupdf
 import pytest
@@ -10,11 +11,14 @@ from ldraw_tools import deliver, schematics
 
 MATRIX = '1 0 0 0 1 0 0 0 1'
 TIMES = '**Work time:** 1343 s (00:22:23)\n**Waiting time:** 180 s (00:03:00) for plan approval\n'
+MEASURED = dict(parts=1410, misplaced=88, misplaced_percent=6.3, overlapping=88, unattached=0, falling=None, locked=0, dependent=444,
+                apart=2, buildable=878, buildable_percent=62.2,
+                misplaced_parts=[dict(part='3001.dat', count=80, section='tower.ldr', lines=[5, 7], why='overlaps another part')])
 X2CAD = '''#!/bin/sh
 in=$2; out=$4
 if grep -q broken "$in"; then echo "NameError: broken" >&2; exit 1; fi
 case $1 in
-  draw) printf 'LB--:--\\003' > "$out"; echo preview > "${out%.*}.png" ;;
+  draw) printf 'LB--:--\\003LB-- OF --\\003LB--%%\\003' > "$out"; echo preview > "${out%.*}.png" ;;
   to-img) cp "$in" "$out" ;;
   to-svg) echo '<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm"><path d="M0 0L9 9" stroke="red"/></svg>' > "$out" ;;
 esac
@@ -29,7 +33,9 @@ def task(tmp_path, monkeypatch):
     (tmp_path / 'metrics.md').write_text(TIMES)
     (tmp_path / 'final-review').mkdir()
     (tmp_path / 'final-review/review.json').write_text(json.dumps(
-        dict(final_review_passed=True, model_sha256=hashlib.sha256(model.read_bytes()).hexdigest())))
+        dict(final_review_passed=True, buildability=dict(MEASURED, misplaced=0, misplaced_percent=0, overlapping=0, falling=0, dependent=0,
+                                                         apart=0, buildable=1410, buildable_percent=100, misplaced_parts=[]),
+             model_sha256=hashlib.sha256(model.read_bytes()).hexdigest())))
     tool = tmp_path / 'x2cad'
     tool.write_text(X2CAD)
     tool.chmod(0o755)
@@ -67,14 +73,38 @@ def test_the_card_links_every_file_and_nothing_else_is_made(task):
 | ⏱️ **Metrics** | [metrics.md]({folder}/metrics.md) |
 |  | Work time: **00:22:23** |
 |  | Waiting time: 00:03:00 for plan approval |
+|  | Buildability: **100%** can be built as designed, all 1,410 parts are placed correctly |
 | 🧩 **Rebrickable parts list** | [ai-tiny-tower-rebrickable.csv]({folder}/ai-tiny-tower-rebrickable.csv) |'''
     part, = csv.DictReader((folder / 'ai-tiny-tower-rebrickable.csv').open())
     assert (part['Part'], part['Color'], part['Quantity']) == ('3001', '4', '1')
-    # The sheets are drawn before the work ends, so the time is filled in here.
-    assert (sheets / 'overview.png').read_bytes() == b'LB00:22\x03'
+    # The sheets are drawn before the final numbers exist, so these are filled in here.
+    assert (sheets / 'overview.png').read_bytes() == b'LB00:22\x03LB0 OF 1410 (0%)\x03LB100%\x03'
     with pymupdf.open(sheets / 'ai-tiny-tower-schematics.pdf') as document:
         assert [entry[1] for entry in document.get_toc()] == ['Overview', 'Cuts', 'Plans']
         assert not any(page.get_images() for page in document) and all(page.get_drawings() for page in document)
+
+
+def test_parts_out_of_place_are_counted_everywhere(task):
+    review, metrics = task.parent / 'final-review/review.json', task.parent / 'metrics.md'
+    metrics.write_text(f'# Metrics\n\n{TIMES}\nBuild: 60 s\n')
+    review.write_text(json.dumps(dict(json.loads(review.read_text()), final_review_passed=False, buildability=MEASURED)))
+    deliver.deliver(task, '/library', None)
+    first = metrics.read_text()
+    report, status = deliver.deliver(task, '/library', None)
+    assert status == 0 and metrics.read_text() == first  # Nothing twice, nothing lost
+    flaw = '62.2%{} can be built as designed, 88 of 1,410 parts (6.3%) are not placed correctly'
+    assert flaw.format('**') in report['card'] and flaw.format('') in report['problems'][0]
+    assert first.startswith(f"# Metrics\n\n{TIMES}**Buildability:** {flaw.format('')}\n\nBuild: 60 s\n\n## Buildability\n")
+    for row in ('| **Not placed correctly** | 88 | 6.3% |', '| - moves under gravity | not simulated: fix the parts above first |  |',
+                '| 3001.dat | 80 | tower.ldr | 5, 7 … | overlaps another part |', '| Others | 8 | | | |'):
+        assert row in first
+    assert b'LB88 OF 1410 (6.3%)\x03LB62.2%\x03' in (task.parent / 'schematics/cuts.png').read_bytes()
+    plot = task.parent / 'schematics/cuts.hgl'  # Its marked parts come from the review, so a newer one redraws it
+    for later, redrawn in (10, True), (-10, False):
+        drawn = plot.stat().st_mtime
+        os.utime(review, (drawn + later,) * 2)
+        deliver.deliver(task, '/library', None)
+        assert (plot.stat().st_mtime > drawn) is redrawn
 
 
 def test_a_failure_is_named_and_does_not_hold_back_the_other_files(task, monkeypatch):
@@ -89,6 +119,7 @@ def test_a_failure_is_named_and_does_not_hold_back_the_other_files(task, monkeyp
     assert status == 1 and 'Blender-compatible: could not be made' in report['card']
     assert '[overview]' in report['card'] and 'gate' not in report['card'] and '-rebrickable.csv)' in report['card']
     glb, sheet, review = report['problems']
+    assert 'Buildability: not checked' in report['card'] and 'NOT CHECKED' in (task.parent / 'schematics/cuts.png').read_text()
     assert 'GLB conversion failed' in glb and 'NameError: broken' in sheet and 'older version' in review
     # Without both times there is nothing to fill in, and the error shows the lines to add.
     (task.parent / 'metrics.md').write_text('# Metrics\nWork time: a while\n')

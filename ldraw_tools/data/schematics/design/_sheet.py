@@ -268,8 +268,9 @@ def _finish(plot, frame, title, name, credit, notes):
     return plot
 
 
-def sheet(title, name, panels, palette, *, credit="", model=None, notes=None):
-    """Panels side by side at the largest scale that fits. With a built model, each is drawn as designed and as built."""
+def sheet(title, name, panels, palette, *, credit="", model=None, mark=None, notes=None):
+    """Panels side by side at the largest scale that fits. With a built model, each is drawn as designed and as built;
+    `mark(view, cut)` then draws over what is built."""
     plot = Plot(420, 297)
     d.pens(plot, 0.3)
     frame = d.sheet(plot).frame
@@ -296,6 +297,8 @@ def sheet(title, name, panels, palette, *, credit="", model=None, notes=None):
                     view.section(model, panel.cut, studs=False)
                 except ConversionError:
                     key += "  NOTHING BUILT HERE"
+            if mark:
+                mark(view, panel.cut)
             d.pens(plot, 0.3)
         else:
             _draw(view, panel, palette)

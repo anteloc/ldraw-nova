@@ -88,7 +88,7 @@ def run_check(model, library, shadows, *, full, timeout, tool):
     if full:
         for path in shadows:
             args.extend(['--shadow', str(path)])
-        args.extend(['--output-dir', 'mujoco'])
+        args.extend(['--all', '--output-dir', 'mujoco'])  # All stages: buildability.py needs their data
     else:
         args.extend(['--report', 'mujoco/interference.json'])
     start = time.monotonic()
@@ -136,4 +136,4 @@ def run_check(model, library, shadows, *, full, timeout, tool):
     except (KeyError, TypeError, IndexError, AttributeError) as exc:
         raise ValueError(f'Invalid ldraw-mujoco {mode} report: {exc}') from exc
     summary.update(passed=failed is None, failed_stage=failed)
-    return summary, diagnostics, stages.get('hold')
+    return summary, diagnostics, stages.get('hold') if failed in (None, 'hold') else None

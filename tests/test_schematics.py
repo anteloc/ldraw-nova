@@ -1,4 +1,6 @@
 """`schematics` draws a design before there is a model, and a finished model, as x2cad scripts and PNG images."""
+import hashlib
+import json
 import struct
 
 import pytest
@@ -72,7 +74,7 @@ def test_a_section_gets_its_own_sheet(tmp_path, fake_x2cad):
     path = model(tmp_path, 'top.ldr')
     report, _ = schematics.schematics(path, '/library', sections=['top.ldr'], outdir=tmp_path / 'study')
     assert [sheet['image'] for sheet in report['sheets']] == [str(tmp_path / 'study/top.png')]
-    assert 'build = from_corner(MODEL, name="top.ldr")' in (tmp_path / 'study/top.py').read_text()
+    assert 'SUBMODEL = "top.ldr"' in (tmp_path / 'study/top.py').read_text()
     with pytest.raises(ValueError, match='top.ldr'):
         schematics.schematics(path, '/library', sections=['missing.ldr'])
 
@@ -194,5 +196,15 @@ def test_real_sheets_are_readable_images(tmp_path):
         header = (tmp_path / f'schematics/{name}.png').read_bytes()[:24]
         assert max(struct.unpack('>II', header[16:24])) == 3000
         text = (tmp_path / f'schematics/{name}.hgl').read_text(errors='ignore')
-        assert unit in text and '--:--' in text  # `deliver` fills in the work time
+        assert unit in text and all(f'LB{value}\x03' in text for value in ('--:--', '-- OF --', '--%'))  # `deliver` fills these in
         assert '3.2 X 1.6 X' in text  # Centimetres of a 2 x 4 brick
+        assert '255,0,255' not in text and 'MISPLACED PART' not in text
+    review = tmp_path / 'final-review/review.json'
+    review.parent.mkdir()
+    marked = dict(model_sha256=hashlib.sha256(path.read_bytes()).hexdigest(), buildability=dict(marks={'': [0], '0108.ldr': [0]}))
+    for digest in marked['model_sha256'], 'of an older model':
+        review.write_text(json.dumps(dict(marked, model_sha256=digest)))
+        assert schematics.schematics(path, library_path())[1] == 0
+        for name in ('overview', 'cuts', 'plans', 'submodels'):  # In magenta, with a legend
+            text = (tmp_path / f'schematics/{name}.hgl').read_text(errors='ignore')
+            assert ('255,0,255' in text) is ('MISPLACED PART' in text) is (digest != 'of an older model'), name

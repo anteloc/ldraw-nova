@@ -75,7 +75,11 @@ An error must fire less than once per 1,000 official placements; anything noisie
 
 ### Schematics
 
-`ldraw_tools/data/schematics/*.py` are the sheets that `schematics` starts every model with. They are ordinary x2cad scripts with three placeholders; `_model.py`, copied beside them, fills their title blocks. `ldraw_tools/deliver.py` fills in the work time, exports them as PNG and PDF, makes the other files the user gets and prints the results card. `tests/test_schematics.py` checks that the sheets draw, `tests/test_deliver.py` checks the files and the card, and `tests/jdd_schematics.py` checks what the documents say about them.
+`ldraw_tools/data/schematics/*.py` are the sheets that `schematics` starts every model with. They are ordinary x2cad scripts with three placeholders; `_model.py`, copied beside them, fills their title blocks and marks the misplaced parts, which it finds by their number in the final review. `ldraw_tools/deliver.py` fills in the work time and the buildability, exports them as PNG and PDF, makes the other files the user gets and prints the results card. `tests/test_schematics.py` checks that the sheets draw, `tests/test_deliver.py` checks the files and the card, and `tests/jdd_schematics.py` checks what the documents say about them.
+
+### Buildability
+
+`ldraw_tools/buildability.py` counts the parts that are not placed correctly, from the reports of `ldraw-mujoco` and its own search for parts that no building order puts together. That search must raise no false alarm. In December 2026 it flagged no part in 42 official sets (13,886 parts) and 48 AI models (68,514 parts), and all nine parts of the ring in `tests/test_mujoco_review.py`, which passes every other check.
 
 ### Design lint
 

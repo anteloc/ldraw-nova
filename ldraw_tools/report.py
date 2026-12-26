@@ -16,11 +16,13 @@ from urllib.parse import quote
 
 import jsonschema
 
+from . import buildability
+
 ERRORS = 12
 EXAMPLES = 3
 BULKY = {'source_map', 'geometry', 'diagnostics', 'flex', 'structure', 'mechanism', 'artifacts', 'source_dependencies',
          'flex_interactions', 'sources'}
-BOOKKEEPING = {'tool', 'model_sha256', 'line_source', 'source_lines'}  # stays in the report file
+BOOKKEEPING = {'tool', 'model_sha256', 'line_source', 'source_lines', 'misplaced_parts', 'marks'}  # stays in the report file
 DETAILS = ('pointer', 'file', 'action', 'separation', 'gap', 'depth', 'penetration', 'count', 'group_size',
            'replacement', 'facing', 'side', 'connector_data', 'component_count', 'main_group',
            'required_contacts', 'observed_contacts', 'section', 'line_number', 'example', 'stage')
@@ -155,6 +157,8 @@ def tell_user(report, errors, previews):
         line = f"{report['physical_placements']:,} parts, no clashes, {rest}"
     if section := report['source']['section']:
         line = f'{section}: {line}'
+    if measured := report.get('buildability'):
+        line += f' Buildability: {buildability.summary(measured)}.'
     order = ('home', 'front', 'back', 'top')
     shown = sorted((p for p in previews if Path(p).stem in order), key=lambda p: order.index(Path(p).stem))[:3]
     return ' '.join([line, *(f'![{Path(p).stem} view]({quote(p)})' for p in shown)])
@@ -166,7 +170,7 @@ def summarize(report):
     for key in ('output', 'draft', 'file'):
         if key in out:
             out[key] = short(out[key])
-    for key in ('stages', 'coverage', 'mujoco'):
+    for key in ('stages', 'coverage', 'mujoco', 'buildability'):
         if isinstance(report.get(key), dict):
             out[key] = {k: v for k, v in report[key].items() if k not in BOOKKEEPING}
     if isinstance(report.get('source'), dict):

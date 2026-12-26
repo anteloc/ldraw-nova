@@ -76,7 +76,7 @@ Always honour these when coding, documenting and, in general, on everything you 
 
 - **Model:** `ai-NAME.mpd`, with the [author, licence and title](docs/agent/cards/review.md#mpd-metadata-and-final-verification) that mark it as made by AI, and `ai-NAME.glb` for Blender. Keep the attribution of imported third-party sections.
 - **Schematics:** images and one PDF, drawn from the finalized model.
-- **Metrics:** `metrics.md`, the total time and the time of every stage, in seconds and as `hh:mm:ss`, with thinking time where known. Mark what you could not measure; never invent a number.
+- **Metrics:** `metrics.md`, the total time and the time of every stage, in seconds and as `hh:mm:ss`, with thinking time where known. Mark what you could not measure; never invent a number. `deliver` adds how many parts are not placed correctly.
 - **Rebrickable parts list:** `ai-NAME-rebrickable.csv`.
 
 Each model gets its own directory, which also keeps the working files.

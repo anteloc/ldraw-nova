@@ -1,7 +1,8 @@
 """The files a user gets for a finished model, and the results card that shows them (docs/agent/cards/review.md#deliver).
 
-The schematics are drawn before the work ends, so their title block says `--:--` for the work time. `deliver` fills
-in the time of `metrics.md` while it exports the drawn sheets, which is quick; drawing them again would not be.
+The schematics are drawn before the final numbers exist, so their title blocks hold placeholders. `deliver` fills in the
+work time of `metrics.md` and the buildability of the final review while it exports the drawn sheets, which is quick;
+drawing them again would not be.
 """
 from __future__ import annotations
 
@@ -18,14 +19,14 @@ from urllib.parse import quote
 
 import pymupdf
 
-from .common import ROOT, tool_path
+from . import buildability
+from .common import ROOT, atomic_write, tool_path
 from .external import cad_source, leocad_parts, prepare_glb, restore_bom_names
 from .finalize import filename_problems
 from .schematics import header, schematics
 
 SHEETS = {'overview': 'overview', 'cuts': 'cuts', 'plans': 'plans', 'submodels': 'submodels',
           'compare': 'design against build', 'compare-floors': 'floors against build'}
-NO_TIME = b'LB--:--\x03'  # The label for WORK_TIME of data/schematics/_model.py in a drawn sheet
 
 
 def read_times(metrics):
@@ -45,13 +46,14 @@ def hours_and_minutes(time):
     return f'{total // 60:02}:{total % 60:02}'
 
 
-def drawn_sheets(model, library, timeout):
+def drawn_sheets(model, library, measured, timeout):
     """(the .hgl of every sheet, the usual ones first; errors by sheet name). Missing and outdated sheets are drawn."""
     folder = model.parent / 'schematics'
+    drawn_from = [model, *([model.parent / 'final-review/review.json'] if measured and measured['misplaced'] else [])]
 
     def outdated(script):
         plot = script.with_suffix('.hgl')
-        return not plot.exists() or plot.stat().st_mtime < max(script.stat().st_mtime, model.stat().st_mtime)
+        return not plot.exists() or plot.stat().st_mtime < max(path.stat().st_mtime for path in [script, *drawn_from])
 
     def scripts():
         return [path for path in folder.glob('*.py') if not path.name.startswith('_')]
@@ -64,17 +66,29 @@ def drawn_sheets(model, library, timeout):
                   key=lambda path: (list(SHEETS).index(path.stem) if path.stem in SHEETS else len(SHEETS), path.stem)), errors
 
 
-def export_schematics(model, library, work, timeout):
-    """(PNG images, vector PDF, errors by sheet name) of the sheets, with the work time in their title blocks."""
-    plots, errors = drawn_sheets(model, library, timeout)
+def title_block_values(work, measured):
+    """What stands in a drawn sheet for each placeholder of data/schematics/_model.py."""
+    values = {'--:--': hours_and_minutes(work), '-- OF --': 'NOT CHECKED', '--%': 'NOT CHECKED'}
+    if measured:
+        values['-- OF --'] = f"{measured['misplaced']} OF {measured['parts']} ({buildability.percent(measured['misplaced_percent'])})"
+        values['--%'] = buildability.percent(measured['buildable_percent'])
+    return {f'LB{placeholder}\x03'.encode(): f'LB{value}\x03'.encode() for placeholder, value in values.items()}
+
+
+def export_schematics(model, library, work, measured, timeout):
+    """(PNG images, vector PDF, errors by sheet name) of the sheets, with their title blocks filled in."""
+    plots, errors = drawn_sheets(model, library, measured, timeout)
     if not plots:
         raise ValueError(f'no sheet could be drawn: {errors}')
     title, author, _ = header(model)
     target = model.parent / 'schematics' / f'{model.stem}-schematics.pdf'
     with TemporaryDirectory(prefix='.deliver-', dir=model.parent) as temp:
         def convert(plot):
+            drawing = plot.read_bytes()
+            for placeholder, value in title_block_values(work, measured).items():
+                drawing = drawing.replace(placeholder, value)
             filled = Path(temp) / plot.name
-            filled.write_bytes(plot.read_bytes().replace(NO_TIME, f'LB{hours_and_minutes(work)}\x03'.encode()))
+            filled.write_bytes(drawing)
             for command, output in ('to-img', plot.with_suffix('.png')), ('to-svg', filled.with_suffix('.svg')):
                 subprocess.run([tool_path('x2cad'), command, str(filled), '-o', str(output)],
                                check=True, capture_output=True, text=True, timeout=timeout)
@@ -104,15 +118,29 @@ def rebrickable(model, library, timeout):
     return target
 
 
-def review_problem(model):
-    """What the user should know about the final review, if it is not a pass of this very file."""
+def final_review(model):
+    """(buildability, what the user should know) from the final review of this very file."""
     path = model.parent / 'final-review/review.json'
     if not path.is_file():
-        return 'The model has no final review'
+        return None, 'The model has no final review'
     report = json.loads(path.read_text(encoding='utf-8'))
     if report.get('model_sha256') != hashlib.sha256(model.read_bytes()).hexdigest():
-        return 'The final review is of an older version of the model'
-    return None if report.get('final_review_passed') else 'The model did not pass its final review'
+        return None, 'The final review is of an older version of the model'
+    measured = report.get('buildability')
+    if report.get('final_review_passed'):
+        return measured, None
+    flaws = f': {buildability.summary(measured)}. The metrics list them' if measured and measured['misplaced'] else ''
+    return measured, f'The model did not pass its final review{flaws}'
+
+
+def write_buildability(metrics, measured):
+    """Write the buildability to metrics.md, in place of an earlier one: a line below the two times, a section at the end."""
+    text = metrics.read_text(encoding='utf-8')
+    text = re.sub(rf'^## Buildability\n.*?{re.escape(buildability.LIMITS)}\n?', '', text, flags=re.M | re.S)
+    text = re.sub(r'^\*\*Buildability:\*\*.*\n', '', text, flags=re.M).rstrip('\n') + '\n'
+    times = max(match.end() for match in re.finditer(r'^\W*(?:work|waiting) time\b.*\n', text, re.M | re.I))
+    line = f"**Buildability:** {buildability.summary(measured) if measured else 'not checked'}\n"
+    atomic_write(metrics, f'{text[:times]}{line}{text[times:]}\n{buildability.section(measured)}')
 
 
 def link(path, name=None):
@@ -121,7 +149,7 @@ def link(path, name=None):
     return f'[{name or path.name}]({quote(target.as_posix())})'
 
 
-def results_card(title, model, files, work, waiting):
+def results_card(title, model, files, work, waiting, measured):
     """The Markdown table for the user. A file that could not be made is named as such."""
     images, document, _ = files['schematics'] or ([], None, {})
     show = lambda path: link(path) if path else 'could not be made'
@@ -129,6 +157,7 @@ def results_card(title, model, files, work, waiting):
             ('📐 **Schematics**', 'Images: ' + (' · '.join(link(i, SHEETS.get(i.stem, i.stem)) for i in images) or show(None))),
             ('', f'Document: {show(document)}'),
             ('⏱️ **Metrics**', link(model.parent / 'metrics.md')), ('', f'Work time: **{work}**'), ('', f'Waiting time: {waiting}'),
+            ('', 'Buildability: ' + (re.sub('^[^ ]+', r'**\g<0>**', buildability.summary(measured)) if measured else 'not checked')),
             ('🧩 **Rebrickable parts list**', show(files['csv']))]
     clean = lambda text: text.replace('|', '/')
     return '\n'.join(f'| {left} | {right} |' for left, right in
@@ -143,11 +172,13 @@ def deliver(model, library, parts, *, timeout=600):
     if problems := filename_problems(model.name):
         raise ValueError(' '.join(problems))
     work, waiting = read_times(model.parent / 'metrics.md')
+    measured, problem = final_review(model)
+    write_buildability(model.parent / 'metrics.md', measured)
     files, failed = {}, []
     with ThreadPoolExecutor(3) as pool:
         jobs = {'glb': pool.submit(lambda: Path(prepare_glb(model, library, model.with_suffix('.glb'), parts, timeout=timeout)['output'])),
                 'csv': pool.submit(rebrickable, model, library, timeout),
-                'schematics': pool.submit(export_schematics, model, library, work, timeout)}
+                'schematics': pool.submit(export_schematics, model, library, work, measured, timeout)}
         for name, job in jobs.items():
             try:
                 files[name] = job.result()
@@ -157,5 +188,5 @@ def deliver(model, library, parts, *, timeout=600):
                 failed.append(f'{name} could not be made: {detail[-600:]}')
     if files['schematics']:
         failed += [f'The sheet "{SHEETS.get(name, name)}" could not be drawn: {error}' for name, error in files['schematics'][2].items()]
-    problems = [*failed, *filter(None, [review_problem(model)])]
-    return dict(checks_passed=not failed, card=results_card(header(model)[0], model, files, work, waiting), problems=problems), int(bool(failed))
+    card = results_card(header(model)[0], model, files, work, waiting, measured)
+    return dict(checks_passed=not failed, card=card, problems=[*failed, *filter(None, [problem])]), int(bool(failed))

@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from ldraw_tools import mujoco_review
+from ldraw_tools import buildability, mujoco_review
 from ldraw_tools.common import library_path
 from ldraw_tools.finalize import finalize
 from ldraw_tools.hold_board import _flatten
@@ -13,11 +13,13 @@ from ldraw_tools.report import summarize
 from ldraw_tools.workflow import FINAL_VIEWS, review
 
 
+def section(name, title, placements):
+    return [f'0 FILE {name}', f'0 {title}', f'0 Name: {name}', '0 Author: Test',
+            '0 !LICENSE CC-BY-NC', '0 !LDRAW_ORG Model', *placements, '0 NOFILE']
+
+
 def fixture_model(tmp_path):
     mat = '1 0 0 0 1 0 0 0 1'
-    def section(name, title, placements):
-        return [f'0 FILE {name}', f'0 {title}', f'0 Name: {name}', '0 Author: Test',
-                '0 !LICENSE CC-BY-NC', '0 !LDRAW_ORG Model', *placements, '0 NOFILE']
     main = section('stands.ldr', '[AI-GENERATED] Plate stability', [
         f'1 7 0 0 0 {mat} 3070b.dat', f'1 7 100 0 0 {mat} 3024.dat',
         f'1 4 100 -8 0 {mat} beam.ldr', f'1 4 24 -8 0 {mat} beam.ldr'])
@@ -39,6 +41,10 @@ def test_repeated_plate_moves_in_only_one_instance(tmp_path, official):
 
     failure, status = review(path, official, library_path(), mujoco=True, **options)
     assert status == 1 and failure['failed_stage'] == 'mujoco.hold'
+    measured = failure['buildability']
+    assert (measured['parts'], measured['falling'], measured['misplaced'], measured['misplaced_percent']) == (4, 1, 1, 25)
+    assert measured['misplaced_parts'] == [dict(part='3623.dat', count=1, section='beam.ldr', lines=[23], why='moves under gravity')]
+    assert measured['marks'] == {'': [3], 'beam.ldr': [0]}  # Numbers of the part for the sheets: only the second beam falls
     board, = failure['mujoco']['boards']
     assert board['status'] == 'prepared' and '--force' in board['replay']
     mapping = json.loads(Path(board['movers']).read_text())
@@ -55,14 +61,28 @@ def test_repeated_plate_moves_in_only_one_instance(tmp_path, official):
     path.write_bytes(before.replace(b'3070b.dat', b'3024.dat').replace(b'1 4 24 -8', b'1 4 0 -8'))
     fixed, status = review(path, official, library_path(), mujoco=True, **options)
     assert status == 0 and fixed['mujoco']['held_s'] >= 5 and not fixed['final_review_passed']
-    assert summarize(fixed)['tell_user'] == '4 parts, no clashes, all checks passed.'
+    assert fixed['buildability']['misplaced'] == 0 and fixed['buildability']['buildable_percent'] == 100
+    assert 'all checks passed. Buildability: 100% can be built' in summarize(fixed)['tell_user']
     assert Path(board['movers']).with_name('checked.mpd').read_bytes() == before
 
 
-def test_mismatched_mover_is_not_rendered(tmp_path):
-    model = fixture_model(tmp_path)
-    with pytest.raises(ValueError, match='Could not map mover IDs'):
-        _flatten(model, dict(reference_aliases={}, occurrences=[]), {'3/0': {}})
+def test_parts_that_lock_each_other_out_fail(tmp_path, official):
+    """Three bricks, each held by the side stud of the one before: they fit, and stand, but the last one cannot get in."""
+    if not mujoco_review.tool_info()['path']:
+        pytest.skip('Requires the installed checker')
+    path = tmp_path / 'ring.mpd'
+    ring = ['1 4 0 0 0 1 0 0 0 1 0 0 0 1 30414.dat', '1 15 30 10 -18 0 0 1 1 0 0 0 1 0 3024.dat',
+            '1 15 30 10 -26 0 0 1 1 0 0 0 1 0 3024.dat', '1 1 30 20 -50 0 0 1 1 0 0 0 1 0 30414.dat',
+            '1 15 12 50 -40 0 1 0 0 0 1 1 0 0 3024.dat', '1 15 4 50 -40 0 1 0 0 0 1 1 0 0 3024.dat',
+            '1 14 -20 50 -30 0 1 0 0 0 1 1 0 0 30414.dat', '1 15 -10 32 0 1 0 0 0 1 0 0 0 1 3024.dat']
+    for last, locked in (['1 15 -10 24 0 1 0 0 0 1 0 0 0 1 3024.dat'], 9), ([], 0):
+        path.write_text('\r\n'.join(section('ring.ldr', 'Ring', ring + last)) + '\r\n')
+        report, status = review(path, official, library_path(), mujoco=True, renders=False)
+        measured = report['buildability']
+        assert (measured['locked'], measured['misplaced']) == (locked, locked)
+        if locked:
+            assert status == 1 and report['failed_stage'] == 'buildability' and report['mujoco']['passed']
+            assert measured['buildable_percent'] == 0 and summarize(report)['errors'][0]['code'] == 'buildability.locked'
 
 
 def test_final_requires_full_delivery_scope(tmp_path_factory, parts, subtests):
@@ -91,6 +111,7 @@ def test_failed_final_cannot_reuse_success(tmp_path, official, monkeypatch):
         bom.write_text('Part ID,Color Code,Quantity\n3070b.dat,7,1\n3024.dat,7,1\n3623.dat,4,2\n')
         return dict(bom=bom)
     monkeypatch.setattr(mujoco_review, 'run_check', checker)
+    monkeypatch.setattr(buildability, 'measure', lambda folder, joined, locked: dict(misplaced=len(locked), locked=len(locked)))
     monkeypatch.setattr('ldraw_tools.workflow.render', render)
     first, status = review(path, official, library_path(), final=True)
     assert status == 0 and first['final_review_passed']
@@ -144,6 +165,9 @@ def test_board_failure_preserves_physics_failure(tmp_path, official, monkeypatch
     def broken_board(*args, **kw):
         raise ValueError('mover mapping incomplete')
     monkeypatch.setattr('ldraw_tools.workflow.make_boards', broken_board)
-    result, status = review(fixture_model(tmp_path), official, library_path(), mujoco=True)
+    model = fixture_model(tmp_path)
+    with pytest.raises(ValueError, match='Could not map mover IDs'):
+        _flatten(model, dict(reference_aliases={}, occurrences=[]), {'3/0': {}})
+    result, status = review(model, official, library_path(), mujoco=True)
     assert status == 1 and result['failed_stage'] == 'mujoco.hold'
     assert result['mujoco']['boards'] == [dict(status='failed', error='mover mapping incomplete')]

@@ -8,7 +8,7 @@
 
 The first field it prints, `tell_user`, is one line for the user: where the model stands, and its first pictures. Paste it into the chat as it is after every review, failed ones too.
 
-Ordinary reviews run `ldraw-mujoco interference` on the frozen assembly. After moving parts, use `review PLAN --no-render` and inspect the named source lines. A section checks its own geometry; review the parent after installation. Run `review PLAN --mujoco` when support or balance is uncertain. This runs interference, support and, when both pass, a five-second hold.
+Ordinary reviews run `ldraw-mujoco interference` on the frozen assembly. After moving parts, use `review PLAN --no-render` and inspect the named source lines. A section checks its own geometry; review the parent after installation. Run `review PLAN --mujoco` when support or balance is uncertain. This runs interference, support, a five-second hold and the [buildability](#buildability) count.
 
 If the hold reports movement, open each reported `xray/hold-failure-*/mosaic.png` and its full-size close-ups. The board marks the moving occurrences in magenta in their assembled positions. The labels identify the instance, source line and displacement. Preserve these intermediate boards through repair. Headless checks provide a replay command for each board. Edit the plan or generator, use fast interference reviews while adjusting placements, then repeat the full check. Record the checker duration under validation.
 
@@ -55,7 +55,7 @@ Work in this order, where MODEL is `output/TASK/ai-NAME.mpd`:
 |---|---|
 | Model | `ai-NAME.mpd` for LDraw and `ai-NAME.glb` for Blender |
 | Schematics | `schematics/*.png` and `schematics/ai-NAME-schematics.pdf`, the same sheets as images and as one vector PDF |
-| Metrics | `metrics.md`, which you write before running `deliver`: see [timing](#timing) |
+| Metrics | `metrics.md`, which you write before running `deliver`: see [timing](#timing). `deliver` adds the [buildability](#buildability) |
 | Rebrickable parts list | `ai-NAME-rebrickable.csv` |
 
 It prints the results card, a Markdown table with links to these files. End your final message with that table, exactly as printed. Above it, write a few sentences at most: what changed from the design, what you rounded on a vehicle, and open problems.
@@ -73,6 +73,23 @@ Draw them last, from the finalized and reviewed MPD, and again whenever it chang
 ```
 
 The first run writes and draws `overview.py`, `cuts.py`, `plans.py` and `submodels.py`. Open every image. In `cuts.py` and `plans.py`, move the cuts to where they show how the model is built, such as through a stair, a joint or a mechanism, and rerun; the command keeps your edits and also draws any script you add. Use `--section NAME.ldr` for a submodel worth its own sheet.
+
+### Buildability
+
+People build from the schematics, and one part in the wrong place can stop them or bring the model down. So the final review counts the parts that are **not placed correctly**. These are parts that:
+
+- overlap another part;
+- float or sit off their studs;
+- move under gravity in the five-second hold. This is known only when no part overlaps or floats;
+- have no building order: each part fits where it is, but no order of steps, not even with subassemblies, puts them together. A model can pass every other check and still have this fault. `buildability.locked` names the parts: remove one joint of the loop, or turn it to the direction of the others.
+
+It also counts the parts that only those parts hold. What remains **can be built as designed**, as a percentage of all parts. Aim for 100%. If you deliver less, tell the user which parts are concerned.
+
+The user sees these numbers in three places: on the results card, in the title block of every sheet, and in `metrics.md`, below the two times and in a section at the end that lists the parts. `deliver` writes them all, so do not write them yourself. They count for the model that the final review saw: after a change they read "not checked" until you repeat it.
+
+Every sheet also shows the misplaced parts themselves, in pure magenta, a colour that no brick has, and explains it in a legend. They are drawn over the parts that hide them. A sheet that you add does the same with `misplaced`, `mark` and `legend` from `_model.py`; `overview.py` shows how.
+
+The numbers do not cover how strongly bricks grip, room for fingers, curved parts in the way of others, or whether a part is sold in its colour.
 
 ### Timing
 

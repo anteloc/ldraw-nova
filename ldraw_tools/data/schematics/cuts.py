@@ -5,11 +5,12 @@ then redraw: ./ldraw-agent schematics PATH/ai-NAME.mpd
 """
 from pathlib import Path
 
-from _model import title_block
+from _model import legend, mark, misplaced, title_block
 from x2cad import Plot, bricks as b, drafting as d
 
 MODEL = Path(__file__).parent / "../ai-NAME.mpd"
-build = b.model(MODEL)  # LDU, y down. One submodel: b.model(MODEL, name="tower.ldr")
+build = b.model(MODEL)  # LDU, y down
+wrong = misplaced(MODEL, build)
 low, high = b.bounds(build)
 
 # Where to cut, in LDU: through studs, never along the joint between two parts.
@@ -24,6 +25,8 @@ for look, axis, at, x in [("left", "X", CUT_X, 40), ("front", "Z", CUT_Z, 234)]:
     view = b.fit(plot, d.Frame(x, 64, 164, 200), build, look)
     view.stud_grid(build)
     view.section(build, at)
+    mark(view, wrong, at)
     view.title((x, 270), f"CUT AT {axis} = {at}")
 
+legend(plot, wrong)
 title_block(plot, sheet, "CUTS", build, "AI-TITLE", "AI-CREDIT", UNITS="LDU")

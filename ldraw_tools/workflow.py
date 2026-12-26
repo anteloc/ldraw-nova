@@ -10,6 +10,7 @@ import hashlib
 import json
 import shutil
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -20,7 +21,7 @@ from ldraw.errors import PartError
 
 from .builder import build_plan, load_plan
 from .common import CACHE, atomic_write, dumps, jsonable, normalized, shadow_paths
-from . import mujoco_review
+from . import buildability, mujoco_review
 from .hold_board import make_boards
 from .finalize import filename_problems, finalize_text
 from .report import schema_diagnostic, text as compact_text
@@ -295,7 +296,8 @@ def review(source, parts, library, *, outdir=None, force=False, section=None, co
                   source=dict(path=str(source), sha256=source_hash, section=section, colour=colour),
                   output=str(outdir), checks_passed=False, physical_validity='not_proven',
                   visual_review='not_rendered', model_sha256=None,
-                  stages=dict(validation='not_run', mujoco='not_run', bom='not_run', render='not_run', bom_comparison='not_run'),
+                  stages=dict(validation='not_run', mujoco='not_run', buildability='not_run', bom='not_run', render='not_run',
+                              bom_comparison='not_run'),
                   artifacts={}, inputs=inputs)
     report['coverage'] = dict(scope='section' if section else 'model', section=section,
                               final_model_review=section is None)
@@ -384,24 +386,26 @@ def review(source, parts, library, *, outdir=None, force=False, section=None, co
                 report['failed_stage'] = validation.get('failed_stage', 'validation')
             status = 1
             passed = validation['checks_passed']
-            if passed:
+            if passed or final and model is not None:  # A flawed model still needs its buildability for `deliver`
                 stage = 'mujoco'
                 model_path = work / 'model.mpd'
                 model_path.write_bytes(model_bytes)
                 report['model_sha256'] = validation['model_sha256']
                 selected_shadows = shadow_paths(shadows) if mujoco else []
-                result, defects, held = mujoco_review.run_check(
-                    model_path, library, selected_shadows, full=mujoco, timeout=timeout, tool=tool)
+                with ThreadPoolExecutor(1) as pool:  # Beside the checker, which takes longer
+                    taken_apart = pool.submit(buildability.inspect, model_path, parts) if mujoco else None
+                    result, defects, held = mujoco_review.run_check(
+                        model_path, library, selected_shadows, full=mujoco, timeout=timeout, tool=tool)
                 result['model_sha256'] = report['model_sha256']
                 result['line_source'] = model_path.name
                 if line_map is not None:
                     result['source_lines'] = 'mujoco/source-lines.json'
                     atomic_write(work / result['source_lines'], dumps(line_map) + '\n')
                 report['mujoco'] = result
-                passed = result['passed']
-                report['stages'][stage] = 'passed' if passed else 'failed'
-                if not passed:
-                    report['failed_stage'] = 'mujoco.' + result['failed_stage']
+                report['stages'][stage] = 'passed' if result['passed'] else 'failed'
+                if not result['passed']:
+                    passed = False
+                    report.setdefault('failed_stage', f"mujoco.{result['failed_stage']}")
                     report['diagnostics'].extend(defects)
                 if held and not held['holds'] and held['moved_parts']:
                     try:
@@ -409,6 +413,14 @@ def review(source, parts, library, *, outdir=None, force=False, section=None, co
                                                        outdir.parent / 'xray', renders=renders, timeout=timeout)
                     except (OSError, ValueError, KeyError, TypeError, IndexError, PartError) as exc:
                         result['boards'] = [dict(status='failed', error=str(exc))]
+                if mujoco:
+                    stage = 'buildability'
+                    report[stage] = buildability.measure(work / 'mujoco', *taken_apart.result())
+                    report['stages'][stage] = 'failed' if report[stage]['misplaced'] else 'passed'
+                    if report[stage]['locked']:
+                        passed = False
+                        report.setdefault('failed_stage', stage)
+                        report['diagnostics'].append(buildability.locked_error(report[stage]))
             if draft and renders and not passed and model is not None:
                 # Show the failing state; nothing here counts as passing evidence.
                 stage = 'render'

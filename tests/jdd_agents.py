@@ -67,6 +67,7 @@ def test_deliverables_are_an_exact_list():
         section(AGENTS, 'Working in ldraw-nova', 'Mandatory model deliverables'),
         Noul(instructions='Does the document give the command that makes the deliverables?'),
         Noul(instructions='Does the document list the LDraw model file, a GLB file, schematics, metrics and a Rebrickable parts list?'),
+        Noul(instructions='Does the document say that the metrics show how many parts are not placed correctly?'),
         Noul(instructions='Does the document say to give the user nothing more than the listed files unless they ask?'),
         Noul(instructions='Does the document say that the final views and xray boards are for the agent to inspect and are not delivered?'),
     )
@@ -81,6 +82,15 @@ def test_review_card_explains_delivery():
         Noul(instructions='Does the document say what to do when the deliver command reports a problem?'),
         Noul(instructions='Does the document say to read the clock at the very first action, and before and after each wait for the user?'),
         Noul(instructions='Does the document say that planning counts as work time?'),
+    )
+    assert_meaning(
+        section((Path(__file__).parents[1] / 'docs/agent/cards/review.md').read_text(), 'Review card', 'Deliver', 'Buildability'),
+        Noul(instructions='Does the document define when a part counts as not placed correctly?'),
+        Noul(instructions='Does the document say that a model can pass the other checks and still have no order in which it can be built?'),
+        Noul(instructions='Does the document say where the user sees the number of parts that are not placed correctly?'),
+        Noul(instructions='Does the document say in which colour the schematics show misplaced parts?'),
+        Noul(instructions='Does the document say that the deliver command writes these numbers, so that the agent must not write them?'),
+        Noul(instructions='Does the document say what the buildability number does not cover?'),
     )
 
 

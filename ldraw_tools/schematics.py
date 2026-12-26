@@ -35,7 +35,7 @@ def script(template, model, outdir, title, author, section=None):
     plain = lambda text, width: textwrap.shorten(text.replace('\\', '/').replace('"', "'"), width, placeholder='...')
     text = (TEMPLATES / f'{template}.py').read_text()
     if section:
-        text = text.replace('build = from_corner(MODEL)', f'build = from_corner(MODEL, name="{section}")').replace('"OVERVIEW"', '"SUBMODEL"')
+        text = text.replace('SUBMODEL = None', f'SUBMODEL = "{section}"').replace('"OVERVIEW"', '"SUBMODEL"')
         title = f'{section} of {title}'
     for placeholder, path in ('"../ai-NAME.mpd"', model), ('"../design"', model.parent / 'design'):
         text = text.replace(placeholder, f'"{Path(os.path.relpath(path, outdir)).as_posix()}"')

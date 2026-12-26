@@ -5,7 +5,7 @@ The design is a draft: each difference should be a decision, not an accident. Re
 import sys
 from pathlib import Path
 
-from _model import title_block
+from _model import legend, mark, misplaced, title_block
 from x2cad import Plot, bricks as b, drafting as d
 
 HERE = Path(__file__).parent
@@ -13,6 +13,7 @@ sys.path.insert(0, str(HERE / "../design"))
 from design import build as design
 
 built = b.model(HERE / "../ai-NAME.mpd")
+wrong = misplaced(HERE / "../ai-NAME.mpd", built)
 LOOKS = {"front": "FRONT", "left": "FROM THE LEFT"}
 
 plot = Plot(420, 297)
@@ -34,8 +35,11 @@ for heading, parts, right in ("INITIAL DESIGN", design, 0), ("END RESULT", built
         plot.comment(f"{heading}, {name}")
         view = b.fit(plot, d.Frame(x + right, y, width, height), parts, look, scale=scale(places))
         view.draw(parts, fill=True)
+        if parts is built:
+            mark(view, wrong)
         view.title((x + right, y + height + 3), name)
 plot.pen(d.THIN)
 plot.line((215, 62), (215, 280))
 
+legend(plot, wrong)
 title_block(plot, sheet, "DESIGN AGAINST BUILD", built, "AI-TITLE", "AI-CREDIT", COMPARES="DESIGN VS END RESULT", DESIGNED=f"{len(design)} PARTS")

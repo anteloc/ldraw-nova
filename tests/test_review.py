@@ -70,7 +70,7 @@ def test_full_review_binds_all_outputs_to_exact_model(source, parts, renderer):
     original = source.read_bytes()
     report, status = review(source, parts, parts.path.parent)
     folder = Path(report['output'])
-    assert status == 0 and all(value == 'passed' for value in report['stages'].values())
+    assert status == 0 and {stage: result for stage, result in report['stages'].items() if result != 'passed'} == {'buildability': 'not_run'}
     assert source.read_bytes() == original == renderer[0] == (folder / 'model.mpd').read_bytes()
     assert report['source']['sha256'] == report['model_sha256'] == hashlib.sha256(original).hexdigest()
     assert report['physical_placements'] == 1
