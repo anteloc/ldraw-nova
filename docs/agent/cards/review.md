@@ -6,6 +6,8 @@
 
 `review` rebuilds the plan and runs every check. It writes the BOM, renders previews (home, top and front; choose others with `--views home front back left right top bottom`) and compares the renderer's BOM with the model's. Rerunning on an unchanged plan reuses the bundle, and a changed plan replaces it; `--force` recomputes anyway. Files you add to the bundle stop the review, so keep notes outside it.
 
+The first field it prints, `tell_user`, is one line for the user: where the model stands, and its first pictures. Paste it into the chat as it is after every review, failed ones too.
+
 Ordinary reviews run `ldraw-mujoco interference` on the frozen assembly. After moving parts, use `review PLAN --no-render` and inspect the named source lines. A section checks its own geometry; review the parent after installation. Run `review PLAN --mujoco` when support or balance is uncertain. This runs interference, support and, when both pass, a five-second hold.
 
 If the hold reports movement, open each reported `xray/hold-failure-*/mosaic.png` and its full-size close-ups. The board marks the moving occurrences in magenta in their assembled positions. The labels identify the instance, source line and displacement. Preserve these intermediate boards through repair. Headless checks provide a replay command for each board. Edit the plan or generator, use fast interference reviews while adjusting placements, then repeat the full check. Record the checker duration under validation.
@@ -21,7 +23,7 @@ After structural changes and before finalizing, read the estimated savings in th
 
 ## Look at the model
 
-1. Open the previews and compare silhouette, proportions and colours with the brief, at thumbnail size and full size.
+1. Open the previews, paste `tell_user` into the chat, and compare silhouette, proportions and colours with the brief, at thumbnail size and full size.
 2. Look closely at every placement a warning names. To render one module alone, or in its parent:
 
    ```sh
@@ -31,20 +33,36 @@ After structural changes and before finalizing, read the estimated savings in th
 
    The [xray guide](../guides/xray.md) has more views, including stud maps and cutaways.
 3. Fix what you see in the plan, then review again.
-4. **Vehicles:** do the mandatory [silhouette pass](../guides/design-models.md#soften-blocky-vehicle-silhouettes). Render the outline before and after rounding the blocky edges with SNOT curves, keep both boards, and say in the final response what was rounded and what was left square.
+4. **Vehicles:** do the mandatory [silhouette pass](../guides/design-models.md#soften-blocky-vehicle-silhouettes). Render the outline before and after rounding the blocky edges with SNOT curves, keep both boards, and say in the final response what was rounded.
 
 Checks cannot tell whether a model looks right; the images can. Neither checks nor images prove clutch, strength or motion.
 
 ## Deliver
 
-For **each model**, give the user only these four deliverables under `output/TASK/`, with direct links in the final response:
+Work in this order, where MODEL is `output/TASK/ai-NAME.mpd`:
 
-1. **Metrics** in `metrics.md`: total generation wall time and a breakdown for every stage, as specified below, each duration in seconds and `hh:mm:ss`.
-2. **Visual evidence**: every `xray/<board>/mosaic.png`, plus stills and previews showing different perspectives. Include every board produced during research, construction and review; label reference studies and intermediate revisions so they cannot be mistaken for the final model. Include final home, front, back, left, right, top and bottom views, and close-ups of hidden joins. Preview PNGs can serve as stills; duplicate files are unnecessary.
-3. **`ai-NAME.mpd`**, named after the model: `ai-` plus the model's name in lowercase words joined by hyphens, such as `ai-wanderer.mpd`, `ai-ford-mustang.mpd` or `ai-mecha-invader.mpd`. It carries the metadata below in every AI-generated model/submodel section. Never use the generic `ai-generated.mpd`; `finalize` refuses it and any name without the prefix. Use a separate task/model directory for each model.
-4. **Schematics** in `schematics/`: every drawing script (`*.py`) and its image (`*.png`), as [described below](#schematics). The `.hgl` files beside them are x2cad's working files.
+```sh
+./ldraw-agent finalize MODEL          # metadata, after the last successful build
+./ldraw-agent review MODEL --final    # full check and seven views: open them all
+./ldraw-agent schematics MODEL        # the sheets: open them all
+# write output/TASK/metrics.md
+./ldraw-agent deliver MODEL           # the user's files and the results card
+```
 
-Keep plans, generators, review reports, BOMs, xray recipes/manifests and working notes internally for reproducibility. Do not attach or package them, or produce `.blend`, `.glb`, videos or other extra deliverables, unless explicitly requested. The tool's internal `review/model.mpd` is not the user-facing filename. Briefly state unresolved warnings or skipped checks in the final response; do not add a README deliverable.
+`deliver` makes these files, and they are all that the user gets for **each model**:
+
+| Deliverable | Files in `output/TASK/` |
+|---|---|
+| Model | `ai-NAME.mpd` for LDraw and `ai-NAME.glb` for Blender |
+| Schematics | `schematics/*.png` and `schematics/ai-NAME-schematics.pdf`, the same sheets as images and as one vector PDF |
+| Metrics | `metrics.md`, which you write before running `deliver`: see [timing](#timing) |
+| Rebrickable parts list | `ai-NAME-rebrickable.csv` |
+
+It prints the results card, a Markdown table with links to these files. End your final message with that table, exactly as printed. Above it, write a few sentences at most: what changed from the design, what you rounded on a vehicle, and open problems.
+
+`deliver` reports a problem on a line that starts with `Tell the user, above the card:`. If you can fix the cause quickly, do so and run it again. If not, deliver the card as it is and say what is missing: one failed file does not hold back the others.
+
+Name the model `ai-` plus its name in lowercase words joined by hyphens, such as `ai-wanderer.mpd` or `ai-ford-mustang.mpd`; `finalize` refuses any other name. Use a separate directory for each model. Everything else there is a working file: plans, generators, drawing scripts, reports, final views and xray boards. Do not link or attach them unless the user asks.
 
 ### Schematics
 
@@ -58,7 +76,16 @@ The first run writes and draws `overview.py`, `cuts.py`, `plans.py` and `submode
 
 ### Timing
 
-Start a timing log before planning, and update it throughout the task. Record start/end timestamps, elapsed time and measurement source for planning, construction/part research, plan or generator authoring, build/check execution, repairs, rendering/xray, visual inspection and metadata/finalization. Include setup or other stages when used, plus retries and failed commands. Mark unused stages `not run`.
+`metrics.md` starts with these two lines, which `deliver` reads for the results card and the title blocks:
+
+```text
+**Work time:** 1343 s (00:22:23)
+**Waiting time:** 180 s (00:03:00) for plan and design approval
+```
+
+Read the clock with `date +%s` as your very first action, right before you stop to wait for the user, and as your first action after each answer. Waiting time is the sum of those waits, with the reasons: `0 s (00:00:00)` if there were none. Work time is everything else from the brief until you run `deliver`, planning included; say so in the file.
+
+Start a timing log before planning, and update it throughout the task. In plan mode, only read the clock, and write the log once the plan is approved. Record start/end timestamps, elapsed time and measurement source for planning, construction/part research, plan or generator authoring, build/check execution, repairs, rendering/xray, visual inspection and metadata/finalization. Include setup or other stages when used, plus retries and failed commands. Mark unused stages `not run`.
 
 Write every duration, per stage and in total, in seconds followed by its `hh:mm:ss` translation, so nobody has to convert by hand: `4523.4 s (01:15:23)`, `42 s (00:00:42)`. Round `hh:mm:ss` to the nearest whole second, pad each field to two digits and do not wrap hours past 24 (`93784 s (26:03:04)`); show no unit smaller than seconds. Keep the seconds value as measured.
 
@@ -92,4 +119,4 @@ Keep the successful plan review for declared structural/flex checks, then review
 bin/ldraw-xray board overview output/TASK/ai-NAME.mpd --output output/TASK/xray/final-overview
 ```
 
-An MPD review does not replace plan-declared checks. Open the final previews and mosaics. Verify the `ai-NAME.mpd` filename, the single `[AI-GENERATED]` prefix on the internal main-model title, the exact licence/comment pair and other headers in every generated section, and byte equality with `final-review/model.mpd`; never deliver an old successful model after a failed rebuild. If the finalized MPD changes, refresh affected evidence before handoff. Check that every board has a nonempty `mosaic.png` and every required file is linked; explicitly report any missing evidence rather than claiming delivery is complete.
+An MPD review does not replace plan-declared checks. Open the final previews and the board. Paste `tell_user` and the board into the chat. Verify the `ai-NAME.mpd` filename, the single `[AI-GENERATED]` prefix on the internal main-model title, the exact licence/comment pair and other headers in every generated section, and byte equality with `final-review/model.mpd`; never deliver an old successful model after a failed rebuild. If the finalized MPD changes, repeat the final review, `schematics` and `deliver`.

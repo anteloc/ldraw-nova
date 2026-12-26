@@ -14,7 +14,7 @@ def test_schematics_are_a_deliverable():
     assert_meaning(
         section(AGENTS, 'Working in ldraw-nova', 'Mandatory model deliverables'),
         Noul(instructions='Does the document list schematics of the finished model among the mandatory deliverables?'),
-        Noul(instructions='Does the document say that both the scripts that draw the schematics and their images are delivered?'),
+        Noul(instructions='Does the document say that the schematics are delivered both as images and as a PDF?'),
     )
 
 

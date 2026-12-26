@@ -11,6 +11,7 @@ from conftest import mpd, ref
 from ldraw_tools.builder import build_plan, load_plan
 from ldraw_tools.common import atomic_write
 from ldraw_tools.geometry import analyze_geometry
+from ldraw_tools.report import summarize
 from ldraw_tools.workflow import review, sha256
 
 
@@ -74,6 +75,8 @@ def test_full_review_binds_all_outputs_to_exact_model(source, parts, renderer):
     assert report['source']['sha256'] == report['model_sha256'] == hashlib.sha256(original).hexdigest()
     assert report['physical_placements'] == 1
     assert report['visual_review'].startswith('required:')
+    assert summarize(report)['tell_user'] == '1 parts, no clashes, gravity is not checked yet. ' + ' '.join(
+        f'![{view} view]({folder}/previews/{view}.png)' for view in ('home', 'front', 'top'))
     assert all(sha256(folder / name) == digest for name, digest in report['artifacts'].items())
     for name in ['validation.json', 'bom.json', 'bom-comparison.json']:
         assert json.loads((folder / name).read_text())['model_sha256'] == report['model_sha256']
@@ -100,6 +103,8 @@ def test_a_rebuild_leaves_nothing_of_the_old_review_behind(source, parts, render
     assert report['stages']['render'] == 'draft' and report['stages']['bom_comparison'] == 'not_run'
     assert report['visual_review'].startswith('draft:') and not (folder / 'model.mpd').exists()
     assert (folder / 'draft.mpd').exists() and len(renderer) == 2
+    line = summarize(report)['tell_user']
+    assert line.startswith('Not finished yet. To fix: ') and f'![home view]({folder}/previews/home.png)' in line and '\n' not in line
 
 
 def test_bom_difference_fails_review(source, parts, renderer):

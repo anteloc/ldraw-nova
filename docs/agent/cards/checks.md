@@ -3,6 +3,7 @@
 `build`, `review` and `validate` print a summary:
 
 - `checks_passed`;
+- `tell_user`, only from `review`: a line to paste into the chat;
 - `errors`, each with the placement paths it concerns in `at`;
 - `warnings`, grouped by code with example placements;
 - `next`, the step to take.

@@ -23,6 +23,16 @@ def test_says_how_to_find_parts():
     )
 
 
+def test_says_how_to_read_a_guide():
+    assert_meaning(
+        section(AGENTS, 'Working in ldraw-nova', 'Guides for specific subjects'),
+        Noul(instructions='Does the document say to print only one guide or section per command?'),
+        Noul(instructions='Does the document say that long output gets cut?'),
+        Noul(instructions='Does the document give a command that prints a single section of a guide?'),
+        Noul(instructions='Does the document name a section to read for buildings?'),
+    )
+
+
 def test_modelling_rules_are_mandatory():
     assert_meaning(
         section(AGENTS, 'Working in ldraw-nova', 'Modelling rules (MANDATORY)'),
@@ -38,11 +48,48 @@ def test_modelling_rules_are_mandatory():
     )
 
 
+def test_rules_for_talking_to_the_user():
+    assert_meaning(
+        section(AGENTS, 'Working in ldraw-nova', 'Talk to the user (MANDATORY)'),
+        Noul(instructions='Does the document say that delivering the model matters more than anything else?'),
+        Noul(instructions='Does the document tell the agent to write a one-line message in plain English before each step?'),
+        Noul(instructions='Does the document say that the description of a tool call does not replace a message to the user?'),
+        Noul(instructions='Does the document say to announce a long step beforehand, with roughly how long it takes?'),
+        Noul(instructions='Does the document say to show pictures of the work in progress in the chat?'),
+        Noul(instructions='Does the document say to paste the tell_user line of every review into the chat?'),
+        Noul(instructions='Does the document say to keep x2cad pictures out of the chat, except design drafts that the user has to approve?'),
+        Noul(instructions='Does the document say to end with the results card exactly as the deliver command prints it?'),
+    )
+
+
+def test_deliverables_are_an_exact_list():
+    assert_meaning(
+        section(AGENTS, 'Working in ldraw-nova', 'Mandatory model deliverables'),
+        Noul(instructions='Does the document give the command that makes the deliverables?'),
+        Noul(instructions='Does the document list the LDraw model file, a GLB file, schematics, metrics and a Rebrickable parts list?'),
+        Noul(instructions='Does the document say to give the user nothing more than the listed files unless they ask?'),
+        Noul(instructions='Does the document say that the final views and xray boards are for the agent to inspect and are not delivered?'),
+    )
+
+
+def test_review_card_explains_delivery():
+    assert_meaning(
+        section((Path(__file__).parents[1] / 'docs/agent/cards/review.md').read_text(), 'Review card', 'Deliver'),
+        Noul(instructions='Does the document say in which order to run finalize, the final review, schematics and deliver?'),
+        Noul(instructions='Does the document say that metrics.md must be written before the deliver command runs?'),
+        Noul(instructions='Does the document show the two lines for work time and waiting time that metrics.md needs?'),
+        Noul(instructions='Does the document say what to do when the deliver command reports a problem?'),
+        Noul(instructions='Does the document say to read the clock at the very first action, and before and after each wait for the user?'),
+        Noul(instructions='Does the document say that planning counts as work time?'),
+    )
+
+
 def test_design_card_explains_how_to_draw_a_lego_design():
     assert_meaning(
         (Path(__file__).parents[1] / 'docs/agent/cards/design.md').read_text(),
         Noul(instructions='Does the document say to draw the design with real LEGO parts?'),
         Noul(instructions='Does the document give the command that draws the design?'),
+        Noul(instructions='Does the document say to read the advanced techniques guide before drawing the first draft?'),
         Noul(instructions='Does the document say to stop, show the draft and wait for the user?'),
         Noul(instructions='Does the document say what to do with a photo?'),
         Noul(instructions='Does the document tell the builder to correct the mistakes of the design while building?'),

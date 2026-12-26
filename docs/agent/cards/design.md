@@ -13,7 +13,7 @@ This writes `design.py`, a short example, and draws it. Replace the example with
 - **Be quick.** Settle the scale and the main sizes, draw, and judge the rest on the picture. Do not overthink it: the user looks at every draft and says what to change. Keep the script about as short as the example.
 - **Proportions first.** Look up the real length, width and height, choose one scale, and derive the main sizes from them.
 - **Only what makes the subject recognizable:** its outline and its few main features, in the right place and colour. Leave small parts and trim to the build.
-- **SNOT and [advanced techniques](../guides/advanced-techniques.md)** already belong in the draft, where they shape the subject: `up="front"` turns a part's studs to the front.
+- **SNOT and [advanced techniques](../guides/advanced-techniques.md)** already belong in the draft, where they shape the subject. Read that guide before you draw the first draft, in a command of its own. `up="front"` turns a part's studs to the front.
 - **Imperfect is fine.** Collisions, floating parts and weak joints are solved in the build. Fix only what is very obvious and very quick to fix, such as a door above its floor, and do that at once.
 - **Buildings: rooms first.** Rooms and stairs set the floor plans, and the walls around them the outside. Add a floor plan with `view.section`. At figure scale:
 
@@ -40,5 +40,5 @@ Usually it is enough to look at the photo and estimate its proportions. When mea
 - **The design is a draft, not a template.** Build the same thing, with its proportions, features, rooms and character, as close as real joints allow and better where they allow more. Do not copy it line by line.
 - **Correct its mistakes as you go:** things that collide, float, cannot be reached, cannot be built or look dull. Choose what keeps the intention, carry on and note it. The finished model need not match the design.
 - Read `design.py`: its positions are the plan's coordinates, so use the same origin. Turns are opposite: `turn=90` in x2cad is `"yaw": -90` in the plan.
-- `./ldraw-agent schematics output/TASK/ai-NAME.mpd` also draws `compare.png`, the design in magenta over your model. Look early, once the main volumes stand. Each difference should be your decision, not an accident.
+- `./ldraw-agent schematics output/TASK/ai-NAME.mpd` also draws `compare.png`, the initial design and your model side by side at the same scale. Look early, once the main volumes stand. Each difference should be your decision, not an accident.
 - Report what you changed, and why. The [final schematics](review.md#schematics) are drawn from the finished model, not from the design.

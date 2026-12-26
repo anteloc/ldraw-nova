@@ -99,20 +99,15 @@ def examples(root=None):
 
 
 def section(identity, root=None):
-    """A guide section by search ID (path#anchor) or a whole guide by path."""
+    """A guide by path, or one of its sections with the subsections by search ID (path#anchor)."""
     path, _, anchor = identity.partition('#')
-    rows = list(documents(root))
-    if anchor:
-        for row in rows:
-            if row['id'] == identity:
-                return dict(row, kind='guide-section')
-    else:
-        matches = [r for r in rows if r['id'].partition('#')[0] == path]
-        if matches:
-            text = '\n\n'.join(f"{'#' * len(r['headings'])} {r['headings'][-1]}\n{r['lesson']}" if r['anchor'] else r['lesson']
-                               for r in matches)
-            return dict(matches[0], lesson=text, kind='guide')
-    raise ValueError(f'Unknown guide section: {identity}')
+    rows = [r for r in documents(root) if r['id'].partition('#')[0] == path
+            and (not anchor or anchor == r['anchor'] or anchor in map(_slug, r['headings'][1:]))]
+    if not rows:
+        raise ValueError(f'Unknown guide section: {identity}')
+    text = '\n\n'.join(f"{'#' * len(r['headings'])} {r['headings'][-1]}\n{r['lesson']}" if r['anchor'] else r['lesson']
+                       for r in rows)
+    return dict(rows[0], id=identity, lesson=text, kind='guide-section' if anchor else 'guide')
 
 
 def resolve(identity, *, family=None, root=None):
@@ -233,6 +228,10 @@ def write_compat_catalog(family, directory, *, root=None):
     return rows
 
 
+def _slug(heading):
+    return re.sub(r'[^\w\- ]', '', heading.casefold()).replace(' ', '-')
+
+
 def _sections(text):
     """Source heading, GitHub-style anchor, starting line and section body."""
     heading = 'Overview'; anchor = ''; start = 1; body = []; fenced = None; seen = {}
@@ -247,7 +246,7 @@ def _sections(text):
             if body and any(s.strip() for s in body):
                 yield heading, anchor, start, '\n'.join(body)
             heading = match[1]
-            slug = re.sub(r'[^\w\- ]', '', heading.casefold()).replace(' ', '-')
+            slug = _slug(heading)
             count = seen.get(slug, 0); seen[slug] = count + 1
             anchor = slug + (f'-{count}' if count else '')
             start = number; body = []

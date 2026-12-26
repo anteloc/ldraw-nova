@@ -9,6 +9,7 @@ from ldraw_tools import mujoco_review
 from ldraw_tools.common import library_path
 from ldraw_tools.finalize import finalize
 from ldraw_tools.hold_board import _flatten
+from ldraw_tools.report import summarize
 from ldraw_tools.workflow import FINAL_VIEWS, review
 
 
@@ -54,6 +55,7 @@ def test_repeated_plate_moves_in_only_one_instance(tmp_path, official):
     path.write_bytes(before.replace(b'3070b.dat', b'3024.dat').replace(b'1 4 24 -8', b'1 4 0 -8'))
     fixed, status = review(path, official, library_path(), mujoco=True, **options)
     assert status == 0 and fixed['mujoco']['held_s'] >= 5 and not fixed['final_review_passed']
+    assert summarize(fixed)['tell_user'] == '4 parts, no clashes, all checks passed.'
     assert Path(board['movers']).with_name('checked.mpd').read_bytes() == before
 
 

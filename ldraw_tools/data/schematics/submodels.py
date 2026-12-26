@@ -5,6 +5,7 @@ Every view is drawn from the model file. Redraw: ./ldraw-agent schematics PATH/a
 import math
 from pathlib import Path
 
+from _model import title_block
 from x2cad import Plot, bricks as b, drafting as d
 
 MODEL = Path(__file__).parent / "../ai-NAME.mpd"
@@ -25,13 +26,13 @@ for i, name in enumerate(shown):
     parts = submodels[name]
     low, high = b.bounds(parts)
     plot.comment(name.removesuffix(".ldr"))
-    view = b.fit(plot, d.Frame(x + 2, y + 4, wide - 6, tall - 16), parts, "iso")
+    view = b.fit(plot, d.Frame(x + 2, y + 4, wide - 6, tall - 20), parts, "iso")
     view.draw(parts, fill=True)
-    size = " x ".join(f"{(high[k] - low[k]) / 20:.3g}" for k in (0, 2))
+    size = " x ".join(f"{(high[k] - low[k]) / b.STUD:.3g}" for k in (0, 2)) + f" studs, {(high[1] - low[1]) / b.PLATE:.3g} plates"
     title = f"{used[name]} x {name}"[: int((wide - 6) / 0.7 / 1.8)]  # Shrinks to 1.8 mm, then is cut
     plot.text((x + 2, y + tall - 3), title, size=min(2.5, (wide - 6) / len(title) / 0.7))
-    plot.text((x + 2, y + tall - 7), f"{len(parts)} parts, {size} studs, {view.ratio}", size=2)
+    plot.text((x + 2, y + tall - 7), f"{len(parts)} parts, {view.ratio}", size=2)
+    plot.text((x + 2, y + tall - 11), size, size=2)
 
-plot.comment("Title block", id="title-block")
-fields = {"SHEET": "SUBMODELS", "SHOWN": f"{len(shown)} OF {len(submodels)}", "COORDINATES": "LDU", "PART DATA": "LDRAW, CC BY 4.0"}
-d.title_block(plot, sheet.frame, "AI-TITLE", fields, subtitle="AI-CREDIT")
+title_block(plot, sheet, "SUBMODELS", b.model(MODEL), "AI-TITLE", "AI-CREDIT",
+            SHOWN=f"{len(shown)} OF {len(submodels)}", UNITS="STUDS AND PLATES")

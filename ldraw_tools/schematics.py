@@ -35,7 +35,7 @@ def script(template, model, outdir, title, author, section=None):
     plain = lambda text, width: textwrap.shorten(text.replace('\\', '/').replace('"', "'"), width, placeholder='...')
     text = (TEMPLATES / f'{template}.py').read_text()
     if section:
-        text = text.replace('build = b.model(MODEL)', f'build = b.model(MODEL, name="{section}")').replace('"OVERVIEW"', '"SUBMODEL"')
+        text = text.replace('build = from_corner(MODEL)', f'build = from_corner(MODEL, name="{section}")').replace('"OVERVIEW"', '"SUBMODEL"')
         title = f'{section} of {title}'
     for placeholder, path in ('"../ai-NAME.mpd"', model), ('"../design"', model.parent / 'design'):
         text = text.replace(placeholder, f'"{Path(os.path.relpath(path, outdir)).as_posix()}"')
@@ -129,12 +129,14 @@ def schematics(source, library, *, outdir=None, sections=(), floors=False, detai
             if (design / 'floors.py').exists():
                 wanted['compare-floors'] = ('compare', None)
     created = []
+    if not (outdir / '_model.py').exists():
+        (outdir / '_model.py').write_text((TEMPLATES / '_model.py').read_text(encoding='utf-8'), encoding='utf-8')
     for name, (template, section) in wanted.items():
         target = outdir / f'{name}.py'
         if not target.exists():
             text = script(template, model, outdir, title, author, section)
             if name == 'compare-floors':
-                text = text.replace('CUTS = False', 'CUTS = True').replace('"COMPARE"', '"COMPARE FLOORS"')
+                text = text.replace('CUTS = False', 'CUTS = True').replace('"DESIGN AGAINST BUILD"', '"DESIGN VS BUILD, FLOORS"')
             target.write_text(text, encoding='utf-8')
             created.append(str(target))
     sheets, passed = draw_folder(outdir, library, timeout)

@@ -16,7 +16,6 @@ STUD, BRICK, PLATE = b.STUD, b.BRICK, b.PLATE  # 20, 24 and 8 LDU
 SCALES = 2, 1, 1 / 1.5, 1 / 2, 1 / 2.5, 1 / 3, 1 / 4, 1 / 5, 1 / 6, 1 / 8, 1 / 10, 1 / 15, 1 / 20, 1 / 30
 TEXTS = "room", "label"
 LINES = {"axis": "center", "hidden": "hidden", "phantom": "phantom", "thin": "solid"}  # Open lines, not areas
-DESIGN = "#ff00c8"  # The design over a built model
 TITLE, CHARACTER = 3.5, 0.7  # Height of panel titles in mm, and the width of a letter for its height
 
 
@@ -119,19 +118,21 @@ def _box(panel, model):
     return math.floor(x0 / STUD + 1e-6), math.floor(ups[0] + 1e-6), math.ceil(x1 / STUD - 1e-6), math.ceil(ups[1] - 1e-6)
 
 
-def _layout(boxes, width, height):
-    """The largest scale at which the panels fit in rows, and the lower left corner of each."""
+def _layout(boxes, width, height, together=1):
+    """The largest scale at which the panels fit in rows, and the lower left corner of each. So many stay `together`."""
     for scale in SCALES:
         sizes = [(max((x1 - x0) * STUD * b.LDU * scale + 28, TITLE * CHARACTER * (len(name) + 8) + 12),
                   (u1 - u0) * step * b.LDU * scale + 28) for name, (x0, u0, x1, u1), step in boxes]
         rows, room = [[]], width
-        for i, (w, _) in enumerate(sizes):
+        groups = [range(i, i + together) for i in range(0, len(sizes), together)]
+        wide = [sum(sizes[i][0] for i in group) for group in groups]
+        for group, w in zip(groups, wide):
             if w > room and rows[-1]:
                 rows.append([])
                 room = width
-            rows[-1].append(i)
+            rows[-1] += group
             room -= w
-        fits = all(w <= width for w, _ in sizes)
+        fits = max(wide) <= width
         if fits and sum(max(sizes[i][1] for i in row) for row in rows) <= height:
             places, top = {}, height
             for row in rows:
@@ -178,7 +179,7 @@ def _label(plot, spot, *lines):
         plot.text((x, y + height / 2 - step * (i + 0.5)), line, size=1.8, anchor="center")
 
 
-def _draw(view, panel, palette, over):
+def _draw(view, panel, palette):
     plot = view.plot
     for name, colour, points, *_ in panel.shapes:
         spots = [view(p) for p in points]
@@ -190,20 +191,19 @@ def _draw(view, panel, palette, over):
             plot.line(*spots)
             plot.line_type()
             continue
-        if not over:
-            if colour == "cut":
-                plot.pen(d.THIN)
-                plot.fill_style("hatch", spacing=0.8, angle=45)
-            elif colour in palette:
-                plot.fill_style("solid")
-                plot.pen(20 + list(palette).index(colour), color=palette[colour], width=0.1)
-            else:
-                raise ValueError(f"{name or 'A shape'} has the colour {colour!r}, which is not in PALETTE")
-            plot.polygon(spots, fill=True, outline=False)
-        plot.pen(d.THICK if over or colour == "cut" else d.THIN)
+        if colour == "cut":
+            plot.pen(d.THIN)
+            plot.fill_style("hatch", spacing=0.8, angle=45)
+        elif colour in palette:
+            plot.fill_style("solid")
+            plot.pen(20 + list(palette).index(colour), color=palette[colour], width=0.1)
+        else:
+            raise ValueError(f"{name or 'A shape'} has the colour {colour!r}, which is not in PALETTE")
+        plot.polygon(spots, fill=True, outline=False)
+        plot.pen(d.THICK if colour == "cut" else d.THIN)
         plot.polygon(spots)
     for name, colour, points, *at in panel.shapes:
-        if colour in TEXTS and not over:
+        if colour in TEXTS:
             x0, y0, x1, y1 = _bounds(points)
             spot = (at[0][0] * STUD, panel.sign * at[0][1] * panel.step) if at else ((x0 + x1) / 2, (y0 + y1) / 2)
             size = f"{_number((x1 - x0) / STUD)} X {_number((y1 - y0) / panel.step)}"
@@ -262,19 +262,23 @@ def _units(panels):
     return {"GRID ACROSS": "STUDS", "GRID UP": "BRICKS, STUDS IN PLANS" if BRICK in up else "STUDS", "POSITIONS": "AS IN THE PLAN"}
 
 
-def _finish(plot, frame, title, name, credit, notes=()):
+def _finish(plot, frame, title, name, credit, notes):
     plot.comment("Title block", id="title-block")
-    d.title_block(plot, frame, title, {"SHEET": name, **dict(notes)}, subtitle=credit or None)
+    d.title_block(plot, frame, title, {"SHEET": name, **notes}, subtitle=credit or None)
     return plot
 
 
-def sheet(title, name, panels, palette, *, credit="", model=None):
-    """Panels side by side at the largest scale that fits. With a built model, the design is drawn over it."""
+def sheet(title, name, panels, palette, *, credit="", model=None, notes=None):
+    """Panels side by side at the largest scale that fits. With a built model, each is drawn as designed and as built."""
     plot = Plot(420, 297)
-    d.pens(plot, 0.5 if model else 0.3)
+    d.pens(plot, 0.3)
     frame = d.sheet(plot).frame
+    units, sizes = _units(panels), _sizes(panels)
+    if model:
+        panels = {f"{key}, {word}": panel for key, panel in panels.items() for word in ("INITIAL DESIGN", "END RESULT")}
     boxes = {key: _box(panel, model) for key, panel in panels.items()}
-    scale, places = _layout([(key, boxes[key], panel.step) for key, panel in panels.items()], 376, 226)
+    scale, places = _layout([(key, boxes[key], panel.step) for key, panel in panels.items()], 376, 226,
+                            2 if model else 1)
     for i, (key, panel) in enumerate(panels.items()):
         plot.comment(key, id=f"panel-{i + 1}")
         x0, u0, x1, u1 = boxes[key]
@@ -283,7 +287,7 @@ def sheet(title, name, panels, palette, *, credit="", model=None):
         corners = [view((STUD * x, panel.sign * panel.step * u)) for x, u in ((x0, u0), (x1, u1))]
         view.origin = left - min(c[0] for c in corners), low - min(c[1] for c in corners)
         _grid(view, panel, boxes[key])
-        if model:
+        if key.endswith(", END RESULT"):
             d.pens(plot, 0.18)
             if panel.cut is None:
                 view.draw(model, fill=True)
@@ -292,24 +296,19 @@ def sheet(title, name, panels, palette, *, credit="", model=None):
                     view.section(model, panel.cut, studs=False)
                 except ConversionError:
                     key += "  NOTHING BUILT HERE"
-            plot.pen(d.THIN, color=DESIGN, width=0.25)
-            plot.pen(d.THICK, color=DESIGN, width=0.5)
-        _draw(view, panel, palette, over=bool(model))
-        d.pens(plot, 0.3)
+            d.pens(plot, 0.3)
+        else:
+            _draw(view, panel, palette)
         if not model:
             _dimensions(view, panel, boxes[key])
         top = max(view((STUD * x0, panel.sign * panel.step * u))[1] for u in (u0, u1))
         plot.pen(d.THIN)
         plot.text((left, top + 2.5), f"{key}  {view.ratio}", size=TITLE)
-    notes = _units(panels)
     if model:
-        low, high = b.bounds(model)
-        for word, (w, h, depth) in ("DESIGN", _sizes(panels)), ("BUILT", [q - p for p, q in zip(low, high)]):
-            size = f"{_number(w / STUD)} X {_number(depth / STUD)}" if depth else f"{_number(w / STUD)} WIDE"
-            notes[f"{word}, STUDS"] = size
-            notes[f"{word}, HIGH"] = f"{_number(h / BRICK)} = {h / w:.2f} X WIDTH" if w else _number(h / BRICK)
-        notes["MAGENTA"] = "THE DESIGN"
-    return _finish(plot, frame, title, name, credit, notes)
+        wide, tall, deep = sizes
+        units = {"COMPARES": "DESIGN VS END RESULT", "DESIGNED, STUDS": f"{_number(wide / STUD)} WIDE, {_number(deep / STUD)} DEEP",
+                 "DESIGNED, HEIGHT": f"{_number(tall / BRICK)} BRICKS", **units}
+    return _finish(plot, frame, title, name, credit, {**units, **(notes or {})})
 
 
 def _rows(panels):

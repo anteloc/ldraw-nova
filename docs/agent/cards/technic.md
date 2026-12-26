@@ -20,7 +20,7 @@ Put a repeated or left/right assembly in its own section and place it twice; the
 ./ldraw-agent technic gears 8 24                      # pitch radii and mesh distances
 ```
 
-`part` lists `technic_ports`: holes `hole-N` (`pin_hole` or `axle_hole`), pin halves `grip-N` and axles `shaft`, each with centre, axis and length. About 1,600 Technic parts have ports.
+`part` lists `technic_ports`: holes `hole-N` (`pin_hole` or `axle_hole`), pin halves `grip-N` and axles `shaft`, each with centre, axis and length.
 
 ## Place parts by their ports
 
@@ -51,8 +51,6 @@ An axle and the parts on it, each flush against the last:
 - `next_to` + `side`: the part sits flush against that neighbour, on that side, along the axle.
 - `slide` moves along the axis; `roll` turns about it (a cross hole tries 45° itself); `flip` turns a holed part end for end.
 - `join` also places a whole section: name the hole of a part inside it, `"holes": {"hole-2": "mount/hole-0"}`.
-
-A failed seat names the fit rule that failed and lists both parts' ports.
 
 ## Dimensions
 
@@ -85,12 +83,11 @@ Add a `mechanism` to the section, beside `steps`. For the axle above:
 {"ground": "rail", "input": "axle", "outputs": ["gear"]}
 ```
 
-`build` then checks that the input can turn and that each output moves with it (`technic.mechanism_locked`, `technic.mechanism_uncoupled`); an output that moves on its own is `technic.mechanism_loose`, and `"dof": N` states the expected degrees of freedom (`technic.mechanism_dof`). `"pivots": [["arm", "rail"]]` lists pairs that must be able to turn about each other (`technic.pivot_locked`). `./ldraw-agent technic trace PLAN` prints the rigid groups, joints and gear meshes. The check reads the built pose; nothing is animated.
+`build` then checks that the input can turn and that each output moves with it (`technic.mechanism_locked`, `technic.mechanism_uncoupled`); an output that moves on its own is `technic.mechanism_loose`, and `"dof": N` states the expected degrees of freedom (`technic.mechanism_dof`). `"pivots": [["arm", "rail"]]` lists pairs that must be able to turn about each other (`technic.pivot_locked`). `./ldraw-agent technic trace PLAN` prints the rigid groups, joints and gear meshes.
 
 ## Good practice
 
 - Friction pins (`2780`, `6558`) for structure; frictionless pins (`3673`) or axles in round holes for anything that turns.
-- Make a joint rigid with two spaced pins, an L-liftarm or a triangle.
-- Carry each shaft in two bearings when you can, with each gear within two studs of one; carry both shafts of a mesh in the same beam.
+- Carry each shaft in two bearings when you can, with each gear within two studs of one.
 - Start from a recipe: `./ldraw-agent knowledge search 'technic gear pair'`.
 - Do not write your own checker or geometry script. If a check looks wrong, say so in your report.

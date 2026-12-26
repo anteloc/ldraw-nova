@@ -100,6 +100,8 @@ def test_guide_sections_resolve_and_guidance_scope_lists_only_guides():
     assert whole['open'].startswith('docs/agent/cards/plan.md') and 'orient' in whole['text']
     guides = search('stud', scope='guidance', limit=20)['results']
     assert guides and all('anchor' in r for r in guides)
+    spacecraft = resolve('docs/agent/guides/design-models.md#spacecraft')['lesson']
+    assert '### Establish identity and scale' in spacecraft and 'Soften blocky' not in spacecraft, 'a section prints its subsections, and nothing after them'
 
 
 def test_brief_results_are_small_and_point_at_a_file():

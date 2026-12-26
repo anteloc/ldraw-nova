@@ -154,7 +154,7 @@ def parser():
     k.add_argument("--subject")
     k.add_argument("--technique")
     k.add_argument('--diversify', choices=['source','none'], help='Spaceship family defaults to source diversity; otherwise relevance order')
-    k = knowledge.add_parser("show", help="Read a lesson (ID or qualified alias) or a guide section (path#anchor from search)")
+    k = knowledge.add_parser("show", help="Read a lesson (ID or qualified alias), a guide (its path) or one guide section with its subsections (path#anchor)")
     k.add_argument("id")
     k.add_argument("--family")
     k.add_argument("--full", action="store_true", help="Every recorded field, including hashes")
@@ -464,6 +464,9 @@ def parser():
     c.add_argument("--views", nargs="+", default=["home", "top", "front"])
     c.add_argument("--timeout", type=positive, default=90)
     scope_options(c)
+    c = commands.add_parser("deliver", help="Make the files the user gets for a finished model, and print the results card to show them")
+    c.add_argument("model", help="Finalized and reviewed ai-<model-name>.mpd, with metrics.md beside it")
+    c.add_argument("--timeout", type=positive, default=600, help="Seconds allowed per file")
     c = commands.add_parser("glb", help="Convert a local model or part with semantic descriptions")
     c.add_argument("file")
     c.add_argument("--output", required=True)
@@ -903,6 +906,9 @@ def run(args):
                 report = cad_check(source, library, timeout=args.timeout)
             return dict(checks_passed=True, diagnostics=diagnostics, cad=report), 0
         return dict(checks_passed=False, diagnostics=diagnostics, cad=None), 1
+    if args.command == "deliver":
+        from .deliver import deliver
+        return deliver(args.model, library, parts, timeout=args.timeout)
     if args.command == "glb":
         return prepare_glb(args.file, library, args.output, parts, timeout=args.timeout), 0
     if args.command == "index":
@@ -1081,6 +1087,10 @@ def main():
         shown = one_line(report) if getattr(args, "quiet", False) else summarize(report)
     if args.command == 'build' and args.quiet and shown is not report:
         output = json.dumps(shown, ensure_ascii=False, allow_nan=False) + "\n"
+    elif args.command == 'deliver' and 'card' in report:
+        output = report['card'] + "\n"
+        for problem in report['problems']:
+            print(f'Tell the user, above the card: {problem}', file=sys.stderr)
     else:
         output = text(shown) + "\n"
     print(output, end="")

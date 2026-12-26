@@ -5,6 +5,7 @@ then redraw: ./ldraw-agent schematics PATH/ai-NAME.mpd
 """
 from pathlib import Path
 
+from _model import title_block
 from x2cad import Plot, bricks as b, drafting as d
 
 MODEL = Path(__file__).parent / "../ai-NAME.mpd"
@@ -25,6 +26,4 @@ for x, at in zip((40, 167, 294), PLANS_Y):
     view.section(build, at, studs=STUDS)
     view.title((x, 270), f"CUT AT Y = {at}")
 
-plot.comment("Title block", id="title-block")
-fields = {"SHEET": "PLANS", "PARTS": len(build), "COORDINATES": "LDU", "PART DATA": "LDRAW, CC BY 4.0"}
-d.title_block(plot, sheet.frame, "AI-TITLE", fields, subtitle="AI-CREDIT")
+title_block(plot, sheet, "PLANS", build, "AI-TITLE", "AI-CREDIT", UNITS="LDU")

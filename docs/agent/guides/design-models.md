@@ -298,7 +298,7 @@ Run normal source and geometry validation and compare Python/LeoCAD BOMs. The sp
 
 Render home/front/back/right/left/top/bottom for a delivered spacecraft, plus exposed frame, cockpit and wing-root views where the exterior hides important work. Judge front/top silhouette, side thickness, rear engines, canopy fit, negative space, detail density and underside supports. Revise after opening the images, including the mandatory [silhouette pass](#soften-blocky-vehicle-silhouettes).
 
-Deliver the four items in the [review card](../cards/review.md#deliver): metrics, visual evidence, the finalized `ai-NAME.mpd` and its schematics. Keep the plan or generator, design brief, checks and BOM comparison as internal working files. In the final response, explain source adaptations and outstanding physical limits. Atlas overviews are study images; a new model still needs its own final inspection.
+Deliver as the [review card](../cards/review.md#deliver) describes. Keep the plan or generator, design brief, checks and BOM comparison as internal working files. In the final response, explain source adaptations and outstanding physical limits. Atlas overviews are study images; a new model still needs its own final inspection.
 
 ## Soften blocky vehicle silhouettes
 
@@ -374,9 +374,9 @@ Rebuild and review. Fix new `appearance.exposed_side_studs`,
 `appearance.deep_overlap` and `assembly.floating_group` warnings, and recheck
 wheel arches and moving parts. Render the same views again as
 `xray/silhouette-after` and compare them with the before board at thumbnail
-size; repeat until the primary edges read as intended. Both boards are visual
-evidence: label the first as an intermediate revision. In the final response,
-state which edges were rounded and which were deliberately left square, and why.
+size; repeat until the primary edges read as intended. Show both boards in the chat,
+the first as work in progress. In the final response, say which edges you
+rounded, and which you left square on purpose.
 
 ## Animals, objects and interiors
 

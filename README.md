@@ -5,8 +5,8 @@
 Some of the things you get when the building process finishes:
 
 - **Metrics:** timings for each stage, including planning, tool execution and thinking where exposed by the runtime.
-- **Visual evidence:** xray mosaic(s), stills and previews from different perspectives.
-- **Schematics:** drawings of the finished model (views, cuts, floor plans, submodels).
+- **Schematics:** drawings of the finished model (views, cuts, floor plans, submodels), as images and as a PDF you can zoom into.
+- **Blender model and parts list:** `ai-NAME.glb`, and `ai-NAME-rebrickable.csv` to import into [Rebrickable](https://rebrickable.com/).
 - **[LDraw](https://www.ldraw.org/) model:** a single `ai-NAME.mpd` file with...
 	- **📐** [**Model's physics**](#physics-validation) validated by the agent via [MuJoCo](https://github.com/google-deepmind/mujoco)
 	- Agent-related **metainfo** and **licensing** like e.g.
@@ -132,7 +132,7 @@ Then open a new terminal, so that it picks up the new variables.
 ./ldraw-agent doctor
 ```
 
-**7. Build** a model: start your agent from the repo root, in that new terminal, and give it a model idea, e.g. *"Build a harbour tower crane"*. Results (`ai-NAME.mpd`, previews, xray mosaics and timings) go to `output/<task>/`.
+**7. Build** a model: start your agent from the repo root, in that new terminal, and give it a model idea, e.g. *"Build a harbour tower crane"*. Results (LDraw and Blender models, schematics, timings and the parts list) go to `output/<task>/`, and the agent ends with a card that links them all.
 
 For details, options and troubleshooting, see [Local setup](docs/setup.md). To browse the reference models agents learn from, run `./model-selector.sh` and open http://127.0.0.1:8770/.
 

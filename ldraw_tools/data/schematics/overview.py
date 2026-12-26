@@ -4,10 +4,11 @@ Every view is drawn from the model file. Redraw: ./ldraw-agent schematics PATH/a
 """
 from pathlib import Path
 
+from _model import from_corner, title_block
 from x2cad import Plot, bricks as b, drafting as d
 
 MODEL = Path(__file__).parent / "../ai-NAME.mpd"
-build = b.model(MODEL)  # LDU, y down. One submodel: b.model(MODEL, name="tower.ldr")
+build = from_corner(MODEL)  # LDU, y down. One submodel: from_corner(MODEL, name="tower.ldr")
 
 low, high = b.bounds(build)
 width, height, depth = (0.4 * (end - start) for start, end in zip(low, high))  # mm at 1:1
@@ -25,7 +26,7 @@ def view(name, look, x, y):
     v = b.View(plot, (0, 0), scale, look)
     corners = [v(low), v(high)]
     v.origin = x - min(c[0] for c in corners), y - max(c[1] for c in corners)
-    v.stud_grid(build)
+    v.stud_grid(build, units="plates")
     v.draw(build, fill=True)
     v.title((x, y + 6), name)
 
@@ -45,8 +46,4 @@ angle = b.fit(plot, area, build, "iso")
 angle.draw(build, fill=True)
 angle.title((area.x, area.y + area.height + 6), "FROM THE FRONT RIGHT")
 
-plot.comment("Title block", id="title-block")
-size = f"{(high[0] - low[0]) / 20:.4g} WIDE, {(high[2] - low[2]) / 20:.4g} DEEP"
-fields = {"SHEET": "OVERVIEW", "PARTS": len(build), "STUDS": size, "BRICKS HIGH": f"{(high[1] - low[1]) / 24:.4g}",
-          "COORDINATES": "LDU", "PART DATA": "LDRAW, CC BY 4.0"}
-d.title_block(plot, sheet.frame, "AI-TITLE", fields, subtitle="AI-CREDIT")
+title_block(plot, sheet, "OVERVIEW", build, "AI-TITLE", "AI-CREDIT", UNITS="STUDS AND PLATES")

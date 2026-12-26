@@ -70,10 +70,9 @@ are not directly comparable.
 ## Evidence and limits
 
 Keep `recipe.json`, `manifest.json`, mosaics and panels under `output/<task>/`.
-Use `xray/<board>/` for each board and deliver every board's `mosaic.png`,
-including research boards, alongside final-model stills and previews. Label
-reference/intermediate evidence clearly. Recipes and manifests stay internal
-unless requested; follow the [delivery requirements](../cards/review.md#deliver).
+Use `xray/<board>/` for each board, and show its `mosaic.png` in the chat as soon
+as you have made it, saying whether it shows a reference, work in progress or the
+finished model. Boards are working files, not [deliverables](../cards/review.md#deliver).
 Record which images you opened and what they establish. Reuse only evidence
 whose source hash and selections match the current model. Source models and the
 parts library are read-only to xray.

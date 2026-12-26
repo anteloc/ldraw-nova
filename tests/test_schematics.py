@@ -72,7 +72,7 @@ def test_a_section_gets_its_own_sheet(tmp_path, fake_x2cad):
     path = model(tmp_path, 'top.ldr')
     report, _ = schematics.schematics(path, '/library', sections=['top.ldr'], outdir=tmp_path / 'study')
     assert [sheet['image'] for sheet in report['sheets']] == [str(tmp_path / 'study/top.png')]
-    assert 'build = b.model(MODEL, name="top.ldr")' in (tmp_path / 'study/top.py').read_text()
+    assert 'build = from_corner(MODEL, name="top.ldr")' in (tmp_path / 'study/top.py').read_text()
     with pytest.raises(ValueError, match='top.ldr'):
         schematics.schematics(path, '/library', sections=['missing.ldr'])
 
@@ -143,6 +143,8 @@ def test_a_real_lego_design_is_drawn_and_compared(tmp_path):
         report, status = schematics.schematics(source, library_path())
         drawn = {sheet['source'].rsplit('/', 1)[1]: sheet['warnings'] for sheet in report['sheets']}
         assert status == 0 and drawn.get('compare.py' if source.suffix else 'design.py') == [], report
+    drawing = (tmp_path / 'schematics/compare.hgl').read_text(errors='ignore')
+    assert 'INITIAL DESIGN' in drawing and 'END RESULT' in drawing
 
 
 def test_a_real_design_without_parts_is_drawn_and_compared(tmp_path):
@@ -158,7 +160,9 @@ def test_a_real_design_without_parts_is_drawn_and_compared(tmp_path):
         design.write('PANELS["DETAIL A"] = next(iter(PANELS.values()))\n')
     report, status = schematics.schematics(model(tmp_path, 'top.ldr'), library_path())  # Too low for the upper floor
     assert status == 0 and {'compare.png', 'compare-floors.png'} <= set(names(report)), report
-    assert 'DETAIL A' not in (tmp_path / 'schematics/compare.hgl').read_text(errors='ignore')  # Enlarged, so not over the model
+    drawing = (tmp_path / 'schematics/compare.hgl').read_text(errors='ignore')
+    assert 'INITIAL DESIGN' in drawing and 'END RESULT' in drawing
+    assert 'DETAIL A' not in drawing  # Enlarged, so the model has no view like it
 
 
 def test_a_mechanism_is_measured_in_studs_in_every_direction(tmp_path):
@@ -186,6 +190,9 @@ def test_real_sheets_are_readable_images(tmp_path):
     path = model(tmp_path, 'long-name' * 12 + '.ldr', '0057 - top.ldr', '0108.ldr', title='[AI-GENERATED] Café, "Porto"')
     report, status = schematics.schematics(path, library_path())
     assert status == 0 and not any(sheet['warnings'] for sheet in report['sheets']), report
-    for name in ('overview', 'cuts', 'plans', 'submodels'):
+    for name, unit in dict(overview='PLATES', cuts='LDU', plans='LDU', submodels='PLATES').items():
         header = (tmp_path / f'schematics/{name}.png').read_bytes()[:24]
         assert max(struct.unpack('>II', header[16:24])) == 3000
+        text = (tmp_path / f'schematics/{name}.hgl').read_text(errors='ignore')
+        assert unit in text and '--:--' in text  # `deliver` fills in the work time
+        assert '3.2 X 1.6 X' in text  # Centimetres of a 2 x 4 brick

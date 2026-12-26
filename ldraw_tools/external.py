@@ -259,6 +259,15 @@ def leocad_image(source, library, target, size, camera, *, timeout=90, samples=4
     return target
 
 
+def leocad_parts(source, library, target, *, timeout=90):
+    """LeoCAD's parts list of a prepared source, as CSV."""
+    result = subprocess.run([tool_path("leocad") or "leocad", "-l", str(library), "-csv", str(target), str(source)],
+                            capture_output=True, text=True, timeout=timeout)
+    if result.returncode or not Path(target).exists():
+        raise ValueError(f"LeoCAD BOM failed: {result.stdout}\n{result.stderr}")
+    return target
+
+
 def render(path, library, outdir, *, views=("home", "top", "front"), timeout=90, bounds=None):
     from concurrent.futures import ThreadPoolExecutor
     outdir = Path(outdir).resolve()
@@ -276,17 +285,9 @@ def render(path, library, outdir, *, views=("home", "top", "front"), timeout=90,
             camera = ["--viewpoint", view] if bounds is None else view_camera(bounds, view, size)
             return leocad_image(source, library, target, size, camera, timeout=timeout)
 
-        def parts_list():
-            bom = Path(temp) / "leocad-bom.csv"
-            result = subprocess.run([tool_path("leocad") or "leocad", "-l", str(library), "-csv", str(bom), source],
-                                    capture_output=True, text=True, timeout=timeout)
-            if result.returncode or not bom.exists():
-                raise ValueError(f"LeoCAD BOM failed: {result.stdout}\n{result.stderr}")
-            return bom
-
         with ThreadPoolExecutor(max_workers=RENDER_JOBS) as pool:
             images = [pool.submit(image, view) for view in views]
-            listed = pool.submit(parts_list)
+            listed = pool.submit(leocad_parts, source, library, Path(temp) / "leocad-bom.csv", timeout=timeout)
             targets = [job.result() for job in images]
             bom = listed.result()
         results = []

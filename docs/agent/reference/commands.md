@@ -130,7 +130,7 @@ Rank lessons and guide sections; documents with every query word first
 
 #### `knowledge show`
 
-Read a lesson (ID or qualified alias) or a guide section (path#anchor from search)
+Read a lesson (ID or qualified alias), a guide (its path) or one guide section with its subsections (path#anchor)
 
 - `ID`
 - `--family`
@@ -357,6 +357,13 @@ Render review views and export a LeoCAD BOM
 - `--timeout` (default 90)
 - `--section`: Inspect only this FILE block and its dependency closure; indices become section-local
 - `--colour`: Explicit inherited colour for a selected subassembly
+
+### `deliver`
+
+Make the files the user gets for a finished model, and print the results card to show them
+
+- `MODEL`: Finalized and reviewed ai-<model-name>.mpd, with metrics.md beside it
+- `--timeout` (default 600): Seconds allowed per file
 
 ## Specialist commands
 

@@ -11,6 +11,8 @@ from __future__ import annotations
 from collections import Counter
 import json
 import os
+from pathlib import Path
+from urllib.parse import quote
 
 import jsonschema
 
@@ -140,6 +142,24 @@ def next_step(report, errors, warnings):
     return None
 
 
+def tell_user(report, errors, previews):
+    """One line of Markdown for the chat: where the model stands, and its first pictures."""
+    if errors:
+        rest = f", and {len(errors) - 1} more" if len(errors) > 1 else ''
+        line = f"Not finished yet. To fix: {errors[0]['message'].rstrip('.')}{rest}."
+    elif not report['checks_passed']:
+        failed = [name for name, result in report['stages'].items() if result == 'failed']
+        line = f"Not finished yet: {report.get('error') or 'failed at ' + ', '.join(failed)}."
+    else:
+        rest = 'all checks passed.' if report['mujoco']['mode'] == 'check' else 'gravity is not checked yet.'
+        line = f"{report['physical_placements']:,} parts, no clashes, {rest}"
+    if section := report['source']['section']:
+        line = f'{section}: {line}'
+    order = ('home', 'front', 'back', 'top')
+    shown = sorted((p for p in previews if Path(p).stem in order), key=lambda p: order.index(Path(p).stem))[:3]
+    return ' '.join([line, *(f'![{Path(p).stem} view]({quote(p)})' for p in shown)])
+
+
 def summarize(report):
     """Small report for stdout: results, errors, grouped warnings, one next step."""
     out = {k: v for k, v in report.items() if k not in BULKY and (v is None or isinstance(v, (str, int, float, bool)))}
@@ -179,6 +199,9 @@ def summarize(report):
                            if name.startswith('previews/') and name.endswith('.png')]
         out['files'] = sorted(name for name in report['artifacts'] if not name.startswith(('previews/', 'sources/')))
     step = next_step(report, errors, warnings)
+    if report.get('format') == 'ldraw-nova-review':
+        out = dict(tell_user=tell_user(report, errors, out.get('previews', [])), **out)
+        step = f'Paste tell_user into the chat as it is. {step}'
     if step:
         out['next'] = step
     return out

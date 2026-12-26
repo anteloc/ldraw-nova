@@ -70,4 +70,4 @@ def finalize(path, output=None):
     sections = text.count('0 FILE ') or 1
     return dict(checks_passed=not problems, output=str(target), written=not problems, sections=sections,
                 generated_sections=text.count(LICENCE), problems=problems,
-                next='Review the finalized file, then draw it: review MPD --final, schematics MPD' if not problems else 'Fix the plan, rebuild, finalize again')
+                next='Review the finalized file, draw it and make the user\'s files: review MPD --final, schematics MPD, deliver MPD' if not problems else 'Fix the plan, rebuild, finalize again')

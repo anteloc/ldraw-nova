@@ -21,7 +21,7 @@ A plan is a JSON file of named placements; `build` turns it into an MPD. Every f
 
 Each step is a list of placements, and a later placement may refer to an earlier one by `id`. The [recipes](../../../examples/recipes/README.md) are small plans that use every placement mode.
 
-For a user model, name the contributing agents and versions as `author`, add `"license": "CC-BY-NC"` and start the root section's `description`, the model's title, with `[AI-GENERATED] `. The [delivery requirements](review.md#deliver) cover the rest.
+For a user model, name the contributing agents and versions as `author`, add `"license": "CC-BY-NC"` and start the root section's `description`, the model's title, with `[AI-GENERATED] `.
 
 ## Place a part
 
