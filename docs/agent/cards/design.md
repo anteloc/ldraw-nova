@@ -1,19 +1,21 @@
 # Design card
 
-A new model is first sketched and shown, then detailed only as far as needed, and then built. Both drawings are ordinary CAD, in studs, bricks and LDU but without parts.
+A design is a set of LEGO schematics: real parts, drawn with x2cad before the build. The user sees draft after draft until they approve one. The [modelling rules](../../../AGENTS.md#modelling-rules-mandatory) say when to make one.
 
-## Architect: sketch first
+## Architect: draw a draft, show it, refine it
 
 ```sh
-./ldraw-agent schematics output/TASK/design            # add --floors for a building
+./ldraw-agent schematics output/TASK/design
 ```
 
-This writes `design.py`, a short example on one sheet, and draws it. Replace the example, rerun and open the image.
+This writes `design.py`, a short example, and draws it. Replace the example with your subject, rerun and open the image. The [x2cad-bricks skill](../../../.agents/skills/x2cad-bricks/SKILL.md) has every call, common parts and recipes. Find other parts with `./ldraw-agent search parts`. Where an x2cad skill says `uv run x2cad`, use `bin/x2cad`.
 
-- **Draw early.** Settle only the scale and the main sizes before the first drawing, and judge the rest on the picture. Keep the script about as short as the example.
-- **Proportions first.** Look up the real length, width and height, choose one scale, and derive every main size from them in the script.
-- **Only what makes the subject recognizable:** the outline as real curves, and its few main features as plain shapes in the right place and colour. Leave out small parts, trim, enlarged views and tables.
-- **Buildings: rooms first.** Rooms and stairs are plain boxes that set the floor plans; walls and floors around them set the outside. Draw doors and windows only on the sides that give the building its character, and no furniture. At figure scale:
+- **Be quick.** Settle the scale and the main sizes, draw, and judge the rest on the picture. Do not overthink it: the user looks at every draft and says what to change. Keep the script about as short as the example.
+- **Proportions first.** Look up the real length, width and height, choose one scale, and derive the main sizes from them.
+- **Only what makes the subject recognizable:** its outline and its few main features, in the right place and colour. Leave small parts and trim to the build.
+- **SNOT and [advanced techniques](../guides/advanced-techniques.md)** already belong in the draft, where they shape the subject: `up="front"` turns a part's studs to the front.
+- **Imperfect is fine.** Collisions, floating parts and weak joints are solved in the build. Fix only what is very obvious and very quick to fix, such as a door above its floor, and do that at once.
+- **Buildings: rooms first.** Rooms and stairs set the floor plans, and the walls around them the outside. Add a floor plan with `view.section`. At figure scale:
 
   | Item | Size |
   |---|---|
@@ -24,23 +26,19 @@ This writes `design.py`, a short example on one sheet, and draws it. Replace the
   | Stairs | 3–4 studs wide, about 1 stud forward per brick up, free floor at both ends |
   | Free floor to walk | 2 studs |
 
-- **Mechanisms:** shafts (`axis`), gear pitch circles and strokes. Put shafts and holes on the 20 LDU grid: `Panel(..., unit=STUD)`, `box(..., unit=STUD)`.
-- **Stop and show the image,** with the choices you want confirmed in a sentence or two. Correct the sketch until the user agrees. Go on without asking only if told to.
+- **Mechanisms:** a section along the main shaft, and gears with `view.pitch_circle`. Shafts and holes stand on the 20 LDU grid.
+- **Stop and show the image,** with the choices you want confirmed in a sentence or two. Redraw it with what the user asks for, show it again, and repeat until they approve it. Go on without asking only if told to.
 
-## Architect: details after approval
+## From a photo
 
-If the sketch already says enough, hand it to the Builder as it is. Otherwise add to the same `design.py` what the Builder cannot decide alone, and nothing else:
+The user decides whether a photo gets a design: ask for each one, also when it arrives in the middle of the build. For a photo that only adds details, draw just those, in a script of their own beside `design.py`; the same command draws it.
 
-- **Features** with a position, size, colour or depth that matters. Call enlarged views `DETAIL …`. Walls and openings stand on whole studs; trim may use steps of ½ stud and 1 plate (⅓ brick).
-- **Buildings:** every door and window as one entry, so that floor plan and facade agree, a section through the stairs, and the furniture that needs room. The [detailed shop](../../../ldraw_tools/data/schematics/design/building_details.py) shows how.
-- **Mechanisms:** both end positions (`phantom`), and a table of ratios and strokes.
-
-Then rerun the command with `--details`. It adds the feature table and, with `--floors`, a sheet for the floor plans and sections; leave those out of the sheet in `design.py`, as the last line of the shop does. Check that the views agree, labels are readable, and doors, stairs and moving parts have room. Show the images if the details change what was agreed.
+Usually it is enough to look at the photo and estimate its proportions. When measurements matter, use the [x2cad-photo skill](../../../.agents/skills/x2cad-photo/SKILL.md), or [x2cad-survey](../../../.agents/skills/x2cad-survey/SKILL.md) for several photos of one thing. They need x2cad's large `photo` extra. If it is missing, say so and draw by eye.
 
 ## Builder
 
-- **The design is a draft, not a template.** It was drawn without parts, so not everything will fit. Build the same thing, with its proportions, features, rooms and character, as close as real parts allow and better where they allow more. Do not copy it line by line.
-- **Correct its mistakes as you go:** things that collide, cannot be reached, cannot be built or look dull. Choose what keeps the intention, carry on and note it.
-- Read `design.py`: its positions are the plan's coordinates, so use the same origin.
+- **The design is a draft, not a template.** Build the same thing, with its proportions, features, rooms and character, as close as real joints allow and better where they allow more. Do not copy it line by line.
+- **Correct its mistakes as you go:** things that collide, float, cannot be reached, cannot be built or look dull. Choose what keeps the intention, carry on and note it. The finished model need not match the design.
+- Read `design.py`: its positions are the plan's coordinates, so use the same origin. Turns are opposite: `turn=90` in x2cad is `"yaw": -90` in the plan.
 - `./ldraw-agent schematics output/TASK/ai-NAME.mpd` also draws `compare.png`, the design in magenta over your model. Look early, once the main volumes stand. Each difference should be your decision, not an accident.
-- Report what you changed, and why.
+- Report what you changed, and why. The [final schematics](review.md#schematics) are drawn from the finished model, not from the design.

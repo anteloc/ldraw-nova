@@ -43,9 +43,19 @@ def script(template, model, outdir, title, author, section=None):
             .replace('AI-CREDIT', plain(f'{model.name}, by {author}', 110)))
 
 
+def defines(folder, name):
+    """Whether a design has this variable: `build`, a list of LEGO parts, or `PANELS`, shapes drawn without parts."""
+    design = folder / 'design.py'
+    return design.exists() and bool(re.search(rf'^{name}\s*=', design.read_text(encoding='utf-8'), re.M))
+
+
 def start_design(folder, floors, details):
-    """Write the missing scripts of a design: a sketch to agree on first and, once wanted, the sheets of its details."""
-    wanted = {'_sheet.py': '_sheet.py', 'design.py': 'building.py' if floors else 'design.py'}
+    """Write the missing scripts of a design: a draft in LEGO parts, or with `floors` or `details` one without parts."""
+    if details and defines(folder, 'build'):
+        raise ValueError('--details is for designs without parts; edit design.py, or add a script for one more sheet')
+    wanted = {'design.py': 'lego.py'}
+    if floors or details or defines(folder, 'PANELS'):
+        wanted = {'_sheet.py': '_sheet.py', 'design.py': 'building.py' if floors else 'design.py'}
     if details:
         wanted |= {name: name for name in ('features.py', *(['floors.py'] if floors else []))}
     folder.mkdir(parents=True, exist_ok=True)
@@ -96,10 +106,10 @@ def schematics(source, library, *, outdir=None, sections=(), floors=False, detai
         sheets, passed = draw_folder(source, library, timeout)
         return dict(checks_passed=passed, output=str(source), created=created, sheets=sheets,
                     next='Fix the scripts named under error and rerun' if not passed
-                    else 'Replace the example in design.py with a sketch of your subject and rerun' if str(source / 'design.py') in created
+                    else 'Replace the example in design.py with a quick draft of your subject and rerun' if str(source / 'design.py') in created
                     else 'Open every image, compare it with the brief and fix design.py' if (source / 'features.py').exists()
-                    else 'Open the image. Once outline and main sizes are right, stop and show it; '
-                         'add details only after approval, with --details'), 0 if passed else 1
+                    else 'Open the image, fix only what is obvious and quick, then stop and show it. '
+                         'Redraw it with what the user asks for until they approve it'), 0 if passed else 1
     model = source
     if model.suffix.lower() not in {'.mpd', '.ldr'}:
         raise ValueError('Schematics are drawn from a built .mpd or .ldr model, or from a design folder')
@@ -112,7 +122,9 @@ def schematics(source, library, *, outdir=None, sections=(), floors=False, detai
     if not sections:
         wanted = {name: (name, None) for name in ('overview', 'cuts', 'plans', *(['submodels'] if submodels else []))}
         design = model.parent / 'design'
-        if (design / 'design.py').exists():
+        if defines(design, 'build'):
+            wanted['compare'] = ('compare_lego', None)
+        elif defines(design, 'PANELS'):
             wanted['compare'] = ('compare', None)
             if (design / 'floors.py').exists():
                 wanted['compare-floors'] = ('compare', None)

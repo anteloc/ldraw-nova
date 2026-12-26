@@ -81,13 +81,21 @@ def names(report):
     return [sheet['image'].rsplit('/', 1)[1] for sheet in report['sheets']]
 
 
-def test_a_design_starts_with_a_sketch_and_gets_its_details_on_request(tmp_path, fake_x2cad):
+def test_a_design_starts_with_a_draft_in_lego_parts(tmp_path, fake_x2cad):
     folder = tmp_path / 'design'
     report, status = schematics.schematics(folder, '/library')
-    assert status == 0 and names(report) == ['design.png'] and 'sketch' in report['next']
-    assert (folder / '_sheet.py').exists()  # Shared helpers, not a sheet
+    assert status == 0 and names(report) == ['design.png'] and 'quick draft' in report['next']
+    assert 'b.part(' in (folder / 'design.py').read_text() and not (folder / '_sheet.py').exists()
     report, _ = schematics.schematics(folder, '/library')
     assert 'stop and show it' in report['next']
+    with pytest.raises(ValueError, match='without parts'):
+        schematics.schematics(folder, '/library', details=True)
+
+
+def test_a_design_without_parts_gets_its_details_on_request(tmp_path, fake_x2cad):
+    folder = tmp_path / 'design'
+    schematics.schematics(folder, '/library', details=True)
+    assert (folder / '_sheet.py').exists()  # Shared helpers, not a sheet
     report, _ = schematics.schematics(folder, '/library', details=True)
     assert names(report) == ['design.png', 'features.png'] and 'every image' in report['next']
     report, _ = schematics.schematics(tmp_path / 'building', '/library', floors=True)
@@ -118,13 +126,26 @@ def test_a_model_is_compared_with_the_design_beside_it(tmp_path, fake_x2cad):
     report, _ = schematics.schematics(path, '/library')
     assert 'compare.png' in names(report) and 'compare-floors.png' not in names(report)
     source = (tmp_path / 'schematics/compare.py').read_text()
-    assert '"../design"' in source and '"../ai-tiny-tower.mpd"' in source
-    (tmp_path / 'design/floors.py').write_text('# floors\n')
-    report, _ = schematics.schematics(path, '/library')
-    assert 'compare-floors.png' in names(report)
+    assert '"../design"' in source and '"../ai-tiny-tower.mpd"' in source and 'import build' in source
 
 
-def test_a_real_design_is_drawn_and_compared(tmp_path):
+def test_a_model_is_compared_with_a_design_without_parts(tmp_path, fake_x2cad):
+    schematics.schematics(tmp_path / 'design', '/library', floors=True, details=True)
+    report, _ = schematics.schematics(model(tmp_path), '/library')
+    assert {'compare.png', 'compare-floors.png'} <= set(names(report))
+    assert 'import PALETTE, PANELS' in (tmp_path / 'schematics/compare.py').read_text()
+
+
+def test_a_real_lego_design_is_drawn_and_compared(tmp_path):
+    if not tool_path('x2cad'):
+        pytest.skip('Requires x2cad from ./setup.sh')
+    for source in tmp_path / 'design', model(tmp_path, 'top.ldr'):
+        report, status = schematics.schematics(source, library_path())
+        drawn = {sheet['source'].rsplit('/', 1)[1]: sheet['warnings'] for sheet in report['sheets']}
+        assert status == 0 and drawn.get('compare.py' if source.suffix else 'design.py') == [], report
+
+
+def test_a_real_design_without_parts_is_drawn_and_compared(tmp_path):
     if not tool_path('x2cad'):
         pytest.skip('Requires x2cad from ./setup.sh')
     for details in False, True:  # The sketch, then the same shop with its details

@@ -2,7 +2,7 @@
 
 Start from the requested subject and intended viewing scale. State its distinguishing silhouette, major masses, required functions, palette roles and primary detail. Resolve those choices before adding repeated surface decoration. Part count is not quality.
 
-Default to [SNOT (Studs Not On Top)](snot.md) construction for new models, planning the core and visible surfaces around inspected sideways connections. Combine conventional studs-up System, Technic and flexible techniques where the required form, structure or function needs them. Follow an explicit user construction preference when supplied. This default does not prescribe a subject's silhouette or a fixed template.
+Always use [SNOT (Studs Not On Top)](snot.md) and [advanced techniques](advanced-techniques.md) for new models, planning the core and visible surfaces around inspected sideways connections. Combine conventional studs-up System, Technic and flexible techniques where the required form, structure or function needs them. Build differently only when the user asks for it, directly or indirectly, such as "a simple car" or "a bricks-only house". This rule does not prescribe a subject's silhouette or a fixed template.
 
 Retrieve construction lessons and examples before choosing individual pieces.
 Adapt documented principles with existing recipes/tools. Use [part information](part-information.md)
@@ -13,7 +13,7 @@ Search roles, compare different constructions and inspect actual part dimensions
 
 ## Architecture
 
-Start a building with a [sketch of its rooms and outline](../cards/design.md), and show it before going on. Use architecture-specific motifs only for buildings. Record massing, storey heights, entrance hierarchy, roof shapes, recessed glazing, supported projections and a legible street/landscape relationship. Keep quieter walls beside focal details. The [Copper Lane brief](../../../examples/copper-lane/design-brief.json) and [review](../../../examples/copper-lane/visual-review.md) are one worked example, not a universal design.
+The [design](../cards/design.md) of a building starts from its rooms and outline. Use architecture-specific motifs only for buildings. Record massing, storey heights, entrance hierarchy, roof shapes, recessed glazing, supported projections and a legible street/landscape relationship. Keep quieter walls beside focal details. The [Copper Lane brief](../../../examples/copper-lane/design-brief.json) and [review](../../../examples/copper-lane/visual-review.md) are one worked example, not a universal design.
 
 Choose the construction of walls, floors and roofs in this order:
 
@@ -298,7 +298,7 @@ Run normal source and geometry validation and compare Python/LeoCAD BOMs. The sp
 
 Render home/front/back/right/left/top/bottom for a delivered spacecraft, plus exposed frame, cockpit and wing-root views where the exterior hides important work. Judge front/top silhouette, side thickness, rear engines, canopy fit, negative space, detail density and underside supports. Revise after opening the images, including the mandatory [silhouette pass](#soften-blocky-vehicle-silhouettes).
 
-Deliver the three items in the [review card](../cards/review.md#deliver): metrics, visual evidence and the finalized `ai-NAME.mpd`. Keep the plan or generator, design brief, checks and BOM comparison as internal working files. In the final response, explain source adaptations and outstanding physical limits. Atlas overviews are study images; a new model still needs its own final inspection.
+Deliver the four items in the [review card](../cards/review.md#deliver): metrics, visual evidence, the finalized `ai-NAME.mpd` and its schematics. Keep the plan or generator, design brief, checks and BOM comparison as internal working files. In the final response, explain source adaptations and outstanding physical limits. Atlas overviews are study images; a new model still needs its own final inspection.
 
 ## Soften blocky vehicle silhouettes
 
