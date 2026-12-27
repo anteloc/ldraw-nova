@@ -2,6 +2,7 @@
 
 from ldraw_tools.builder import build_plan, load_plan
 from ldraw_tools.common import ROOT
+from ldraw_tools.finalize import finalize
 from ldraw_tools.geometry import analyze_geometry
 
 EXAMPLE = ROOT / 'examples/halcyon'
@@ -34,14 +35,19 @@ def interface_contacts(report):
     return found
 
 
-def test_reproduces_the_reviewed_model_with_its_modules_on_their_stud_faces(official):
+def test_reproduces_the_reviewed_model_with_its_modules_on_their_stud_faces(official, tmp_path):
     text, model, diagnostics = build_plan(load_plan(EXAMPLE / 'halcyon.plan.json'), official)
     report = analyze_geometry(model, official, contacts='all', output_limit=5000)
     # Current complete.zip retains these historical wedge IDs as aliases.
     assert all(d['code'] == 'part.alias_or_internal' and d['severity'] == 'warning'
                and text.splitlines()[d['line_number'] - 1].split()[-1] in {'41769.dat', '41770.dat'}
                for d in diagnostics), diagnostics
-    assert text.encode() == (EXAMPLE / 'halcyon.mpd').read_bytes()
+    built = tmp_path / 'ai-halcyon.mpd'
+    built.write_bytes(text.encode())
+    steps = finalize(built, parts=official)['building_steps']
+    assert built.read_bytes() == (EXAMPLE / 'halcyon.mpd').read_bytes()
+    # Each wing is clamped between hull plates: the plate below comes off the hull, the one above is clamped too.
+    assert steps['before']['blocked'] == 2 and (steps['blocked'], steps['locked'], steps['moved']) == (0, 0, 2)
     assert report['complete']
     assert report['occurrence_count'] == 192
     assert report['optimistic_component_count'] == 1

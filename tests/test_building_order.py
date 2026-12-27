@@ -1,9 +1,7 @@
 """`finalize` orders the building steps so that a person can follow them, without moving a part."""
 from collections import Counter
-from pathlib import Path
 
 from ldraw_tools import buildability
-from ldraw_tools.building_order import make_followable
 from ldraw_tools.document import parse_source
 from ldraw_tools.finalize import LICENCE, finalize
 
@@ -69,6 +67,3 @@ def test_steps_can_be_followed_and_no_part_moves(tmp_path_factory, official, sub
                 assert report['before']['blocked'] and report['moved'] == ('arm' in sections) and not report['dissolved_submodels']
             again = finalize(path, parts=official)['building_steps']
             assert path.read_bytes() == text and again['before']['blocked'] == 0
-    with subtests.test('wings clamped between the plates of a hull'):  # The plate below each comes off; the one above is clamped too
-        _, report = make_followable(Path(__file__).parents[1] / 'examples/halcyon/halcyon.mpd', official)
-        assert report['before']['blocked'] == 2 and (report['blocked'], report['locked'], report['moved']) == (0, 0, 2)

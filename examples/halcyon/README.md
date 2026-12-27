@@ -12,19 +12,21 @@
 
 ```sh
 .venv/bin/python examples/halcyon/generate.py
-./ldraw-agent review examples/halcyon/halcyon.plan.json --outdir output/snot-halcyon-review \
+./ldraw-agent build examples/halcyon/halcyon.plan.json --output output/snot-halcyon/ai-halcyon.mpd
+./ldraw-agent finalize output/snot-halcyon/ai-halcyon.mpd
+./ldraw-agent review output/snot-halcyon/ai-halcyon.mpd --outdir output/snot-halcyon-review \
   --contacts all --views home front back left right top bottom
-./ldraw-agent manual prepare output/snot-halcyon-review/model.mpd --section halcyon-hull.ldr \
+./ldraw-agent manual prepare output/snot-halcyon/ai-halcyon.mpd --section halcyon-hull.ldr \
   --outdir output/snot-halcyon-steps/halcyon-hull --views home back
 ```
 
-The generator writes an ordinary plan for the existing builder; it adds no format or library code. Ship axes follow the [spaceship guide](../../docs/agent/guides/design-models.md): X is width (starboard +X), -Z is forward, -Y is up. Y=0 is the keel underside. The ship measures 584 × 480 × 140 LDU (about 29 × 24 × 7 studs) without its stand.
+The generator writes an ordinary plan for the existing builder; it adds no format or library code. The plan lists the modules in reading order; `finalize` puts the building steps in an order a person can follow. Ship axes follow the [spaceship guide](../../docs/agent/guides/design-models.md): X is width (starboard +X), -Z is forward, -Y is up. Y=0 is the keel underside. The ship measures 584 × 480 × 140 LDU (about 29 × 24 × 7 studs) without its stand.
 
 ![Front, back, starboard side and top](views.png)
 
 ## 1. Build the core first and expose its stud faces
 
-The hull is a plain studs-up stack. Its one brick course uses fifteen `30414` bricks (1 × 4, side studs on one face), each yawed so its studs face the module it carries. Hull step 5 shows them before anything covers them:
+The hull is a plain studs-up stack. Its one brick course uses fifteen `30414` bricks (1 × 4, side studs on one face), each yawed so its studs face the module it carries. Hull steps 5 to 7 lay it before anything covers it:
 
 ![Side-stud course: ±X faces for flanks and pod stripes (left); twelve aft studs for nozzles and aft cap (right)](core.png)
 
@@ -74,7 +76,7 @@ flowchart LR
     Wings -->|1 forward stud, 87087| Cannons[Cannons ×2]
 ```
 
-Solid arrows are sideways or upright stud faces carrying a separate module. Thick links are interleaved keel-layer bonds: the strakes, wing splices and nose wedges sit between hull plates. The root's steps add modules in reading order. A physical build would insert those interleaved parts between the K layers.
+Solid arrows are sideways or upright stud faces carrying a separate module. Thick links are interleaved keel-layer bonds: the strakes, wing splices and nose wedges sit between hull plates. The nose and strakes press on from below, so they can follow the finished hull. Each wing splice is clamped from both sides: the wing goes on first, then the K1 pod plate (`k1-pod-s`, `k1-pod-p`) closes it from below. `finalize` moved those two plates from the hull to the root for that reason.
 
 ## 4. Shape without exposed studs
 
@@ -94,7 +96,7 @@ The final review passes source and geometry checks with no errors. Python and Le
 
 [tests/test_halcyon.py](../../tests/test_halcyon.py) checks two things:
 
-- the build is byte-identical to `halcyon.mpd` and forms one group
+- the build, finalized, is byte-identical to `halcyon.mpd` and forms one group
 - each SNOT interface in section 2 has its exact contact count with zero residual
 
 `physical_validity` remains `not_proven`. Clutch strength, the stand's balance and real colour availability are not certified. [brief.json](brief.json) records the starfighter brief with the scale, palette and module decisions filled in.
@@ -132,7 +134,7 @@ The final review passes source and geometry checks with no errors. Python and Le
     "model": "examples/halcyon/halcyon.mpd",
     "plan": "examples/halcyon/halcyon.plan.json",
     "generator": "examples/halcyon/generate.py",
-    "model_sha256": "49ee294139f52baaa999d33c759b035d326242f19d25eb77656aa146666c0c7d",
+    "model_sha256": "7a9efdbafeebea00ed30b5f1ede78123b2909cbe6485439408ead702ddab4513",
     "techniques": [
       "snot"
     ],
@@ -153,8 +155,8 @@ These observations refer to the source hashes in the registrations. They correct
 | Source section | Opened-image observation |
 |---|---|
 | `halcyon.ldr` | Long-nose twin-pod interceptor with thin wings and central stand; retain as one specific core-and-skin study, remove universal spaceship default. |
-| `halcyon-hull.ldr` | Plate keel and side-stud brick course carry deck, curved pod tops and twin fins. Fresh step 5 exposes forward, side and aft stud faces. |
-| `halcyon-nose.ldr` | Stepped handed wedge nose under curved cap; plates interleave with keel, so displayed root order is not physical insertion order. |
+| `halcyon-hull.ldr` | Plate keel and side-stud brick course carry deck, curved pod tops and twin fins. Steps 5 to 7 expose forward, side and aft stud faces. |
+| `halcyon-nose.ldr` | Stepped handed wedge nose under curved cap; its wedges lie under the next keel layer, so it presses on from below after the hull. |
 | `halcyon-strake-s.ldr` | Starboard thin wedge strake; root position and underside show its relationship with keel. |
 | `halcyon-strake-p.ldr` | Port strake uses opposite-handed geometry; preserve authored construction and proper rotations. |
 | `halcyon-wing-s.ldr` | Starboard tiled wedge wing, inner splice plate, tip fin and forward side-stud cannon mount. |

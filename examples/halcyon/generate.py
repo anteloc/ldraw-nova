@@ -391,11 +391,11 @@ def cockpit():
 
 def build():
     """Root steps add whole modules in reading order: core, nose, keel-level strakes and wings,
-    SNOT skins, along-axis modules, canopy, stand. The strakes and wing splices are sandwiched
-    in the keel, so a physical build inserts them between the K layers."""
+    SNOT skins, along-axis modules, canopy, stand. The hull clamps the wing splices, so
+    `finalize` reorders the steps for a physical build."""
     modules = [hull(), nose(), strake('s'), strake('p'), wing('s'), wing('p'), flank('s'), flank('p'),
                pod_panel('s'), pod_panel('p'), intake(), nozzle(), aft_cap(), cannon(), cockpit(), stand()]
-    root = Section('halcyon.ldr', 'Halcyon SNOT interceptor on its display stand')
+    root = Section('halcyon.ldr', '[AI-GENERATED] Halcyon SNOT interceptor on its display stand')
     root.add('hull', 'halcyon-hull.ldr', 16, [0, 0, 0])
     root.step().add('nose', 'halcyon-nose.ldr', 16, [0, 0, 0])
     root.step()
@@ -421,7 +421,7 @@ def build():
     root.add('aft-cap', 'halcyon-aft-cap.ldr', 16, seat(AFT_R, [10, 8, -10], [10, SIDE_STUD_Y, 240]), AFT_R)
     root.step().add('cockpit', 'halcyon-cockpit.ldr', 16, [0, 0, 0])
     root.step().add('stand', 'halcyon-stand.ldr', 16, [0, 0, 80])
-    return dict(version=1, author=AUTHOR, sections=[root.plan()] + [m.plan() for m in modules])
+    return dict(version=1, author=AUTHOR, license='CC-BY-NC', sections=[root.plan()] + [m.plan() for m in modules])
 
 
 def main():

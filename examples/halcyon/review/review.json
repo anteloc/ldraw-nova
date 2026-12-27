@@ -2,53 +2,54 @@
  "format": "ldraw-nova-review",
  "version": 1,
  "source": {
-  "path": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
-  "sha256": "5c64f6750dd4e196b497cb424be43b23d92d1958711e8a89c0ac2216917c1876",
+  "path": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.mpd",
+  "sha256": "7a9efdbafeebea00ed30b5f1ede78123b2909cbe6485439408ead702ddab4513",
   "section": null,
   "colour": null
  },
- "output": "/Users/captain/workspaces/workspace-ai/ldraw-nova/output/snot-halcyon-review",
+ "output": "/private/tmp/claude-501/s/441750892257/scratchpad/hal2/rev2",
  "checks_passed": true,
  "physical_validity": "not_proven",
  "visual_review": "required: open and inspect the images",
- "model_sha256": "49ee294139f52baaa999d33c759b035d326242f19d25eb77656aa146666c0c7d",
- "stages": {"validation": "passed", "bom": "passed", "render": "passed", "bom_comparison": "passed"},
+ "model_sha256": "7a9efdbafeebea00ed30b5f1ede78123b2909cbe6485439408ead702ddab4513",
+ "stages": {"validation": "passed", "mujoco": "passed", "buildability": "not_run", "bom": "passed", "render": "passed", "bom_comparison": "passed"},
  "artifacts": {
-  "bom-comparison.json": "d6e2f09483ede12b12a58c45e05077fd9bb3f359e581006c615ed1b132e4bbf9",
-  "bom.json": "63ff4f4250f388a628b542a135c80b5991b999a45d7a9dc8a7e22ad71a15aa51",
-  "connectivity.json": "5d015855005ed61ce8d66d0ef022f345bbfe94dc95bda9df3fbd4f2783e32011",
-  "model.mpd": "49ee294139f52baaa999d33c759b035d326242f19d25eb77656aa146666c0c7d",
-  "previews/back.png": "3b660fa6d64fe76a98b925092227cc88cd1697d9cf5f523c676a5854c45a301b",
-  "previews/bottom.png": "84449affb1fe82d57f372a1b8a5973f270a68e402dfccfa02a1ab9a5a9b3e0f6",
-  "previews/front.png": "2253d096323e2c9317821fcc14b1969835558c1b1f478d40fb1688e350d42912",
-  "previews/home.png": "4eb41d4ea608a4a3f4277232e9c4875d310078936b6ea18dacd366b6a50d216e",
-  "previews/left.png": "ab74e3669b56e24a56344689fb930651aede617c7ca8409794dbad73435bc3a2",
-  "previews/leocad-bom.csv": "d7ca169173f7c6e5c9fd906b5223e4bd1b557bd1c49b0547ad0bff78e7b01667",
-  "previews/right.png": "5a1cf64018a0c5b8d5d78e83a2e752d5b5f50767c3bc1cdae3973352dc6071bd",
-  "previews/top.png": "80659889b36ab9d1bfa0559ff5ce005b7bc8bbab708f4a72c6be02adc541e4d1",
-  "sources/1.json": "5c64f6750dd4e196b497cb424be43b23d92d1958711e8a89c0ac2216917c1876",
-  "validation.json": "0203ba3b12b19f86e55ae78dfd4b27d776c0da21967794ff7be9adcf42cc44e6"
+  "bom-comparison.json": "b075a8136648c76e58d62dbd38182c80e02855d67c656102a57c17cd90371f42",
+  "bom.json": "c1ccadd598f0c2a946aef535b54f0a4f28e112321a9fb58329cc2462f17641a2",
+  "connectivity.json": "104766093c4b4f15b72f1acc4ec40fd8aade84d2e7fd38bb3a38934db71595ff",
+  "model.mpd": "7a9efdbafeebea00ed30b5f1ede78123b2909cbe6485439408ead702ddab4513",
+  "mujoco/interference.json": "4b657410fbc3733f667a61e9d3d3282476acf361e74b815926fca7bf8a508d30",
+  "previews/back.png": "745d7c9ce0b24daea04fc0f2737ddb7db5c22467f4e6c6045a9a8efa7fd43c15",
+  "previews/bottom.png": "96d43e17cd65fcb5fdd67aa86c0e9dd08c521111006564b38567a344b48057d0",
+  "previews/front.png": "b019a41a7a29399d07ff16191ca6a1450633a14e9d94067fc1242b95cf69647d",
+  "previews/home.png": "3efca4c72c5eed7870694143d972c9e6579c5060654fa545397fae0dd42bd813",
+  "previews/left.png": "2bd63acbae3727296972c2d01946f8018e119c4a8041242fccbc391cbe23294e",
+  "previews/leocad-bom.csv": "774db0696ab329ca0da8c4cce0376ae7465e21ae533de04d76f829b7bb9e90f6",
+  "previews/right.png": "5111d279e09c5874d333610752b0169ece177001e000aeb994a93e83371bfadc",
+  "previews/top.png": "2c72c894191b94bee5555cfb9ff284f1b2f2efef8ec2ee1641f05c3b639c3521",
+  "validation.json": "bc52643fab95aab58c6d80aca8d6ceb80c9b7fdd42e5b04412b2c807d8348b77"
  },
  "inputs": {
-  "source": "5c64f6750dd4e196b497cb424be43b23d92d1958711e8a89c0ac2216917c1876",
-  "dependencies": {
-   "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json": "5c64f6750dd4e196b497cb424be43b23d92d1958711e8a89c0ac2216917c1876"
-  },
+  "source": "7a9efdbafeebea00ed30b5f1ede78123b2909cbe6485439408ead702ddab4513",
+  "dependencies": {},
   "section": null,
   "colour": null,
   "views": ["home", "front", "back", "left", "right", "top", "bottom"],
   "renders": true,
   "draft": false,
-  "geometry": {
-   "contacts": "all",
-   "detail": "summary",
-   "instance_limit": 100000,
-   "offset": 0,
-   "output_limit": 200,
-   "pair_limit": 200
+  "geometry": {"contacts": "all", "detail": "summary", "instance_limit": 100000, "offset": 0, "output_limit": 200, "pair_limit": 200},
+  "toolkit": "76a851f708b58711389f39e2a7d11a947a218b31fe01614f1668ef1fec98a979",
+  "library": "931a5178c141cbf5e28e4d197d13794c925ee6538e789b61dd03e613da90f863",
+  "mujoco": "interference",
+  "final": false,
+  "checker": {
+   "path": "/Users/captain/workspaces/workspace-ai/ldraw-nova/bin/ldraw-mujoco",
+   "version": "0.5.0",
+   "record_sha256": "e0ba33b2868f8e9c63fd117e3378e56f4f67e791fac77288e786adf46e3125bb"
   },
-  "toolkit": "3b7a30ec9049cce20a5aa279a23c368f11d4d4ddbd4916ef5466d9b0241d95f5",
-  "library": "931a5178c141cbf5e28e4d197d13794c925ee6538e789b61dd03e613da90f863"
+  "library_path": "/Users/captain/workspaces/workspace-ai/ldraw-nova/data/ldraw",
+  "shadows": ["/Users/captain/workspaces/workspace-ai/ldraw-nova/data/offLibShadow"],
+  "shadow_fingerprints": ["f1b17567a8ff9184d0bd50a06592656dcd81900924a44650a65acfaeb92be48e"]
  },
  "coverage": {"scope": "model", "section": null, "final_model_review": true},
  "diagnostics": [
@@ -56,171 +57,81 @@
    "code": "part.alias_or_internal",
    "severity": "warning",
    "message": "41770.dat has moved to 41770a.dat; use 41770a.dat.",
-   "line_number": 257,
+   "line_number": 281,
    "section": "halcyon-nose.ldr",
-   "replacement": "41770a.dat",
-   "placements": [
-    {
-     "index": 93,
-     "path": "nose/wedge-1s",
-     "part": "41770.dat",
-     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
-     "pointer": "/sections/2/steps/0/0"
-    }
-   ]
+   "replacement": "41770a.dat"
   },
   {
    "code": "part.alias_or_internal",
    "severity": "warning",
    "message": "41769.dat has moved to 41769a.dat; use 41769a.dat.",
-   "line_number": 259,
+   "line_number": 283,
    "section": "halcyon-nose.ldr",
-   "replacement": "41769a.dat",
-   "placements": [
-    {
-     "index": 94,
-     "path": "nose/wedge-1p",
-     "part": "41769.dat",
-     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
-     "pointer": "/sections/2/steps/0/1"
-    }
-   ]
+   "replacement": "41769a.dat"
   },
   {
    "code": "part.alias_or_internal",
    "severity": "warning",
    "message": "41770.dat has moved to 41770a.dat; use 41770a.dat.",
-   "line_number": 262,
+   "line_number": 286,
    "section": "halcyon-nose.ldr",
-   "replacement": "41770a.dat",
-   "placements": [
-    {
-     "index": 95,
-     "path": "nose/wedge-2s",
-     "part": "41770.dat",
-     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
-     "pointer": "/sections/2/steps/1/0"
-    }
-   ]
+   "replacement": "41770a.dat"
   },
   {
    "code": "part.alias_or_internal",
    "severity": "warning",
    "message": "41769.dat has moved to 41769a.dat; use 41769a.dat.",
-   "line_number": 264,
+   "line_number": 288,
    "section": "halcyon-nose.ldr",
-   "replacement": "41769a.dat",
-   "placements": [
-    {
-     "index": 96,
-     "path": "nose/wedge-2p",
-     "part": "41769.dat",
-     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
-     "pointer": "/sections/2/steps/1/1"
-    }
-   ]
+   "replacement": "41769a.dat"
   },
   {
    "code": "part.alias_or_internal",
    "severity": "warning",
    "message": "41770.dat has moved to 41770a.dat; use 41770a.dat.",
-   "line_number": 267,
+   "line_number": 291,
    "section": "halcyon-nose.ldr",
-   "replacement": "41770a.dat",
-   "placements": [
-    {
-     "index": 97,
-     "path": "nose/wedge-3s",
-     "part": "41770.dat",
-     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
-     "pointer": "/sections/2/steps/2/0"
-    }
-   ]
+   "replacement": "41770a.dat"
   },
   {
    "code": "part.alias_or_internal",
    "severity": "warning",
    "message": "41769.dat has moved to 41769a.dat; use 41769a.dat.",
-   "line_number": 269,
+   "line_number": 293,
    "section": "halcyon-nose.ldr",
-   "replacement": "41769a.dat",
-   "placements": [
-    {
-     "index": 98,
-     "path": "nose/wedge-3p",
-     "part": "41769.dat",
-     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
-     "pointer": "/sections/2/steps/2/1"
-    }
-   ]
+   "replacement": "41769a.dat"
   },
   {
    "code": "part.alias_or_internal",
    "severity": "warning",
    "message": "41770.dat has moved to 41770a.dat; use 41770a.dat.",
-   "line_number": 272,
+   "line_number": 296,
    "section": "halcyon-nose.ldr",
-   "replacement": "41770a.dat",
-   "placements": [
-    {
-     "index": 99,
-     "path": "nose/wedge-4s",
-     "part": "41770.dat",
-     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
-     "pointer": "/sections/2/steps/3/0"
-    }
-   ]
+   "replacement": "41770a.dat"
   },
   {
    "code": "part.alias_or_internal",
    "severity": "warning",
    "message": "41769.dat has moved to 41769a.dat; use 41769a.dat.",
-   "line_number": 274,
+   "line_number": 298,
    "section": "halcyon-nose.ldr",
-   "replacement": "41769a.dat",
-   "placements": [
-    {
-     "index": 100,
-     "path": "nose/wedge-4p",
-     "part": "41769.dat",
-     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
-     "pointer": "/sections/2/steps/3/1"
-    }
-   ]
+   "replacement": "41769a.dat"
   },
   {
    "code": "part.alias_or_internal",
    "severity": "warning",
    "message": "41770.dat has moved to 41770a.dat; use 41770a.dat.",
-   "line_number": 277,
+   "line_number": 301,
    "section": "halcyon-nose.ldr",
-   "replacement": "41770a.dat",
-   "placements": [
-    {
-     "index": 101,
-     "path": "nose/wedge-5s",
-     "part": "41770.dat",
-     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
-     "pointer": "/sections/2/steps/4/0"
-    }
-   ]
+   "replacement": "41770a.dat"
   },
   {
    "code": "part.alias_or_internal",
    "severity": "warning",
    "message": "41769.dat has moved to 41769a.dat; use 41769a.dat.",
-   "line_number": 279,
+   "line_number": 303,
    "section": "halcyon-nose.ldr",
-   "replacement": "41769a.dat",
-   "placements": [
-    {
-     "index": 102,
-     "path": "nose/wedge-5p",
-     "part": "41769.dat",
-     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
-     "pointer": "/sections/2/steps/4/1"
-    }
-   ]
+   "replacement": "41769a.dat"
   },
   {
    "code": "appearance.exposed_side_studs",
@@ -229,58 +140,14 @@
    "line_number": null,
    "section": null,
    "count": 12,
-   "instances": [156, 158, 162, 168, 170, 174],
+   "instances": [97, 99, 100, 102, 165, 169],
    "examples": [
-    {"instance": 156, "at": [110.0, -26.0, 32.0], "facing": "-Z"},
-    {"instance": 156, "at": [110.0, -46.0, 32.0], "facing": "-Z"},
-    {"instance": 156, "at": [70.0, -66.0, 32.0], "facing": "-Z"},
-    {"instance": 156, "at": [90.0, -66.0, 32.0], "facing": "-Z"},
-    {"instance": 158, "at": [80.0, -36.0, -16.0], "facing": "-Z"},
-    {"instance": 162, "at": [80.0, -36.0, 280.0], "facing": "+Z"}
-   ],
-   "placements": [
-    {
-     "index": 156,
-     "path": "intake-s/ring",
-     "part": "60474.dat",
-     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
-     "pointer": "/sections/11/steps/0/0"
-    },
-    {
-     "index": 158,
-     "path": "intake-s/spinner",
-     "part": "98100.dat",
-     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
-     "pointer": "/sections/11/steps/2/0"
-    },
-    {
-     "index": 162,
-     "path": "exhaust-s/core",
-     "part": "4740.dat",
-     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
-     "pointer": "/sections/12/steps/3/0"
-    },
-    {
-     "index": 168,
-     "path": "intake-p/ring",
-     "part": "60474.dat",
-     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
-     "pointer": "/sections/11/steps/0/0"
-    },
-    {
-     "index": 170,
-     "path": "intake-p/spinner",
-     "part": "98100.dat",
-     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
-     "pointer": "/sections/11/steps/2/0"
-    },
-    {
-     "index": 174,
-     "path": "exhaust-p/core",
-     "part": "4740.dat",
-     "file": "/Users/captain/workspaces/workspace-ai/ldraw-nova/examples/halcyon/halcyon.plan.json",
-     "pointer": "/sections/12/steps/3/0"
-    }
+    {"instance": 97, "at": [110.0, -26.0, 32.0], "facing": "-Z"},
+    {"instance": 97, "at": [110.0, -46.0, 32.0], "facing": "-Z"},
+    {"instance": 97, "at": [70.0, -66.0, 32.0], "facing": "-Z"},
+    {"instance": 97, "at": [90.0, -66.0, 32.0], "facing": "-Z"},
+    {"instance": 99, "at": [80.0, -36.0, -16.0], "facing": "-Z"},
+    {"instance": 100, "at": [-90.0, -66.0, 32.0], "facing": "-Z"}
    ]
   },
   {
@@ -291,6 +158,22 @@
    "section": null
   }
  ],
+ "mujoco": {
+  "mode": "interference",
+  "tool": {
+   "path": "/Users/captain/workspaces/workspace-ai/ldraw-nova/bin/ldraw-mujoco",
+   "version": "0.5.0",
+   "record_sha256": "e0ba33b2868f8e9c63fd117e3378e56f4f67e791fac77288e786adf46e3125bb"
+  },
+  "elapsed_s": 5.4174787499941885,
+  "report": "mujoco/interference.json",
+  "clashes": 0,
+  "passed": true,
+  "failed_stage": null,
+  "model_sha256": "7a9efdbafeebea00ed30b5f1ede78123b2909cbe6485439408ead702ddab4513",
+  "line_source": "model.mpd"
+ },
  "physical_placements": 192,
- "exit_code": 0
+ "exit_code": 0,
+ "final_review_passed": false
 }

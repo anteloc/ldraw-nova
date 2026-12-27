@@ -1,6 +1,6 @@
 # Review of the Halcyon
 
-Reviewed 2026-10-22 with pyldraw3 1.7.0, the configured official library, the supplied LDCad shadows and LeoCAD. Corrected and reviewed again on 2026-12-11 (v6 below). [generate.py](generate.py) is the editable source; [halcyon.plan.json](halcyon.plan.json) and [halcyon.mpd](halcyon.mpd) are its reviewed outputs.
+Reviewed 2026-10-22 with pyldraw3 1.7.0, the configured official library, the supplied LDCad shadows and LeoCAD. Corrected and reviewed again on 2026-12-11 (v6 below); building steps ordered on 2026-12-27, with no part moved. [generate.py](generate.py) is the editable source; [halcyon.plan.json](halcyon.plan.json) and [halcyon.mpd](halcyon.mpd) are its reviewed outputs.
 
 ## Checks
 
@@ -15,7 +15,7 @@ Reviewed 2026-10-22 with pyldraw3 1.7.0, the configured official library, the su
 | Warnings | `part.alias_or_internal` (library moved the `41769`/`41770` wedges), `appearance.exposed_side_studs` (12 intake and exhaust studs, kept as detail), `coverage.collision_review` |
 | Exact surface interference, every part pair | None (8 clashing pairs before v6) |
 
-Review records are in [review/](review/), copied from the final review run; the MPD here is byte-identical to its `model.mpd`. Step pages are in [steps/halcyon/](steps/halcyon/manual/00/) (7 root steps) and [steps/halcyon-hull/](steps/halcyon-hull/manual/00/) (9 hull steps).
+Review records are in [review/](review/), copied from the final review run; the MPD here is byte-identical to its `model.mpd`. Step pages are in [steps/halcyon/](steps/halcyon/manual/00/) (18 root steps) and [steps/halcyon-hull/](steps/halcyon-hull/manual/00/) (13 hull steps).
 
 The overlap candidates that lack a connection were each inspected:
 
@@ -30,7 +30,7 @@ The overlap candidates that lack a connection were each inspected:
 ## Images actually inspected
 
 - Final previews: [home](review/previews/home.png), [front](review/previews/front.png), [back](review/previews/back.png), [left](review/previews/left.png), [right](review/previews/right.png), [top](review/previews/top.png), [bottom](review/previews/bottom.png).
-- Root steps 1–7 and hull steps 1–9 (`manual/00/step-NNN-home.png`), plus hull step 5 `back`.
+- Root steps 1–18 and hull steps 1–13 (`manual/00/step-NNN-home.png`).
 - Modules in their own frames: `review/modules/*/home.png` for [flank](review/modules/halcyon-flank-s/home.png), [pod stripe](review/modules/halcyon-pod-panel-s/home.png), [nose](review/modules/halcyon-nose/home.png), [intake](review/modules/halcyon-intake/home.png), [exhaust](review/modules/halcyon-exhaust/home.png) and [cannon](review/modules/halcyon-cannon/home.png) ([sheet](history/modules-sheet.png)).
 - Close-ups of the starboard wing (`home`, `back`) and the bare hull (`back`, `right`).
 - Every iteration's `home/front/back/right/top/bottom` sheet: [v0](history/v0-r/sheet.png), [v1](history/v1-r/sheet.png), [v2](history/v2-r/sheet.png), [v3](history/v3-r/sheet.png), [v4](history/v4-r/sheet.png), [v5](history/v5-r/sheet.png), and the [final sheet](history/final-sheet.png).
@@ -65,4 +65,4 @@ Remaining weaknesses:
 
 ## Verification limits
 
-`physical_validity` remains `not_proven`. The contact graph is computational evidence, not a clutch, strength or balance test. The strakes, wing splices and nose wedges are interleaved with the keel plates: the root's steps add whole modules in reading order, so a physical build has to insert those parts between the K layers. Colour codes are design roles, not a check of retail availability.
+`physical_validity` remains `not_proven`. The contact graph is computational evidence, not a clutch, strength or balance test. The building steps are checked by computer only; nobody has built the model from them yet. Colour codes are design roles, not a check of retail availability.
