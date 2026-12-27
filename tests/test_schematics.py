@@ -198,7 +198,8 @@ def test_real_sheets_are_readable_images(tmp_path):
         text = (tmp_path / f'schematics/{name}.hgl').read_text(errors='ignore')
         assert unit in text and all(f'LB{value}\x03' in text for value in ('--:--', '-- OF --', '--%'))  # `deliver` fills these in
         assert '3.2 X 1.6 X' in text  # Centimetres of a 2 x 4 brick
-        assert '255,0,255' not in text and 'MISPLACED PART' not in text
+        assert '255,0,255' not in text and 'LBMISPLACED PART\x03' not in text  # The legend
+        assert 'ESTIMATED MISPLACED PARTS' in text and 'ESTIMATED BUILDABILITY' in text
     review = tmp_path / 'final-review/review.json'
     review.parent.mkdir()
     marked = dict(model_sha256=hashlib.sha256(path.read_bytes()).hexdigest(), buildability=dict(marks={'': [0], '0108.ldr': [0]}))
@@ -207,4 +208,4 @@ def test_real_sheets_are_readable_images(tmp_path):
         assert schematics.schematics(path, library_path())[1] == 0
         for name in ('overview', 'cuts', 'plans', 'submodels'):  # In magenta, with a legend
             text = (tmp_path / f'schematics/{name}.hgl').read_text(errors='ignore')
-            assert ('255,0,255' in text) is ('MISPLACED PART' in text) is (digest != 'of an older model'), name
+            assert ('255,0,255' in text) is ('LBMISPLACED PART\x03' in text) is (digest != 'of an older model'), name

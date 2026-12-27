@@ -71,7 +71,7 @@ def facts(parts):
     return {"PARTS": len(parts), "STUDS": f"{wide / b.STUD:.4g} WIDE, {deep / b.STUD:.4g} DEEP",
             "HEIGHT": f"{tall / b.PLATE:.0f} PLATES, {tall / b.BRICK:.1f} BRICKS",
             "WIDTH X DEPTH X HEIGHT": " X ".join(f"{CENTIMETRES * size:.1f}" for size in (wide, deep, tall)) + " CM",
-            "PARTS NOT PLACED CORRECTLY": MISPLACED, "CAN BE BUILT AS DESIGNED": BUILDABLE,
+            "ESTIMATED MISPLACED PARTS": MISPLACED, "ESTIMATED BUILDABILITY": BUILDABLE,
             "WORK TIME, HH:MM": WORK_TIME, "PART DATA": "LDRAW, CC BY 4.0"}
 
 

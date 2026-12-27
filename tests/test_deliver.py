@@ -73,7 +73,7 @@ def test_the_card_links_every_file_and_nothing_else_is_made(task):
 | ⏱️ **Metrics** | [metrics.md]({folder}/metrics.md) |
 |  | Work time: **00:22:23** |
 |  | Waiting time: 00:03:00 for plan approval |
-|  | Buildability: **100%** can be built as designed, all 1,410 parts are placed correctly |
+|  | Estimated buildability: **100%**, estimated misplaced parts: 0 of 1,410 (0%) |
 | 🧩 **Rebrickable parts list** | [ai-tiny-tower-rebrickable.csv]({folder}/ai-tiny-tower-rebrickable.csv) |'''
     part, = csv.DictReader((folder / 'ai-tiny-tower-rebrickable.csv').open())
     assert (part['Part'], part['Color'], part['Quantity']) == ('3001', '4', '1')
@@ -92,10 +92,10 @@ def test_parts_out_of_place_are_counted_everywhere(task):
     first = metrics.read_text()
     report, status = deliver.deliver(task, '/library', None)
     assert status == 0 and metrics.read_text() == first  # Nothing twice, nothing lost
-    flaw = '62.2%{} can be built as designed, 88 of 1,410 parts (6.3%) are not placed correctly'
+    flaw = '62.2%{}, estimated misplaced parts: 88 of 1,410 (6.3%)'
     assert flaw.format('**') in report['card'] and flaw.format('') in report['problems'][0]
-    assert first.startswith(f"# Metrics\n\n{TIMES}**Buildability:** {flaw.format('')}\n\nBuild: 60 s\n\n## Buildability\n")
-    for row in ('| **Not placed correctly** | 88 | 6.3% |', '| - moves under gravity | not simulated: fix the parts above first |  |',
+    assert first.startswith(f"# Metrics\n\n{TIMES}**Estimated buildability:** {flaw.format('')}\n\nBuild: 60 s\n\n## Estimated buildability\n")
+    for row in ('| **Estimated misplaced parts** | 88 | 6.3% |', '| - moves under gravity | not simulated: fix the parts above first |  |',
                 '| 3001.dat | 80 | tower.ldr | 5, 7 … | overlaps another part |', '| Others | 8 | | | |'):
         assert row in first
     assert b'LB88 OF 1410 (6.3%)\x03LB62.2%\x03' in (task.parent / 'schematics/cuts.png').read_bytes()
@@ -119,7 +119,7 @@ def test_a_failure_is_named_and_does_not_hold_back_the_other_files(task, monkeyp
     assert status == 1 and 'Blender-compatible: could not be made' in report['card']
     assert '[overview]' in report['card'] and 'gate' not in report['card'] and '-rebrickable.csv)' in report['card']
     glb, sheet, review = report['problems']
-    assert 'Buildability: not checked' in report['card'] and 'NOT CHECKED' in (task.parent / 'schematics/cuts.png').read_text()
+    assert 'Estimated buildability: not checked' in report['card'] and 'NOT CHECKED' in (task.parent / 'schematics/cuts.png').read_text()
     assert 'GLB conversion failed' in glb and 'NameError: broken' in sheet and 'older version' in review
     # Without both times there is nothing to fill in, and the error shows the lines to add.
     (task.parent / 'metrics.md').write_text('# Metrics\nWork time: a while\n')

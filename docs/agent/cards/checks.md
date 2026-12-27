@@ -23,7 +23,8 @@ Fix the first error, rebuild and repeat. `--quiet` prints one line and `--report
 | `appearance.glass_obstructed` | A part sits right behind or in front of a window pane, so the window looks blocked. |
 | `part.alias_or_internal` | The part number has moved: use `replacement`. |
 | `technic.*` | A Technic rule failed: the [Technic card](technic.md#what-the-build-checks) gives the fix for each code. |
-| `buildability.locked` | Each of these parts fits, but no building order puts them together: remove one joint of the loop. See [buildability](review.md#buildability). |
+| `buildability.locked` | Each of these parts fits, but no building order puts them together. Remove or replace the part that the message names, or turn one joint of the loop to the direction of the others. See [buildability](review.md#buildability). |
+| `buildability.steps` | A person cannot follow some building steps. Run `finalize`, which [orders them](review.md#building-steps). |
 | `coverage.*` | Something a check could not cover. It is not an error, but look at those parts in the images. |
 
 Warnings do not fail a build. Every `appearance.*` and `assembly.*` warning still names parts a person will notice, so check them in the render before delivering.

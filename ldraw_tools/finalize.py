@@ -1,4 +1,4 @@
-"""Delivery metadata for a built model (docs/agent/cards/review.md#deliver).
+"""Building steps and delivery metadata for a built model (docs/agent/cards/review.md#deliver).
 
 The plan writes the author, `0 !LICENSE CC-BY-NC` and the `[AI-GENERATED] `
 title; it has no field for the licence explanation or the keywords. `finalize`
@@ -6,11 +6,15 @@ adds both to every section the plan generated (the sections carrying that
 licence line), keeps the file's line endings, and checks the rest, including
 the delivered filename `ai-<model-name>.mpd`. It is repeatable: lines already
 present are not added twice.
+
+Before that it orders the building steps so that a person can follow them (building_order.py).
 """
 from __future__ import annotations
 
 import re
 from pathlib import Path
+
+from .building_order import make_followable
 
 LICENCE = '0 !LICENSE CC-BY-NC'
 FILENAME = re.compile(r'ai-[a-z0-9]+(?:-[a-z0-9]+)*\.mpd')
@@ -59,15 +63,25 @@ def filename_problems(name):
     return []
 
 
-def finalize(path, output=None):
-    """Finalize an MPD (in place unless ``output`` is given); the file is written only without problems."""
+def finalize(path, output=None, *, parts=None):
+    """Finalize an MPD (in place unless ``output`` is given); the file is written only without problems.
+
+    With ``parts``, the library, its building steps are ordered too.
+    """
     source = Path(path)
     text, problems = finalize_text(source.read_bytes().decode())
     target = Path(output) if output else source
     problems = filename_problems(target.name) + problems
+    steps = None
     if not problems:
+        if parts is not None:
+            try:
+                ordered, steps = make_followable(source, parts)
+                text, _ = finalize_text(ordered)
+            except Exception as exc:  # Whatever goes wrong, a model with its old steps is still worth delivering
+                steps = dict(error=f'The old steps stay, ordering them failed: {type(exc).__name__}: {exc}')
         target.write_bytes(text.encode())
     sections = text.count('0 FILE ') or 1
     return dict(checks_passed=not problems, output=str(target), written=not problems, sections=sections,
-                generated_sections=text.count(LICENCE), problems=problems,
+                generated_sections=text.count(LICENCE), problems=problems, building_steps=steps,
                 next='Review the finalized file, draw it and make the user\'s files: review MPD --final, schematics MPD, deliver MPD' if not problems else 'Fix the plan, rebuild, finalize again')

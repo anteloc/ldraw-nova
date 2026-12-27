@@ -81,6 +81,16 @@ An error must fire less than once per 1,000 official placements; anything noisie
 
 `ldraw_tools/buildability.py` counts the parts that are not placed correctly, from the reports of `ldraw-mujoco` and its own search for parts that no building order puts together. That search must raise no false alarm. In December 2026 it flagged no part in 42 official sets (13,886 parts) and 48 AI models (68,514 parts), and all nine parts of the ring in `tests/test_mujoco_review.py`, which passes every other check.
 
+`ldraw_tools/building_order.py` writes the building steps when `finalize` runs, and `check_steps` in `buildability.py` follows them again in the final review. Four rules hold them together:
+
+- **Submodels are not judged on stability.** They may fall apart depending on how they are held, and 28 of 80 official sets have submodels in loose pieces. Only what is in the way counts there; only the whole model must stay joined, and gravity is left to the hold check.
+- **Only proof counts as in the way:** studs, pins, axles, and square bricks, plates and tiles. Bounding boxes of other parts only make the tool prefer another order.
+- **Bad steps are a warning.** In December 2026 the check flagged 2.4 of every 1,000 parts in 139 official sets (33,684 parts), where people use the play between parts or bend a hose.
+
+- **A step shows all its parts.** A flat part with half of its face under others of the same step moves to a step of its own. 94% of the steps in 124 official sets have no such part. A step looks ahead for parts that go with it, so that layers fill up instead of alternating.
+
+After a change, run `finalize` on copies of finished models. In December 2026 all 49 of them (86,508 parts) came out with the same parts in the same places, no blocked part and at most 10 things in a step, and a second run changed nothing. Flat parts hidden in their step went from 6,527 to 5.
+
 ### Design lint
 
 `ldraw_tools/design_lint.py` uses a fast contact path only for the pinned pyldraw3; after a dependency change, `tests/test_design_lint_differential.py` must still match the full-scene reference on its six repository models. The [design plan](../../bench/design-lint/design-linter.md), evaluation reports and the evidence read by `bench/design_lint*.py` live in `bench/design-lint/`.

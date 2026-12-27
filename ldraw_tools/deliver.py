@@ -129,17 +129,17 @@ def final_review(model):
     measured = report.get('buildability')
     if report.get('final_review_passed'):
         return measured, None
-    flaws = f': {buildability.summary(measured)}. The metrics list them' if measured and measured['misplaced'] else ''
+    flaws = f': estimated buildability {buildability.summary(measured)}. The metrics list them' if measured and measured['misplaced'] else ''
     return measured, f'The model did not pass its final review{flaws}'
 
 
 def write_buildability(metrics, measured):
     """Write the buildability to metrics.md, in place of an earlier one: a line below the two times, a section at the end."""
     text = metrics.read_text(encoding='utf-8')
-    text = re.sub(rf'^## Buildability\n.*?{re.escape(buildability.LIMITS)}\n?', '', text, flags=re.M | re.S)
-    text = re.sub(r'^\*\*Buildability:\*\*.*\n', '', text, flags=re.M).rstrip('\n') + '\n'
+    text = re.sub(rf'^## (?:Estimated b|B)uildability\n.*?{re.escape(buildability.LIMITS)}\n?', '', text, flags=re.M | re.S)
+    text = re.sub(r'^\*\*(?:Estimated b|B)uildability:\*\*.*\n', '', text, flags=re.M).rstrip('\n') + '\n'
     times = max(match.end() for match in re.finditer(r'^\W*(?:work|waiting) time\b.*\n', text, re.M | re.I))
-    line = f"**Buildability:** {buildability.summary(measured) if measured else 'not checked'}\n"
+    line = f"**Estimated buildability:** {buildability.summary(measured) if measured else 'not checked'}\n"
     atomic_write(metrics, f'{text[:times]}{line}{text[times:]}\n{buildability.section(measured)}')
 
 
@@ -157,7 +157,7 @@ def results_card(title, model, files, work, waiting, measured):
             ('📐 **Schematics**', 'Images: ' + (' · '.join(link(i, SHEETS.get(i.stem, i.stem)) for i in images) or show(None))),
             ('', f'Document: {show(document)}'),
             ('⏱️ **Metrics**', link(model.parent / 'metrics.md')), ('', f'Work time: **{work}**'), ('', f'Waiting time: {waiting}'),
-            ('', 'Buildability: ' + (re.sub('^[^ ]+', r'**\g<0>**', buildability.summary(measured)) if measured else 'not checked')),
+            ('', 'Estimated buildability: ' + (re.sub('^[^ ,]+', r'**\g<0>**', buildability.summary(measured)) if measured else 'not checked')),
             ('🧩 **Rebrickable parts list**', show(files['csv']))]
     clean = lambda text: text.replace('|', '/')
     return '\n'.join(f'| {left} | {right} |' for left, right in

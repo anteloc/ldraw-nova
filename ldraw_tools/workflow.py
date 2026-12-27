@@ -415,12 +415,14 @@ def review(source, parts, library, *, outdir=None, force=False, section=None, co
                         result['boards'] = [dict(status='failed', error=str(exc))]
                 if mujoco:
                     stage = 'buildability'
-                    report[stage] = buildability.measure(work / 'mujoco', *taken_apart.result())
+                    report[stage] = buildability.measure(work / 'mujoco', taken_apart.result(), steps=final)
                     report['stages'][stage] = 'failed' if report[stage]['misplaced'] else 'passed'
                     if report[stage]['locked']:
                         passed = False
                         report.setdefault('failed_stage', stage)
                         report['diagnostics'].append(buildability.locked_error(report[stage]))
+                    if final and (problem := buildability.steps_problem(report[stage])):
+                        report['diagnostics'].append(problem)
             if draft and renders and not passed and model is not None:
                 # Show the failing state; nothing here counts as passing evidence.
                 stage = 'render'

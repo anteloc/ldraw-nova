@@ -158,7 +158,7 @@ def tell_user(report, errors, previews):
     if section := report['source']['section']:
         line = f'{section}: {line}'
     if measured := report.get('buildability'):
-        line += f' Buildability: {buildability.summary(measured)}.'
+        line += f' Estimated buildability: {buildability.summary(measured)}.'
     order = ('home', 'front', 'back', 'top')
     shown = sorted((p for p in previews if Path(p).stem in order), key=lambda p: order.index(Path(p).stem))[:3]
     return ' '.join([line, *(f'![{Path(p).stem} view]({quote(p)})' for p in shown)])

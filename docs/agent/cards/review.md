@@ -42,7 +42,7 @@ Checks cannot tell whether a model looks right; the images can. Neither checks n
 Work in this order, where MODEL is `output/TASK/ai-NAME.mpd`:
 
 ```sh
-./ldraw-agent finalize MODEL          # metadata, after the last successful build
+./ldraw-agent finalize MODEL          # building steps and metadata, after the last successful build
 ./ldraw-agent review MODEL --final    # full check and seven views: open them all
 ./ldraw-agent schematics MODEL        # the sheets: open them all
 # write output/TASK/metrics.md
@@ -74,6 +74,21 @@ Draw them last, from the finalized and reviewed MPD, and again whenever it chang
 
 The first run writes and draws `overview.py`, `cuts.py`, `plans.py` and `submodels.py`. Open every image. In `cuts.py` and `plans.py`, move the cuts to where they show how the model is built, such as through a stair, a joint or a mechanism, and rerun; the command keeps your edits and also draws any script you add. Use `--section NAME.ldr` for a submodel worth its own sheet.
 
+### Building steps
+
+A person builds the model by following the steps in the MPD. `finalize` puts them in order by itself, so spend no time on them in the plan. It:
+
+- takes each submodel apart, the innermost first, and turns that around, so nothing is in the way of a part when its turn comes. Your own order stays where it works;
+- adds at most 10 parts or submodels in one step, and starts a new step where a plate or tile would hide another one of the same step;
+- moves parts out of a submodel, into the model around it, if they would keep that submodel from going in. No part changes its position or colour.
+
+`building_steps` in its output says what changed. Act on two fields only:
+
+- `remove_or_replace` names the parts that no order can put in place. Remove or replace them in the plan, rebuild, and run `finalize` again.
+- `error` says that the old steps stayed. Deliver the model anyway and tell the user.
+
+A submodel may be in loose pieces, or fall apart in the hand, until the model around it holds it. That is no fault: stability depends on how a submodel is held, so only the whole model is judged on it. The final review follows the steps once more and warns with `buildability.steps` if one is hard to follow.
+
 ### Buildability
 
 People build from the schematics, and one part in the wrong place can stop them or bring the model down. So the final review counts the parts that are **not placed correctly**. These are parts that:
@@ -81,9 +96,9 @@ People build from the schematics, and one part in the wrong place can stop them 
 - overlap another part;
 - float or sit off their studs;
 - move under gravity in the five-second hold. This is known only when no part overlaps or floats;
-- have no building order: each part fits where it is, but no order of steps, not even with subassemblies, puts them together. A model can pass every other check and still have this fault. `buildability.locked` names the parts: remove one joint of the loop, or turn it to the direction of the others.
+- have no building order: each part fits where it is, but no order of steps, not even with subassemblies, puts them together. A model can pass every other check and still have this fault. `buildability.locked` names the parts, and the one to remove or replace first.
 
-It also counts the parts that only those parts hold. What remains **can be built as designed**, as a percentage of all parts. Aim for 100%. If you deliver less, tell the user which parts are concerned.
+It also counts the parts that only those parts hold. What remains, as a percentage of all parts, is the **estimated buildability**: only building the model for real can prove it, so always say "estimated" to the user. Aim for 100%. If you deliver less, tell the user which parts are concerned.
 
 The user sees these numbers in three places: on the results card, in the title block of every sheet, and in `metrics.md`, below the two times and in a section at the end that lists the parts. `deliver` writes them all, so do not write them yourself. They count for the model that the final review saw: after a change they read "not checked" until you repeat it.
 

@@ -60,7 +60,7 @@ The first block is the main model; subsequent blocks appear only through referen
 
 `NOFILE` is optional at the end of a block; it is required to delimit trailing non-LDraw content. Content after `NOFILE` is ignored until the next `FILE` or `!DATA`. Text preceding the first block is discarded, but geometry there is an error. An MPD can contain binary image data in `!DATA` blocks with `0 !:` base64 lines; generation/analysis of these blocks is currently outside this tool's supported profile.
 
-`0 STEP` **ends** a building step. Put it between installation groups. Steps inside submodels are local; the parent's reference installs the whole subassembly. Semantic descriptions should explain what an assembly does, and placement comments should explain what the part contributes.
+`0 STEP` **ends** a building step. Put it between installation groups. Steps inside submodels are local; the parent's reference installs the whole subassembly. `finalize` [orders the steps](../cards/review.md#building-steps) of a finished model. Semantic descriptions should explain what an assembly does, and placement comments should explain what the part contributes.
 
 ## BFC and other metadata
 

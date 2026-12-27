@@ -22,7 +22,8 @@ def test_generated_sections_get_the_comment_and_keywords_once_and_keep_crlf(tmp_
     assert finalize_text(done) == (done, [])
     path = tmp_path / 'ai-crane.mpd'
     path.write_bytes(text.encode())
-    assert finalize(path)['written'] and path.read_bytes().decode() == done
+    report = finalize(path, parts='no library')  # The steps cannot be ordered: the model is finalized all the same
+    assert report['written'] and report['building_steps']['error'] and path.read_bytes().decode() == done
 
 
 def test_problems_are_named_and_nothing_is_written(tmp_path):
@@ -37,9 +38,7 @@ def test_problems_are_named_and_nothing_is_written(tmp_path):
     anonymous = [h for h in HEADER if not h.startswith('0 Author:')]
     _, problems = finalize_text(mpd(('main.ldr', '[AI-GENERATED] Crane', anonymous)))
     assert any("'0 Author:'" in p for p in problems)
-
-
-def test_delivered_file_is_named_after_the_model_with_the_ai_prefix(tmp_path):
+    # The file is named after the model, with the ai- prefix.
     assert filename_problems('ai-crane.mpd') == [] and filename_problems('ai-ford-mustang.mpd') == []
     for bad in ('ai-generated.mpd', 'crane.mpd', 'AI-Crane.mpd', 'ai-crane.draft.mpd', 'ai_crane.mpd', 'ai-.mpd'):
         assert filename_problems(bad), bad

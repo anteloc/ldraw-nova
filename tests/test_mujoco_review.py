@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from ldraw_tools import buildability, mujoco_review
+from ldraw_tools.building_order import make_followable
 from ldraw_tools.common import library_path
 from ldraw_tools.finalize import finalize
 from ldraw_tools.hold_board import _flatten
@@ -62,7 +63,7 @@ def test_repeated_plate_moves_in_only_one_instance(tmp_path, official):
     fixed, status = review(path, official, library_path(), mujoco=True, **options)
     assert status == 0 and fixed['mujoco']['held_s'] >= 5 and not fixed['final_review_passed']
     assert fixed['buildability']['misplaced'] == 0 and fixed['buildability']['buildable_percent'] == 100
-    assert 'all checks passed. Buildability: 100% can be built' in summarize(fixed)['tell_user']
+    assert 'all checks passed. Estimated buildability: 100%' in summarize(fixed)['tell_user']
     assert Path(board['movers']).with_name('checked.mpd').read_bytes() == before
 
 
@@ -83,6 +84,12 @@ def test_parts_that_lock_each_other_out_fail(tmp_path, official):
         if locked:
             assert status == 1 and report['failed_stage'] == 'buildability' and report['mujoco']['passed']
             assert measured['buildable_percent'] == 0 and summarize(report)['errors'][0]['code'] == 'buildability.locked'
+            text, steps = make_followable(path, official)
+            named, line = steps['remove_or_replace'][0].rstrip(')').split(' (line ')
+            lines = path.read_text().splitlines()
+            assert steps['locked'] == 9 and lines.pop(int(line) - 1).endswith(named)
+            path.write_text('\r\n'.join(lines))
+            assert make_followable(path, official)[1]['locked'] == 0
 
 
 def test_final_requires_full_delivery_scope(tmp_path_factory, parts, subtests):
@@ -111,7 +118,7 @@ def test_failed_final_cannot_reuse_success(tmp_path, official, monkeypatch):
         bom.write_text('Part ID,Color Code,Quantity\n3070b.dat,7,1\n3024.dat,7,1\n3623.dat,4,2\n')
         return dict(bom=bom)
     monkeypatch.setattr(mujoco_review, 'run_check', checker)
-    monkeypatch.setattr(buildability, 'measure', lambda folder, joined, locked: dict(misplaced=len(locked), locked=len(locked)))
+    monkeypatch.setattr(buildability, 'measure', lambda folder, found, steps: dict(misplaced=len(found['locked']), locked=len(found['locked']), steps=found['steps']))
     monkeypatch.setattr('ldraw_tools.workflow.render', render)
     first, status = review(path, official, library_path(), final=True)
     assert status == 0 and first['final_review_passed']

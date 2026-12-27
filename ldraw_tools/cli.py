@@ -393,7 +393,7 @@ def parser():
     c.add_argument("axis", choices=["x", "y", "z"])
     c.add_argument("degrees", type=float)
     commands.add_parser("profiles", help="List curated ordinary brick/plate dimensions for on placement")
-    c = commands.add_parser("finalize", help="Add the licence comment and AI keywords to a built MPD and check its delivery metadata")
+    c = commands.add_parser("finalize", help="Order the building steps of a built MPD so that a person can follow them, add the licence comment and AI keywords, and check its delivery metadata")
     c.add_argument("model", help="Built MPD named after the model, ai-<model-name>.mpd (e.g. ai-ford-mustang.mpd); finalized in place unless --output is given")
     c.add_argument("--output", help="Write the finalized MPD here instead")
     c = commands.add_parser("schematics", help="Draw a design before it is built, or a built model, as schematics: x2cad scripts and PNG sheets")
@@ -574,7 +574,8 @@ def run(args):
         return report, 0 if report["library_present"] and report["mujoco"]["path"] else 2
     if args.command == "finalize":
         from .finalize import finalize
-        report = finalize(args.model, args.output)
+        parts = get_parts(library_path(args.library), shadows=[] if args.no_shadow else args.shadow)
+        report = finalize(args.model, args.output, parts=parts)
         return report, 0 if report['checks_passed'] else 1
     if args.command == "schematics":
         from .schematics import schematics

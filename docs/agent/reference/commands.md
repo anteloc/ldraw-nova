@@ -287,7 +287,7 @@ Look up codes in the installed LDConfig.ldr
 
 ### `finalize`
 
-Add the licence comment and AI keywords to a built MPD and check its delivery metadata
+Order the building steps of a built MPD so that a person can follow them, add the licence comment and AI keywords, and check its delivery metadata
 
 - `MODEL`: Built MPD named after the model, ai-<model-name>.mpd (e.g. ai-ford-mustang.mpd); finalized in place unless --output is given
 - `--output`: Write the finalized MPD here instead

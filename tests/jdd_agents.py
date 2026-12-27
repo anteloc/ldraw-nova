@@ -94,6 +94,20 @@ def test_review_card_explains_delivery():
     )
 
 
+def test_review_card_explains_the_building_steps():
+    assert_meaning(
+        section((Path(__file__).parents[1] / 'docs/agent/cards/review.md').read_text(), 'Review card', 'Deliver', 'Building steps'),
+        Noul(instructions='Does the document say that the finalize command puts the building steps in order by itself?'),
+        Noul(instructions='Does the document say how many parts or submodels one step adds at most?'),
+        Noul(instructions='Does the document say that a new step starts where a plate or tile would hide another one of the same step?'),
+        Noul(instructions='Does the document say that finalize may move parts out of a submodel?'),
+        Noul(instructions='Does the document say that no part changes its position or colour?'),
+        Noul(instructions='Does the document say what to do when finalize names parts to remove or replace?'),
+        Noul(instructions='Does the document say that a submodel may be in loose pieces until the model around it holds it?'),
+        Noul(instructions='Does the document say that stability is only judged for the whole model?'),
+    )
+
+
 def test_design_card_explains_how_to_draw_a_lego_design():
     assert_meaning(
         (Path(__file__).parents[1] / 'docs/agent/cards/design.md').read_text(),
