@@ -27,7 +27,7 @@ ldraw-agent = "ldraw_tools.cli:main"
 include = ["ldraw_tools*"]
 
 [tool.setuptools.package-data]
-ldraw_tools = ["data/*.json", "data/*.html", "data/schematics/*.py", "data/schematics/design/*.py"]
+ldraw_tools = ["data/*.json", "data/*.html", "data/schematics/*.py", "data/schematics/design/*.py", "data/instructions/*.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

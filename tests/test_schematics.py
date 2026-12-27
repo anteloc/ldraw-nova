@@ -121,6 +121,12 @@ def test_a_folder_that_holds_models_is_not_a_design(tmp_path, fake_x2cad):
 
 
 def test_a_model_is_compared_with_the_design_beside_it(tmp_path, fake_x2cad):
+    plain = tmp_path / 'without-parts'  # A design that has floor plans, but no LEGO parts
+    plain.mkdir()
+    schematics.schematics(plain / 'design', '/library', floors=True, details=True)
+    report, _ = schematics.schematics(model(plain), '/library')
+    assert {'compare.png', 'compare-floors.png'} <= set(names(report))
+    assert 'import PALETTE, PANELS' in (plain / 'schematics/compare.py').read_text()
     path = model(tmp_path)
     report, _ = schematics.schematics(path, '/library')
     assert 'compare.png' not in names(report)
@@ -129,13 +135,6 @@ def test_a_model_is_compared_with_the_design_beside_it(tmp_path, fake_x2cad):
     assert 'compare.png' in names(report) and 'compare-floors.png' not in names(report)
     source = (tmp_path / 'schematics/compare.py').read_text()
     assert '"../design"' in source and '"../ai-tiny-tower.mpd"' in source and 'import build' in source
-
-
-def test_a_model_is_compared_with_a_design_without_parts(tmp_path, fake_x2cad):
-    schematics.schematics(tmp_path / 'design', '/library', floors=True, details=True)
-    report, _ = schematics.schematics(model(tmp_path), '/library')
-    assert {'compare.png', 'compare-floors.png'} <= set(names(report))
-    assert 'import PALETTE, PANELS' in (tmp_path / 'schematics/compare.py').read_text()
 
 
 def test_a_real_lego_design_is_drawn_and_compared(tmp_path):

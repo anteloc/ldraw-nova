@@ -69,6 +69,7 @@ def test_deliverables_are_an_exact_list():
         Noul(instructions='Does the document list the LDraw model file, a GLB file, schematics, metrics and a Rebrickable parts list?'),
         Noul(instructions='Does the document say that the metrics show how many parts are not placed correctly?'),
         Noul(instructions='Does the document say to give the user nothing more than the listed files unless they ask?'),
+        Noul(instructions='Does the document say to make the building manual only when the user asks for it?'),
         Noul(instructions='Does the document say that the final views and xray boards are for the agent to inspect and are not delivered?'),
     )
 

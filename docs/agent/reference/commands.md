@@ -365,6 +365,13 @@ Make the files the user gets for a finished model, and print the results card to
 - `MODEL`: Finalized and reviewed ai-<model-name>.mpd, with metrics.md beside it
 - `--timeout` (default 600): Seconds allowed per file
 
+### `instructions`
+
+Make the building manual of a finished model, a vector PDF of its steps; only when the user asks for it
+
+- `MODEL`: Finalized and reviewed ai-<model-name>.mpd
+- `--timeout` (default 3600): Seconds allowed for drawing all steps
+
 ## Specialist commands
 
 Hidden from `--help`; their guides say when to use them.

@@ -467,6 +467,9 @@ def parser():
     c = commands.add_parser("deliver", help="Make the files the user gets for a finished model, and print the results card to show them")
     c.add_argument("model", help="Finalized and reviewed ai-<model-name>.mpd, with metrics.md beside it")
     c.add_argument("--timeout", type=positive, default=600, help="Seconds allowed per file")
+    c = commands.add_parser("instructions", help="Make the building manual of a finished model, a vector PDF of its steps; only when the user asks for it")
+    c.add_argument("model", help="Finalized and reviewed ai-<model-name>.mpd")
+    c.add_argument("--timeout", type=positive, default=3600, help="Seconds allowed for drawing all steps")
     c = commands.add_parser("glb", help="Convert a local model or part with semantic descriptions")
     c.add_argument("file")
     c.add_argument("--output", required=True)
@@ -910,6 +913,9 @@ def run(args):
     if args.command == "deliver":
         from .deliver import deliver
         return deliver(args.model, library, parts, timeout=args.timeout)
+    if args.command == "instructions":
+        from .instructions import instructions
+        return instructions(args.model, library, parts, timeout=args.timeout)
     if args.command == "glb":
         return prepare_glb(args.file, library, args.output, parts, timeout=args.timeout), 0
     if args.command == "index":
@@ -1088,7 +1094,7 @@ def main():
         shown = one_line(report) if getattr(args, "quiet", False) else summarize(report)
     if args.command == 'build' and args.quiet and shown is not report:
         output = json.dumps(shown, ensure_ascii=False, allow_nan=False) + "\n"
-    elif args.command == 'deliver' and 'card' in report:
+    elif args.command in ('deliver', 'instructions') and 'card' in report:
         output = report['card'] + "\n"
         for problem in report['problems']:
             print(f'Tell the user, above the card: {problem}', file=sys.stderr)

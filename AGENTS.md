@@ -41,7 +41,7 @@ Always honour these when coding, documenting and, in general, on everything you 
 - **Delivering beats everything else:** a finished model with a known flaw beats a perfect one that never arrives.
 - **Never go silent.** Before each step, write a one-line message in plain English for an experienced coder: what you just found or finished, what comes next and, if it takes over a minute, roughly how long. A tool call's description is not a message.
 - **Show pictures of the work:** paste the `tell_user` line of every `review` into the chat: it holds the pictures. Add other renders and xray boards you open, or links if images cannot be shown. No x2cad pictures, except design drafts to approve.
-- **End with the results card,** exactly as `deliver` prints it. Above it, a few sentences at most: changes from the design, and open problems.
+- **End with the results card** and the line below it, exactly as `deliver` prints them. Above, a few sentences: design changes, open problems.
 
 ## Build a model
 
@@ -76,8 +76,10 @@ Always honour these when coding, documenting and, in general, on everything you 
 
 - **Model:** `ai-NAME.mpd`, with the [author, licence and title](docs/agent/cards/review.md#mpd-metadata-and-final-verification) that mark it as made by AI, and `ai-NAME.glb` for Blender. Keep the attribution of imported third-party sections.
 - **Schematics:** images and one PDF, drawn from the finalized model.
-- **Metrics:** `metrics.md`, the total time and the time of every stage, in seconds and as `hh:mm:ss`, with thinking time where known. Mark what you could not measure; never invent a number. `deliver` adds how many parts are not placed correctly.
+- **Metrics:** `metrics.md`, total time and time of every stage; never invent a number. `deliver` adds how many parts are misplaced.
 - **Rebrickable parts list:** `ai-NAME-rebrickable.csv`.
+
+**Building manual, only if the user asks:** run `./ldraw-agent instructions MODEL`, then give the row it prints.
 
 Each model gets its own directory, which also keeps the working files.
 

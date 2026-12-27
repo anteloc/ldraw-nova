@@ -23,6 +23,7 @@ from . import buildability
 from .common import ROOT, atomic_write, tool_path
 from .external import cad_source, leocad_parts, prepare_glb, restore_bom_names
 from .finalize import filename_problems
+from .instructions import estimate
 from .schematics import header, schematics
 
 SHEETS = {'overview': 'overview', 'cuts': 'cuts', 'plans': 'plans', 'submodels': 'submodels',
@@ -149,6 +150,23 @@ def link(path, name=None):
     return f'[{name or path.name}]({quote(target.as_posix())})'
 
 
+def manual_path(model):
+    return model.with_name(f'{model.stem}-instructions.pdf')
+
+
+def manual_row(model):
+    """The row of the results card for the building manual, which is made only when the user asks for it."""
+    return f'| 📖 **Building manual** | {link(manual_path(model))} |'
+
+
+def with_manual(card, model):
+    """The card with the building manual of this version of the model or, below it, an offer to make one."""
+    manual = manual_path(model)
+    if manual.is_file() and manual.stat().st_mtime >= model.stat().st_mtime:
+        return f'{card}\n{manual_row(model)}'
+    return f'{card}\n\nAsk me for the building manual if you want one, it will take {estimate(model.read_text(encoding="utf-8-sig"))}.'
+
+
 def results_card(title, model, files, work, waiting, measured):
     """The Markdown table for the user. A file that could not be made is named as such."""
     images, document, _ = files['schematics'] or ([], None, {})
@@ -188,5 +206,5 @@ def deliver(model, library, parts, *, timeout=600):
                 failed.append(f'{name} could not be made: {detail[-600:]}')
     if files['schematics']:
         failed += [f'The sheet "{SHEETS.get(name, name)}" could not be drawn: {error}' for name, error in files['schematics'][2].items()]
-    card = results_card(header(model)[0], model, files, work, waiting, measured)
+    card = with_manual(results_card(header(model)[0], model, files, work, waiting, measured), model)
     return dict(checks_passed=not failed, card=card, problems=[*failed, *filter(None, [problem])]), int(bool(failed))

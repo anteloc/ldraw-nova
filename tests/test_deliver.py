@@ -74,7 +74,9 @@ def test_the_card_links_every_file_and_nothing_else_is_made(task):
 |  | Work time: **00:22:23** |
 |  | Waiting time: 00:03:00 for plan approval |
 |  | Estimated buildability: **100%**, estimated misplaced parts: 0 of 1,410 (0%) |
-| 🧩 **Rebrickable parts list** | [ai-tiny-tower-rebrickable.csv]({folder}/ai-tiny-tower-rebrickable.csv) |'''
+| 🧩 **Rebrickable parts list** | [ai-tiny-tower-rebrickable.csv]({folder}/ai-tiny-tower-rebrickable.csv) |
+
+Ask me for the building manual if you want one, it will take less than a minute.'''
     part, = csv.DictReader((folder / 'ai-tiny-tower-rebrickable.csv').open())
     assert (part['Part'], part['Color'], part['Quantity']) == ('3001', '4', '1')
     # The sheets are drawn before the final numbers exist, so these are filled in here.
@@ -82,6 +84,14 @@ def test_the_card_links_every_file_and_nothing_else_is_made(task):
     with pymupdf.open(sheets / 'ai-tiny-tower-schematics.pdf') as document:
         assert [entry[1] for entry in document.get_toc()] == ['Overview', 'Cuts', 'Plans']
         assert not any(page.get_images() for page in document) and all(page.get_drawings() for page in document)
+    # A building manual has a row while it fits the model; the user is offered a new one once it does not.
+    manual = task.with_name('ai-tiny-tower-instructions.pdf')
+    manual.write_text('PDF')
+    card = deliver.deliver(task, '/library', None)[0]['card']
+    assert card.endswith(f'\n| 📖 **Building manual** | [{manual.name}]({manual}) |') and 'Ask me' not in card
+    os.utime(manual, (0, 0))
+    card = deliver.deliver(task, '/library', None)[0]['card']
+    assert 'Building manual' not in card and '\n\nAsk me for the building manual' in card
 
 
 def test_parts_out_of_place_are_counted_everywhere(task):

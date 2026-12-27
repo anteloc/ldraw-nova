@@ -58,7 +58,7 @@ Work in this order, where MODEL is `output/TASK/ai-NAME.mpd`:
 | Metrics | `metrics.md`, which you write before running `deliver`: see [timing](#timing). `deliver` adds the [buildability](#buildability) |
 | Rebrickable parts list | `ai-NAME-rebrickable.csv` |
 
-It prints the results card, a Markdown table with links to these files. End your final message with that table, exactly as printed. Above it, write a few sentences at most: what changed from the design, what you rounded on a vehicle, and open problems.
+It prints the results card, a Markdown table with links to these files. End your final message with that table and the line below it, exactly as printed. The line offers a [building manual](#building-manual) and says how long it would take. Above the table, write a few sentences at most: what changed from the design, what you rounded on a vehicle, and open problems.
 
 `deliver` reports a problem on a line that starts with `Tell the user, above the card:`. If you can fix the cause quickly, do so and run it again. If not, deliver the card as it is and say what is missing: one failed file does not hold back the others.
 
@@ -73,6 +73,22 @@ Draw them last, from the finalized and reviewed MPD, and again whenever it chang
 ```
 
 The first run writes and draws `overview.py`, `cuts.py`, `plans.py` and `submodels.py`. Open every image. In `cuts.py` and `plans.py`, move the cuts to where they show how the model is built, such as through a stair, a joint or a mechanism, and rerun; the command keeps your edits and also draws any script you add. Use `--section NAME.ldr` for a submodel worth its own sheet.
+
+### Building manual
+
+Make it only when the user asks for it, as a large model takes minutes and many are never built:
+
+```sh
+./ldraw-agent instructions output/TASK/ai-NAME.mpd
+```
+
+It draws the [building steps](#building-steps) of the MPD into `ai-NAME-instructions.pdf`, a vector PDF, and prints a row for the results card with its link. Give the user that row. Look at a few pages first: the cover, a step that places a submodel, and the last step.
+
+- A submodel is built right before the step that places it, on a coloured background. `x2` means that you need two of it. When a later step needs the same one again, it names the steps that showed how to build it.
+- New parts have a green outline. Two arrows in a circle say that the model is seen from another side than in the step before.
+- Misplaced parts are magenta, as in the schematics. They come from the final review, so a model that changed after it shows none, and its cover says "not checked".
+
+After a change to the model, `deliver` offers the manual again: the old one no longer fits.
 
 ### Building steps
 
