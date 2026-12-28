@@ -29,6 +29,16 @@ repeat another one are dropped in three of them, and the descriptions were writt
 for this project. Every page links its source entry. Thumbnails of linked articles
 and part photos are not covered by that licence and were not copied.
 
+## Technic linkages
+
+`examples/technic-techniques` adapts 14 models of **lego-linkages** by Zoltán Kovács,
+licensed under GPL-3.0 (copy in `examples/technic-techniques/LICENSE`). The source is
+https://github.com/kovzol/lego-linkages at commit
+`681ce40ab21ff2eed7f6d3b6c303d627711a9377`, converted from LXF to LDraw. Friction pins
+were replaced by frictionless ones, the models were turned onto the grid and their bars
+named. The plan sections, measurements, pictures and texts were made for this project.
+Every section keeps the author and the licence.
+
 ## Technic construction knowledge
 
 The Technic design guide, pattern notes and `examples/technic-studies` adapt

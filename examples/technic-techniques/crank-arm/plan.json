@@ -1,0 +1,9 @@
+{"version": 1, "author": "ldraw-nova", "sections": [
+{"name": "crank-arm.ldr",
+ "description": "One arm on one frictionless pin; the pin at its free end carries the load.",
+ "mechanism": {"ground": "frame", "input": "arm"},
+ "steps": [[
+  {"id": "frame", "ref": "32278.dat", "colour": 4, "at": [0, 0, 0]},
+  {"id": "arm", "ref": "32316.dat", "colour": 15, "join": {"to": "frame", "holes": {"hole-14": "hole-4"}, "side": "-Y", "roll": 180, "pins": "3673.dat"}},
+  {"id": "output", "ref": "3673.dat", "colour": 71, "on": {"to": "arm", "hole": "hole-0", "pin": "grip-0", "side": "-Y"}}]]}
+]}

@@ -51,6 +51,12 @@ Model generation is validated by its own review artifacts and the benchmark, not
 
 `examples/techniques` holds the models of [brick.camp](https://github.com/brickcamp/site), each with a page that search opens. Edit the pages by hand. `scripts/techniques.py` made them and says how to import a newer version of the site. The examples count as correct: check the larger model that uses one, not the example. `tests/test_techniques.py` checks the pages and `tests/jdd_techniques.py` the [guide](../agent/guides/advanced-techniques.md).
 
+### Technic techniques
+
+`examples/technic-techniques` holds mechanisms, one page per need: so far the linkages of [lego-linkages](https://github.com/kovzol/lego-linkages) (GPL-3.0, [licence](../../examples/technic-techniques/LICENSE)). Builders copy the plan section on the page, not the model. Edit the pages by hand and keep three things the same: the section on the page, the first section of `plan.json` and the parts of `model.mpd`. After a change to `model.mpd`, update `model_sha256` and `parts_digest` in the page. `tests/test_techniques.py` checks all of this and builds every pose of the page's table.
+
+To add a technique, write the entries **Used for**, **Choose it when** and **Leave it when** with sources, replace friction pins (`2780`, `6558`) by frictionless ones (`3673`, `32556b`) at every joint that turns, and check each pose with `bin/ldraw-mujoco interference`. Do not run the hold check on a linkage alone: it is made to move, and only the model around it holds it.
+
 ### Technic data
 
 The Technic tables are generated from the installed library, its LDCad shadow data and the official sets in `data/models-annotated`. After a library or shadow update, or a change to the port rules in `ldraw_tools/technic_ports.py`, regenerate them in this order:

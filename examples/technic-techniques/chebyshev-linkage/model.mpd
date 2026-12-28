@@ -1,0 +1,101 @@
+0 FILE chebyshev-linkage.ldr
+0 Rockers crossed: the output is on the straight part of its path.
+0 Name: chebyshev-linkage.ldr
+0 Author: Zoltán Kovács
+0 !LDRAW_ORG Unofficial_Model
+0 !LICENSE Licensed under GPL-3.0 : see https://www.gnu.org/licenses/gpl-3.0.html
+0 !HISTORY 2026-12-28 [ldraw-nova] From https://github.com/kovzol/lego-linkages: friction pins replaced by frictionless ones, turned onto the grid, bars named
+0 /* frame: fixed beam */
+0 // Technic Beam 15 (red)
+1 4 0 0 0 1 0 0 0 1 0 0 0 1 32278.dat
+0 /* base: lifts the pivots one layer; its end holes are the two pivots */
+0 // Technic Beam  9 (yellow)
+1 14 0 -20 0 1 0 0 0 1 0 0 0 1 40490.dat
+0 /* rocker-b: swings about one end of the base */
+0 // Technic Beam 11 (dark_bluish_grey)
+1 72 -79.214 -40 18.966 -0.610339 0 -0.79214 0 1 0 0.79214 0 -0.610339 32525.dat
+0 /* spacer-a: fills the layer under rocker-a */
+0 // Technic Beam  1 (dark_bluish_grey)
+1 72 0 -40 -80 1 0 0 0 1 0 0 0 1 18654.dat
+0 /* rocker-a: swings about the other end of the base, one layer above rocker-b */
+0 // Technic Beam 11 (dark_bluish_grey)
+1 72 -80.788 -60 -21.065 -0.589351 0 0.807877 0 1 0 -0.807877 0 -0.589351 32525.dat
+0 /* spacer-c: fills the layer between rocker-a and the coupler */
+0 // Technic Beam  1 (dark_bluish_grey)
+1 72 -161.575 -40 37.87 1 0 0 0 1 0 0 0 1 18654.dat
+0 /* coupler: joins the two rockers; its middle hole runs along the line */
+0 // Technic Beam  5 (white)
+1 15 -160.002 -20 -2.099 0.999226 0 -0.039342 0 1 0 0.039342 0 0.999226 32316.dat
+0 /* pin: frame hole-10, base hole-7 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -10 60 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: base hole-0, rocker-a hole-10 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 0 -40 -80 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 /* pin: coupler hole-4, rocker-a hole-0 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 -161.575 -40 37.87 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 /* output pin: coupler hole-2 */
+0 // Technic Pin (light_bluish_grey)
+1 71 -160.002 -30 -2.099 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: frame hole-4, base hole-1 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -10 -60 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: base hole-8, rocker-b hole-0 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -30 80 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: coupler hole-0, rocker-b hole-10 */
+0 // Technic Pin (light_bluish_grey)
+1 71 -158.428 -30 -42.068 0 -1 0 1 0 0 0 0 1 3673.dat
+0 NOFILE
+0 STEP
+0 FILE chebyshev-linkage - open.ldr
+0 The same linkage with the rockers opened: the output is on the curved part of its path.
+0 Name: chebyshev-linkage - open.ldr
+0 Author: Zoltán Kovács
+0 !LDRAW_ORG Unofficial_Model
+0 !LICENSE Licensed under GPL-3.0 : see https://www.gnu.org/licenses/gpl-3.0.html
+0 !HISTORY 2026-12-28 [ldraw-nova] From https://github.com/kovzol/lego-linkages: friction pins replaced by frictionless ones, turned onto the grid, bars named
+0 /* frame: fixed beam */
+0 // Technic Beam 15 (red)
+1 4 0 0 0 1 0 0 0 1 0 0 0 1 32278.dat
+0 /* base: lifts the pivots one layer; its end holes are the two pivots */
+0 // Technic Beam  9 (yellow)
+1 14 0 -20 0 1 0 0 0 1 0 0 0 1 40490.dat
+0 /* rocker-b: swings about one end of the base */
+0 // Technic Beam 11 (dark_bluish_grey)
+1 72 -99.685 -40 72.066 -0.079338 0 -0.996848 0 1 0 0.996848 0 -0.079338 32525.dat
+0 /* spacer-a: fills the layer under rocker-a */
+0 // Technic Beam  1 (dark_bluish_grey)
+1 72 0 -40 -80 1 0 0 0 1 0 0 0 1 18654.dat
+0 /* rocker-a: swings about the other end of the base, one layer above rocker-b */
+0 // Technic Beam 11 (dark_bluish_grey)
+1 72 -94.609 -60 -47.611 -0.323895 0 0.946093 0 1 0 -0.946093 0 -0.323895 32525.dat
+0 /* spacer-c: fills the layer between rocker-a and the coupler */
+0 // Technic Beam  1 (dark_bluish_grey)
+1 72 -189.219 -40 -15.221 1 0 0 0 1 0 0 0 1 18654.dat
+0 /* coupler: joins the two rockers; its middle hole runs along the line */
+0 // Technic Beam  5 (white)
+1 15 -194.294 -20 24.456 -0.991917 0 0.126887 0 1 0 -0.126887 0 -0.991917 32316.dat
+0 /* pin: frame hole-10, base hole-7 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -10 60 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: base hole-0, rocker-a hole-10 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 0 -40 -80 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 /* pin: coupler hole-4, rocker-a hole-0 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 -189.219 -40 -15.221 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 /* output pin: coupler hole-2 */
+0 // Technic Pin (light_bluish_grey)
+1 71 -194.294 -30 24.456 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: frame hole-4, base hole-1 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -10 -60 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: base hole-8, rocker-b hole-0 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -30 80 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: coupler hole-0, rocker-b hole-10 */
+0 // Technic Pin (light_bluish_grey)
+1 71 -199.37 -30 64.132 0 -1 0 1 0 0 0 0 1 3673.dat
+0 NOFILE

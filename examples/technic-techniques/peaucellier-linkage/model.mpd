@@ -1,0 +1,167 @@
+0 FILE peaucellier-linkage.ldr
+0 Seven moving bars; arms of 8 studs and a rhombus of 4.
+0 Name: peaucellier-linkage.ldr
+0 Author: Zoltán Kovács
+0 !LDRAW_ORG Unofficial_Model
+0 !LICENSE Licensed under GPL-3.0 : see https://www.gnu.org/licenses/gpl-3.0.html
+0 !HISTORY 2026-12-28 [ldraw-nova] From https://github.com/kovzol/lego-linkages: friction pins replaced by frictionless ones, turned onto the grid, bars named
+0 /* frame: fixed beam */
+0 // Technic Beam 15 (red)
+1 4 0 0 0 1 0 0 0 1 0 0 0 1 32278.dat
+0 /* base: lifts the pivots one layer: hole 1 for the crank, hole 4 for the long arms */
+0 // Technic Beam 11 (dark_bluish_grey)
+1 72 0 -20 -40 1 0 0 0 1 0 0 0 1 32525.dat
+0 /* crank: three studs from its pivot to the inner corner of the rhombus */
+0 // Technic Beam  5 (black)
+1 0 36.564 -40 -136.22 -0.405507 0 0.914092 0 1 0 -0.914092 0 -0.405507 32316.dat
+0 /* arm-a: long arm about the common pivot, to one side corner */
+0 // Technic Beam  9 (yellow)
+1 14 67.412 -40 -103.076 -0.538454 0 0.842655 0 1 0 -0.842655 0 -0.538454 40490.dat
+0 /* arm-b: long arm about the common pivot, to the other side corner */
+0 // Technic Beam  9 (yellow)
+1 14 12.04 -60 -139.089 0.988611 0 -0.150495 0 1 0 0.150495 0 0.988611 40490.dat
+0 /* inner-b: rhombus side from the inner corner to arm-b */
+0 // Technic Beam  5 (white)
+1 15 39.462 -20 -181.254 0.923092 0 0.38458 0 1 0 -0.38458 0 0.923092 32316.dat
+0 /* inner-a: rhombus side from the inner corner to arm-a */
+0 // Technic Beam  5 (white)
+1 15 94.835 -60 -145.242 0.022778 0 -0.999741 0 1 0 0.999741 0 0.022778 32316.dat
+0 /* outer-a: rhombus side from arm-a to the outer corner, which draws the line */
+0 // Technic Beam  5 (white)
+1 15 119.442 -20 -183.076 0.923092 0 0.38458 0 1 0 -0.38458 0 0.923092 32316.dat
+0 /* outer-b: rhombus side from arm-b to the outer corner */
+0 // Technic Beam  5 (white)
+1 15 64.069 -40 -219.089 -0.022778 0 0.999741 0 1 0 -0.999741 0 -0.022778 32316.dat
+0 /* pin: frame hole-0, base hole-0 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -10 -140 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: frame hole-10, base hole-10 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -10 60 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: base hole-1, crank hole-0 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -30 -120 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: inner-b hole-4, crank hole-3, inner-a hole-4 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 54.846 -40 -144.33 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 /* pin: base hole-4, arm-a hole-0, arm-b hole-8 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 0 -40 -60 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 /* pin: outer-a hole-4, arm-a hole-8, inner-a hole-0 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 134.825 -40 -146.153 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 /* output pin: outer-a hole-0, outer-b hole-4 */
+0 // Technic Pin (light_bluish_grey)
+1 71 104.058 -30 -220 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: inner-b hole-0, outer-b hole-0, arm-b hole-0 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 24.079 -40 -218.178 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 NOFILE
+0 STEP
+0 FILE peaucellier-linkage - long-stroke.ldr
+0 Arms of 10 studs and a rhombus of 5 thin beams: a line of 13.7 studs instead of 8.8, with more play.
+0 Name: peaucellier-linkage - long-stroke.ldr
+0 Author: Zoltán Kovács
+0 !LDRAW_ORG Unofficial_Model
+0 !LICENSE Licensed under GPL-3.0 : see https://www.gnu.org/licenses/gpl-3.0.html
+0 !HISTORY 2026-12-28 [ldraw-nova] From https://github.com/kovzol/lego-linkages: friction pins replaced by frictionless ones, turned onto the grid, bars named
+0 /* frame: fixed beam: hole 0 for the crank, hole 4 for the long arms */
+0 // Technic Beam 15 (red)
+1 4 0 0 0 1 0 0 0 1 0 0 0 1 32278.dat
+0 /* crank: four studs from the frame to the inner corner of the rhombus */
+0 // Technic Beam  5 (white)
+1 15 39.149 -20 -148.207 0.205181 0 -0.978724 0 1 0 0.978724 0 0.205181 32316.dat
+0 /* arm-b: long arm about frame hole 4, to one side corner */
+0 // Technic Beam 11 (dark_bluish_grey)
+1 72 89.073 -20 -105.453 -0.454532 0 0.890731 0 1 0 -0.890731 0 -0.454532 32525.dat
+0 /* arm-a: long arm about frame hole 4, to the other side corner */
+0 // Technic Beam 11 (dark_bluish_grey)
+1 72 26.21 -40 -156.504 -0.965041 0 0.2621 0 1 0 -0.2621 0 -0.965041 32525.dat
+0 /* spacer-in: fills the layer between the crank and the rhombus */
+0 // Technic Beam  1 (black)
+1 0 78.298 -40 -156.414 1 0 0 0 1 0 0 0 1 18654.dat
+0 /* spacer-b: fills the layer between arm-b and the rhombus */
+0 // Technic Beam  1 (black)
+1 0 178.146 -40 -150.906 1 0 0 0 1 0 0 0 1 18654.dat
+0 /* inner-b: rhombus side from the inner corner to arm-b */
+0 // Technic Beam  6 x  0.5 (black)
+1 0 128.222 -55 -153.66 0.055081 0 0.998482 0 1 0 -0.998482 0 0.055081 32063.dat
+0 /* inner-a: rhombus side from the inner corner to arm-a */
+0 // Technic Beam  6 x  0.5 (black)
+1 0 65.359 -65 -204.711 0.965937 0 0.258779 0 1 0 -0.258779 0 0.965937 32063.dat
+0 /* outer-a: rhombus side from arm-a to the outer corner, which draws the line */
+0 // Technic Beam  6 x  0.5 (black)
+1 0 102.344 -55 -250.254 -0.055081 0 -0.998482 0 1 0 0.998482 0 -0.055081 32063.dat
+0 /* outer-b: rhombus side from arm-b to the outer corner */
+0 // Technic Beam  6 x  0.5 (black)
+1 0 165.207 -65 -199.203 -0.965937 0 -0.258779 0 1 0 0.258779 0 -0.965937 32063.dat
+0 /* pin: frame hole-0, crank hole-4 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -10 -140 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: crank hole-0, inner-b hole-0, inner-a hole-5 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 78.298 -40 -156.414 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 /* pin: arm-b hole-10, inner-b hole-5, outer-b hole-0 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 178.146 -40 -150.906 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 /* pin: arm-a hole-10, outer-a hole-5, inner-a hole-0 */
+0 // Technic Pin (light_bluish_grey)
+1 71 52.42 -50 -253.008 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* output pin: outer-a hole-0, outer-b hole-5 */
+0 // Technic Pin (light_bluish_grey)
+1 71 152.268 -50 -247.5 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: frame hole-4, arm-b hole-0, arm-a hole-0 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 0 -20 -60 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 NOFILE
+0 STEP
+0 FILE peaucellier-linkage - cell-without-crank.ldr
+0 The same cell without the crank. It has two free motions: add the crank to get the line.
+0 Name: peaucellier-linkage - cell-without-crank.ldr
+0 Author: Zoltán Kovács
+0 !LDRAW_ORG Unofficial_Model
+0 !LICENSE Licensed under GPL-3.0 : see https://www.gnu.org/licenses/gpl-3.0.html
+0 !HISTORY 2026-12-28 [ldraw-nova] From https://github.com/kovzol/lego-linkages: friction pins replaced by frictionless ones, turned onto the grid, bars named
+0 /* frame: fixed beam: hole 4 for the long arms */
+0 // Technic Beam 15 (red)
+1 4 0 0 0 1 0 0 0 1 0 0 0 1 32278.dat
+0 /* arm-b: long arm about frame hole 4, to one side corner */
+0 // Technic Beam 11 (dark_bluish_grey)
+1 72 89.072 -20 -105.455 -0.454553 0 0.89072 0 1 0 -0.89072 0 -0.454553 32525.dat
+0 /* arm-a: long arm about frame hole 4, to the other side corner */
+0 // Technic Beam 11 (dark_bluish_grey)
+1 72 26.211 -40 -156.504 -0.965038 0 0.26211 0 1 0 -0.26211 0 -0.965038 32525.dat
+0 /* spacer-b: fills the layer between arm-b and the rhombus */
+0 // Technic Beam  1 (black)
+1 0 178.144 -40 -150.911 1 0 0 0 1 0 0 0 1 18654.dat
+0 /* inner-b: rhombus side from the inner corner to arm-b */
+0 // Technic Beam  6 x  0.5 (black)
+1 0 128.22 -55 -153.662 0.055022 0 0.998485 0 1 0 -0.998485 0 0.055022 32063.dat
+0 /* inner-a: rhombus side from the inner corner to arm-a */
+0 // Technic Beam  6 x  0.5 (black)
+1 0 65.359 -65 -204.71 0.965949 0 0.258734 0 1 0 -0.258734 0 0.965949 32063.dat
+0 /* spacer-in: sits on the pin where the crank belongs */
+0 // Technic Beam  1 (black)
+1 0 78.295 -40 -156.413 1 0 0 0 1 0 0 0 1 18654.dat
+0 /* outer-a: rhombus side from arm-a to the outer corner */
+0 // Technic Beam  6 x  0.5 (black)
+1 0 102.346 -55 -250.256 -0.055022 0 -0.998485 0 1 0 0.998485 0 -0.055022 32063.dat
+0 /* outer-b: rhombus side from arm-b to the outer corner */
+0 // Technic Beam  6 x  0.5 (black)
+1 0 165.207 -65 -199.208 -0.965949 0 -0.258734 0 1 0 0.258734 0 -0.965949 32063.dat
+0 /* pin: inner-b hole-0, inner-a hole-5 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 78.295 -40 -156.413 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 /* pin: arm-a hole-10, outer-a hole-5, inner-a hole-0 */
+0 // Technic Pin (light_bluish_grey)
+1 71 52.422 -50 -253.008 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* output pin: outer-a hole-0, outer-b hole-5 */
+0 // Technic Pin (light_bluish_grey)
+1 71 152.271 -50 -247.505 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: arm-b hole-10, inner-b hole-5, outer-b hole-0 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 178.144 -40 -150.911 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 /* pin: frame hole-4, arm-b hole-0, arm-a hole-0 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 0 -20 -60 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 NOFILE

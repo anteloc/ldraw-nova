@@ -77,6 +77,18 @@ TECHNIQUES = [
     ('geodesic ball', '0155 0182'),
     ('rainbow', '0092'),
     ('wheel rim', '0051 0059 0101'),
+    # Linkages, by movement and by use.
+    ('swing door on a pin', 'crank-arm'),
+    ('keep a platform level', 'parallelogram-linkage'),
+    ('loader arm', 'parallelogram-linkage'),
+    ('keep the rear axle centred', 'watt-linkage'),
+    ('piston rod of a beam engine', 'watt-linkage'),
+    ('nearly straight line beside the base', 'chebyshev-linkage'),
+    ('walking leg', 'lambda-linkage'),
+    ('turn a crank into a straight stroke', 'lambda-linkage'),
+    ('exact straight line', 'peaucellier-linkage hart-a-frame hart-inversor'),
+    ('press that moves exactly up and down', 'hart-a-frame'),
+    ('compact exact straight line', 'hart-inversor'),
 ]
 
 

@@ -1,0 +1,50 @@
+0 FILE hart-inversor.ldr
+0 Two long bars crossed between two short ones, driven by a crank.
+0 Name: hart-inversor.ldr
+0 Author: Zoltán Kovács
+0 !LDRAW_ORG Unofficial_Model
+0 !LICENSE Licensed under GPL-3.0 : see https://www.gnu.org/licenses/gpl-3.0.html
+0 !HISTORY 2026-12-28 [ldraw-nova] From https://github.com/kovzol/lego-linkages: friction pins replaced by frictionless ones, turned onto the grid, bars named
+0 /* frame: fixed beam: hole 4 for the crank, hole 8 for the middle of long-a */
+0 // Technic Beam 15 (red)
+1 4 0 0 0 1 0 0 0 1 0 0 0 1 32278.dat
+0 /* crank: four studs from the frame to the middle of short-a */
+0 // Technic Beam  5 (white)
+1 15 -35.79 -20 -42.137 0.446573 0 -0.894747 0 1 0 0.894747 0 0.446573 32316.dat
+0 /* long-a: swings about the frame with its middle hole */
+0 // Technic Beam  9 (yellow)
+1 14 0 -20 20 -0.064191 0 -0.997938 0 1 0 0.997938 0 -0.064191 40490.dat
+0 /* short-a: joins the two long bars; the crank drives its middle */
+0 // Technic Beam  5 (white)
+1 15 -71.58 -40 -24.274 0.978472 0 -0.206381 0 1 0 0.206381 0 0.978472 32316.dat
+0 /* short-b: joins the other ends of the long bars; its middle hole draws the line */
+0 // Technic Beam  5 (white)
+1 15 48.502 -40 50 0.621618 0 -0.783321 0 1 0 0.783321 0 0.621618 32316.dat
+0 /* long-b: crosses long-a */
+0 // Technic Beam  9 (yellow)
+1 14 -23.078 -60 5.726 0.864236 0 0.503087 0 1 0 -0.503087 0 0.864236 40490.dat
+0 /* pin: short-a hole-0, long-b hole-0 */
+0 // Technic Pin (light_bluish_grey)
+1 71 -63.325 -50 -63.413 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: crank hole-4, short-a hole-2 */
+0 // Technic Pin (light_bluish_grey)
+1 71 -71.58 -30 -24.274 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: frame hole-4, crank hole-0 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -10 -60 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: frame hole-8, long-a hole-4 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -10 20 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: long-a hole-0, short-b hole-0 */
+0 // Technic Pin (light_bluish_grey)
+1 71 79.835 -30 25.135 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: long-a hole-8, short-a hole-4 */
+0 // Technic Pin (light_bluish_grey)
+1 71 -79.835 -30 14.865 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* output pin: short-b hole-2 */
+0 // Technic Pin (light_bluish_grey)
+1 71 48.502 -30 50 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: short-b hole-4, long-b hole-8 */
+0 // Technic Pin (light_bluish_grey)
+1 71 17.169 -50 74.865 0 -1 0 1 0 0 0 0 1 3673.dat
+0 NOFILE

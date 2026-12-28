@@ -89,5 +89,6 @@ Add a `mechanism` to the section, beside `steps`. For the axle above:
 
 - Friction pins (`2780`, `6558`) for structure; frictionless pins (`3673`) or axles in round holes for anything that turns.
 - Carry each shaft in two bearings when you can, with each gear within two studs of one.
+- For a straight path, a load that stays level or a walking leg, copy a tested [linkage](../guides/technic.md#choose-a-linkage).
 - Start from a recipe: `./ldraw-agent knowledge search 'technic gear pair'`.
 - Do not write your own checker or geometry script. If a check looks wrong, say so in your report.

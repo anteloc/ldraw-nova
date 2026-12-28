@@ -1,0 +1,38 @@
+0 FILE lambda-linkage.ldr
+0 Chebyshev's lambda linkage: crank, rocker and one long coupler.
+0 Name: lambda-linkage.ldr
+0 Author: Zoltán Kovács
+0 !LDRAW_ORG Unofficial_Model
+0 !LICENSE Licensed under GPL-3.0 : see https://www.gnu.org/licenses/gpl-3.0.html
+0 !HISTORY 2026-12-28 [ldraw-nova] From https://github.com/kovzol/lego-linkages: friction pins replaced by frictionless ones, turned onto the grid, bars named
+0 /* frame: fixed beam */
+0 // Technic Beam 15 (red)
+1 4 0 0 0 1 0 0 0 1 0 0 0 1 32278.dat
+0 /* crank: turns all the way round about its last hole */
+0 // Technic Beam  3 (dark_bluish_grey)
+1 72 19.957 -20 -18.685 -0.065727 0 -0.997838 0 1 0 0.997838 0 -0.065727 32523.dat
+0 /* rocker: swings about the frame, four studs from the crank */
+0 // Technic Beam  6 x  0.5 (black)
+1 0 49.983 -15 61.295 -0.025893 0 -0.999665 0 1 0 0.999665 0 -0.025893 32063.dat
+0 /* rocker-2: second half of the rocker */
+0 // Technic Beam  6 x  0.5 (black)
+1 0 49.983 -25 61.295 -0.025893 0 -0.999665 0 1 0 0.999665 0 -0.025893 32063.dat
+0 /* coupler: joined to the crank at one end and to the rocker in its middle; the free end draws the path */
+0 // Technic Beam 11 (dark_bluish_grey)
+1 72 99.966 -40 62.589 0.799602 0 0.60053 0 1 0 -0.60053 0 0.799602 32525.dat
+0 /* pin: frame hole-6, crank hole-2 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -10 -20 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: frame hole-10, rocker hole-5 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -10 60 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: rocker hole-0, coupler hole-5 */
+0 // Technic Pin (light_bluish_grey)
+1 71 99.966 -30 62.589 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: crank hole-0, coupler hole-0 */
+0 // Technic Pin (light_bluish_grey)
+1 71 39.914 -30 -17.371 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* output pin: coupler hole-10 */
+0 // Technic Pin (light_bluish_grey)
+1 71 160.019 -30 142.55 0 -1 0 1 0 0 0 0 1 3673.dat
+0 NOFILE

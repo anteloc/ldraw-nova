@@ -1,0 +1,14 @@
+{"version": 1, "author": "ldraw-nova", "sections": [
+{"name": "lambda-linkage.ldr",
+ "description": "Chebyshev's lambda linkage: crank, rocker and one long coupler.",
+ "mechanism": {"ground": "frame", "input": "crank", "outputs": ["coupler", "rocker"]},
+ "steps": [[
+  {"id": "frame", "ref": "32278.dat", "colour": 4, "at": [0, 0, 0]},
+  {"id": "crank", "ref": "32523.dat", "colour": 72, "join": {"to": "frame", "holes": {"hole-6": "hole-2"}, "side": "-Y", "roll": 93.77, "pins": "3673.dat"}},
+  {"id": "rocker", "ref": "32063.dat", "colour": 0, "join": {"to": "frame", "holes": {"hole-10": "hole-5"}, "side": "-Y", "roll": 91.48, "pins": false}},
+  {"id": "rocker-2", "ref": "32063.dat", "colour": 0, "join": {"to": "rocker", "holes": {"hole-5": "hole-5", "hole-0": "hole-0"}, "side": "-Y", "pins": false}},
+  {"id": "coupler", "ref": "32525.dat", "colour": 72, "join": {"to": "crank", "holes": {"hole-0": "hole-0"}, "side": "-Y", "roll": -36.91, "pins": "3673.dat"}},
+  {"id": "pin-1", "ref": "3673.dat", "colour": 71, "on": {"to": "frame", "hole": "hole-10", "pin": "grip-0", "side": "-Y"}},
+  {"id": "pin-2", "ref": "3673.dat", "colour": 71, "on": {"to": "coupler", "hole": "hole-5", "pin": "grip-0", "side": "+Y"}},
+  {"id": "output", "ref": "3673.dat", "colour": 71, "on": {"to": "coupler", "hole": "hole-10", "pin": "grip-0", "side": "+Y"}}]]}
+]}

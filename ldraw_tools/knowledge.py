@@ -412,7 +412,7 @@ def detail(row, root=None):
 def techniques_by_part():
     """Part code -> 'ID: title' of the techniques in which it does a key job, those with the fewest key parts first."""
     found = defaultdict(list)
-    for path in (ROOT / 'examples/techniques').glob('*/README.md'):
+    for path in (ROOT / 'examples').glob('*techniques/*/README.md'):
         for row in json.loads(_METADATA.search(path.read_text(encoding='utf-8')).group(1)):
             for code in row['key_parts']:
                 found[code].append((len(row['key_parts']), row['id'], row['title']))

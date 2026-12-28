@@ -1,13 +1,18 @@
-"""Technique examples from brick.camp: named sections, a page that says how to use them, credit kept, no part lost."""
+"""Technique examples from brick.camp and lego-linkages: a page that says how to use each, credit kept, no part lost."""
+import copy
 import importlib.util
 import json
 from pathlib import Path
 import re
 
+import numpy as np
+
 from ldraw_tools import cli, knowledge
 from ldraw_tools.builder import build_plan, load_plan
 from ldraw_tools.common import moved_to
-from ldraw_tools.document import parse_source
+from ldraw_tools.document import parse_source, section_table
+from ldraw_tools.identity import Plan
+from ldraw_tools.workflow import build_checked
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location('techniques', ROOT / 'scripts/techniques.py')
@@ -154,6 +159,7 @@ def test_risers_lift_deep_parts_over_the_studs_of_the_host(official, tmp_path):
 # The catalogue --------------------------------------------------------------------------------------------------------
 
 PAGES = sorted((ROOT / 'examples/techniques').glob('*/README.md'))
+LINKAGES = sorted((ROOT / 'examples/technic-techniques').glob('*/README.md'))
 
 
 def entry(page):
@@ -174,6 +180,16 @@ def test_pages_are_complete_and_their_models_kept_every_part(official, subtests)
             assert techniques.digest(model) == row['parts_digest'], 'a part was lost, moved or recoloured'
             assert (page.parent / 'image.png').stat().st_size > 1000
             assert not [c for c in row['key_parts'] if moved_to(official.part(code=c))], 'name the code the library uses now'
+    for page in LINKAGES:
+        with subtests.test(page.parent.name):
+            row, text = entry(page), page.read_text()
+            for heading in ('**Need:**', '**Used for:**', '**Choose it when:**', '**Leave it when:**', '**How it works:**', '**Numbers:**', '## Poses'):
+                assert heading in text, heading
+            model = parse_source(page.parent / 'model.mpd')
+            assert techniques.digest(model) == row['parts_digest'], 'a part was lost, moved or recoloured'
+            assert knowledge.resolve(row['id'])['scope'] == 'construction', 'model_sha256 is out of date'
+            source = (page.parent / 'model.mpd').read_text()
+            assert source.count('0 Author: Zoltán Kovács') == source.count('0 !LICENSE Licensed under GPL-3.0') == len(section_table(model))
 
 
 def test_search_opens_the_page_and_show_prints_it():
@@ -191,8 +207,27 @@ def test_part_names_techniques_that_rely_on_it():
     assert all(any(line == f'{r["id"]}: {r["title"]}' for r in using) for line in report['techniques']['first'])
     unused, _ = cli.run(cli.parser().parse_args(['part', '4070']))
     assert ('techniques' in unused) == any('4070' in r['key_parts'] for r in rows)
+    assert knowledge.techniques_by_part()['32523'][0].startswith('technique-'), 'linkages count too'
     old, now = (cli.run(cli.parser().parse_args(['part', code]))[0] for code in ('3023', '3023b'))
     assert old['moved_to'] == '3023b.dat' and old['techniques'] == now['techniques']
+
+
+def linkage(page):
+    """What a builder copies from a page: its section, how to mount it, a load, and the section in every pose of the table."""
+    text = page.read_text()
+    section, mount, load = (json.loads(block) for block in re.findall(r'```json\n(.*?)\n```', text, re.S))
+    head, _, *bars, _ = [[cell.strip(' `') for cell in line.strip('|').split('|')]
+                         for line in re.search(r'^\| Bar \|.*?\n\n', text, re.M | re.S).group().strip().splitlines()]
+    poses = []
+    for column, word in enumerate(head[1:], 1):
+        pose = copy.deepcopy(section)
+        pose['name'] = f'{page.parent.name} - pose {word}.ldr'
+        for bar in bars:
+            next(p for p in pose['steps'][0] if p['id'] == bar[0])['join']['roll'] = float(bar[column])
+        poses.append(pose)
+    if '32556b.dat`: its free end' in text:
+        next(p for p in poses[0]['steps'][0] if p['id'] == 'output')['ref'] = '32556b.dat'
+    return section, dict(mount, ref=poses[0]['name']), load, poses
 
 
 def test_every_technique_builds_into_a_plan_with_its_credit(official, tmp_path, subtests):
@@ -210,6 +245,30 @@ def test_every_technique_builds_into_a_plan_with_its_credit(official, tmp_path, 
             for row in (r for r in rows if not r['section'].endswith('.dat')):  # some techniques are a single library part
                 section = next(s for s in sections if s.startswith(row['section'] + '\n'))
                 assert 'brick.camp' in section and '0 !LICENSE Licensed under CC BY 4.0' in section, row['id']
+    with subtests.test('linkages, copied from their pages'):  # nothing collides, every joint turns and every output follows
+        stand, sections = [], []
+        for n, page in enumerate(LINKAGES):
+            section, mount, load, poses = linkage(page)
+            listed = json.loads((page.parent / 'plan.json').read_text())['sections']
+            assert listed[0] == section, 'the page and plan.json differ'
+            stand += [dict(id=f'beam-{n}', ref='3703.dat', colour=71, at=[1000 * n, 0, 0]), dict(mount, join=dict(mount['join'], to=f'beam-{n}')),
+                      dict(load, id=f'load-{n}', on=dict(load['on'], to=f'{mount["id"]}/output'))]
+            sections += [*listed, *poses]
+        stand += [dict(id=f'copy-{n}', ref=s['name'], colour=16, at=[1000 * (n % 8), 1000 + 1000 * (n // 8), 0]) for n, s in enumerate(sections)]
+        text, _, report = build_checked(Plan(dict(version=1, author='Tests', sections=[
+            dict(name='stand.ldr', description='Every linkage in every pose', steps=[stand]), *sections])), official, detail='summary', contacts='auto')
+        assert not [d for d in report['diagnostics'] if d['severity'] == 'error']
+        assert len(report['mechanism']) == len(sections) and all(all(m['output_moves_with_input'].values()) for m in report['mechanism'].values())
+        (tmp_path / 'stand.mpd').write_text(text)
+        built = section_table(parse_source(tmp_path / 'stand.mpd'))
+        for page in LINKAGES:
+            for name, drawn in section_table(parse_source(page.parent / 'model.mpd')).items():
+                left = [(p.reference, p.colour, np.array([getattr(p.position, a) for a in 'xyz'])) for p in built[name].pieces]
+                for p in drawn.pieces:
+                    at = np.array([getattr(p.position, a) for a in 'xyz'])
+                    left.pop(next(n for n, (ref, colour, place) in enumerate(left)
+                                  if (ref, colour) == (p.reference, p.colour) and np.linalg.norm(place - at) < 0.1))
+                assert not left, f'{name}: the plan has parts that the model lacks'
 
 
 def test_guide_is_short_names_real_techniques_and_its_example_builds(official):

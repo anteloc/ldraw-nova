@@ -26,6 +26,8 @@ flowchart LR
 | surfaces | 0246 lap siding, 0116 herringbone, 0114 shingles, 0113 diagonal tiles | brick wall, cobblestones |
 | mechanisms | 0195 slider between rails, 0036 clip on a bar, 0042 brick on an axle | sliding, turning |
 
+For a movement (a straight line, a level lift, a walking leg) [choose a linkage](technic.md#choose-a-linkage).
+
 ```sh
 ./ldraw-agent knowledge search 'round tower' --family technique
 ./ldraw-agent knowledge show technique-0057

@@ -9,7 +9,9 @@ details beyond their original car bodywork.
 The Chiron wing study uses a parallelogram: two fixed pivot axes, equal cranks,
 and a strut carrying the wing between the crank pins. The four sides are
 nominally **40 LDU in the linkage's YZ plane**, with revolute axes along X.
-The payload keeps its orientation as the arms rotate.
+The payload keeps its orientation as the arms rotate. To build one, copy the section of the
+[parallelogram linkage](../../../../examples/technic-techniques/parallelogram-linkage/README.md);
+for a straight or stepping path, [choose another linkage](../technic.md#choose-a-linkage).
 
 One source check measures a 72.111-LDU spatial distance because its two
 representative points are also 60 LDU apart along X. That is not the crank

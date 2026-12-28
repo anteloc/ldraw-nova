@@ -1,0 +1,143 @@
+0 FILE parallelogram-linkage.ldr
+0 A platform of 8 studs on arms of 5.
+0 Name: parallelogram-linkage.ldr
+0 Author: Zoltán Kovács
+0 !LDRAW_ORG Unofficial_Model
+0 !LICENSE Licensed under GPL-3.0 : see https://www.gnu.org/licenses/gpl-3.0.html
+0 !HISTORY 2026-12-28 [ldraw-nova] From https://github.com/kovzol/lego-linkages: friction pins replaced by frictionless ones, turned onto the grid, bars named
+0 /* frame: fixed beam */
+0 // Technic Beam 15 (red)
+1 4 0 0 0 1 0 0 0 1 0 0 0 1 32278.dat
+0 /* base: lifts the pivots one layer; its end holes are the two pivots */
+0 // Technic Beam  9 (yellow)
+1 14 0 -20 0 -1 0 0 0 1 0 0 0 -1 40490.dat
+0 /* spacer-a: fills the layer under arm-a */
+0 // Technic Beam  1 (dark_bluish_grey)
+1 72 0 -40 80 1 0 0 0 1 0 0 0 1 18654.dat
+0 /* arm-a: swings about one end of the base */
+0 // Technic Beam  6 x  0.5 (black)
+1 0 36.316 -55 45.632 0.687366 0 -0.726311 0 1 0 0.726311 0 0.687366 32063.dat
+0 /* arm-a2: second half of arm-a */
+0 // Technic Beam  6 x  0.5 (black)
+1 0 36.316 -65 45.632 0.687366 0 -0.726311 0 1 0 0.726311 0 0.687366 32063.dat
+0 /* arm-b: swings about the other end of the base, always parallel to arm-a */
+0 // Technic Beam  6 x  0.5 (black)
+1 0 36.316 -35 -114.368 0.687366 0 -0.726311 0 1 0 0.726311 0 0.687366 32063.dat
+0 /* arm-b2: second half of arm-b */
+0 // Technic Beam  6 x  0.5 (black)
+1 0 36.316 -45 -114.368 0.687366 0 -0.726311 0 1 0 0.726311 0 0.687366 32063.dat
+0 /* spacer-b: fills the layer above arm-b */
+0 // Technic Beam  1 (dark_bluish_grey)
+1 72 72.631 -60 -148.737 1 0 0 0 1 0 0 0 1 18654.dat
+0 /* platform: stays parallel to the base */
+0 // Technic Beam  9 (yellow)
+1 14 72.631 -80 -68.737 -1 0 0 0 1 0 0 0 -1 40490.dat
+0 /* pin: frame hole-10, base hole-1 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -10 60 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: frame hole-4, base hole-7 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -10 -60 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: base hole-0, arm-a hole-5 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 0 -40 80 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 /* pin: base hole-8, arm-b hole-5 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -30 -80 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: arm-b hole-0, platform hole-8 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 72.631 -60 -148.737 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 /* pin: arm-a hole-0, platform hole-0 */
+0 // Technic Pin (light_bluish_grey)
+1 71 72.631 -70 11.263 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* output pin: platform hole-4 */
+0 // Technic Pin (light_bluish_grey)
+1 71 72.631 -70 -68.737 0 -1 0 1 0 0 0 0 1 3673.dat
+0 NOFILE
+0 STEP
+0 FILE parallelogram-linkage - long-arms.ldr
+0 A platform of 4 studs on arms of 8: a longer stroke from a shorter base.
+0 Name: parallelogram-linkage - long-arms.ldr
+0 Author: Zoltán Kovács
+0 !LDRAW_ORG Unofficial_Model
+0 !LICENSE Licensed under GPL-3.0 : see https://www.gnu.org/licenses/gpl-3.0.html
+0 !HISTORY 2026-12-28 [ldraw-nova] From https://github.com/kovzol/lego-linkages: friction pins replaced by frictionless ones, turned onto the grid, bars named
+0 /* frame: fixed beam */
+0 // Technic Beam 15 (red)
+1 4 0 0 0 1 0 0 0 1 0 0 0 1 32278.dat
+0 /* base: lifts the pivots one layer; its end holes are the two pivots */
+0 // Technic Beam  5 (white)
+1 15 0 -20 0 1 0 0 0 1 0 0 0 1 32316.dat
+0 /* arm-a: swings about one end of the base */
+0 // Technic Beam  9 (yellow)
+1 14 80 -40 -40.243 0.003037 0 -0.999995 0 1 0 0.999995 0 0.003037 40490.dat
+0 /* spacer-b: fills the layer under arm-b */
+0 // Technic Beam  1 (dark_bluish_grey)
+1 72 0 -40 40 1 0 0 0 1 0 0 0 1 18654.dat
+0 /* arm-b: always parallel to arm-a */
+0 // Technic Beam  9 (yellow)
+1 14 80 -60 39.757 0.003037 0 -0.999995 0 1 0 0.999995 0 0.003037 40490.dat
+0 /* spacer-a: fills the layer above arm-a */
+0 // Technic Beam  1 (dark_bluish_grey)
+1 72 159.999 -60 -40.486 1 0 0 0 1 0 0 0 1 18654.dat
+0 /* platform: stays parallel to the base */
+0 // Technic Beam  5 (white)
+1 15 159.999 -80 -0.486 1 0 0 0 1 0 0 0 1 32316.dat
+0 /* pin: frame hole-8, base hole-3 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -10 20 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: base hole-4, arm-b hole-8 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 0 -40 40 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 /* pin: frame hole-6, base hole-1 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -10 -20 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: base hole-0, arm-a hole-8 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -30 -40 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: arm-a hole-0, platform hole-0 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 159.999 -60 -40.486 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 /* pin: arm-b hole-0, platform hole-4 */
+0 // Technic Pin (light_bluish_grey)
+1 71 159.999 -70 39.514 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* output pin: platform hole-2 */
+0 // Technic Pin (light_bluish_grey)
+1 71 159.999 -70 -0.486 0 -1 0 1 0 0 0 0 1 3673.dat
+0 NOFILE
+0 STEP
+0 FILE parallelogram-linkage - thin-rhombus.ldr
+0 Four thin beams of 5 studs in three thin layers: the flattest version, only a sketch, because pins hold thin beams loosely.
+0 Name: parallelogram-linkage - thin-rhombus.ldr
+0 Author: Zoltán Kovács
+0 !LDRAW_ORG Unofficial_Model
+0 !LICENSE Licensed under GPL-3.0 : see https://www.gnu.org/licenses/gpl-3.0.html
+0 !HISTORY 2026-12-28 [ldraw-nova] From https://github.com/kovzol/lego-linkages: friction pins replaced by frictionless ones, turned onto the grid, bars named
+0 /* base: fixed */
+0 // Technic Beam  6 x  0.5 (black)
+1 0 0 0 0 1 0 0 0 1 0 0 0 1 32063.dat
+0 /* arm-a: swings about one end of the base */
+0 // Technic Beam  6 x  0.5 (black)
+1 0 -39.257 -10 19.035 0.619308 0 0.785148 0 1 0 -0.785148 0 0.619308 32063.dat
+0 /* arm-b: always parallel to arm-a, under the base */
+0 // Technic Beam  6 x  0.5 (black)
+1 0 -39.257 10 -80.965 0.619308 0 0.785148 0 1 0 -0.785148 0 0.619308 32063.dat
+0 /* platform: stays parallel to the base */
+0 // Technic Beam  6 x  0.5 (black)
+1 0 -78.515 -20 -61.931 1 0 0 0 1 0 0 0 1 32063.dat
+0 /* pin: base hole-5, arm-a hole-5 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -5 50 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: arm-a hole-0, platform hole-5 */
+0 // Technic Pin (light_bluish_grey)
+1 71 -78.515 -25 -11.931 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: arm-b hole-0, platform hole-0 */
+0 // Technic Pin (light_bluish_grey)
+1 71 -78.515 -5 -111.931 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: arm-b hole-5, base hole-0 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 15 -50 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* output pin: platform hole-3 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 -78.515 -35 -51.931 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 NOFILE

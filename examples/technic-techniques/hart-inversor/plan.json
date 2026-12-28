@@ -1,0 +1,15 @@
+{"version": 1, "author": "ldraw-nova", "sections": [
+{"name": "hart-inversor.ldr",
+ "description": "Two long bars crossed between two short ones, driven by a crank.",
+ "mechanism": {"ground": "frame", "input": "crank", "outputs": ["short-b", "long-a", "long-b"]},
+ "steps": [[
+  {"id": "frame", "ref": "32278.dat", "colour": 4, "at": [0, 0, 0]},
+  {"id": "crank", "ref": "32316.dat", "colour": 15, "join": {"to": "frame", "holes": {"hole-4": "hole-0"}, "side": "-Y", "roll": 63.48, "pins": "3673.dat"}},
+  {"id": "long-a", "ref": "40490.dat", "colour": 14, "join": {"to": "frame", "holes": {"hole-8": "hole-4"}, "side": "-Y", "roll": 93.68, "pins": "3673.dat"}},
+  {"id": "short-a", "ref": "32316.dat", "colour": 15, "join": {"to": "crank", "holes": {"hole-4": "hole-2"}, "side": "-Y", "roll": 11.91, "pins": "3673.dat"}},
+  {"id": "short-b", "ref": "32316.dat", "colour": 15, "join": {"to": "long-a", "holes": {"hole-0": "hole-0"}, "side": "-Y", "roll": 51.57, "pins": "3673.dat"}},
+  {"id": "long-b", "ref": "40490.dat", "colour": 14, "join": {"to": "short-a", "holes": {"hole-0": "hole-0"}, "side": "-Y", "roll": -30.2, "pins": "3673.dat"}},
+  {"id": "pin-1", "ref": "3673.dat", "colour": 71, "on": {"to": "short-a", "hole": "hole-4", "pin": "grip-0", "side": "+Y"}},
+  {"id": "output", "ref": "3673.dat", "colour": 71, "on": {"to": "short-b", "hole": "hole-2", "pin": "grip-0", "side": "+Y"}},
+  {"id": "pin-2", "ref": "3673.dat", "colour": 71, "on": {"to": "long-b", "hole": "hole-8", "pin": "grip-0", "side": "+Y"}}]]}
+]}

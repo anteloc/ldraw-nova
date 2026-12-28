@@ -1,0 +1,128 @@
+0 FILE hart-a-frame.ldr
+0 Both legs on raised pivots, so the bars pass each other: the longer stroke.
+0 Name: hart-a-frame.ldr
+0 Author: Zoltán Kovács
+0 !LDRAW_ORG Unofficial_Model
+0 !LICENSE Licensed under GPL-3.0 : see https://www.gnu.org/licenses/gpl-3.0.html
+0 !HISTORY 2026-12-28 [ldraw-nova] From https://github.com/kovzol/lego-linkages: friction pins replaced by frictionless ones, turned onto the grid, bars named
+0 /* frame: fixed beam */
+0 // Technic Beam 15 (red)
+1 4 0 0 0 1 0 0 0 1 0 0 0 1 32278.dat
+0 /* base-a: lifts the pivot of leg-a one layer */
+0 // Technic Beam  3 (dark_bluish_grey)
+1 72 0 -20 -100 1 0 0 0 1 0 0 0 1 32523.dat
+0 /* base-b: lifts the pivot of leg-b one layer */
+0 // Technic Beam  6 x  0.5 (black)
+1 0 0 -15 90 -1 0 0 0 1 0 0 0 -1 32063.dat
+0 /* base-b2: second half of base-b */
+0 // Technic Beam  6 x  0.5 (black)
+1 0 0 -25 90 -1 0 0 0 1 0 0 0 -1 32063.dat
+0 /* leg-a: swings about the frame */
+0 // Technic Beam  9 (yellow)
+1 14 75.492 -40 -53.525 0.330933 0 0.943654 0 1 0 -0.943654 0 0.330933 40490.dat
+0 /* spacer-b: fills the layer under leg-b */
+0 // Technic Beam  1 (dark_bluish_grey)
+1 72 0 -40 80 1 0 0 0 1 0 0 0 1 18654.dat
+0 /* leg-b: swings about the frame, eight studs from leg-a */
+0 // Technic Beam  9 (yellow)
+1 14 75.357 -60 53.141 -0.335735 0 0.941956 0 1 0 -0.941956 0 -0.335735 40490.dat
+0 /* spacer-c: fills the layer between leg-b and the crossbar */
+0 // Technic Beam  1 (dark_bluish_grey)
+1 72 113.035 -40 39.712 1 0 0 0 1 0 0 0 1 18654.dat
+0 /* crossbar: joins the two legs six studs from their pivots */
+0 // Technic Beam  5 (white)
+1 15 113.137 -20 -0.288 0.999997 0 -0.002547 0 1 0 0.002547 0 0.999997 32316.dat
+0 /* rod-a: from the end of leg-a to the output */
+0 // Technic Beam  5 (white)
+1 15 188.629 -60 -13.525 0.338133 0 0.941098 0 1 0 -0.941098 0 0.338133 32316.dat
+0 /* rod-b: from the end of leg-b to the output */
+0 // Technic Beam  5 (white)
+1 15 188.493 -80 13.141 -0.328529 0 0.944494 0 1 0 -0.944494 0 -0.328529 32316.dat
+0 /* pin: leg-a hole-8, rod-a hole-0 */
+0 // Technic Pin (light_bluish_grey)
+1 71 150.985 -50 -27.051 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: base-a hole-2, leg-a hole-0 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -30 -80 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: frame hole-1, base-a hole-0 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -10 -120 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: frame hole-9, base-b hole-5 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -10 40 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: base-b hole-3, leg-b hole-0 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 0 -40 80 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 /* pin: frame hole-14, base-b hole-0 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -10 140 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: crossbar hole-4, leg-b hole-6 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 113.035 -40 39.712 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 /* pin: crossbar hole-0, leg-a hole-6 */
+0 // Technic Pin (light_bluish_grey)
+1 71 113.238 -30 -40.288 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: leg-b hole-8, rod-b hole-0 */
+0 // Technic Pin (light_bluish_grey)
+1 71 150.713 -70 26.282 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: frame hole-2, base-a hole-1 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -10 -100 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* output pin: rod-a hole-4, rod-b hole-4 */
+0 // Technic Pin (light_bluish_grey)
+1 71 226.273 -70 0 0 -1 0 1 0 0 0 0 1 3673.dat
+0 NOFILE
+0 STEP
+0 FILE hart-a-frame - fewer-parts.ldr
+0 An earlier version with fewer parts and pivots in the frame itself: half the stroke, because bars of one layer meet.
+0 Name: hart-a-frame - fewer-parts.ldr
+0 Author: Zoltán Kovács
+0 !LDRAW_ORG Unofficial_Model
+0 !LICENSE Licensed under GPL-3.0 : see https://www.gnu.org/licenses/gpl-3.0.html
+0 !HISTORY 2026-12-28 [ldraw-nova] From https://github.com/kovzol/lego-linkages: friction pins replaced by frictionless ones, turned onto the grid, bars named
+0 /* frame: fixed beam */
+0 // Technic Beam 15 (red)
+1 4 0 0 0 1 0 0 0 1 0 0 0 1 32278.dat
+0 /* leg-b: swings about the frame */
+0 // Technic Beam  9 (yellow)
+1 14 76.755 -20 -57.447 -0.281908 0 -0.959441 0 1 0 0.959441 0 -0.281908 40490.dat
+0 /* spacer-a: fills the layer under leg-a */
+0 // Technic Beam  1 (dark_bluish_grey)
+1 72 0 -20 80 1 0 0 0 1 0 0 0 1 18654.dat
+0 /* leg-a: swings about the frame, eight studs from leg-b */
+0 // Technic Beam  9 (yellow)
+1 14 73.807 -40 49.138 0.385778 0 -0.922592 0 1 0 0.922592 0 0.385778 40490.dat
+0 /* spacer-c: fills the layer between leg-b and the crossbar */
+0 // Technic Beam  1 (dark_bluish_grey)
+1 72 115.133 -40 -46.171 1 0 0 0 1 0 0 0 1 18654.dat
+0 /* crossbar: joins the two legs six studs from their pivots */
+0 // Technic Beam  5 (white)
+1 15 112.922 -60 -6.232 0.998471 0 -0.055275 0 1 0 0.055275 0 0.998471 32316.dat
+0 /* rod-a: from the end of leg-a to the output */
+0 // Technic Beam  5 (white)
+1 15 186.557 -20 9.138 -0.228444 0 0.973557 0 1 0 -0.973557 0 -0.228444 32316.dat
+0 /* rod-b: from the end of leg-b to the output */
+0 // Technic Beam  5 (white)
+1 15 189.505 -40 -17.447 -0.436184 0 -0.899858 0 1 0 0.899858 0 -0.436184 32316.dat
+0 /* pin: frame hole-11, leg-a hole-8 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 0 -20 80 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 /* pin: leg-a hole-2, crossbar hole-4 */
+0 // Technic Pin (light_bluish_grey)
+1 71 110.711 -50 33.707 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: frame hole-3, leg-b hole-8 */
+0 // Technic Pin (light_bluish_grey)
+1 71 0 -10 -80 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: leg-b hole-2, crossbar hole-0 */
+0 // Technic Pin Long without Friction with Dual Slots (light_bluish_grey)
+1 71 115.133 -40 -46.171 0 -1 0 1 0 0 0 0 1 32556b.dat
+0 /* pin: leg-b hole-0, rod-b hole-4 */
+0 // Technic Pin (light_bluish_grey)
+1 71 153.511 -30 -34.895 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* pin: rod-a hole-0, leg-a hole-0 */
+0 // Technic Pin (light_bluish_grey)
+1 71 147.615 -30 18.276 0 -1 0 1 0 0 0 0 1 3673.dat
+0 /* output pin: rod-a hole-4, rod-b hole-0 */
+0 // Technic Pin (light_bluish_grey)
+1 71 225.499 -30 0 0 -1 0 1 0 0 0 0 1 3673.dat
+0 NOFILE

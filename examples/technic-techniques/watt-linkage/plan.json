@@ -1,0 +1,26 @@
+{"version": 1, "author": "ldraw-nova", "sections": [
+{"name": "watt-linkage.ldr",
+ "description": "Watt's linkage on a braced frame.",
+ "mechanism": {"ground": "frame", "input": "arm-a", "outputs": ["coupler", "arm-b"]},
+ "steps": [[
+  {"id": "frame", "ref": "32278.dat", "colour": 4, "at": [0, 0, 0]},
+  {"id": "brace-a", "ref": "32063.dat", "colour": 0, "join": {"to": "frame", "holes": {"hole-4": "hole-0"}, "side": "-Y", "roll": -143.13, "pins": false}},
+  {"id": "brace-a2", "ref": "32063.dat", "colour": 0, "join": {"to": "brace-a", "holes": {"hole-0": "hole-0", "hole-5": "hole-5"}, "side": "-Y", "pins": false}},
+  {"id": "spacer-a", "ref": "18654.dat", "colour": 72, "join": {"to": "frame", "holes": {"hole-0": "hole-0"}, "side": "-Y", "pins": false}},
+  {"id": "post-a", "ref": "32525.dat", "colour": 72, "join": {"to": "brace-a2", "holes": {"hole-5": "hole-7"}, "side": "-Y", "roll": 90, "pins": false}},
+  {"id": "brace-b", "ref": "32063.dat", "colour": 0, "join": {"to": "frame", "holes": {"hole-10": "hole-0"}, "side": "-Y", "roll": -36.87, "pins": false}},
+  {"id": "brace-b2", "ref": "32063.dat", "colour": 0, "join": {"to": "brace-b", "holes": {"hole-0": "hole-0", "hole-5": "hole-5"}, "side": "-Y", "pins": false}},
+  {"id": "spacer-b", "ref": "18654.dat", "colour": 72, "join": {"to": "frame", "holes": {"hole-14": "hole-0"}, "side": "-Y", "pins": false}},
+  {"id": "post-b", "ref": "32525.dat", "colour": 72, "join": {"to": "brace-b2", "holes": {"hole-5": "hole-7"}, "side": "-Y", "roll": 90, "pins": false}},
+  {"id": "arm-a", "ref": "40490.dat", "colour": 226, "join": {"to": "post-a", "holes": {"hole-4": "hole-8"}, "side": "-Y", "roll": 176.52, "pins": "3673.dat"}},
+  {"id": "arm-b", "ref": "40490.dat", "colour": 226, "join": {"to": "post-b", "holes": {"hole-0": "hole-8"}, "side": "-Y", "roll": -0.3, "pins": "3673.dat"}},
+  {"id": "coupler", "ref": "32316.dat", "colour": 15, "join": {"to": "arm-a", "holes": {"hole-0": "hole-0"}, "side": "+Y", "roll": 119.75, "pins": "3673.dat"}},
+  {"id": "pin-1", "ref": "3673.dat", "colour": 71, "on": {"to": "frame", "hole": "hole-4", "pin": "grip-0", "side": "-Y"}},
+  {"id": "pin-2", "ref": "3673.dat", "colour": 71, "on": {"to": "post-a", "hole": "hole-7", "pin": "grip-0", "side": "+Y"}},
+  {"id": "pin-3", "ref": "32556b.dat", "colour": 71, "on": {"to": "post-a", "hole": "hole-10", "pin": "grip-0", "side": "+Y"}},
+  {"id": "pin-4", "ref": "3673.dat", "colour": 71, "on": {"to": "arm-b", "hole": "hole-0", "pin": "grip-0", "side": "+Y"}},
+  {"id": "output", "ref": "3673.dat", "colour": 71, "on": {"to": "coupler", "hole": "hole-2", "pin": "grip-0", "side": "+Y"}},
+  {"id": "pin-5", "ref": "3673.dat", "colour": 71, "on": {"to": "frame", "hole": "hole-10", "pin": "grip-0", "side": "-Y"}},
+  {"id": "pin-6", "ref": "3673.dat", "colour": 71, "on": {"to": "post-b", "hole": "hole-7", "pin": "grip-0", "side": "+Y"}},
+  {"id": "pin-7", "ref": "32556b.dat", "colour": 71, "on": {"to": "post-b", "hole": "hole-10", "pin": "grip-0", "side": "+Y"}}]]}
+]}

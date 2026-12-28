@@ -35,9 +35,27 @@ Keep the skeleton's main lines clear and its palette controlled; reserve real mo
 | Independent wheel corners | [Wishbones and shocks](mechanism-patterns/suspension-steering.md#suspension-corners): preserve pivot geometry and real mounts | Standalone Defender suspension |
 | Steerable front axle | [Rack and links](mechanism-patterns/suspension-steering.md#rack-steering): connect rack, tie rods and knuckles | Defender steering; local rack atlas |
 | Raise a platform without tilting it | [Four-bar lift](mechanism-patterns/lifts-and-linkages.md#orientation-preserving-lift): match arms and pivot spacing | Chiron rear wing |
+| A point that moves straight, a load that stays level, a leg that steps | [Linkages](#choose-a-linkage): bars and frictionless pins, nothing slides | The tested section on each page |
 | Indexed control detail | [Paddles and pawls](mechanism-patterns/lifts-and-linkages.md#paddles-pawls-and-indexing): retain hinges, return and detent context | Chiron stepper, with an incomplete drive relation |
 
 These are patterns, not a list of permitted subjects: a car's wing linkage can teach a cargo lift. The starting examples are real-set extracts placed by coordinates; read them for proportions and part choices, then build with ports. The `technic-*` [recipes](../../../examples/recipes/README.md) are small checked plans you can copy.
+
+## Choose a linkage
+
+A linkage guides a movement with bars and pins alone. Pick one here, then run `./ldraw-agent knowledge show technique-watt-linkage` (or another name from the table). The page says what it is used for and when to leave it, and has a section to copy, the angles of its bars from start to end of the stroke, and the `join` that mounts it.
+
+| `technique-…` | Path of the load | Moving bars | Crank turns all the way | Take it for | Not for |
+|---|---|---|---|---|---|
+| `crank-arm` | circle | 1 | yes | doors, booms, levers | a load that must stay level |
+| `parallelogram-linkage` | arc, never tilts | 3 | no: it can flip when the bars line up | lifts, trays, loader buckets, steering | a straight path |
+| `watt-linkage` | nearly straight, 187 LDU, at a right angle to the frame | 3 | no | axles and piston rods that something pushes sideways | long strokes |
+| `chebyshev-linkage` | nearly straight, 135 LDU, parallel to the frame | 3 | no | guides pushed to and fro, few parts | a motor |
+| `lambda-linkage` | nearly straight, 187 LDU, then a lifted return | 3 | yes | walking legs, conveyors, feeders | a straight way back |
+| `peaucellier-linkage` | exactly straight, 176 LDU | 7 | no | exact lines, exhibits | small spaces |
+| `hart-a-frame` | exactly straight, 183 LDU, over the middle of the frame | 5 | no | presses, lifts | sizes that must fit something else |
+| `hart-inversor` | exactly straight, 59 LDU | 5 | no | exact lines in little space | long strokes |
+
+Nearly straight means within 1 LDU (0.4 mm) of a line. The pins turn freely, so a linkage alone does not hold its pose: the model around it does, through the load, a motor or a second support.
 
 ## Find references in real sets
 
