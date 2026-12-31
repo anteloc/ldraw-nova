@@ -1,138 +1,235 @@
 ---
 name: ldraw-mujoco
-description: 'Finds and fixes geometrical and structural defects in LDraw models (.mpd, .ldr, .dat), such as ldraw-nova''s generated ai-NAME.mpd, with the ldraw-mujoco CLI: `check` runs interference (parts that interpenetrate, measured on exact LDraw surfaces), support (misaligned, floating, loose or grounded clusters of parts held by mated studs, pins and hinges) and a strict MuJoCo hold test, then names the source lines to edit with moves in LDU (`fixes`: move, drop, push). Covers install (`./setup.sh` provides `bin/ldraw-mujoco`), running it from ldraw-nova (`bin/ldraw-mujoco check ... --library data/ldraw --shadow data/offLibShadow`), the required libraries (`--library`/LDRAW_DIR, `--shadow`/LDCAD_SHADOW_LIB, no defaults), exit codes and outputs (check.json). Use when checking a built LDraw or ldraw-nova model for clashing, off-stud, floating or falling parts, or before delivering one.'
+description: >
+  Checks LDraw models (.ldr, .mpd, .dat) for physical defects with the
+  ldraw-mujoco CLI and Python API: parts that interpenetrate, sit off their
+  studs, float, or fall under gravity in MuJoCo. Reports name each part's
+  source line and give fixes as moves in LDU to apply to those lines before
+  checking again. Every part becomes its own MuJoCo body, attached only where
+  pyldraw3 confirms that connectors mate. Covers parts and LDCad shadow library
+  setup, the check stages and check.json, applying fix hints, instance IDs and
+  --section selectors, inspect and interference, and import_ldraw, hold and
+  the editable MjSpec. Use when asked to check, validate, debug or fix a built
+  or generated LDraw model, find clashing, floating, misaligned or falling
+  parts, test whether a model holds together, or load an LDraw model into
+  MuJoCo. Not for rendering images of a model or writing new LDraw files.
+license: CC-BY-SA-4.0
+compatibility: Needs the ldraw-mujoco command (Python 3.12+), an LDraw parts library and an LDCad shadow library.
 ---
 
-# ldraw-mujoco: find and fix defects in LDraw models
+# ldraw-mujoco: find and fix physical defects in LDraw models
 
-ldraw-mujoco checks LDraw models (`.mpd`, `.ldr`, `.dat`) for parts that
-interpenetrate, sit off their studs, float or fall, and names the source lines
-to fix, with how far to move each one in LDU. Use it on a model ldraw-nova has
-built (`output/TASK/ai-NAME.mpd`): nova's own checks compare boxes and skip
-foliage pairs, so a model can pass them while its parts cut through each other.
+`ldraw-mujoco check` finds one kind of defect at a time in an LDraw model and
+names the source lines to edit, with how far to move each one in LDU. Apply
+the fixes, run it again, and the next stage gets its turn. Models and
+libraries are never modified.
 
-Underneath, one pyldraw3 → MuJoCo `MjSpec` builder imports every physical part
-as its own body, attached where its LDraw connectors mate: studs hold rigidly;
-pins, clips and hinges turn.
+## Before you start
 
-## In Nova
+- Run `ldraw-mujoco --help`. Inside the ldraw-mujoco repository, use
+  `uv run ldraw-mujoco`. If the command is missing, ask the user to install
+  it: `uv tool install --python 3.12 WHEEL_URL`, with the wheel from
+  https://github.com/anteloc/ldraw-mujoco/releases/latest. Don't install it
+  yourself unless asked.
+- Every command except `inspect` needs the LDraw parts library, a folder
+  with `parts/`, `p/` and `LDConfig.ldr`: pass `--library DIR` or set
+  `LDRAW_DIR`. `check` also needs the LDCad shadow library, the connector
+  metadata that decides which parts attach: repeat `--shadow DIR` or set
+  `LDCAD_SHADOW_LIB` (paths joined by the platform path separator). There
+  are no defaults and nothing is downloaded. If neither is set, ask the user
+  where the libraries are.
+- Pass the libraries the model was built with. Another library version can
+  change part geometry and connectors.
+- `--no-shadow` checks without connector metadata, so far fewer parts attach
+  and more of them fall. Use it only when told to, and say so in your report.
+- Errors are one line on stderr, `ldraw-mujoco: ...`, with exit code 1
+  (2 for a malformed command line). The message names what to pass, for
+  example `No LDCad shadow library: pass --shadow or LDCAD_SHADOW_LIB`.
 
-Nova provisions `bin/ldraw-mujoco`. Use `./ldraw-agent review PLAN --no-render` for interference after placement changes, `review PLAN --mujoco` for stability questions and `review ai-NAME.mpd --final` for delivery. When the hold fails, inspect the reported xray boards or replay a headless recipe. The standalone checkout commands below are also available for tool development.
+## Fix a model
 
-## Install
+1. Run the check. Pass `--output-dir`, or reports go to
+   `output/MODEL_STEM/check/` under the current directory.
 
-In ldraw-nova, `./setup.sh` installs the pinned release into `bin/ldraw-mujoco`
-(its own isolated environment under `bin/uv-tools/`); no other checkout or
-install is needed. `./ldraw-agent doctor` reports it. To develop the tool
-itself, clone ldraw-mujoco separately and run its own `uv sync --locked`.
+   ```sh
+   ldraw-mujoco check MODEL.mpd --library LIB --shadow SHADOW --output-dir out/check
+   ```
 
-It needs two libraries and has **no default** for either:
+2. Exit code 0 means every stage passed; 1 means a stage failed or, with a
+   message on stderr, the check could not run. The command prints a summary
+   and writes `check.json`: `passed`, `failed_stage`,
+   `fixes` (ranked, likeliest cause first; the summary prints 15) and
+   `stages`. Once hold ran, it also writes `scene.xml` (MJCF) and
+   `import.json` (the import report).
+3. Apply the hints to the source lines, as described in
+   [Apply a fix](#apply-a-fix).
+4. Run step 1 again. Repeat until it passes: fixing one stage lets the next
+   one run.
 
-| Library | Flag | Environment variable | ldraw-nova's copy |
-|---|---|---|---|
-| LDraw parts library (`parts/`, `p/`, `LDConfig.ldr`) | `--library` | `LDRAW_DIR` | `data/ldraw` |
-| LDCad shadow library (connector metadata: decides which parts attach) | `--shadow` (repeatable) | `LDCAD_SHADOW_LIB` | `data/offLibShadow` |
+| Stage | Question | Fails when | Hints |
+| --- | --- | --- | --- |
+| `interference` | Do parts clip into each other? | A pair interpenetrates deeper than `--tolerance` (0.5 LDU, CAD rounding) | `push` |
+| `support` | Is every part held by its connectors? | A cluster of attached parts is `misaligned` or `floating` | `move`, `drop` |
+| `hold` | Does it stay put for 5 s? | A body moves more than 2 mm | None: see [Hold failures](#hold-failures) |
 
-Pass the libraries the model was built with, explicitly: an `LDRAW_DIR`
-exported in your shell may point at a different library. The parts index is
-generated in the user's cache folder (`~/Library/Caches/ldraw-mujoco` on macOS,
-`~/.cache/ldraw-mujoco` on Linux) without modifying the library. No downloads
-occur.
+Interference and support always both run. Hold runs only when both pass,
+because one misplaced part makes everything above it fall; `--all` runs it
+anyway. Interference measures the exact LDraw surfaces, studs included:
+touching faces and seated studs measure zero.
 
-## Check an ldraw-nova model
+## Apply a fix
 
-From ldraw-nova's repository root, after `./ldraw-agent build` has written the
-model:
+Each entry in `fixes` has:
 
-```sh
-bin/ldraw-mujoco check output/TASK/ai-NAME.mpd \
-  --library data/ldraw --shadow data/offLibShadow --output-dir output/TASK/check
+- `action`: `move` seats a misaligned cluster on the studs or sockets near it.
+  `drop` lowers a floating cluster by `drop_ldu` onto the part `onto`
+  (`null`: the ground). `push` clears a clash, on the part in the most pairs.
+- `edit`: the line to change, with its `section`, `line`, `comment` (the
+  `0 //` comment above it), `reference` and instance `id`. `line` is 1-based
+  in the file that holds the section: the MPD itself, or a submodel's own
+  `.ldr`. When a whole submodel instance moves, `edit` is its placement line
+  in the parent.
+- `move_ldu`: `[dx, dy, dz]` to add to that line's position, the `x y z`
+  after the colour in `1 <colour> x y z a b c d e f g h i <file>`. It is in
+  the line's own coordinates, its section's frame, so add it as is even when
+  the section is placed turned or mirrored. LDraw −Y is up.
+- `instances` and `placed_at`: identical hints from the instances of a
+  repeated submodel merge into one. `placed_at` lists the parent's lines that
+  place those instances. Editing the line moves it in every instance.
+
+For example, in the ldraw-mujoco test fixture `gear-drive.mpd` the base sits
+half a stud off the rails' stud rows:
+
+```text
+gear-drive.mpd failed at interference. Wrote out/check
+  interference: 2 interpenetrating pairs
+     2.07 LDU  line 22 base: 6 x 6 base  x  line 25 rail_-24_-40: 1 x 6 rail ...
+     2.07 LDU  line 22 base: 6 x 6 base  x  line 27 rail_-24_40: 1 x 6 rail ...
+  support: 2 clusters (1 main, 1 misaligned)
+  fixes (1, likeliest first):
+    move line 22 base: 6 x 6 base (frame.ldr) by [0, 0, 10] LDU (placed at lines 8): seats 12 on line 25
 ```
 
-Without `--output-dir`, the report goes to `output/STEM/check/` under the
-current directory, so pass `--output-dir` to keep it in the model's own task
-directory. The command exits with 0 when every stage passes and non-zero when
-one fails.
+Line 22, `1 71 20 0 0 1 0 0 0 1 0 0 0 1 3958.dat`, becomes
+`1 71 20 0 10 1 0 0 0 1 0 0 0 1 3958.dat`. The next check passes all three
+stages: the move also cleared both clashes.
 
-## The three commands
+Judge each hint before applying it:
 
-| Command | Does | Needs |
-|---|---|---|
-| `ldraw-mujoco check MODEL --library L --shadow S` | Stage-by-stage check and ranked fix hints; writes `check.json` | both libraries |
-| `ldraw-mujoco interference MODEL --library L` | Stage 1 alone: interpenetrating pairs; fast, no physics import | parts library only |
-| `ldraw-mujoco inspect MODEL` | JSON inventory of placed parts and submodels: IDs, parents, source lines | the model and its external submodel files only |
+- Apply `move` hints first, then check again. Seating a cluster usually
+  clears the clashes it causes, so the `push` hints for those pairs go away.
+- When one line needs different moves in different instances, the
+  placements are off, not the line. Look at the `placed_at` lines instead.
+- Not every clash is a mistake. The 106-1 sample, an official set, reports
+  its minifigure's hair, hips, arms and hands 0.6–0.93 LDU into their
+  neighbours. Before pushing parts that are meant to nest, look at the pair,
+  for example rendered with both lines highlighted, and leave designed fits
+  alone.
+- `loose` clusters (touching another cluster without connectors) and
+  `grounded` ones (standing on the model's lowest level) don't fail support.
+  The hold stage decides whether they stay.
+- `unmatched_connectors` above 0 on a cluster means connectors coincide but
+  did not mate. That is a connector-matching gap in ldraw-mujoco, not a
+  reason to move the part: report it.
+- Change only the position fields unless the fix needs more, such as a
+  different part, and then say why.
 
-## Stages
+## Hold failures
 
-`check` finds one kind of defect at a time and names the source lines to edit.
-Apply the fixes, run it again, and the next stage gets its turn.
+The hold stage runs strictly: the model starts on the ground and no settling
+time goes unjudged, so a part that falls at once is named. `stages.hold` has
+`holds`, `held_s` (when the first body moved) and `moved_parts`, each with
+`id`, `section`, `line`, `comment`, `reference` and `displacement_m`.
 
-```mermaid
-flowchart LR
-    I["1. interference<br/>exact surfaces, no physics"] --> S["2. support<br/>clusters held by connectors"]
-    S -->|both pass| H["3. hold<br/>strict, from the ground"]
-    H -->|holds| P([passed])
-    S -->|clashes, misaligned or<br/>floating clusters| F["apply the fixes<br/>to the named lines"]
-    H -->|moved parts| F
-    F --> I
+For each moved part, look up its `id` in the `import.json` list
+`connections.unlinked_parts`:
+
+- **Listed:** it has no confirmed mate, so only contacts hold it, and studs
+  without a mate give no interlock. Place it so that its connectors mate
+  with a neighbour's, or support it from below. Parts placed with real scale
+  or shear, and DATs embedded in the model, have no connectors and never
+  attach.
+- **Not listed:** it moved with the parts attached to it. Find its line in
+  `stages.support.clusters[].lines` to see whether its cluster is `loose` or
+  whether the main structure itself tips.
+
+A model that holds moved no more than 2 mm in 5 s under approximate physics.
+Rigid links never break (there is no clutch limit), every hinge and ball
+joint has the same uncalibrated friction, gears do not mesh, and density and
+friction are assumptions. Don't present "holds" as proof of real-world
+stability.
+
+## Check part of a model
+
+`ldraw-mujoco inspect MODEL.mpd` prints a JSON inventory and needs no
+library. Each entry in `instances` has `id`, `parent_id`, `kind` (`model`,
+`submodel` or `part`), `reference`, `section`, `line`, `context_comment` and
+`source_text`. IDs are zero-based paths of type-1 placements through the
+full input: in 106-1, `0` is the car, `0/46` a wheel assembly and `0/46/1`
+its tyre; `root` is the input itself. Selection never renumbers IDs, but
+editing the source can, so run `inspect` again after edits.
+
+`--section` selects a submodel instance and its descendants, for `check` and
+`interference`:
+
+- `--section "106 - car.ldr"`: a name with exactly one placed instance.
+- `--section "106 - wheel assembly.ldr:0/46"`: a repeated submodel needs
+  `NAME:ID`. An ambiguous name fails and lists every choice:
+  `Ambiguous section '106 - wheel assembly.ldr': use SECTION:ID: 106 - wheel assembly.ldr:0/19, ...`
+- Repeat `--section` for a union. Bare IDs and part IDs are rejected. Names
+  are case-insensitive and must match the ID.
+
+Only the selected parts are imported, so they touch and attach only to each
+other. A section checked alone loses whatever held it from outside, and its
+lowest point is placed on the ground.
+
+`ldraw-mujoco interference MODEL --library LIB` runs the first stage alone,
+without shadows or physics. It writes `output/MODEL_STEM/interference.json`
+(or `--report PATH`) and exits with 1 when any pair interpenetrates.
+
+## Large models
+
+- Pass `--solver cg` for thousands of touching parts that do not attach. In
+  one such scene Newton, the default, needed 13–39 s per step and CG under
+  0.5 s. Newton stays faster for the rest.
+- A whole check of a 7,427-part model took about 30 s, and its interference
+  stage alone 11 s. Give the command enough time instead of interrupting it.
+
+## Python
+
+```python
+from ldraw_mujoco import check, import_ldraw
+from ldraw_mujoco.simulation import hold
+
+report = check("model.mpd", library=LIB, shadows=[SHADOW], output_dir="out/check")
+
+result = import_ldraw("model.mpd", library=LIB, shadows=[SHADOW])
+data, held = hold(result.model, seconds=5, tolerance=0.002, settle=0.2)
+print("holds" if held["holds"] else [body["name"] for body in held["moved_bodies"]])
 ```
 
-1. **interference**: pairs of placed parts that interpenetrate deeper than
-   `--tolerance` (0.5 LDU, CAD rounding), measured on the exact LDraw surfaces.
-2. **support**: every part its own body, attached where pyldraw3 confirms that
-   connectors mate. Groups held together are clusters; the largest is the main
-   structure, and each other one is `misaligned`, `floating`, `loose` or
-   `grounded`. Misaligned and floating clusters fail the stage.
-3. **hold**: a strict MuJoCo test from the ground. It names the first parts
-   that move more than 2 mm in 5 s.
+- `check` returns the `check.json` report. `interference(path, library=...)`
+  and `support(path, library=..., shadows=[...])` return their stage's
+  report; they, `check` and `import_ldraw` take `sections=[...]`.
+  `inspect_ldraw(path)` returns the `inspect` inventory.
+- `import_ldraw` returns `spec` (an editable `mujoco.MjSpec`), `model`
+  (compiled once), `report` (as in `import.json`), `connections` (pyldraw3's
+  connector features per library part) and `placed`. Pass `solver="cg"` for
+  large unattached scenes.
+- `hold` lets the scene settle for 0.2 s unjudged by default; `check` uses
+  `settle=0`. Run it once, headless. Don't step large scenes in
+  `mujoco.viewer.launch`: it runs physics continuously, even when paused.
+- Body names come from IDs and references: `body_0_27_4175_dat` is part
+  `0/27`, `4175.dat`. `report["bodies"]` gives each body's `instance_id`,
+  `parent` and `joint` (`free`, `rigid`, `hinge` or `ball`), and
+  `report["links"]` each attachment with its kind, anchor, axis and parts.
+- MuJoCo values are SI. 1 LDU is 0.0004 m, and LDraw `(x, y, z)` maps to
+  MuJoCo `(x, z, -y)`. `report["scene_offset_m"]` is the shift that put the
+  model on the ground.
+- To experiment, edit `result.spec` (for example `spec.option.timestep`) and
+  call `result.spec.compile()` for a new model with new `MjData`, or edit the
+  compiled model (`model.geom_friction`, `model.dof_frictionloss`).
+  `result.spec.to_xml()` returns a self-contained scene.
 
-Interference and support always both run: one misplaced part usually causes a
-clash and a misaligned cluster, and the support move fixes the cause. Hold runs
-only when both pass; `--all` runs it anyway.
-
-## What the reports give you
-
-- Parts are named by **ID** (zero-based placement path such as `0/46/1`),
-  **section**, **source line**, the **`0 //` comment** above that line and the
-  part **reference**. In an ldraw-nova MPD that comment is
-  `<placement id>: <note>`, so the text before the colon is the plan
-  placement to edit.
-- `fixes` ranks the hints across stages, likeliest cause first: `move` seats a
-  misaligned cluster, `drop` lowers a floating one, `push` clears a clash. Each
-  gives `move_ldu`, the change to the named line's position in that line's own
-  coordinates (its section's frame). The command line prints the first 15.
-- LDraw is Y-down and 1 LDU is 0.4 mm. Studs are 20 LDU apart and a plate is
-  8 LDU tall, so a `move_ldu` of 10 or 8 usually means a half-stud or
-  plate-height slip.
-
-## Which subskill for which task
-
-| Task | Subskill |
-|---|---|
-| `check` failed: turn its fixes into plan edits and loop until it passes | [fix-defects](fix-defects/SKILL.md) |
-| Read interference pairs, run the fast clash pass, judge depths | [find-clashes](find-clashes/SKILL.md) |
-| Understand misaligned, floating or loose clusters, falling parts, why a part does not attach | [support-and-hold](support-and-hold/SKILL.md) |
-| Check one submodel of a large model, find what an ID is | [select-sections](select-sections/SKILL.md) |
-| Script checks or inspect connectors in Python | [python-api](python-api/SKILL.md) |
-| Judge how far a pass can be trusted, plan check time on big models | [limits-and-performance](limits-and-performance/SKILL.md) |
-
-A passing check is not proof of real-world stability: rigid links never break,
-friction and density are uncalibrated, and gears do not mesh (see
-[limits-and-performance](limits-and-performance/SKILL.md)).
-
-## Subskills
-
-Read the one that matches your task:
-
-- [fix-defects](fix-defects/SKILL.md): The check-and-fix loop for a generated model: run `ldraw-mujoco check`, read the failed stage and the ranked `fixes` in check.json (`move` seats a misaligned cluster, `drop` lowers a floating one, `push` clears a clash), find the placement each hint names by its source line and `0 //` comment, apply `move_ldu` in that line's own coordinates (or to a repeated submodel's placement, `placed_at`), rebuild and check again until every stage passes. Covers `--all`, `--output-dir`, `--tolerance`, `--seconds`, `move_world_ldu`, `seats`/`seat_on`, `instances` and the worked gear-drive example. Use when `check` failed and you need to turn its report into edits of an ldraw-nova plan or MPD.
-- [find-clashes](find-clashes/SKILL.md): The interference stage and the fast `ldraw-mujoco interference` command: every pair of placed parts that interpenetrate deeper than `--tolerance` (0.5 LDU), deepest first, with both parts' lines, `0 //` comments, depth, deepest point, per-part `push_ldu` and the `lines` ranking; measured on exact LDraw surfaces with libigl winding-number signed distance (studs included, touching faces and seated studs measure zero). Covers its report (`--report`, interference.json), sampling accuracy, BFC limits, timings on large models and why collision hulls or FCL are not used. Use when a model's parts may overlap (leaves, foliage, SNOT, curved shells) or for a quick clash pass that needs only the parts library.
-- [support-and-hold](support-and-hold/SKILL.md): The support and hold stages: how parts attach where pyldraw3 confirms connectors mate (studs, tyres, axles in axle holes rigid; pins, clips, hinge fingers and axles in round holes hinge; ball sockets ball joints; loops as `connect` equalities), how clusters get the statuses misaligned (`move_ldu`, `seats`), floating (`drop_ldu`, `onto`), loose or grounded, what `unmatched_connectors` and unlinked parts mean, and how the strict hold test (from the ground, 2 mm tolerance, 5 s, stop at the first mover) names falling parts. Covers `--solver cg` for thousands of touching parts, the pyldraw3 1.7.0 workarounds and the meshing-gear hull exclusion. Use when check reports misaligned, floating or loose clusters or moved bodies, or when a part should attach but does not.
-- [select-sections](select-sections/SKILL.md): Instance IDs and section selection: zero-based type-1 placement paths such as `0/46/1`, `root`, `ldraw-mujoco inspect` (a JSON inventory of placed parts and submodels with IDs, parents and source lines), and `--section SECTION[:ID]` to check one submodel instance or a union of instances, with the ambiguity and name/ID mismatch rules. Use when checking only part of a large model, when a report names IDs you need to locate, or when a repeated submodel must be selected by `section:id`.
-- [python-api](python-api/SKILL.md): The Python API behind the CLI: `import_ldraw(path, library=..., shadows=[...], sections=[...])` and its result (`model`, `spec`, `report`, `connections`), `ldraw_mujoco.simulation.hold(model, seconds, tolerance, settle)`, `check`, `interference` and `support` functions returning the CLI's reports, editing `result.spec` and recompiling, `spec.to_xml()`, and the import report fields (`bodies`, `links`, `connections`, `unlinked_parts`, `occurrences`, `instances`, `connection_metadata`). Use when scripting checks over several models, looking up a part's connector features, or inspecting why parts attach in Python instead of the CLI.
-- [limits-and-performance](limits-and-performance/SKILL.md): What a check does and does not prove, and how long it takes: uncalibrated physics constants (density, friction, joint friction 0.01 N·m, timestep), rigid links that never break, ignored LDCad slides, gears that do not mesh, hull approximations, shadow coverage, scaled parts without connectors, and measured timings (106-1, 6399-1, Sakura Garden, grand cathedral) with where the time goes (connector matching, meshes). Use when judging whether a pass or failure is trustworthy, choosing between `interference` and a full `check` on a large model, or planning check time.
-
-## Source docs
-
-Verbatim copies, for details not covered above:
-
-- [README.md](references/README.md)
+The [README](https://github.com/anteloc/ldraw-mujoco#readme) documents every
+report field, the connector rules and the modelling assumptions.

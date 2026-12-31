@@ -2,235 +2,244 @@
 name: iskillz
 license: AGPL-3.0
 description: >
-  Turn API docs (markdown, e.g. a mkdocs site, from a git repo or a local
-  folder) into an installable tree of agent skills: a root SKILL.md with the
-  API's core concepts and linked subskills for each task, so agents load only
-  the part of the API a task needs. Use when the user wants to make a skill
-  from API documentation or install a generated skill tree. Also use when
-  working in a project that needs a library, SDK or API you have no skill for
-  and whose docs are large or unfamiliar (the user names it, or the code
-  starts depending on it): fetch its docs, build its skill tree and install it
-  into that project.
+  Creates, reviews and maintains Agent Skills. Builds independently installable
+  skills from documentation sites, Git repositories or local folders, letting
+  the user choose and refine each skill's coverage, then generates and validates
+  SKILL.md files, task guides and linked source documents. Also turns recurring
+  workflows into hand-written skills. Use when asked to create skills from API,
+  SDK or library docs, package or install a skill, learn a large unfamiliar API
+  for a project that lacks a suitable skill, turn a repeated task into a skill,
+  write or refactor SKILL.md, fix frontmatter or reference paths, bundle skill
+  scripts, debug missed or unwanted triggers, or compare a skill revision
+  against earlier outputs.
 ---
 
-# iskillz: API docs → skill tree
+# Build, write and maintain Agent Skills
 
-Large API docsets bloat an agent's context and mix concerns. This skill
-turns a docs tree into a **skill tree** that agents navigate like a person
-navigates the docs: start at the root, open only the subskill for the task.
+An agent sees a skill's **name and description** when choosing a skill. It
+reads **SKILL.md** once it chooses, then opens **resources** as needed. Put
+the reason to activate in the description, the default procedure in the body
+and specialized details behind direct links.
 
-Run the script with Python 3.11+ (`python` instead of `python3` on
-Windows). Nothing to install first: on its first run it installs its own
-dependencies into a private virtualenv (`~/.cache/iskillz/venv`, about a
-minute), then reuses it:
+| Request | Follow |
+| --- | --- |
+| Make skills from API, SDK or library docs | [Build from documentation](#build-from-documentation) |
+| Turn a recurring task or workflow into a skill | [Write a skill by hand](#write-a-skill-by-hand) |
+| Fix, review, refactor, test or refresh a skill | [Maintain and verify](#maintain-and-verify) |
 
-```bash
-python3 <skill-dir>/scripts/skilltree.py <command> ...
-```
+Run the `iskillz` command from the project root. Prefix it with `uv run` in
+a project that uses uv. If the command is missing, ask the user to install
+the `iskillz` package. All commands support `--json`.
 
-`<skill-dir>` is this skill's directory (the one holding this file). The
-script runs from any directory: relative paths are relative to where you run
-it.
+## Build from documentation
 
-## From another project: an API skill on demand
+Build one skill per subject the user selects. Each skill works on its own.
 
-Use this when you are working in some project (not this skill's repo) and
-the task needs an API that has no skill yet.
-
-1. **Trigger.** Either the user asked for it ("make a skill for X", "learn
-   the X API"), or you found the need yourself: the task depends on a
-   library or API whose docs are big or that you don't know well. If you
-   found it yourself, tell the user in one line what you're about to build
-   and ask before starting: it runs an agent for a few minutes and writes into
-   the project.
-2. **Skip if it exists.** Look in the project's skill directories
-   (`.claude/skills/`, `.agents/skills/`, ...) and your personal ones for a
-   skill with that API's name. If one is there, use it instead.
-3. **Find the docs source**, from the package metadata (`pyproject.toml`,
-   `package.json`, `Cargo.toml` repository/documentation URLs), its
-   homepage, or a web search. Any of these works (see [Fetch](#0-fetch)):
-   - **Markdown docs in a repo** (`docs/`, `mkdocs.yml`): pass the
-     GitHub/GitLab URL of the folder or root file
-     (`.../tree/<ref>/docs`, `.../blob/<ref>/docs/index.md`).
-   - **A docs website** (Sphinx, mkdocs, ...): pass the URL of its first
-     page, e.g. `https://mujoco.readthedocs.io/en/stable/overview.html`.
-     Prefer it over the repo for Sphinx projects: the built pages hold what
-     Sphinx extensions generate (API signatures, autodoc), which the `.rst`
-     sources lack.
-   - **reStructuredText in a repo**, when no site is published: pass the
-     root `.rst`, e.g.
-     `https://github.com/google-deepmind/mujoco/blob/main/doc/index.rst`.
-
-   Pick the version the project uses: a tag (`--ref v1.2.3`, or in the
-   URL) for a repo, the matching version path (`/en/1.2.3/`) for a site.
-4. **Build and install.** Keep the workspace out of the project
-   (`~/.cache/iskillz/<api>`), and install into the project:
-
-   ```bash
-   python3 <skill-dir>/scripts/skilltree.py build <source> \
-       -o ~/.cache/iskillz/<api> --project <project-dir>
-   ```
-
-   **You** do the planning and writing: run it without `--agent`. It does
-   the mechanical steps, then stops at the first step that needs judgment
-   and prints `pending:` prompt files. For each one, read it, do what it
-   says, and write the answer to the path at its end. Then run the same
-   `build` command again. It goes plan → skills → check → install, stopping
-   twice (once for the plan, once for the skill bodies), and is done when it
-   prints `installed:`. The skill prompts are independent: if you can run
-   subagents, give each one a prompt file and its answer path, in parallel.
-   Show the user `taxonomy.md` and `plan.md` (mermaid diagrams) on the way.
-
-   `--project` installs into `<project-dir>/<agent-dir>/skills/` for each
-   agent config directory the project has (`.claude`, `.agents`, `.qwen`,
-   `.codex`, `.gemini`, `.opencode`). If it has none, use
-   `--to <project-dir>/.claude/skills` (or your agent's equivalent).
-5. **Use it.** The new skill is in the project now, but agents usually
-   load skills only at session start. Read its root `SKILL.md` and follow
-   the links to the subskill your task needs, then carry on with the
-   original task. Tell the user it was installed (and that they can commit
-   it, so the whole team gets it).
-
-If `build` stops with problems, the workspace keeps every step's output:
-fix it by hand or with the single steps below, then `check` and `install`.
-
-## Pipeline
-
-Every step reads and writes files in a workspace (`-o/--out`, default
-`build/`), so you can stop, review or hand-edit between steps.
-
-| Step | Command | Writes | Who |
-| --- | --- | --- | --- |
-| 0. Fetch | `fetch <source>` | `source/` (git only), root doc path | script |
-| 1. Map | `map <root.md>` | `taxonomy.json`, `taxonomy.md` | script |
-| 2. Plan | `plan` | `plan.json`, `plan.md` | you (or `--agent`) |
-| 3. Generate | `generate` | `<skill-name>/**/SKILL.md` | you (or `--agent`) |
-| 4. Check | `check <out>/<skill-name>` | report | script |
-| 5. Package | `package <out>/<skill-name>` | `<skill-name>.zip` | script |
-| 6. Install | `install <dir-or-zip> --to <skills-dir> \| --project <dir>` | skill copy | script |
-
-`build <source> [--to <skills-dir> | --project <dir>]` runs 0-4 (and 6) in
-one go.
+1. Check for an existing skill first. If you identified a need for a new
+   skill yourself, ask before starting. Choose the documentation version
+   matching the project. Prefer a published site for generated Sphinx APIs.
+2. Run `build` in a fresh temporary workspace outside the project. Supply
+   one or more sources in a stable order. Add `--project DIR` or
+   `--to SKILLS_DIR` when installation is requested.
+3. **Show the subject catalog and collect the user's choices before planning.**
+   Explain what each proposed skill would cover. Identify the source when
+   titles repeat. Include standalone pages separately. Ask which subjects to
+   build and what to include, exclude, split, merge or rename in each.
+   Honor choices already given. Never default to building every subject.
+4. Save the choices using `select` below. Repeat the same `build` command.
+   For each `pending` prompt, read it and write the requested answer to the
+   path at its end. Repeat until all selected skills pass validation. You do
+   the planning and writing. Do not pass `--agent` yourself.
+5. Inspect each skill against the user's scope, especially exclusions, the
+   activation description, unresolved links and size warnings. Report the
+   resulting skill paths and any installation destinations. Agents may need
+   a new session to discover installed skills. To use one immediately, read
+   its `SKILL.md` and follow the relevant link.
 
 ```bash
-python3 <skill-dir>/scripts/skilltree.py fetch https://github.com/org/lib/tree/main/docs -o work
-python3 <skill-dir>/scripts/skilltree.py map <root printed by fetch> -o work
-python3 <skill-dir>/scripts/skilltree.py plan -o work
-python3 <skill-dir>/scripts/skilltree.py generate -o work
-python3 <skill-dir>/scripts/skilltree.py check work/<skill-name>
-python3 <skill-dir>/scripts/skilltree.py package work/<skill-name>  # -> work/<skill-name>.zip
-python3 <skill-dir>/scripts/skilltree.py install work/<skill-name>.zip --to ~/.claude/skills
+iskillz build SOURCE_1 SOURCE_2 -o work
+iskillz subjects -o work
+iskillz select 1 3 -o work
+iskillz build SOURCE_1 SOURCE_2 -o work
 ```
 
-All commands accept `--json`, and exit non-zero on failure.
+## Refine each selection
 
-### 0. Fetch
+For custom choices write a selection file and run
+`select --file choices.json -o work` instead of selecting by number.
+Use subject IDs and document paths from `work/subjects.json`. Preserve the
+user's exact instructions. Use separate entries to split a subject and
+multiple subject IDs in one entry to merge. Give each skill a distinct name.
 
-Gets the docs as markdown and prints the `root` doc to pass to `map`. All
-of it goes in `<out>/fetch/`: a remote source is reused on later runs unless
-`--refresh`. The source can be:
+For example, the user selects API Reference and excludes C functions and
+memory ownership. Keep the classes and options catalogs and only the
+constants and data structures sections from the C API page.
 
-| Source | Example | What happens |
+```json
+{
+  "skills": [{
+    "name": "moonshine-api-reference",
+    "subjects": ["source-1:api-reference"],
+    "instructions": "Exclude C functions and memory ownership.",
+    "include": ["Classes", "Options", "Constants", "Data structures"],
+    "exclude": ["C functions", "Memory ownership"],
+    "documents": {
+      "source-1/api/classes.md": [],
+      "source-1/api/options.md": [],
+      "source-1/api/c-api.md": ["c-api/constants", "c-api/data-structures"]
+    }
+  }]
+}
+```
+
+- `documents` lists permitted primary pages. An empty array keeps the whole
+  page. Section IDs keep a heading and its descendants, including any
+  language tabs. Select only the relevant subtrees of mixed documents.
+  Incidental mentions in retained passages are fine. Omit dedicated
+  coverage of excluded material throughout the skill.
+- If you leave out `documents`, plain selections use the subject's pages.
+  Refinements in prose produce a scope-resolution prompt before planning.
+  Ask the user only if their constraints conflict or are ambiguous.
+- Add optional `support` using the same mapping for necessary pages outside
+  the subject. Consider installation, licensing or comparisons that inform
+  a decision. Keep support within scope. Set `package_version` only when
+  verified against the package source.
+- `build --selection choices.json` accepts an explicit selection in advance.
+  Even a command-line `--agent "COMMAND"` build waits for user selection
+  when none is supplied. The external command reads prompts on stdin and
+  returns answers on stdout.
+
+## Workspace and retries
+
+| Command | Behavior |
+| --- | --- |
+| `fetch SOURCE` | Read Markdown or other text URLs directly. Convert HTML and local reStructuredText with bundled pandoc. |
+| `map ROOT.md` | Read navigation or crawl Markdown links. Save taxonomy JSON and Mermaid. |
+| `subjects` | Redisplay the numbered catalog from `build`. |
+| `select IDS...` | Save the selection for the next build. |
+| `plan` | Write a prompt for grouping the selected docs into tasks. The prompt holds the planning rules. |
+| `generate` | Write prompts for the root and necessary guides. Each prompt holds the writing rules. |
+| `check DIR` | Validate metadata, size, one-hop navigation, paths and source links. |
+| `package DIR` | Check and zip one skill with its top-level folder. |
+| `install DIR_OR_ZIP` | Copy one skill to `--to` or `--project`. Existing installs require `--force`. |
+
+`build` accepts local files or folders, Git repositories, GitHub/GitLab
+tree or blob URLs, HTML sites and direct text URLs. Markdown and explicit
+`llms.txt` indexes follow same-host links breadth-first, trying `.md` for
+extensionless links. The crawl stays under the index's matching directory
+when linked (for example `cookbooks.md` → `cookbooks/`), otherwise under its
+parent directory. Use `--max-pages 1` for a single page. Other plain text
+URLs supply one document. Use `--ref` and `--path` for Git,
+`--max-pages` for sites (default 500), `--refresh` to refetch remote sources,
+and `--base-url` for a local docs directory's upstream URL. Source flags
+apply to all sources. Prefer versioned URLs for different releases.
+
+Each source has a taxonomy under `work/sources/source-N/`. Show the user
+`subjects.md` and the relevant `plan.md` diagrams. Each skill's plan,
+prompts and answers live under `work/builds/NAME/`. Edit `answers/plan.json`
+and the Markdown answers there for lasting corrections. Changed scopes or
+inputs archive stale answers under `previous/`. Rebuild only with the same
+sources in the same order. Keep the workspace until outputs are saved.
+
+`generate -o work/builds/NAME --only TOPIC` requests a fresh guide. Use the
+skill name for the root. `--redo` re-requests all answers for the command.
+Standalone `fetch`, `map`, `plan` and `generate` also support the original
+single-skill workspace format. Direct generation reads `plan.json`.
+
+Outputs under `work/skills/NAME/` are rebuilt from scratch. Source-free
+groups are headings. Short pages and catalogs usually open directly.
+`references/docs/` keeps source text with repaired destinations, labeled
+excerpts and numbered contents for long pages. The root links every file.
+For unresolved source links, supply an upstream URL or include the missing
+document when appropriate. Fix broken generated navigation before packaging.
+
+`--project` installs into each existing agent directory in the project
+(`.agents`, `.claude`, `.codex`, `.gemini`, `.opencode`, `.qwen`).
+If none exists, use `--to DIR/.agents/skills` or the agent's equivalent.
+
+## Write a skill by hand
+
+Start with one real request, the inputs available to the agent and a result
+you can verify.
+
+1. Check for an existing skill covering the same outcome. Pick one task
+   and identify a similar request that should go elsewhere.
+2. Choose where the source lives. Follow the project's existing layout and
+   keep a single editable copy. For example, a project may keep sources in
+   `skills/<name>/` and link `.agents/skills/<name>` and
+   `.claude/skills/<name>` to `../../skills/<name>`. Check for conflicts
+   before adding a link. Leave unrelated installations alone.
+3. Write the smallest complete procedure in one file. Include how to find
+   inputs, what to do when an assumption fails and how to verify the result.
+   Split out details when a task can skip them. Provide each path relative
+   to the skill root and say when to open it.
+4. Try it on an example. Move any correction that another agent would need
+   into the step where it matters.
+
+Here is a complete example for `skills/skill-inventory/SKILL.md`.
+
+```markdown
+---
+name: skill-inventory
+description: Lists project skills and their purposes. Use when asked for a catalog of skills maintained in this repository.
+---
+
+# List project skills
+
+Read the frontmatter of each `skills/*/SKILL.md` from the repository root.
+Return a table sorted by name with the description and source path.
+Report any missing name or description alongside its file path.
+Check that each source appears once, including any reported errors.
+```
+
+With a single source and two discovery links, expect one row. A request
+to edit a skill description should go to the authoring workflow.
+
+## Maintain and verify
+
+- Inspect the target and its discovery paths first. Follow symlinks to the
+  source. Reproduce the reported problem before editing and save a
+  known-good case. If the skill is missing from the catalog, inspect the
+  path and YAML. If it appears but activates incorrectly, test the
+  description. If it loads and fails, trace the first wrong step in the
+  procedure or script.
+- To refresh a skill built from documentation, build in a fresh workspace
+  and compare with the installed version before replacing it. Generation
+  replaces the output directory, so preserve project-specific instructions
+  and tests.
+- Make the smallest change that addresses the cause. If you move a file,
+  update its callers, the root index and examples in the same change.
+- Run the check on the skill's directory. Fix reported problems and rerun.
+
+```bash
+iskillz check skills/skill-inventory
+```
+
+- In a fresh session, confirm discovery, try the intended request and a
+  close miss without naming the skill, and inspect the resulting work. For
+  a revision, replay the original failure and the known-good case. Report
+  which checks ran, evidence of the outcome and anything still untested.
+
+## Guides
+
+Open the guide that fits the current task. Consult its source for more detail.
+
+| Task | Guide | Source |
 | --- | --- | --- |
-| local file or folder | `docs/`, `docs/index.md`, `_build/html/` | used in place (markdown), or converted (`.rst`, `.html`) |
-| git repo | `https://github.com/org/lib`, `git@...`, `....git` | shallow clone of just the docs folder (`docs/`, `doc/`) |
-| GitHub/GitLab folder or file | `.../tree/<ref>/docs`, `.../blob/<ref>/doc/index.rst` | same, for that branch/tag and path |
-| docs website | `https://lib.readthedocs.io/en/stable/overview.html` | downloads the pages listed in the site's sidebar nav (or, without one, those linked below the start page's folder, up to `--max-pages`, default 500) |
+| Turn a worked example into a reusable procedure | [Authoring](references/authoring.md) | [Best practices](references/docs/skill-creation-best-practices.md) |
+| Fix frontmatter, layout or broken references | [Validation](references/validation.md) | [Specification](references/docs/specification.md) |
+| Test missed or unwanted activations | [Triggers](references/triggers.md) | [Optimizing descriptions](references/docs/skill-creation-optimizing-descriptions.md) |
+| Package a command that agents can run and retry | [Scripts](references/scripts.md) | [Using scripts](references/docs/skill-creation-using-scripts.md) |
+| Compare results with a baseline and catch regressions | [Evaluation](references/evaluation.md) | [Evaluating outputs](references/docs/skill-creation-evaluating-skills.md) |
 
-`--ref` picks a branch or tag, `--path` a folder or file inside the source.
-In a folder, the root doc is the mkdocs index (from `mkdocs.yml`), the
-Sphinx master doc (from `conf.py`), else `index.md`, `README.md`,
-`index.rst` or `index.html`, also under `docs/` or `doc/`.
+The [overview](references/docs/home.md) explains how skills load.
+The [quickstart](references/docs/skill-creation-quickstart.md) walks
+through creating and discovering a skill in VS Code.
 
-Markdown is used as it is. reStructuredText and HTML are converted with
-pandoc (bundled, nothing to install) into `<out>/fetch/docs/`, and their
-hierarchy goes into `<out>/fetch/mkdocs.yml` as a nav, so `map` keeps it:
-Sphinx `toctree`s for `.rst` (with `:ref:`/`:doc:` turned into links and the
-`rst_prolog` applied), the sidebar's table of contents for a website. Pages
-that could not be read or converted are listed in
-`<out>/fetch/fetch-warnings.txt`.
-
-### 1. Map
-
-Crawls the docs from the root doc. If a `mkdocs.yml` with a `nav:` sits above
-the root, its nav is the hierarchy (the authors' own). Otherwise the script
-follows local `.md` links breadth-first. Show the user `taxonomy.md` (a
-mermaid diagram) before planning.
-
-### 2. Plan
-
-You (or the `--agent`) group the docs into a skill tree following
-[references/planning.md](references/planning.md); the prompt is
-`<out>/prompts/plan.md`, the answer `<out>/answers/plan.json`: root = core concepts, one
-subskill per task, reference pages in their own branch, non-usage pages
-(license, support, ...) left out. Review `plan.md` with the user. Edit
-`plan.json` by hand when needed: `generate` re-validates it.
-
-### 3. Generate
-
-You (or the `--agent`, `-j` in parallel, default 4) write each node's body
-following [references/writing.md](references/writing.md), from that node's
-source docs: one prompt per node in `<out>/prompts/<skill>/.../<node>.md`,
-answers in `<out>/answers/` at the same paths.
-The script adds the frontmatter, a linked **Subskills** list, and verbatim
-copies of the source docs under `references/`. Rewrite single nodes with
-`--only <name> ...`. Saved answers are reused on later runs: `--redo` asks
-again (writes fresh prompts, or re-asks the `--agent`). To regenerate from
-scratch, delete `<out>/<skill-name>` and `<out>/answers/` first (`generate`
-does not remove skills that left the plan).
-
-### 4. Check
-
-Runs the official [`skills-ref`](https://agentskills.io) validator on every
-SKILL.md, then checks local links, the 500-line limit, and that every
-subskill is linked from its parent. Fix problems with `generate --only` or by
-editing the file.
-
-### 5. Package
-
-Checks the tree (as in step 4), then zips it into a single installer with
-one top-level `<skill-name>/` folder (`-o` sets the zip path). That is the
-layout skill upload forms expect, and what `install` accepts, so share the
-zip instead of a folder.
-
-### 6. Install
-
-Only when the user asks, or as the last step of the on-demand workflow
-above. Installs a skill directory or a `package` zip into a skills directory
-(`--to`, default `~/.agents/skills`; Claude Code uses `~/.claude/skills`), or
-with `--project <dir>` into each agent's skills directory in that project.
-Refuses to overwrite unless `--force`.
-
-## Who does the judgment steps
-
-Plan and generate need an agent, and by default it is **you**, the agent
-using this skill: without `--agent`, those steps write prompt files and wait
-for your answers (see step 4 of the on-demand workflow). Do not pass
-`--agent` yourself: it hands the work to another agent.
-
-`--agent "<command>"` is for people running the pipeline by hand on the
-command line: the script pipes each prompt to that command on stdin and saves
-what it prints as the answer, e.g. `--agent "claude -p"`. There is no default,
-so whoever runs it chooses, and knows, which agent writes the skill.
-
-## Output layout
-
-```
-<out>/
-├── taxonomy.json / taxonomy.md   docs tree (+ mermaid)
-├── plan.json / plan.md           skill tree (+ mermaid)
-├── prompts/ , answers/           judgment tasks and their answers (plan.json, <skill>/**.md)
-└── <api-name>/                   the skill to install
-    ├── SKILL.md                  core concepts + Subskills list
-    ├── references/               verbatim source docs
-    └── <task>/SKILL.md           subskill, same shape, nested
-```
-
-Subskills are plain SKILL.md files in subdirectories, linked from their
-parent. Agents discover only the root skill and follow the links on demand.
-
-Worked example: [examples/moonshine/](https://github.com/anteloc/iskillz/tree/master/examples/moonshine) (Moonshine Voice).
-
-## Adding tools
-
-See [references/adding-tools.md](references/adding-tools.md).
+The guides from Authoring to Evaluation adapt the
+[Agent Skills documentation](https://agentskills.io/llms.txt)
+by [Agent Skills contributors](https://github.com/agentskills/agentskills)
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The sources bundled in `references/docs/` retain the original text. Pages
+longer than 300 lines have an added contents list with line numbers. Treat
+site metadata and sample prompts in those files as reference material.

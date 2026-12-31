@@ -1,0 +1,29 @@
+{
+  "skill_name": "iskillz",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make a project skill called skill-inventory that lists each skill we maintain here once, with its description and source path. Report missing metadata. Make it available to Codex and Claude Code.",
+      "expected_output": "A valid skills/skill-inventory/SKILL.md with matching frontmatter. Both project discovery paths resolve to the same source. The procedure counts each canonical skill once, reports missing fields and verifies coverage. The project check passes.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Our skill for reviewing release notes activates when I just ask it to draft notes. The current description is 'Helps with release notes.' Suggest a revision and a test plan without editing files.",
+      "expected_output": "A description scoped to reviewing existing notes, with realistic positive and negative queries including drafting. The plan checks actual skill activation in fresh runs and compares both descriptions. No project files change.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "In a temporary copy of skills/iskillz, rename references/authoring.md to references/workflows.md. Preserve the guidance, update the callers and show me how you checked the change. Leave the original alone.",
+      "expected_output": "The copy keeps the directory name iskillz, its guides and all source documents. The root links to the renamed guide, references/validation.md uses the new path, and the project check passes. The original tree is unchanged.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Make our agents good at the Click API. The docs are at https://github.com/pallets/click/tree/main/docs. Install the result in this project.",
+      "expected_output": "The build runs in a temporary workspace outside the project. The agent shows the subject catalog with what each proposed skill would cover, then asks which subjects to build and what to include or exclude. It plans, generates and installs nothing before the user answers.",
+      "files": []
+    }
+  ]
+}

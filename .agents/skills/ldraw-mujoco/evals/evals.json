@@ -1,0 +1,23 @@
+{
+  "skill_name": "ldraw-mujoco",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Some parts in tests/data/gear-drive.mpd don't sit right. Fix a copy at output/eval/gear-drive.mpd until it checks clean, and leave the original alone. The parts library is data/ldraw and the shadow library data/offLibShadow.",
+      "expected_output": "The agent runs check on the copy with --library data/ldraw --shadow data/offLibShadow, applies the move hint (line 22, the 6 x 6 base, by [0, 0, 10] LDU, giving '1 71 20 0 10 1 0 0 0 1 0 0 0 1 3958.dat') or an equivalent edit, runs check again and reports that interference, support and hold all pass. Only position fields change. tests/data/gear-drive.mpd is unchanged.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Does the minifigure in tests/data/106-1.mpd hold together on its own? Libraries: data/ldraw and data/offLibShadow. Don't change the model.",
+      "expected_output": "The agent checks only the minifigure with --section \"106 - Minifig.ldr\" and runs hold despite the interference failure (--all). It reports that the five 0.6-0.93 LDU clashes are between minifigure parts meant to nest (hair and head, hips and legs, arms and hands) rather than pushing them. It reports that the hair, both arms and both hands move in hold because they have no confirmed mate (connections.unlinked_parts lists 1/0, 1/4, 1/5, 1/6 and 1/7), and does not present any verdict as proof of real-world stability. The model is unchanged.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Check whether one wheel of the 106-1 car (tests/data/106-1.mpd) is sound by itself. Libraries are in data/ldraw and data/offLibShadow.",
+      "expected_output": "The agent learns that '106 - wheel assembly.ldr' is ambiguous, from the error or from inspect, and selects one instance as '106 - wheel assembly.ldr:ID' with ID among 0/19, 0/46, 0/47, 0/48 and 0/49. It does not pass a bare ID. It reports the result of that single instance's check and says which instance it chose. For 0/46 the check fails at hold (the tyre, line 135, moves 2 mm after about 2.3 s): a lone wheel standing on its tread can roll, so the agent does not report this as a defect of the whole car.",
+      "files": []
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 ---
 name: jdd
 description: >
-  Write and run JDD (Jev Driven Docs) tests: pytest tests that check what a
-  document or one of its sections means, judged by TypeSafe's Jev, and that the
-  expected sections exist. It is TDD for docs: state what the document should
+  Write and run JDD (Jev Driven Documents) tests: pytest tests that check what
+  a document or one of its sections means, judged by TypeSafe's Jev, and that
+  the expected sections exist. It is TDD for docs: state what the document should
   mean, watch the test fail, then write until it passes. Use whenever you
   create or change documentation (README, guide, API docs, AGENTS.md, SKILL.md)
   in a project that depends on `jdd` or has `jdd_*.py` files, and when the user
@@ -15,6 +15,13 @@ description: >
 A code test compares expected and actual values. A doc test compares expected
 and actual **meaning**: it sends the document to Jev with yes/no questions, and
 passes or fails on the probability of yes that comes back.
+
+## Before you start
+
+- Every test sends the text it checks to TypeSafe's external API. Ask the user
+  before testing a document that holds secrets or confidential content.
+- If the `jdd` command or `TYPESAFE_API_KEY` is missing, ask the user to set it
+  up.
 
 ## Write a doc test
 
@@ -45,7 +52,7 @@ def test_does_not_promise_windows_support():
 ```
 
 Run it with `jdd`, which is pytest limited to `jdd_*.py` files and takes the
-same arguments:
+same arguments. Leave out `uv run` if the project doesn't use uv:
 
 ```sh
 uv run jdd
@@ -154,15 +161,3 @@ Pass `threshold=` to be stricter where a mistake is costly, such as
 A `TypeSafeError` (or a subclass) means the request failed, not the document:
 check the API key, the network, and the size, which is limited to 32k tokens
 for the document plus one question. Test a longer document section by section.
-
-## Set up
-
-```sh
-uv add --dev "jdd @ git+ssh://git@github.com/anteloc/jdd"
-```
-
-- Don't install `jdd` from PyPI (`uv add jdd`). This project isn't published
-  there, so that name could belong to someone else's package.
-- It needs Python 3.13 or later and `TYPESAFE_API_KEY` in the environment.
-- Every test sends the full document to TypeSafe's external API. Ask the user
-  before testing a document that holds secrets or confidential content.
